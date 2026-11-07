@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/crumbs";
 import { ToolCard } from "@/components/tool-card";
-import { alternativesFor, getTool, tools } from "@/lib/catalog";
+import { alternativesFor, compareSlug, getTool, relatedPairs, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 
@@ -27,6 +28,7 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
   const tool = getTool(slug);
   if (!tool) notFound();
   const alts = alternativesFor(tool, 12);
+  const pairs = relatedPairs(tool);
   return (
     <div className="mx-auto flex max-w-content flex-col gap-6 px-4 py-8">
       <JsonLd
@@ -38,6 +40,20 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: tool.name, href: `/tools/${slug}` }, { name: "Alternatives" }]} />
       <h1 className="font-heading text-4xl font-semibold">{tool.name} alternatives</h1>
       <p className="max-w-2xl text-sm text-muted-foreground">Ranked by shared hub, then shared control surface. {alts.length} tools.</p>
+      <nav aria-label="Related pages" className="flex flex-col gap-3">
+        <h2 className="h2">Related pages</h2>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/tools/${slug}`} className="btn-secondary">{tool.name}</Link>
+          {pairs.map((pair) => {
+            const other = getTool(pair.a === slug ? pair.b : pair.a);
+            return (
+              <Link key={compareSlug(pair.a, pair.b)} href={`/compare/${compareSlug(pair.a, pair.b)}`} className="btn-secondary">
+                {tool.name} vs {other?.name}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {alts.map((t) => (
           <ToolCard key={t.slug} tool={t} />

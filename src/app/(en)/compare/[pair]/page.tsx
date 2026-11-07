@@ -51,6 +51,15 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
       <JsonLd data={breadcrumbSchema([{ name: "Directory", path: "/" }, { name: "Compare", path: "/compare" }, { name: `${a.name} vs ${b.name}`, path: `/compare/${pair}` }])} />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Compare", href: "/compare" }, { name: `${a.name} vs ${b.name}` }]} />
       <h1 className="h1">{a.name} vs {b.name}</h1>
+      <nav aria-label="Related pages" className="flex flex-col gap-3">
+        <h2 className="h2">Related pages</h2>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/tools/${a.slug}`} className="btn-secondary">{a.name}</Link>
+          <Link href={`/tools/${b.slug}`} className="btn-secondary">{b.name}</Link>
+          <Link href={`/alternatives/${a.slug}`} className="btn-secondary">{a.name} alternatives</Link>
+          <Link href={`/alternatives/${b.slug}`} className="btn-secondary">{b.name} alternatives</Link>
+        </div>
+      </nav>
       <div className="panel overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-card">
