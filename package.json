@@ -25,7 +25,8 @@
     "start": "next start -p 43123",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "catalog": "python3 scripts/build_catalog.py",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --experimental-strip-types --test src/lib/sponsor-inquiry.test.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
