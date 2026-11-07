@@ -1,0 +1,1752 @@
+[
+  {
+    "source": "/tools/24fps",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/24fps",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/24fps-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/24fps-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/after-effects-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/after-effects-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/akool",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/akool",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/alibaba-model-studio",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/alibaba-model-studio",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/animate-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/animate-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/animatediff",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/animatediff",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/apple-motion",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/apple-motion",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/argil",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/argil",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/awesome-ai-motion",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/awesome-ai-motion",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/bannerbear",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/bannerbear",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/blender-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/blender-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/broll-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/broll-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/cartesia",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/cartesia",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/cascadeur",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/cascadeur",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/charlie-motion-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/charlie-motion-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/chatterbox",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/chatterbox",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/claude-motion-design",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/claude-motion-design",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/claude-remotion-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/claude-remotion-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/claude-video-2",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/claude-video-2",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/claude-video-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/claude-video-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/cogvideox",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/cogvideox",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/colossyan",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/colossyan",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/comfyui",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/comfyui",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/d-id",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/d-id",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/deepinfra",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/deepinfra",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/deepseek-opus-motion",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/deepseek-opus-motion",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/diffusers",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/diffusers",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/dotlottie",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/dotlottie",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/earshot",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/earshot",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/elevenlabs",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/elevenlabs",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/elevenlabs-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/elevenlabs-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/erduo-broll",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/erduo-broll",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/explainer-video-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/explainer-video-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/fal",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/fal",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/faster-whisper",
+    "destination": "/category/captions-shorts",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/faster-whisper",
+    "destination": "/category/captions-shorts",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/fframes",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/fframes",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/fireworks",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/fireworks",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/fish-audio",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/fish-audio",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/fliki",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/fliki",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/framefields",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/framefields",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/framepack",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/framepack",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/gbro-collage-broll",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/gbro-collage-broll",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/gbro-wait",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/gbro-wait",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/gemini-omni-flash",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/gemini-omni-flash",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/gemini-omni-flash-1-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/gemini-omni-flash-1-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/google-gemini-api",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/google-gemini-api",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/grok-imagine-video",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/grok-imagine-video",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/grok-imagine-video-lite",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/grok-imagine-video-lite",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/hailuo-3",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/hailuo-3",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/hallo",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/hallo",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/happyhorse-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/happyhorse-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/hedra",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/hedra",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/higgsfield",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/higgsfield",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/html-video",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/html-video",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/huashu-art-motion",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/huashu-art-motion",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/huggingface",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/huggingface",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/hunyuan-video",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/hunyuan-video",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/hunyuan3d",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/hunyuan3d",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kaiber",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kaiber",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/khan-explainer",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/khan-explainer",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kinetic-typography-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kinetic-typography-skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kinetograph",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kinetograph",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kling-2-5-turbo-pro",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kling-2-5-turbo-pro",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kling-3",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kling-3",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kling-3-4k",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kling-3-4k",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kling-4",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kling-4",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kling-api",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kling-api",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kling-o3",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kling-o3",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/kokoro-tts-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/kokoro-tts-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/latentsync",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/latentsync",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/lemo-opuscar",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/lemo-opuscar",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/liveportrait",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/liveportrait",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/lottie-motion-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/lottie-motion-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/lottie-web",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/lottie-web",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/ltx-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/ltx-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/ltx-video",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/ltx-video",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/luma-ray",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/luma-ray",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/manim",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/manim",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/manim-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/manim-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/manim-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/manim-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/manimgl",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/manimgl",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/manimgx",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/manimgx",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/meshy",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/meshy",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/minimax-api",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/minimax-api",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/minimax-h3-max",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/minimax-h3-max",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/mochi-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/mochi-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/modal",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/modal",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/modelslab",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/modelslab",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/motion-dev-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/motion-dev-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/motion-video-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/motion-video-skill",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/motioncraft",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/motioncraft",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/motionmaxxing",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/motionmaxxing",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/musetalk",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/musetalk",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/novita",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/novita",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/obs-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/obs-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/onetake",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/onetake",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/onimite",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/onimite",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/open-sora",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/open-sora",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/overtone",
+    "destination": "/category/captions-shorts",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/overtone",
+    "destination": "/category/captions-shorts",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/oxframe",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/oxframe",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/p5js",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/p5js",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/pele",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/pele",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/pellicule",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/pellicule",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/piapi",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/piapi",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/pixverse",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/pixverse",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/playht",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/playht",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/premiere-pro-mcp",
+    "destination": "/tools/premiere-mcp",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/premiere-pro-mcp",
+    "destination": "/tools/premiere-mcp",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/remotion-ui",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/remotion-ui",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/replicate",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/replicate",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/rodin",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/rodin",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/runway-act-two",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/runway-act-two",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/runway-aleph-2",
+    "destination": "/tools/runway-aleph",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/runway-aleph-2",
+    "destination": "/tools/runway-aleph",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/runway-api",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/runway-api",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/runway-gen-4-5",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/runway-gen-4-5",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/runway-gen-4-turbo",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/runway-gen-4-turbo",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/sadtalker",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/sadtalker",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/seedance-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/seedance-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/seedance-2-5",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/seedance-2-5",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/seedance-2-fast",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/seedance-2-fast",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/seedance-2-mini",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/seedance-2-mini",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/segmind",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/segmind",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/siliconflow",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/siliconflow",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/skyreels-v2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/skyreels-v2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/snapcn",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/snapcn",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/sora-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/sora-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/stable-audio",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/stable-audio",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/stable-video-diffusion",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/stable-video-diffusion",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/suno",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/suno",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/sync-labs",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/sync-labs",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/synthesia",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/synthesia",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/tavus",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/tavus",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/threejs",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/threejs",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/together",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/together",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/topaz-video",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/topaz-video",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/touchdesigner-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/touchdesigner-mcp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/trellis",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/trellis",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/tripo",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/tripo",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/udio",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/udio",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/vace",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/vace",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/vchitect-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/vchitect-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/veo-3-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/veo-3-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/veo-3-1-fast",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/veo-3-1-fast",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/video-shotcraft",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/video-shotcraft",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/vidu",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/vidu",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/viggle",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/viggle",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/wan-2-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/wan-2-1",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/wan-2-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/wan-2-2",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/wan-3",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/wan-3",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/wan-3-prime",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/wan-3-prime",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/wan2gp",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/wan2gp",
+    "destination": "/category/prompt-to-video",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/wav2lip",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/wav2lip",
+    "destination": "/category/generative-edit",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/wavespeed",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/wavespeed",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/whisperx",
+    "destination": "/category/captions-shorts",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/whisperx",
+    "destination": "/category/captions-shorts",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/youtube-motion-boards",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/youtube-motion-boards",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/tools/yt-dlp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/alternatives/yt-dlp",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/models",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/hosts",
+    "destination": "/category/video-apis",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/frameworks",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/skills",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/editors",
+    "destination": "/category/agent-native-editors",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/captions",
+    "destination": "/category/captions-shorts",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/avatars",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/voice",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/threed",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories/templates",
+    "destination": "/category/code-frameworks",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/kling-4-vs-veo-3-1",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/kling-4-vs-happyhorse-1",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/veo-3-1-vs-veo-3-1-fast",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/seedance-2-vs-kling-4",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/wan-3-vs-seedance-2",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/grok-imagine-video-vs-veo-3-1",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/runway-gen-4-5-vs-kling-2-5-turbo-pro",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/runway-gen-4-turbo-vs-runway-gen-4-5",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/hailuo-3-vs-wan-3",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/hyperframes-vs-fframes",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/fal-vs-replicate",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/fal-vs-runway-api",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/heygen-vs-synthesia",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/elevenlabs-vs-cartesia",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/whisperx-vs-faster-whisper",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/sadtalker-vs-liveportrait",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/meshy-vs-tripo",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/comfyui-vs-diffusers",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/ltx-2-vs-wan-2-2",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/hunyuan-video-vs-mochi-1",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/blender-mcp-vs-davinci-resolve-mcp",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/compare/suno-vs-udio",
+    "destination": "/compare",
+    "statusCode": 301
+  },
+  {
+    "source": "/categories",
+    "destination": "/#hubs",
+    "statusCode": 301
+  },
+  {
+    "source": "/model-price-index",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/best",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/best/:path*",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/works-with",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  },
+  {
+    "source": "/works-with/:path*",
+    "destination": "/category/agent-skills",
+    "statusCode": 301
+  }
+]

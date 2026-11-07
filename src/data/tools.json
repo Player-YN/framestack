@@ -1,0 +1,5682 @@
+[
+  {
+    "slug": "adobe-premiere",
+    "name": "Adobe Premiere",
+    "url": "https://www.adobe.com/products/premiere.html",
+    "pricingUrl": "https://www.adobe.com/products/premiere/plans.html",
+    "summary": "Adobe NLE with AI features (Generative Extend, speech-to-text captions, media search, Enhance Speech).",
+    "categories": [
+      "nle-plugins",
+      "generative-edit"
+    ],
+    "controlSurface": [
+      "plugin",
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "captions",
+      "transcription",
+      "generative-edit",
+      "search",
+      "reframe",
+      "audio-cleanup",
+      "color"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "edl",
+      "xml"
+    ],
+    "hosting": [
+      "desktop"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=3x-QahB3PdQ",
+      "source": "official YouTube channel: Adobe Video",
+      "license": "YouTube standard license; embed via YouTube player only"
+    },
+    "evidence": {
+      "controlSurface:plugin": "Navigate the panels Dock, group, or undock panels Customize panels Display any panel full-screen Tools panel in Premiere Clip details in the Info panel Adobe Premiere FAQ Customize.",
+      "controlSurface:app": "Enable Hardware Encoding in Premiere Install macOS for Apple Metal GPU Acceleration Enable Mercury Playback Engine (GP.",
+      "exports:edl": "Export a project as an EDL file Export a project as a Final Cut Pro XML file Export.",
+      "autonomy": "Assign multiple audio channels Adjust volume and levels Automatically tag audio Apply Enhance Speech Audio editing with Essential.",
+      "exports:xml": "Export a project as an EDL file Export a project as a Final Cut Pro XML file Export."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": "adobe.com returns 403 to python/urllib and plain fetchers; 200 via curl with browser UA + Accept headers (2026-11-04).",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "auto-editor",
+    "name": "auto-editor",
+    "url": "https://github.com/WyattBlue/auto-editor",
+    "pricingUrl": "https://github.com/WyattBlue/auto-editor",
+    "summary": "Effort free video editing! Contribute to WyattBlue/auto-editor development by creating an account on GitHub.",
+    "categories": [
+      "silence-cutters"
+    ],
+    "controlSurface": [
+      "cli",
+      "skill",
+      "app"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "silence-removal",
+      "rough-cut"
+    ],
+    "inputs": [
+      "video",
+      "audio"
+    ],
+    "exports": [
+      "mp4",
+      "xml-premiere",
+      "premiere",
+      "resolve",
+      "fcp"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "Unlicense",
+    "demo": {
+      "type": "og-image",
+      "url": "https://repository-images.githubusercontent.com/260117248/8e873ebb-fe50-48f2-8e62-e9ad9f85b3aa",
+      "source": "og:image of https://github.com/WyattBlue/auto-editor",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:cli": "Auto-Editor is a command line application for automatically editing video and audio by.",
+      "controlSurface:app": "They use assets from this repository (Unlicense).",
+      "exports:xml-premiere": "Exporting to Editors Create an XML file that can be imported to Adobe Premiere Pro using this command: auto-editor example.",
+      "exports:premiere": "Exporting to Editors Create an XML file that can be imported to Adobe Premiere Pro using this command: auto-editor example.",
+      "exports:resolve": "Premiere Pro using this command: auto-editor example.mp4 --export premiere Auto-Editor can also export to: DaVinci Resolve with --export resolve Final Cut Pro with --export final-cut.",
+      "exports:fcp": "Auto-Editor can also export to: DaVinci Resolve with --export resolve Final Cut Pro with --export final-cut-pro ShotCut with --export shotc.",
+      "freeTier": "They use assets from this repository (Unlicense); their own unique assets are under a separate proprietary.",
+      "autonomy": "Auto-Editor is a command line application for automatically editing video and audio by analyzing a variety of methods, most."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "autocut",
+    "name": "AutoCut",
+    "url": "https://www.autocut.com",
+    "pricingUrl": "https://www.autocut.com/en/pricing",
+    "summary": "AutoCut is the AI video editing plugin for Premiere Pro and DaVinci Resolve. Remove silences, add captions, B-rolls, zooms, and more inside your timeline.",
+    "categories": [
+      "nle-plugins",
+      "silence-cutters"
+    ],
+    "controlSurface": [
+      "plugin",
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "silence-removal",
+      "captions",
+      "b-roll",
+      "zoom",
+      "multicam",
+      "reframe"
+    ],
+    "inputs": [
+      "premiere-timeline",
+      "resolve-timeline"
+    ],
+    "exports": [
+      "premiere",
+      "resolve"
+    ],
+    "hosting": [
+      "plugin"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=7rZHIvUvBKM",
+      "source": "embedded on official site https://www.autocut.com",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:plugin": "AutoCut AI Plugin – Edit Faster in Premiere Pro & DaVinci.",
+      "controlSurface:app": "YouTube for free 14-day free trial · Mac & Windows English Français.",
+      "exports:premiere": "AutoCut AI Plugin – Edit Faster in Premiere Pro & DaVinci.",
+      "exports:resolve": "No credit card required The AI video editing plugin for Premiere Pro & DaVinci Resolve Remove silences and add captions without leaving your video.",
+      "autonomy": "AutoCut AI Plugin – Edit Faster in Premiere Pro & DaVinci."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "autopod",
+    "name": "Autopod",
+    "url": "https://www.autopod.fm",
+    "pricingUrl": "https://www.autopod.fm/pricing",
+    "summary": "AutoPod is a set of Adobe Premiere Pro plug-ins that are designed for video podcast and video show editors. Edit multi-camera videos automatically, create social clips, and create jump cuts during silent portions of vide",
+    "categories": [
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "plugin"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "multicam",
+      "silence-removal",
+      "clipping"
+    ],
+    "inputs": [
+      "premiere-timeline"
+    ],
+    "exports": [
+      "premiere"
+    ],
+    "hosting": [
+      "plugin"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=9IwqZqWMZ7I",
+      "source": "embedded on official site https://www.autopod.fm",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:plugin": "Save hours in your weekly production time in Adobe Premiere Pro with this pack of plug-ins Start a free trial Multi-Camera Editor Edits Multi-Camera.",
+      "exports:premiere": "Once completed, close and re-open Adobe Premiere. Open a project file, do not just stay on the landing page.",
+      "autonomy": "Works for up to 10 cameras and 10 microphones with any com."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "banuba",
+    "name": "Banuba Video Editor SDK",
+    "url": "https://www.banuba.com/video-editor-sdk",
+    "pricingUrl": "https://www.banuba.com/video-editor-sdk",
+    "summary": "Banuba",
+    "categories": [
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "skill",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "timeline-edit",
+      "effects"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "embedded"
+    ],
+    "pricingModel": [
+      "enterprise"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=H4GbHy-7KPY",
+      "source": "official YouTube channel: Banuba",
+      "license": "YouTube standard license; embed via YouTube player only"
+    },
+    "evidence": {
+      "controlSurface:sdk": "Video Editor SDK for iOS, Android, Flutter & React Native Face AR SDK Face.",
+      "controlSurface:skill": "Simulator AR Photo Booth Software Avatar SDK Agent Skills Face AR SDK Devel.",
+      "controlSurface:app": "Tracking Software Hand Tracking Body Segmentation Web AR Demo App iOS Demo App Android FAQ About us Company Career.",
+      "autonomy": "Video Editor SDK for iOS, Android, Flutter & React Native Face AR SDK Web AR SDK Android AR SDK."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "capcut",
+    "name": "CapCut",
+    "url": "https://www.capcut.com",
+    "pricingUrl": "https://www.capcut.com/pricing",
+    "summary": "Edit YouTube and Instagram videos with CapCut's AI-powered video editor, smart templates, and creative effects. Download CapCut on desktop, mobile, or edit online.",
+    "categories": [
+      "chat-editors",
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "chat",
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "captions",
+      "reframe",
+      "silence-removal",
+      "audio-cleanup"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud",
+      "desktop"
+    ],
+    "pricingModel": [
+      "freemium"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://p16-seeyou-sg.ibyteimg.com/tos-alisg-i-2zwwjm3azk-sg/af60401275b14f6684c2af1f7564d717~tplv-2zwwjm3azk-image.image",
+      "source": "og:image of https://www.capcut.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:chat": "Video Studio A quick chat with CapCut's AI video editor and it'll build a video from scrat.",
+      "exports:mp4": "Converter Free Video Converter Online – Convert Video to MP4, MOV, AVI & More Without Losing Quality or Watermark.",
+      "autonomy": "Nano Banana Pro Gemini Omni Text & Audio Auto captions Caption templates Speech recognition Text to speech Custom."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "capcut-mcp",
+    "name": "CapCutAPI / VectCutAPI",
+    "url": "https://github.com/sun-guannan/VectCutAPI",
+    "pricingUrl": "https://github.com/sun-guannan/VectCutAPI",
+    "summary": "Open Cut API. Contribute to sun-guannan/VectCutAPI development by creating an account on GitHub.",
+    "categories": [
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "cli",
+      "no-code"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "captions",
+      "effects"
+    ],
+    "inputs": [
+      "video",
+      "json"
+    ],
+    "exports": [
+      "mp4",
+      "capcut-draft"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "Apache-2.0",
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=1zmQWt13Dx0",
+      "source": "embedded on official site https://github.com/sun-guannan/VectCutAPI",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:api": "AI actively learn our API (feel free to give us a star to help AI index it even faste.",
+      "controlSurface:mcp": "Demos MCP, create your own editing Agent Combine AI-generated images.",
+      "controlSurface:cli": "Install dependencies pip install -r requirements.txt # HTTP API basic dependencies pip insta.",
+      "controlSurface:no-code": "Dify, or N8N ) or an autonomous planning platform (such as OpenClaw.",
+      "exports:capcut-draft": "Flexible Local Editing: Export projects as drafts to import into CapCut or Jianying for further refinement.",
+      "autonomy": "N8N ) or an autonomous planning platform (such as OpenClaw, Claude Code, or Trae )."
+    },
+    "agent_features_since": "2025-07",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/sun-guannan/VectCutAPI",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "captions",
+    "name": "Captions (Mirage)",
+    "url": "https://www.captions.ai",
+    "pricingUrl": "https://www.captions.ai/pricing",
+    "summary": "Captions is an AI video generator and editor that makes it easy to go from idea to ready-to-share content. Get great videos every time, no matter your skillset.",
+    "categories": [
+      "chat-editors",
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "chat",
+      "api",
+      "app"
+    ],
+    "autonomy": "copilot",
+    "editOps": [
+      "captions",
+      "b-roll",
+      "reframe",
+      "audio-cleanup"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://captions.ai/mrkt-static/captions-og-image.png",
+      "source": "og:image of https://www.captions.ai",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:chat": "Make advanced edits with simple prompts using the chat-based editor. Edit existing footage or start from scratch.",
+      "controlSurface:api": "Up / Using the API Mirage API overview API Tesseract What's New Using the API.",
+      "controlSurface:app": "To start online, in your browser. Or, the app from the App Store or Google Play. Is Captions free to use?",
+      "freeTier": "You can about how credits work here . Is there a free version of Captions? Yes, there is a free version of Captions.",
+      "autonomy": "Make advanced edits with simple prompts using the chat-based editor. Edit existing footage or start from scratch."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "cardboard",
+    "name": "Cardboard",
+    "url": "https://www.usecardboard.com",
+    "pricingUrl": "https://www.usecardboard.com/pricing",
+    "summary": "Describe your edit, and Cardboard's AI cuts, captions, reframes, and composes your video, in your browser or on your Mac.",
+    "categories": [
+      "chat-editors",
+      "agent-native-editors"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "captions",
+      "reframe",
+      "b-roll"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [
+      "mp4",
+      "premiere",
+      "resolve",
+      "fcp"
+    ],
+    "hosting": [
+      "cloud",
+      "desktop"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://www.cardboard.ai/images/marketing/og-make-a-video-about-anything.jpg",
+      "source": "og:image of https://www.usecardboard.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Codex, and any agent can drive Cardboard through its CLI or MCP server. Is my footage private? Yes.",
+      "controlSurface:app": "Share work with a link. Render an hour of footage in about.",
+      "exports:premiere": "You can also send the timeline to Premiere Pro, Final Cut Pro or DaVinci Resolve.",
+      "freeTier": "Is there a free plan? Lite is free in the Cardboard Mac app."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "choppity",
+    "name": "Choppity",
+    "url": "https://www.choppity.com",
+    "pricingUrl": "https://www.choppity.com/pricing",
+    "summary": "Turn podcasts and long videos into 30+ short clips instantly with Choppity",
+    "categories": [
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "no-code",
+      "app"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "clipping",
+      "captions",
+      "reframe",
+      "b-roll"
+    ],
+    "inputs": [
+      "video",
+      "url"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=MLXVBli7nJM",
+      "source": "embedded on official site https://www.choppity.com",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:api": "Custom fonts 1 brand template Saved brand assets API access Team $48 /m $48 $33.",
+      "controlSurface:no-code": "No-code and internal tools Connect Choppity to automations, n8n flows, content ops dashboards, or internal admin systems.",
+      "controlSurface:app": "AI-selected clips with previews ✓ Full-quality MP4 output ✓ Webhooks to keep your app in sync API BASE URL Copy ↗ Illustrative workflow : your.",
+      "exports:mp4": "Choppity supports all major video formats including MP4, MOV, AVI, and more, no need to convert files before upload.",
+      "freeTier": "Can I use Choppity for free? Yes! Choppity offers a free plan so you can try the platform and see if it fits your workflo."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "claude-code-video-toolkit",
+    "name": "Claude Code Video Toolkit",
+    "url": "https://github.com/digitalsamba/claude-code-video-toolkit",
+    "pricingUrl": "https://github.com/digitalsamba/claude-code-video-toolkit",
+    "summary": "AI-native video production toolkit for Claude Code - digitalsamba/claude-code-video-toolkit",
+    "categories": [
+      "agent-skills"
+    ],
+    "controlSurface": [
+      "cli",
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "captions",
+      "compose"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/7585a92519166c3c5ff1d7a254391e6fa85ca2cd39c38a39c6c04e1fad04c999/digitalsamba/claude-code-video-toolkit",
+      "source": "og:image of https://github.com/digitalsamba/claude-code-video-toolkit",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "exports:mp4": "An AI-native video production workspace: the skills, comma.",
+      "freeTier": "Cloudflare R2 has a generous free tier (10GB, zero egress), and Modal gives $30/month free compute.",
+      "autonomy": "Tell Claude Code what video you want — it writes the script, generates the."
+    },
+    "agent_features_since": "2025-12",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/digitalsamba/claude-code-video-toolkit",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "clipchamp",
+    "name": "Microsoft Clipchamp",
+    "url": "https://clipchamp.com/en/",
+    "pricingUrl": "https://clipchamp.com/en/pricing/",
+    "summary": "Microsoft browser editor with auto captions, silence removal and AI compose.",
+    "categories": [
+      "captions-shorts",
+      "chat-editors"
+    ],
+    "controlSurface": [
+      "app"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "captions",
+      "silence-removal",
+      "audio-cleanup",
+      "compose"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=FCFb_ZkOFm0",
+      "source": "official YouTube channel: Microsoft Clipchamp",
+      "license": "YouTube standard license; embed via YouTube player only"
+    },
+    "evidence": {
+      "controlSurface:app": "Professional video editing from anywhere In-browser app Clipchamp video editor lets you create professional videos.",
+      "freeTier": "Monika Trustpilot review I never expected that a free version would have all these."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "creatomate",
+    "name": "Creatomate",
+    "url": "https://creatomate.com",
+    "pricingUrl": "https://creatomate.com/pricing",
+    "summary": "Creatomate is an API for generating and automating videos using no-code or code with Zapier, Make.com, n8n, Node.js, PHP, Ruby, Python, and others.",
+    "categories": [
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "no-code",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "compose",
+      "captions",
+      "render"
+    ],
+    "inputs": [
+      "json",
+      "template"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription",
+      "credits"
+    ],
+    "freeTier": null,
+    "apiPricing": "credits",
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:api": "Create a template 02 Automate with thousands of apps 03 Use the API for even more control terminal — zsh ● live curl -X POST.",
+      "controlSurface:mcp": "API automation Integrating the editor Get help from AI MCP integration Template Editor Bulk Generation Fundamentals.",
+      "controlSurface:no-code": "Stories, and Reels How to Automate Video Creation with Zapier How to Automate Video Creation with Make (Integromat) How.",
+      "controlSurface:app": "By doing so, you'll be able to provide your users.",
+      "apiPricing": "Start free trial 200+ videos or 2,000 images 2,000 credits 5 GB storage 1,000 feed rows No-code & API access JS Preview SDK Project sharing Priority email suppor.",
+      "autonomy": "Content-Type: application/json\" \\ -H \"Authorization: Bearer API_KEY \" \\ -d '{ \"template_id."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "cutback",
+    "name": "Cutback Selects",
+    "url": "https://cutback.video",
+    "pricingUrl": "https://cutback.video/pricing",
+    "summary": "Headstart video edits with Selects and Premiere Assistant by Cutback. Boost productivity by 300% with automated video editing workflows. Auto-edit raw footage and multi-cam, transcribe and translate, remove silences.",
+    "categories": [
+      "nle-plugins"
+    ],
+    "controlSurface": [],
+    "autonomy": "copilot",
+    "editOps": [
+      "rough-cut",
+      "selects",
+      "silence-removal",
+      "captions"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "desktop"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://framerusercontent.com/images/qJJy7uT9sXBRLgWerWitLFlEdc.png",
+      "source": "og:image of https://cutback.video",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "freeTier": "Monthly Yearly (Up to 14% off) Starter $0 Start free Transcribe video max 3 /mo Edit captions Remove."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "davinci-resolve-mcp",
+    "name": "DaVinci Resolve MCP",
+    "url": "https://github.com/samuelgursky/davinci-resolve-mcp",
+    "pricingUrl": "https://github.com/samuelgursky/davinci-resolve-mcp",
+    "summary": "MCP server integration for DaVinci Resolve Studio. Contribute to samuelgursky/davinci-resolve-mcp development by creating an account on GitHub.",
+    "categories": [
+      "mcp-servers",
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "cli",
+      "scripting-api",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "markers",
+      "color",
+      "render"
+    ],
+    "inputs": [
+      "resolve-project"
+    ],
+    "exports": [
+      "resolve"
+    ],
+    "hosting": [
+      "local-desktop"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/e7d8cf745f275f31bcd2bb9b45ddb63ef1763009b79cb1e4da1ee60d90c7a5fe/samuelgursky/davinci-resolve-mcp",
+      "source": "og:image of https://github.com/samuelgursky/davinci-resolve-mcp",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "It provides full API coverage plus guarded workflow helper.",
+      "controlSurface:mcp": "DaVinci Resolve MCP Server A Model Context Protocol (MCP) server.",
+      "controlSurface:cli": "See the Control Panel Guide for the full tour. Quick Start npx davinci-resolve-mcp setup Before connecting, open DaVinci.",
+      "controlSurface:scripting-api": "It provides full API coverage plus guarded workflow helper.",
+      "controlSurface:app": "The maintainers also build Bradford Post Assistant , a desktop application on top of this open foundation.",
+      "exports:resolve": "Resolve and re-exports it over an authenticated loopback listener.",
+      "exports:json": "JSON schema; the host chat reads each frame as an image and call.",
+      "freeTier": "BSD pip install librosa Beat, bar and phrase detection for musi.",
+      "autonomy": "DaVinci Resolve MCP Server A Model Context Protocol (MCP) server."
+    },
+    "agent_features_since": "2025-03",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/samuelgursky/davinci-resolve-mcp",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "descript",
+    "name": "Descript",
+    "url": "https://www.descript.com",
+    "pricingUrl": "https://www.descript.com/pricing",
+    "summary": "Descript is the AI video and audio editor that makes editing as easy as editing text. Record, transcribe, edit, and publish in one tool. Try it free.",
+    "categories": [
+      "chat-editors"
+    ],
+    "controlSurface": [
+      "chat",
+      "mcp"
+    ],
+    "autonomy": "copilot",
+    "editOps": [
+      "rough-cut",
+      "filler-removal",
+      "silence-removal",
+      "captions",
+      "audio-cleanup",
+      "multicam",
+      "reframe"
+    ],
+    "inputs": [
+      "video",
+      "audio",
+      "transcript"
+    ],
+    "exports": [
+      "fcp"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.sanity.io/images/lsw4j9eq/production/126b70d12a747eb60c81bad5b72942f7d75041dd-1200x630.jpg?fit=max&amp;auto=format",
+      "source": "og:image of https://www.descript.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:chat": "It can turn a raw recording into a tight cut in minutes. Tell it what you want or ask it what you need.",
+      "controlSurface:mcp": "API + MCP Edit video through code, or from inside your AI assistant.",
+      "exports:fcp": "Timeline export Samplitude & Reaper Final Cut Pro Tools & Logic Adobe Audition Adobe Premiere Media.",
+      "freeTier": "Is Descript free? There's a free plan, no credit card required.",
+      "autonomy": "Remove Filler Words Remove Retakes Regenerate Speech Meet Underlord Our AI assistant can do anything you need to bring your cre."
+    },
+    "agent_features_since": "2024-06",
+    "agent_features_source": "https://www.descript.com/blog/article/descript-season-6-meet-underlord",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "diffusion-studio",
+    "name": "Diffusion Studio",
+    "url": "https://github.com/diffusionstudio/editor",
+    "pricingUrl": "https://github.com/diffusionstudio/editor",
+    "summary": "The VS Code of video editing, built for agents. Contribute to diffusionstudio/editor development by creating an account on GitHub.",
+    "categories": [
+      "agent-native-editors",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli",
+      "skill",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "compose",
+      "captions",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "code"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host",
+      "desktop"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MPL-2.0",
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=HEfHFsfGXjs",
+      "source": "embedded on official site https://github.com/diffusionstudio/editor",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Cursor, Copilot, or Gemini CLI. The app registers its MCP server with your agent, so just ask for what you want in.",
+      "controlSurface:cli": "Turn your agent into a professional video editor npx skills add diffusionstudio/skills Diffusion Studio Edit video.",
+      "controlSurface:skill": "Turn your agent into a professional video editor npx skills add diffusionstudio/skills Diffusion Studio Edit videos wit.",
+      "controlSurface:app": "Getting started the desktop app for macOS (Apple Silicon) or Windows (x64), it walks you through setting.",
+      "exports:json": "Conventions throughout: every result is one JSON object, the same structured content the MCP tool returns.",
+      "autonomy": "Claude Code, OpenCode, or Pi. Refine any output in a fully featured edi."
+    },
+    "agent_features_since": "2026-07",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/diffusionstudio/editor",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "eddie",
+    "name": "Eddie AI",
+    "url": "https://www.heyeddie.ai",
+    "pricingUrl": "https://www.heyeddie.ai/pricing",
+    "summary": "Eddie is the AI video editor trusted by 60,000+ video professionals. Import interviews and chat with Eddie, or connect it to ChatGPT or Claude over MCP, to get rough cuts in seconds. Export to MP4, Adobe Premiere, Final Cut Pro, and DaVinci Resolve.",
+    "categories": [
+      "chat-editors",
+      "nle-plugins",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "cli",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "multicam",
+      "selects",
+      "b-roll"
+    ],
+    "inputs": [
+      "video",
+      "interview"
+    ],
+    "exports": [
+      "mp4",
+      "premiere",
+      "resolve",
+      "fcp",
+      "avid"
+    ],
+    "hosting": [
+      "cloud",
+      "desktop"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=-miPY7GuIBg",
+      "source": "embedded on official site https://www.heyeddie.ai",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:api": "The REST API is a workspace API key and a set of JSON endpoints under your Eddie web app origin.",
+      "controlSurface:mcp": "Eddie AI exposes its video editor as a Model Context Protocol server.",
+      "controlSurface:cli": "Two commands connect Eddie. The Codex app, CLI and IDE extension share the setting.",
+      "controlSurface:app": "Start on the web, keep going on your phone, finish on desktop.",
+      "exports:mp4": "Choose MP4 at 1080p, or at source resolution for up to 4K.",
+      "exports:premiere": "In the export menu, pick the Premiere project row. The file is generated server-side and downloads in seconds.",
+      "exports:resolve": "In the export menu, pick the Resolve project row. It is written server-side and downloads in seconds.",
+      "exports:fcp": "Open the export menu and pick the FCP row. The file is written straight away — there is no queue and no render.",
+      "exports:avid": "Avid Media Composer support is in beta, with access from a waitlist.",
+      "freeTier": "New accounts start with 500 free credits, so you can run a real project before you spend anything.",
+      "autonomy": "At your direction, Eddie uses advanced LLMs to find a story framework, weaves soundbites into it, then places your B-roll."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "editframe",
+    "name": "Editframe",
+    "url": "https://www.editframe.com",
+    "pricingUrl": "https://www.editframe.com/pricing",
+    "summary": "Cloud infrastructure for teams that need playback, processing, and rendering for AI video applications at scale.",
+    "categories": [
+      "video-apis"
+    ],
+    "controlSurface": [
+      "sdk",
+      "cli"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "compose",
+      "render"
+    ],
+    "inputs": [
+      "code-html",
+      "json"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "usage-based"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://editframe.com/images/home/editframe-suite.png",
+      "source": "og:image of https://www.editframe.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:sdk": "Client-Side SDK Browser rendering (WebCodecs) CLI rendering Commercial use.",
+      "controlSurface:cli": "Client-Side SDK Browser rendering (WebCodecs) CLI rendering Commercial use permitted Try.",
+      "exports:mp4": "Start with a composition, add media, and render your first MP4.",
+      "autonomy": "Explore Rendering → Define a pipeline in one file."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "editly",
+    "name": "Editly",
+    "url": "https://github.com/mifi/editly",
+    "pricingUrl": "https://github.com/mifi/editly",
+    "summary": "Declarative CLI/Node tool that renders MP4/GIF from a JSON5 edit spec. MIT.",
+    "categories": [
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "cli"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "compose",
+      "captions",
+      "audio-mix",
+      "render"
+    ],
+    "inputs": [
+      "json"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=LNeclLkxUEY",
+      "source": "official YouTube channel: Mikael Finstad (Editly author)",
+      "license": "YouTube standard license; embed via YouTube player only"
+    },
+    "evidence": {
+      "controlSurface:cli": "Editly has a simple CLI for quickly assembling a video from a set of clips or image.",
+      "exports:mp4": "Or create an MP4 (or GIF) from a JSON or JSON5 edit spec (JSON5 is just a.",
+      "exports:json": "Or create an MP4 (or GIF) from a JSON or JSON5 edit spec (JSON5 is just a more user friendly.",
+      "freeTier": "The project will always remain free and open source, but if it's useful for you, consider supporting me."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "ffmpeg-mcp",
+    "name": "FFmpeg MCP (video-creator)",
+    "url": "https://github.com/video-creator/ffmpeg-mcp",
+    "pricingUrl": "https://github.com/video-creator/ffmpeg-mcp",
+    "summary": "Using ffmpeg command line to achieve an mcp server, can be very convenient, through the dialogue to achieve the local video search, tailoring, stitching, playback,clip, overlay, concat and other fu...",
+    "categories": [
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "concat",
+      "transcode"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1c8ee4d0ee2d7cdf72609f275fff4407243e8fd668c23ec53768b46efc929e11/video-creator/ffmpeg-mcp",
+      "source": "og:image of https://github.com/video-creator/ffmpeg-mcp",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:mcp": "FFmpeg-MCP Using ffmpeg command line to achieve an mcp server, can.",
+      "controlSurface:cli": "FFmpeg-MCP Using ffmpeg command line to achieve an mcp server, can be very convenient, through.",
+      "exports:mp4": "Play video/audio with ffplay, many format, like mov/mp4/avi/mkv/3gp, video_path: video path speed: play rate loop.",
+      "autonomy": "FFmpeg-MCP Using ffmpeg command line to achieve an mcp server, can."
+    },
+    "agent_features_since": "2025-03",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/video-creator/ffmpeg-mcp",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "final-cut-pro",
+    "name": "Final Cut Pro",
+    "url": "https://www.apple.com/final-cut-pro/",
+    "pricingUrl": "https://www.apple.com/final-cut-pro/whats-new/",
+    "summary": "Apple NLE with AI transcript search, object tracking and FCPXML round-trip; the target of FCP MCP/plugins.",
+    "categories": [
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "plugin",
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "search",
+      "transcription",
+      "captions",
+      "reframe",
+      "color"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "local-desktop"
+    ],
+    "pricingModel": [
+      "one-time",
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://www.apple.com/v/final-cut-pro/w/images/meta/final_cut__cumj84xteas2_og.png?202603241546",
+      "source": "og:image of https://www.apple.com/final-cut-pro/",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:plugin": "Use effects from Logic Pro. No need to switch apps. Final Cut Pro includes a range of powerful audio plug-ins from Logic Pro, along with third-party audio plug‑ins.",
+      "controlSurface:app": "Pro for Mac is also available as a one-time purchase on the App Store Get to know Final Cut Pro.",
+      "exports:mp4": "Audio descriptions. Embed audio descriptions into MOV, MP4, M4V, or MXF formats to make your videos accessible to more.",
+      "autonomy": "Automatically track movement. Object Tracker maps the movement of people."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "firecut",
+    "name": "FireCut",
+    "url": "https://firecut.ai",
+    "pricingUrl": "https://firecut.ai/pricing",
+    "summary": "FireCut runs inside Premiere Pro and DaVinci Resolve, automating silence removal, captions, zoom cuts, chapters and more. Try it free.",
+    "categories": [
+      "nle-plugins",
+      "silence-cutters"
+    ],
+    "controlSurface": [
+      "plugin",
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "silence-removal",
+      "captions",
+      "zoom",
+      "b-roll",
+      "multicam",
+      "chapters"
+    ],
+    "inputs": [
+      "premiere-timeline",
+      "resolve-timeline"
+    ],
+    "exports": [
+      "premiere",
+      "resolve"
+    ],
+    "hosting": [
+      "plugin"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=4FuHRGBUUMk",
+      "source": "embedded on official site https://firecut.ai",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:plugin": "FireCut – AI Video Editing Plugin for Premiere Pro & DaVinci Resolve FireCut Free tools Start.",
+      "controlSurface:app": "Opens in your browser, no need for other editors 25 videos/month Up to 5 mins per clip Silence cutting.",
+      "exports:premiere": "FireCut – AI Video Editing Plugin for Premiere Pro & DaVinci Resolve FireCut Free tools.",
+      "exports:resolve": "FireCut – AI Video Editing Plugin for Premiere Pro & DaVinci Resolve FireCut Free tools Start.",
+      "autonomy": "It's the next big thing\" Edit automatically in one click First draft in one click Edit automatically."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "firefly-video",
+    "name": "Adobe Firefly Video Editor",
+    "url": "https://www.adobe.com/products/firefly/features/ai-video-editor.html",
+    "pricingUrl": "https://www.adobe.com/products/firefly/plans.html",
+    "summary": "Adobe Firefly browser video editor that combines generated clips and prompt-driven edits.",
+    "categories": [
+      "prompt-to-video",
+      "generative-edit"
+    ],
+    "controlSurface": [
+      "app"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "rough-cut",
+      "generate",
+      "generative-edit",
+      "captions"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription",
+      "credits"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=Z8UZVm9H0wI",
+      "source": "official YouTube channel: Adobe Live",
+      "license": "YouTube standard license; embed via YouTube player only"
+    },
+    "evidence": {
+      "exports:mp4": "Upload your video Or tap here File must be MP4 or MOV, less than 200MB, and 5–20 seconds."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": "adobe.com returns 403 to python/urllib and plain fetchers; 200 via curl with browser UA + Accept headers (2026-11-04).",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "gling",
+    "name": "Gling",
+    "url": "https://www.gling.ai",
+    "pricingUrl": "https://www.gling.ai/pricing",
+    "summary": "Gling’s AI video editing software is designed for YouTube creators. Optimize your workflow by automatically cutting out bad takes, silent moments, filler words, and background noise, ensuring your content is polished.",
+    "categories": [
+      "silence-cutters"
+    ],
+    "controlSurface": [],
+    "autonomy": null,
+    "editOps": [
+      "silence-removal",
+      "filler-removal",
+      "bad-takes",
+      "captions"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4",
+      "xml-premiere",
+      "premiere",
+      "resolve",
+      "fcp"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.prod.website-files.com/661e4b87a937b4e02f561ea5/6657257b5db6ba559a40ec18_social-graph.png",
+      "source": "og:image of https://www.gling.ai",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "exports:mp4": "Alternatively, export directly to MP4 or MP3 media files, accompanied by captions in SRT format.",
+      "exports:xml-premiere": "Speech audio enhancement Export as MP4 (with watermark)/MP3 XML to Premiere/Final Cut Pro/Resolve Premium Plus Most popular.",
+      "exports:premiere": "Multicam editing AI B-rolls Speech audio enhancement Export as MP4 (with watermark)/MP3 XML to Premiere/Final Cut Pro/Resolve Premium Plus Most popular.",
+      "exports:resolve": "Multicam editing AI B-rolls Speech audio enhancement Export as MP4 (with watermark)/MP3 XML to Premiere/Final Cut Pro/Resolve Premium Plus Most popular Designed for light users.",
+      "freeTier": "However, in the free version your exported videos will include a watermark and you won't."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "heygen",
+    "name": "HeyGen",
+    "url": "https://www.heygen.com",
+    "pricingUrl": "https://www.heygen.com/pricing",
+    "summary": "Be your best self, every time. Create clear, confident AI videos with your Personal Avatar—your face and voice, without filming every video. Try it free.",
+    "categories": [
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "cli",
+      "no-code"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "avatar",
+      "voiceover",
+      "translate",
+      "captions"
+    ],
+    "inputs": [
+      "prompt",
+      "script"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.sanity.io/images/pdhqcmb1/production/e6fbae484791e59b8d30413bb33dda951fb1027c-1200x630.png?fit=max&amp;fm=png",
+      "source": "og:image of https://www.heygen.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "AI Video API for Developers New Try every model in the Playground API Research Playground API.",
+      "controlSurface:mcp": "Agent ready by default Every endpoint ships with an MCP server, llms.",
+      "controlSurface:no-code": "Make, HubSpot and Zapier Add team members for $20/seat/mon.",
+      "freeTier": "Is HeyGen free? What You Actually Get on the Free Plan Yes.",
+      "autonomy": "Video Translation Break language barriers in one click AI video translation that preserves your tone, syncs your."
+    },
+    "agent_features_since": "2026-04",
+    "agent_features_source": "https://www.heygen.com (blog card: Introducing HeyGen for Developers, Apr 13 2026)",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "hyperframes",
+    "name": "HyperFrames",
+    "url": "https://hyperframes.heygen.com",
+    "pricingUrl": "https://github.com/heygen-com/hyperframes",
+    "summary": "The video editor built for agents. Install our open source skill: npx skills add heygen-com/hyperframes",
+    "categories": [
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "sdk",
+      "cli",
+      "skill",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "compose",
+      "captions",
+      "render"
+    ],
+    "inputs": [
+      "code-html"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://hyperframes.heygen.com/hyperframes/og-studio-48ab40ec.png",
+      "source": "og:image of https://hyperframes.heygen.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:sdk": "AWS Lambda SDK and deployment surface for distributed renders.",
+      "controlSurface:app": "Studio runs on Mac, Windows and Linux. HyperFrames for macOS for Linux for Windows Other systems.",
+      "exports:mp4": "TML, CSS, media, and seekable animations into deterministic MP4 videos.",
+      "exports:json": "JSON and recovering from build or render failures.",
+      "autonomy": "JSON and recovering from build or render failures."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "imgly",
+    "name": "IMG.LY CE.SDK",
+    "url": "https://img.ly/products/video-sdk",
+    "pricingUrl": "https://img.ly/pricing",
+    "summary": "Embed a customizable video editor into your web and mobile app with one cross-platform SDK: timeline editing, templates, automation, and native AI included.",
+    "categories": [
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "cli",
+      "skill",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "timeline-edit",
+      "captions",
+      "templates"
+    ],
+    "inputs": [
+      "video",
+      "template"
+    ],
+    "exports": [
+      "mp4",
+      "webm",
+      "gif"
+    ],
+    "hosting": [
+      "embedded",
+      "self-host"
+    ],
+    "pricingModel": [
+      "enterprise"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://img.ly/images/og-image.png",
+      "source": "og:image of https://img.ly/products/video-sdk",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "Electron macOS Mac Catalyst Step 1: Install CE.SDK npm ins.",
+      "controlSurface:sdk": "Video Editor SDK for Web & Mobile - IMG.LY Demos.",
+      "controlSurface:mcp": "SDK Agentic design editing in your CoDesign (free MCP) Make designs with your own agent By Industries Print Perso.",
+      "controlSurface:cli": "SDK npm install @cesdk/cesdk-js Step 1: Create project npm create vite@lates.",
+      "controlSurface:app": "Video Editor SDK Video editing for your web and mobile app Bring powerful video editing into your iOS, Android, and.",
+      "exports:webm": "The SDK imports MP4, WebM, MOV, and GIF, alongside common image and audio formats.",
+      "exports:gif": "The SDK imports MP4, WebM, MOV, and GIF, alongside common image and audio formats, and exports MP4.",
+      "autonomy": "Editor Print-ready designs Engine & APIs Headless Design Programmatic rendering API Creative Automation Batch-generate design var."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "invideo",
+    "name": "invideo AI",
+    "url": "https://invideo.io",
+    "pricingUrl": "https://invideo.io/pricing",
+    "summary": "Create & edit AI videos with Agent Two",
+    "categories": [
+      "prompt-to-video",
+      "chat-editors"
+    ],
+    "controlSurface": [
+      "chat",
+      "mcp"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "b-roll",
+      "captions",
+      "voiceover"
+    ],
+    "inputs": [
+      "prompt",
+      "script"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://pro-static-assets.invideo.io/images/large/Pasted_16_10_2026_at_19_54_50_8d5fd22857.png",
+      "source": "og:image of https://invideo.io",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:chat": "Describe the edit in plain words, and invideo's editing agent does it on a.",
+      "controlSurface:mcp": "Get discount Models MCP EN You Andrew Anna Agent."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "json2video",
+    "name": "JSON2Video",
+    "url": "https://json2video.com",
+    "pricingUrl": "https://json2video.com/pricing/",
+    "summary": "JSON2Video automates video production with templates and variables — for video ads, social media stories and product videos at scale",
+    "categories": [
+      "video-apis",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "cli",
+      "no-code"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "compose",
+      "captions",
+      "voiceover",
+      "render"
+    ],
+    "inputs": [
+      "json",
+      "template"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription",
+      "credits"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://json2video.com/images/og-index.jpg",
+      "source": "og:image of https://json2video.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:sdk": "Text-to-speech voices All component libraries & SDKs Chatbot Buy · $199.",
+      "controlSurface:mcp": "Zapier, and offers an MCP server for coding agents like Claude Code and Codex.",
+      "controlSurface:cli": "Set it up in Claude Code with npm install -g @json2video/cli and json2video mcp install claude , and.",
+      "controlSurface:no-code": "No-code integrations No-code video automation with Make.com, n8n and Zapier Connect JSON2Video to Make.com , n8n , or.",
+      "exports:mp4": "Webhook for Renders Clean & Consistent JSON Schema MP4 Output up to Full HD and 4K Text-to-speech voiceover in 100.",
+      "exports:json": "Video automation Video API Convert JSON to video Text-to-speech voices JSON2Video Video API -->.",
+      "freeTier": "How much does JSON2Video cost? JSON2Video offers a free plan with 600 credits to get started, paid plans starting at $49.",
+      "autonomy": "Video automation Video API Convert JSON to video Text-to-speech voices JSON2Video Video API -->."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "jumper",
+    "name": "Jumper",
+    "url": "https://getjumper.io",
+    "pricingUrl": "https://getjumper.io/pricing",
+    "summary": "Find shots, dialogue, and people in your footage without uploading. Works offline inside your NLE or as a standalone app.",
+    "categories": [
+      "video-apis",
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "plugin",
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "search",
+      "selects"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "premiere",
+      "avid"
+    ],
+    "hosting": [
+      "local-desktop"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://getjumper.io/images/og_image_2.png",
+      "source": "og:image of https://getjumper.io",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "Facial recognition People search Agentic Editing Jumper API Central license management Role-based access Single sign-on (SSO) Dedicated Volume discounts svg.",
+      "controlSurface:plugin": "Dom Nov 19, 2024 I purchased your for premiere and totally happy to finding this amazing extension.",
+      "controlSurface:app": "Lifetime Ideal for individuals and solo creators Jumper Desktop Application Plugins for Unlimited analysis of media Unlimited.",
+      "exports:premiere": "Dom Nov 19, 2024 I purchased your for premiere and totally happy to finding this amazing extension.",
+      "exports:avid": "Jumper — Local AI Video Search for Premiere, Resolve, FCP & Avid Use Cases \" id=\"bits-s1.",
+      "autonomy": "Available in Jumper PRO Save hours of manual tagging Automatically detect and index every person across your footage — no assi."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "kapwing",
+    "name": "Kapwing",
+    "url": "https://www.kapwing.com",
+    "pricingUrl": "https://www.kapwing.com/pricing",
+    "summary": "Generate full video projects from a single prompt using Kapwing. Join over 30 million modern creators who trust Kapwing to create, edit, and grow their content on every channel.",
+    "categories": [
+      "chat-editors",
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "mcp"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "captions",
+      "silence-removal",
+      "reframe",
+      "b-roll"
+    ],
+    "inputs": [
+      "video",
+      "prompt",
+      "url"
+    ],
+    "exports": [
+      "mp4",
+      "gif"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn-useast1.kapwing.com/static/mbw-o_OcLDGS-image.webp",
+      "source": "https://www.kapwing.com (official Open Graph image)",
+      "license": "Hotlinked from Kapwing CDN; not rehosted"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Connect Kapwing to your AI agents via the Model Context Protocol (MCP) using the URL below.",
+      "exports:mp4": "Start creating from a customizable template Export as MP4, PNG, JPG, MP3, GIF Export and projects as videos.",
+      "exports:gif": "Export as MP4, PNG, JPG, MP3, GIF Export and projects as videos, images, audio, and."
+    },
+    "agent_features_since": "2026-10",
+    "agent_features_source": "https://www.kapwing.com/help/release-notes-kapwing-mcp/",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "kinocut",
+    "name": "Kinocut",
+    "url": "https://github.com/KyaniteLabs/kinocut",
+    "pricingUrl": "https://github.com/KyaniteLabs/kinocut",
+    "summary": "Guardrailed video editing MCP server for AI agents. FFmpeg, Hyperframes, repurposing tools, Python client, and CLI. Local, fast, free. - KyaniteLabs/kinocut",
+    "categories": [
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli",
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "captions",
+      "audio-mix",
+      "compose",
+      "reframe"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "Apache-2.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://repository-images.githubusercontent.com/1187652783/c9fc9fdc-7930-4665-b1ba-c10a7719faaa",
+      "source": "og:image of https://github.com/KyaniteLabs/kinocut",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Kinocut Guardrailed video editing MCP server for AI agents.",
+      "controlSurface:cli": "AI agent workflow engine (plus Python client and kino CLI) that lets AI agents trim, caption, repurpose, and quality.",
+      "controlSurface:skill": "Tools • Tool Reference • Rescue • 360 assembly • AI-video • Agent Skill • kinocut.dev • What is Kinocut?",
+      "exports:json": "JSON job-spec — through MCP ( video_workflow_* ), the CLI ( work.",
+      "freeTier": "Cursor, and any MCP client. Free, Apache-2.0. Formerly mcp-video.",
+      "autonomy": "Kinocut Guardrailed video editing MCP server for AI agents."
+    },
+    "agent_features_since": "2026-03",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/KyaniteLabs/kinocut",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "klap",
+    "name": "Klap",
+    "url": "https://klap.app",
+    "pricingUrl": "https://klap.app/pricing",
+    "summary": "Klap turns long videos, podcasts and webinars into ready-to-post TikToks, Reels and YouTube Shorts in one click — with AI captions, smart reframing and viral-score insights.",
+    "categories": [
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "no-code"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "clipping",
+      "captions",
+      "reframe"
+    ],
+    "inputs": [
+      "video",
+      "url"
+    ],
+    "exports": [
+      "mp4",
+      "webm"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://klap.app/images/og.jpg",
+      "source": "og:image of https://klap.app",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "Tools API Services Become an affiliate API MCP server Integrations Zapier Make n8n Alternatives 2short.",
+      "controlSurface:mcp": "Tools API Services Become an affiliate API MCP server Integrations Zapier Make n8n Alternatives 2short.",
+      "controlSurface:no-code": "Services Become an affiliate API MCP server Integrations Zapier Make n8n Alternatives 2short AI Dumme Munch Opus Clip.",
+      "exports:webm": "API supports standard video formats including MP4, MOV, and WebM.",
+      "exports:json": "Can I embed the Klap editor in my own application?",
+      "autonomy": "Create TikToks, Reels, Shorts from your long videos in just one click."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "kling-o1",
+    "name": "Kling (O1 video editing)",
+    "url": "https://klingai.com",
+    "pricingUrl": "https://klingai.com/global/dev/pricing",
+    "summary": "Create high-quality AI videos and images with Kling AI. Turn text, images, and references into multimodal creative content in one studio.",
+    "categories": [
+      "generative-edit"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "generative-edit",
+      "generate"
+    ],
+    "inputs": [
+      "video",
+      "prompt",
+      "image"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "credits"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://s16-kling.klingai.com/kos/s101/nlav112918/kling-web/kling-logo-payment-en.png",
+      "source": "og:image of https://klingai.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {},
+    "agent_features_since": "2025-12",
+    "agent_features_source": "https://kling.ai/release-note/release-notes/vaxrndo66h",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "ltx-studio",
+    "name": "LTX Studio",
+    "url": "https://ltx.studio",
+    "pricingUrl": "https://ltx.studio/pricing",
+    "summary": "LTX is the all-in-one creative studio for AI video production. Built for creative teams, marketers, and filmmakers, it turns ideas into complete, production-ready videos — faster than ever.",
+    "categories": [
+      "prompt-to-video",
+      "generative-edit"
+    ],
+    "controlSurface": [
+      "app"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "storyboard",
+      "generate",
+      "generative-edit"
+    ],
+    "inputs": [
+      "prompt",
+      "script"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.prod.website-files.com/65bb6b901cb133d784d16166/68f8e8732edc31c03540eafb_ltx-hp-new1.webp",
+      "source": "og:image of https://ltx.studio",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:app": "X to and get started. Can I use the LTX Platform on mobile or through an app?",
+      "freeTier": "Plans 20% off Yearly (20% off) Monthly Free $0 Forever No billing 800 credits (one time) Start for free."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "mosaic",
+    "name": "Mosaic",
+    "url": "https://mosaic.so",
+    "pricingUrl": "https://mosaic.so/pricing",
+    "summary": "Mosaic is an AI product lab building general video agents. Explore Motion, our products, and our research in video understanding and creative intelligence.",
+    "categories": [
+      "agent-native-editors"
+    ],
+    "controlSurface": [],
+    "autonomy": null,
+    "editOps": [
+      "rough-cut",
+      "captions",
+      "reframe",
+      "b-roll"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://mosaic.so/brand-social.png",
+      "source": "og:image of https://mosaic.so",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {},
+    "agent_features_since": "2026-10",
+    "agent_features_source": "https://mosaic.so (Introducing Motion, the General Video Agent, Oct 20 2026)",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "motion-canvas",
+    "name": "Motion Canvas",
+    "url": "https://motioncanvas.io",
+    "pricingUrl": "https://github.com/motion-canvas/motion-canvas",
+    "summary": "TypeScript library for code-driven animations, with a real-time preview editor. MIT.",
+    "categories": [
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "cli",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "compose",
+      "render"
+    ],
+    "inputs": [
+      "code-ts"
+    ],
+    "exports": [],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=WTUafAwrunE",
+      "source": "official YouTube channel: aarthificial (Motion Canvas author)",
+      "license": "YouTube standard license; embed via YouTube player only"
+    },
+    "evidence": {
+      "controlSurface:cli": "After cloning the repo, run npm install in the root of the project to install all necessary dependen.",
+      "autonomy": "Motion Canvas - Visualize complex ideas programmatically Motion Canvas API stars."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "moviepy",
+    "name": "MoviePy",
+    "url": "https://zulko.github.io/moviepy/",
+    "pricingUrl": "https://github.com/Zulko/moviepy",
+    "summary": "",
+    "categories": [
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "cli",
+      "sdk"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "rough-cut",
+      "compose",
+      "captions",
+      "audio-mix"
+    ],
+    "inputs": [
+      "code-python",
+      "video"
+    ],
+    "exports": [
+      "mp4",
+      "webm"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/Zulko/moviepy",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT project"
+    },
+    "evidence": {
+      "controlSurface:cli": "Installation Intall moviepy with pip install moviepy .",
+      "exports:webm": "The final clip is then encoded back into mp4/webm/gif/etc.",
+      "controlSurface:sdk": "To the user guide API reference The reference guide contains a detailed descripti."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "munch",
+    "name": "Munch",
+    "url": "https://www.getmunch.com",
+    "pricingUrl": "https://www.getmunch.com/pricing",
+    "summary": "Munch studio creates done-for-you social media content that’s on-brand, on-time, and hands-free. Try the AI-powered way today.",
+    "categories": [
+      "captions-shorts"
+    ],
+    "controlSurface": [],
+    "autonomy": null,
+    "editOps": [
+      "clipping",
+      "captions"
+    ],
+    "inputs": [
+      "video",
+      "url"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://framerusercontent.com/images/NTAC8rany7lqRmxCIgZP8MxlrFg.png",
+      "source": "og:image of https://www.getmunch.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {},
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "opencut",
+    "name": "OpenCut",
+    "url": "https://github.com/OpenCut-app/OpenCut",
+    "pricingUrl": "https://github.com/OpenCut-app/OpenCut",
+    "summary": "The open-source CapCut alternative. Contribute to OpenCut-app/OpenCut development by creating an account on GitHub.",
+    "categories": [
+      "agent-native-editors"
+    ],
+    "controlSurface": [
+      "mcp",
+      "app"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "rough-cut",
+      "captions"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/548a4069c483cef8fe807c4a0f88b32b055404ff4789c1e6d7349c0fc70f3037/OpenCut-app/OpenCut",
+      "source": "og:image of https://github.com/OpenCut-app/OpenCut",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Desktop, mobile, and browser from one codebase (Rust core) MCP server (for AI agents) Headless mode (automation, batch ren.",
+      "freeTier": "OpenCut A free and open source video editor for web, desktop, and mobile."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "openmontage",
+    "name": "OpenMontage",
+    "url": "https://github.com/calesthio/OpenMontage",
+    "pricingUrl": "https://github.com/calesthio/OpenMontage",
+    "summary": "World&#39;s first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video...",
+    "categories": [
+      "agent-skills"
+    ],
+    "controlSurface": [
+      "chat",
+      "api",
+      "cli",
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "b-roll",
+      "captions",
+      "voiceover",
+      "compose"
+    ],
+    "inputs": [
+      "prompt",
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "AGPL-3.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://repository-images.githubusercontent.com/1195360525/645f0bc1-450d-4791-99b8-6102b4bb9f3d",
+      "source": "og:image of https://github.com/calesthio/OpenMontage",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:chat": "Open the project in your AI coding assistant and tell it what you want: \"Make a 60-second animated explainer about how neural netw.",
+      "controlSurface:api": "KLING_API_BASE_URL= # Optional; default Singapore API endpoint # Free stock media: PEXELS_API_KEY=your-key # Free stock.",
+      "exports:mp4": "SIGNAL FROM TOMORROW\" — a cinematic sci-fi trailer fully.",
+      "exports:json": "Agent checkpoints state (JSON) -- resumable, with decision log and cost snapshot | v.",
+      "autonomy": "Cursor, Copilot, Windsurf, Codex — any AI coding assistant."
+    },
+    "agent_features_since": "2026-03",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/calesthio/OpenMontage",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "opus-clip",
+    "name": "OpusClip",
+    "url": "https://www.opus.pro",
+    "pricingUrl": "https://www.opus.pro/pricing",
+    "summary": "OpusClip turns long videos into high-quality viral clips, and publishes them to all social platforms in one click. We help 20M+ creators create and grow faster.",
+    "categories": [
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "no-code",
+      "app"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "clipping",
+      "captions",
+      "reframe",
+      "b-roll"
+    ],
+    "inputs": [
+      "video",
+      "url"
+    ],
+    "exports": [
+      "mp4",
+      "xml-premiere",
+      "premiere",
+      "resolve"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription",
+      "credits"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.prod.website-files.com/6388604483b03a9ecb34d695/6893fad68d6058a917d7f3c6_mainpage_thumbnail.jpg",
+      "source": "og:image of https://www.opus.pro",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "Agentic workflows API The video API every AI agent can call MCP New Video MCP any AI agent workflow can use Inspiration.",
+      "controlSurface:sdk": "MCP for AI Agents Video clipping and editing MCP 6+ official SDKs Node, Python, Go, PHP, Ruby, Java Public OpenAPI + llms.txt.",
+      "controlSurface:mcp": "Agentic workflows API The video API every AI agent can call MCP New Video MCP any AI agent workflow can use Inspiration gal.",
+      "controlSurface:no-code": "API - Scheduler API - MCP connector - CMS integration - Zapier integration - AI clipping Processing speed Faster than.",
+      "controlSurface:app": "Create and publish videos 5x faster with OpusClip’s web app and API, so you can go on vacation and still keep your cont.",
+      "exports:mp4": "Export & publish Watermark-free video export - Export as MP4 3-day limit; Up to 1080p rendered clips Export in bulk -.",
+      "exports:xml-premiere": "Get relevant AI B-Roll in 1 click, under 1 minute Export to XML Edit in Adobe Premiere Pro or DaVinci Resolve at ease Team workspace Maximize your.",
+      "exports:premiere": "AI B-Roll Get relevant AI B-Roll in 1 click, under 1 minute Export to XML Edit in Adobe Premiere Pro or DaVinci Resolve at ease Team workspace Maximize your.",
+      "exports:resolve": "AI B-Roll Get relevant AI B-Roll in 1 click, under 1 minute Export to XML Edit in Adobe Premiere Pro or DaVinci Resolve at ease Team workspace Maximize your team's productivity.",
+      "exports:json": "Content-Type' : 'application/json' , }, body: JSON .",
+      "freeTier": "Enterprise-level security Used by teams at Free forever $0 USD /mo Create an account 60 credits per month Up to 108.",
+      "autonomy": "Paste a link or drop a raw take, and OpusClip clips, edits."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "orkas",
+    "name": "Orkas VideoStudio",
+    "url": "https://github.com/Orkas-AI/Orkas-VideoStudio",
+    "pricingUrl": "https://github.com/Orkas-AI/Orkas-VideoStudio",
+    "summary": "Turn your coding agent into a video studio: describe a video in plain language, and your agent writes the timeline and produces the file. - Orkas-AI/Orkas-VideoStudio",
+    "categories": [
+      "agent-skills"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "cli",
+      "skill",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "captions",
+      "compose",
+      "render"
+    ],
+    "inputs": [
+      "prompt",
+      "video"
+    ],
+    "exports": [
+      "mp4",
+      "edl"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/0b4b41a56302f8449fecb9b792c15f2607d279f709b0a1816e067c28b92e6217/Orkas-AI/Orkas-VideoStudio",
+      "source": "og:image of https://github.com/Orkas-AI/Orkas-VideoStudio",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "MUAPI_API_KEY takes precedence over the generic key when MuAPI is selected, and never selects MuAPI by itself.",
+      "controlSurface:mcp": "Codex, Cursor: any agent that can run a shell or speak MCP can use it.",
+      "controlSurface:skill": "Materialize the SKILL.md knowledge pack so the agent discovers it by progressive dis.",
+      "controlSurface:app": "Orkas — the AI-team desktop app — where it was validated end-to-end, then extracted into.",
+      "exports:mp4": "OrkasVideoStudio is not a black-box video agent .",
+      "exports:edl": "EDL, stage-assemble walks it and delegates each segment back.",
+      "freeTier": "License MIT — see LICENSE . Rendering uses the Apache-2.0 licensed HyperFrames 0.7.60 dependency; editing and media.",
+      "autonomy": "Claude Code, Codex, Cursor: any agent that can run a shell."
+    },
+    "agent_features_since": "2026-06",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/Orkas-AI/Orkas-VideoStudio",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "palmier",
+    "name": "Palmier Pro",
+    "url": "https://github.com/palmier-io/palmier-pro",
+    "pricingUrl": "https://github.com/palmier-io/palmier-pro",
+    "summary": "macOS video editor built for AI. Contribute to palmier-io/palmier-pro development by creating an account on GitHub.",
+    "categories": [
+      "agent-native-editors",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "captions"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "open-source-self-host",
+      "desktop"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "GPL-3.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1508f38ca238c38792e04ada99737c964553386ad2434811100241866eaac645/palmier-io/palmier-pro",
+      "source": "og:image of https://github.com/palmier-io/palmier-pro",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Pro is a macOS video editor with built-in AI generation and MCP support, allowing agents to create and edit directly on the.",
+      "controlSurface:app": "Palmier Pro The video editor built for AI. Requires macOS 26 (Tahoe) on Apple Silicon English · Español · 简体中文 · 繁體中文 · 日本語 · 한국어 ·.",
+      "autonomy": "Pro is a macOS video editor with built-in AI generation and MCP support, allowing agents to create and edit directly on the."
+    },
+    "agent_features_since": "2026-04",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/palmier-io/palmier-pro",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "pictory",
+    "name": "Pictory",
+    "url": "https://pictory.ai",
+    "pricingUrl": "https://pictory.ai/pricing",
+    "summary": "Describe your video, or start from a script, URL, PowerPoint or audio. The AI video agent plans the scenes and you review and refine.",
+    "categories": [
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "chat",
+      "api",
+      "mcp",
+      "no-code"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "b-roll",
+      "captions",
+      "voiceover"
+    ],
+    "inputs": [
+      "prompt",
+      "script",
+      "url",
+      "slides",
+      "audio"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://pictory.ai/wp-content/uploads/2022/04/thumb-home.jpg",
+      "source": "og:image of https://pictory.ai",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:chat": "Chat with the agent Improve the ending so it lands on the reminder.",
+      "controlSurface:api": "Pictory API integrations AI video automation Use cases Who is using Pictory?",
+      "controlSurface:mcp": "MCP INTERGRATOR MCP (Model Context Protocol) AI agents Integrat.",
+      "controlSurface:no-code": "Make and Zapier move videos through your processes automatically, sending.",
+      "exports:mp4": "Training video maker → Short form Northwind-reel.mp4 Ready to New drop, this Friday Vertical 9:16 Socia."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "pika",
+    "name": "Pika",
+    "url": "https://pika.art",
+    "pricingUrl": "https://pika.art/pricing",
+    "summary": "Generative video app with prompt edits (Pikadditions/Pikaswaps), an API and an MCP server.",
+    "categories": [
+      "generative-edit"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "generative-edit",
+      "generate"
+    ],
+    "inputs": [
+      "video",
+      "image",
+      "prompt"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription",
+      "credits"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://pika.art/brand/opengraph.png",
+      "source": "og:image of https://pika.art",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:api": "They can’t be used with the API, iOS app, or old.pika.art.",
+      "controlSurface:mcp": "Us Learn Academy API Explore Pika MCP Pika for ChatGPT Experiments Use Cases AI Video.",
+      "freeTier": "Subscribe to Creator Fancy Subscribe to Fancy Price / mo $0 $10 $35 $95–$880 Price / mo (annual, –20%) $0 $8 $28 $76–$70."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "plainly",
+    "name": "Plainly",
+    "url": "https://www.plainlyvideos.com",
+    "pricingUrl": "https://www.plainlyvideos.com/pricing",
+    "summary": "Plainly is a simple-to-use video automation software. Create automated video creation workflows and generate 1000s of videos in clicks",
+    "categories": [
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "app"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "compose",
+      "render"
+    ],
+    "inputs": [
+      "template-ae",
+      "json"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.prod.website-files.com/645a05997b55497de5d15059/6470c4af7d120de0b932435a_plainly-opengraph.jpg",
+      "source": "og:image of https://www.plainlyvideos.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "Success stories API After Effects expressions library Templates gallery.",
+      "controlSurface:app": "See more Integrating Plainly into our web app was a simple process from day one."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "premiere-mcp",
+    "name": "Premiere Pro MCP (adb-mcp)",
+    "url": "https://github.com/mikechambers/adb-mcp",
+    "pricingUrl": "https://github.com/mikechambers/adb-mcp",
+    "summary": "Contribute to mikechambers/adb-mcp development by creating an account on GitHub.",
+    "categories": [
+      "mcp-servers",
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "plugin",
+      "scripting-api",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit"
+    ],
+    "inputs": [
+      "premiere-project"
+    ],
+    "exports": [
+      "premiere"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/3f8c98ef95cb996104894ff19046eee2373d6316001aa38c3c7426a2e450bf82/mikechambers/adb-mcp",
+      "source": "og:image of https://github.com/mikechambers/adb-mcp",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "How it works The proof of concept works by providing: A.",
+      "controlSurface:mcp": "The project is not endorsed by nor supported by.",
+      "controlSurface:plugin": "How it works The proof of concept works by providing.",
+      "controlSurface:scripting-api": "CP Server <-> Command Proxy Server <-> Photoshop / Premiere UXP Plugin <-> Photoshop / Premiere The proxy server is require.",
+      "controlSurface:app": "Up Proxy Server Using Prebuilt Executables (Recommended) the appropriate executable for your platform from the latest releas.",
+      "exports:premiere": "Have Claude create new Premiere projects pre-populations with clips, transitions, effects and Audio."
+    },
+    "agent_features_since": "2025-03",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/mikechambers/adb-mcp",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "quickture",
+    "name": "Quickture",
+    "url": "https://www.quickture.com",
+    "pricingUrl": "https://www.quickture.com",
+    "summary": "Quickture is an AI editing tool for professional non-scripted editors that integrates with Adobe Premiere Pro and Avid Media Composer to deliver instant rough cuts and revisions.",
+    "categories": [
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "plugin"
+    ],
+    "autonomy": "copilot",
+    "editOps": [
+      "rough-cut",
+      "selects",
+      "story"
+    ],
+    "inputs": [
+      "premiere-timeline",
+      "avid"
+    ],
+    "exports": [
+      "premiere",
+      "avid"
+    ],
+    "hosting": [
+      "plugin"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.prod.website-files.com/6621a4b165edb83dcfef5921/6627e897a4e4f4cdb5a1d076_Website_coverpage.png",
+      "source": "og:image of https://www.quickture.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:plugin": "Avid Media Composer Our integrated panel brings industry-leading AI right to your Media Composer env.",
+      "exports:premiere": "Adobe Premiere Pro Easiliy install our extension to super charge every Premiere Pro edit.",
+      "exports:avid": "Story Window, right in your Avid Media Composer and Adobe Premiere Pro workflows."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "quso",
+    "name": "quso.ai (vidyo.ai)",
+    "url": "https://quso.ai",
+    "pricingUrl": "https://quso.ai/pricing",
+    "summary": "quso.ai turns long videos, podcasts, and streams into short, captioned clips for TikTok, Reels & Shorts — then schedules and posts them for you. Free to start.",
+    "categories": [
+      "captions-shorts"
+    ],
+    "controlSurface": [],
+    "autonomy": "autopilot",
+    "editOps": [
+      "clipping",
+      "captions",
+      "reframe"
+    ],
+    "inputs": [
+      "video",
+      "url"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://quso.ai/og-home.jpg",
+      "source": "og:image of https://quso.ai",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "freeTier": "Dropbox, or a local upload. Every source works on the free plan, on every entry point, desktop and mobile.",
+      "autonomy": "AI Filler Word Removal Remove ums and ahs in one click Cutmagic Auto-detect scene changes as you edit See all prod."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "reap",
+    "name": "Reap",
+    "url": "https://reap.video",
+    "pricingUrl": "https://reap.video/pricing",
+    "summary": "AI video editor that turns long videos, webinars, and interviews into clips, animated captions, dubbed versions, and translated subtitles, then automates the entire workflow with API, CLI, and MCP.",
+    "categories": [
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "cli",
+      "skill",
+      "no-code"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "clipping",
+      "captions",
+      "reframe",
+      "dubbing"
+    ],
+    "inputs": [
+      "video",
+      "url"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://pub-2b9993f5e2994953a7f98ccb42788396.r2.dev/site/66613b10260dcb6a5864dc26/69c3744afff3c22673825dbe_reap-ai-clipping-tool-editor.png",
+      "source": "og:image of https://reap.video",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:sdk": "Python SDK, Node.js SDK, webhooks, and MCP support.",
+      "controlSurface:mcp": "Dub in 100+ Languages, & API Use cases MCP API Create.",
+      "controlSurface:cli": "Get Clips in 1 click Powered by | | 100+ Language.",
+      "controlSurface:skill": "Reap API knowledge to your coding agent Install the Reap agent skill so your coding agent has full context on every endpoint.",
+      "controlSurface:no-code": "MCP — same toolkit → 6 clips ready to publish Works with n8n, Claude, ChatGPT, Zapier, and Make API, CLI & MCP Automate.",
+      "freeTier": "Is reap free? Yes. The free plan includes 1 hour of AI clipping, 1 hour of captioning, and.",
+      "autonomy": "One click to apply, fully customizable. Accurate in 100+ languages."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "recut",
+    "name": "Recut",
+    "url": "https://getrecut.com",
+    "pricingUrl": "https://getrecut.com/pricing",
+    "summary": "Remove silence from your videos automatically. The fastest way to edit video on Mac, Windows, and Linux.",
+    "categories": [
+      "silence-cutters"
+    ],
+    "controlSurface": [
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "silence-removal"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4",
+      "premiere",
+      "resolve",
+      "fcp"
+    ],
+    "hosting": [
+      "desktop"
+    ],
+    "pricingModel": [
+      "one-time"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://getrecut.com/images/recut_social_image.png",
+      "source": "og:image of https://getrecut.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:app": "It started as a Mac-only app that could only handle 1 video at a time.",
+      "exports:mp4": "It also exports standard video/audio files (MP4, WAV, M4A) that work anywhere.",
+      "exports:premiere": "One-Time Purchase $129 Remove silence automatically Export to Premiere, Resolve, Final Cut Pro, etc.",
+      "exports:resolve": "One-Time Purchase $129 Remove silence automatically Export to Premiere, Resolve, Final Cut Pro, etc.",
+      "exports:fcp": "One-Time Purchase $129 Remove silence automatically Export to Premiere, Resolve, Final Cut Pro, etc.",
+      "autonomy": "Recut automatically removes silence from your videos in seconds."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "remotion",
+    "name": "Remotion",
+    "url": "https://www.remotion.dev",
+    "pricingUrl": "https://www.remotion.pro",
+    "summary": "",
+    "categories": [
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "sdk",
+      "cli",
+      "skill"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "compose",
+      "captions",
+      "render"
+    ],
+    "inputs": [
+      "code-react"
+    ],
+    "exports": [],
+    "hosting": [
+      "open-source-self-host",
+      "cloud"
+    ],
+    "pricingModel": [
+      "source-available-license"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://www.remotion.dev/img/social-preview.png",
+      "source": "og:image of https://www.remotion.dev",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:sdk": "Agent Plugins and WebMCP integration SDK Soon Agentic video creation in your own app remotion.new.",
+      "controlSurface:cli": "Use agents, render in bulk and build apps. $ npx create-video GitHub 69k $ npx create-video.",
+      "controlSurface:skill": "Agent Skills Plugins Make videos interactively Edit and animate like.",
+      "autonomy": "Remotion | Make videos programmatically Brand design system brand."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "rendley",
+    "name": "Rendley SDK",
+    "url": "https://rendley.com",
+    "pricingUrl": "https://rendley.com/pricing",
+    "summary": "Rendley is a video automation platform. Our editing agent creates and edits your videos automatically, and you can open the editor to adjust anything.",
+    "categories": [
+      "video-apis",
+      "agent-native-editors"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "no-code"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "captions",
+      "templates"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud",
+      "embedded"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://rendley.com/og/home.png",
+      "source": "og:image of https://rendley.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "Rendley API Create and export videos programmatically. One REST API, one key, full editor.",
+      "controlSurface:sdk": "Prompt in, video out. Rendley SDK Build your own video apps on our infrastructure.",
+      "controlSurface:mcp": "One REST API, one key, full editor. Rendley MCP Connect Claude, Codex, or ChatGPT to a full video editor.",
+      "controlSurface:no-code": "You can always open the editor and adjust anything.",
+      "freeTier": "Monthly Yearly For trying it out Free $0 forever No card. No time limit.",
+      "autonomy": "One REST API, one key, full editor. Rendley MCP Connect Claude, Codex, or ChatGPT to a full video editor."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "resolve",
+    "name": "DaVinci Resolve (Neural Engine)",
+    "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+    "pricingUrl": "https://www.blackmagicdesign.com/products/davinciresolve/studio",
+    "summary": "Professional video editing, color correction, visual effects and audio post production all in a single application. Free and paid versions for Mac, Windows and Linux.",
+    "categories": [
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "plugin",
+      "scripting-api",
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "color",
+      "audio-cleanup",
+      "reframe",
+      "captions",
+      "multicam"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "resolve"
+    ],
+    "hosting": [
+      "local-desktop"
+    ],
+    "pricingModel": [
+      "freemium",
+      "one-time"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=Wi44XLKQ3YA",
+      "source": "official YouTube channel: Blackmagic Design",
+      "license": "YouTube standard license; embed via YouTube player only"
+    },
+    "evidence": {
+      "controlSurface:plugin": "Management Render Options Remote Rendering Workflow Plugins Resolve FX Includes over 100 GPU accelerated video and film effects.",
+      "controlSurface:app": "Find Reseller Fairlight Desktop Audio Editor Get incredibly fast audio editing for sound engineers worki.",
+      "exports:resolve": "Management Render Options Remote Rendering Workflow Plugins Resolve FX Includes over 100 GPU accelerated video and film effects.",
+      "freeTier": "That’s why there’s a free version of DaVinci Resolve, so you can learn how to use the same.",
+      "autonomy": "The intuitive, task based design adapts automatically, putting the controls you need right at your fingertips whe."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "revideo",
+    "name": "Revideo",
+    "url": "https://github.com/redotvideo/revideo",
+    "pricingUrl": "https://github.com/redotvideo/revideo",
+    "summary": "Create Videos with Code. Contribute to midrender/revideo development by creating an account on GitHub.",
+    "categories": [
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "cli",
+      "sdk"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "compose",
+      "render"
+    ],
+    "inputs": [
+      "code-ts"
+    ],
+    "exports": [],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/5531d0abd2b95b4acd13c20b1dde11b1e331a639858088954ed222e3eb97190d/midrender/revideo",
+      "source": "og:image of https://github.com/redotvideo/revideo",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:cli": "Render it from the command line with renderVideo() .",
+      "autonomy": "Revideo is a rendering engine for creating videos in code.",
+      "controlSurface:sdk": "It ships a headless render API for generating videos programmatically and a React player for previewing scenes in the browser."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "riverside",
+    "name": "Riverside (Co-Creator)",
+    "url": "https://riverside.com",
+    "pricingUrl": "https://riverside.com/pricing",
+    "summary": "Riverside is your online studio for high-quality podcast and video recording and editing. Powered by AI, built for human conversations. Get started for free.",
+    "categories": [
+      "chat-editors",
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "app"
+    ],
+    "autonomy": "copilot",
+    "editOps": [
+      "rough-cut",
+      "filler-removal",
+      "silence-removal",
+      "multicam",
+      "clipping",
+      "captions",
+      "audio-cleanup"
+    ],
+    "inputs": [
+      "recording",
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.prod.website-files.com/685be7dcd32275d3830651d3/6a7c495ae57069880eb7e25b_og-image.png",
+      "source": "og:image of https://riverside.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Enhancement AI Tools All AI Tools Apps Mac App Mobile Apps MCP Meet the Agents Use cases Podcasts Video testimon.",
+      "controlSurface:app": "Scheduling Video Enhancement AI Tools All AI Tools Apps Mac App Mobile Apps MCP Meet the Agents Use cases Podcasts Video tes.",
+      "exports:mp4": "Marsha Ready 3840 x 2160 WAV MP4 Stephen Ready 3840 x 2160 WAV MP4 All Speakers 3840 x 2160.",
+      "freeTier": "Let us help you Free Jump in and create something $0 /month Billed annually Jump in and create something Get Started.",
+      "autonomy": "SOC2 & ISO27001 compliance Dedicated CSM 24/7 live priority chat Compare plans Free $0 Pro + Live Studio."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "runway-aleph",
+    "name": "Runway Aleph",
+    "url": "https://runwayml.com/research/introducing-runway-aleph",
+    "pricingUrl": "https://runwayml.com/pricing",
+    "summary": "",
+    "categories": [
+      "generative-edit"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "app"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "generative-edit",
+      "relight",
+      "object-remove",
+      "angle"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "credits"
+    ],
+    "freeTier": true,
+    "apiPricing": "credits",
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://d3phaj0sisr2ct.cloudfront.net/site/content/images/rw-card-aleph.jpg",
+      "source": "og:image of https://runwayml.com/research/introducing-runway-aleph",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "Install the plugin (recommended) Connect the MCP only Using the API Models Professional outputs Go-live checklist Playg.",
+      "controlSurface:sdk": "LiveKit Agents ElevenLabs Agents Troubleshooting SDK on GitHub ↗ Recipes Overview Video recipes Ad Produ.",
+      "controlSurface:mcp": "Overview Agent Android app ↗ iOS app ↗ ChatGPT Plugin MCP Use Cases Team Plan Dev Platform ↗ Models ↗.",
+      "controlSurface:app": "Workspace reporting AWS Marketplace Sample Apps Web app: Hair makeover Chrome extension: Generate video from any.",
+      "exports:mp4": "Seedance 2.0, 2.0 Fast, and 2.0 Mini bill bitrate: \"stand.",
+      "freeTier": "For people looking to explore Runway's AI Tools $0 /month.",
+      "apiPricing": "Credits can be purchased for $0.01 per credit in the devel."
+    },
+    "agent_features_since": "2025-07",
+    "agent_features_source": "https://runwayml.com/research/introducing-runway-aleph",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "shotstack",
+    "name": "Shotstack",
+    "url": "https://shotstack.io",
+    "pricingUrl": "https://shotstack.io/pricing/",
+    "summary": "",
+    "categories": [
+      "video-apis",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "cli",
+      "no-code"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "compose",
+      "captions",
+      "render"
+    ],
+    "inputs": [
+      "json",
+      "media-url"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "usage-based"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=zZXOobDbOfs",
+      "source": "official YouTube channel: Shotstack",
+      "license": "YouTube standard license; embed via YouTube player only"
+    },
+    "evidence": {
+      "controlSurface:sdk": "Shotstack - The Cloud Video Editing API Edit API Studio SDK Agentic video editing Guides.",
+      "controlSurface:mcp": "ChatGPT or Cursor, through our MCP server , CLI and skills, or use Director , our agent in.",
+      "controlSurface:cli": "ChatGPT or Cursor, through our MCP server , CLI and skills, or use Director , our agent in Studio.",
+      "controlSurface:no-code": "Make or Zapier. One template and a spreadsheet give you.",
+      "exports:mp4": "Maker Automated Video Maker Motivational Quote Image Maker MP4 to MKV Converter MP4 to MOV Converter COMPARISONS Shotstack.",
+      "exports:json": "I Video Automation Platform Media Generation Infrastructure JSON Templates Studio Templates Integrations AI Models SDK'S.",
+      "freeTier": "Your first render in minutes Free tier: 10 credits No credit card required Start free Talk to an.",
+      "autonomy": "I Video Automation Platform Media Generation Infrastructure JSON Templates Studio Templates Integrations AI Models SDK'S."
+    },
+    "agent_features_since": "2026-07",
+    "agent_features_source": "https://shotstack.io/learn/connect-shotstack-to-ai-tools-with-mcp/",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "showtime",
+    "name": "Showtime",
+    "url": "https://github.com/FavioVazquez/showtime",
+    "pricingUrl": "https://github.com/FavioVazquez/showtime",
+    "summary": "A local video studio for your coding agent. Describe a video in one sentence: your agent directs, your machine renders. Claude Code, Codex, Cursor, Devin and more. No API keys, no uploads. - FavioV...",
+    "categories": [
+      "agent-skills",
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "cli",
+      "skill",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "compose",
+      "render"
+    ],
+    "inputs": [
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://repository-images.githubusercontent.com/1393055422/8e35c215-db68-443b-824c-804863db35b2",
+      "source": "og:image of https://github.com/FavioVazquez/showtime",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Works with showtime is a skill, a command line and an MCP server, so it runs in any coding agent that reads Agent.",
+      "controlSurface:cli": "Works with has the exact install for each, and npx skills add FavioVazquez/showtime covers any agent that suppor.",
+      "controlSurface:skill": "Codex, Cursor, Devin, OpenCode and any agent that supports Agent Skills .",
+      "exports:json": "PDF import, CSV and JSON to charts, a brand kit, posters baked into frame 0, exports.",
+      "freeTier": "Apache-2.0), and the EDL card behind puts a big word between the backg.",
+      "autonomy": "Describe a video. Your agent directs. Your machine renders."
+    },
+    "agent_features_since": "2026-09",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/FavioVazquez/showtime",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "simonsays",
+    "name": "Simon Says",
+    "url": "https://www.simonsaysai.com",
+    "pricingUrl": "https://www.simonsaysai.com/pricing",
+    "summary": "Accurate transcription, captions, subtitles, & translation for audio/video by Simon Says AI. Featured in Apple's Keynote. Built for video pros, integrates with Premiere, FCPX, Avid, Resolve, & more.",
+    "categories": [
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "plugin",
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "transcription",
+      "captions",
+      "translate"
+    ],
+    "inputs": [
+      "video",
+      "audio"
+    ],
+    "exports": [
+      "mp4",
+      "edl",
+      "premiere",
+      "resolve",
+      "fcp",
+      "avid"
+    ],
+    "hosting": [
+      "cloud",
+      "plugin"
+    ],
+    "pricingModel": [
+      "credits",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.prod.website-files.com/5eb25153880c3e604c84e5b7/5ed002d1b7ad2a15563bff0c_simon_says_og.png",
+      "source": "og:image of https://www.simonsaysai.com",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:plugin": "Dozens of other options Website macOS application Final Cut Pro Extension DaVinci Resolve Extension Adobe Premiere Pro Plugin iPhone app Collaborate Multi-user access Publish Guest.",
+      "controlSurface:app": "Says 🌐 Transcribe & Assemble 💻macOS application Adobe PP Ext Final Cut Pro Ext DaVinci Resolve.",
+      "exports:mp4": "This includes popular formats such as MP3, MP4 and MOV, and the platform often transcodes files as necessa.",
+      "exports:edl": "SRT to FCP titles Convert SRT to Avid SubCap Convert SRT to EDL Markers Export Formats Search your workflow Final Cut Pro.",
+      "exports:premiere": "Edit, annotate, collaborate, and export to Word, subtitles, Adobe Premiere, Resolve, FCP, & Avid.",
+      "exports:resolve": "Edit, annotate, collaborate, and export to Word, subtitles, Adobe Premiere, Resolve, FCP, & Avid.",
+      "exports:fcp": "Convert SRT to Avid SubCap Convert SRT to EDL Markers Export Formats Search your workflow Final Cut Pro DaVinci Resolve Adobe Premiere Pro Adobe Audition Micro.",
+      "exports:avid": "Adobe Premiere, Resolve, FCP, & Avid. With none of the aggravation Simon Says AI has you covered.",
+      "freeTier": "Premises 💳 Pay as you go For the curious or infrequent user $0 per user/month billed annually $15/hour or $0.25 per minute (fil.",
+      "autonomy": "Transcribe, translate and subtitle – with perfect precision AI powered solution built for your workflow with Simon."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "submagic",
+    "name": "Submagic",
+    "url": "https://www.submagic.co",
+    "pricingUrl": "https://www.submagic.co/pricing",
+    "summary": "Submagic makes your short-form videos captivating with AI captions, b-rolls, and smart edits. Save time and grow your social media reach effortlessly.",
+    "categories": [
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "api"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "captions",
+      "b-roll",
+      "silence-removal",
+      "reframe"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": "credits",
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://cdn.prod.website-files.com/6469e2294ac68c3d5caea327/67582fde54b44b92ce325aa3_Submagic%20-%20Link%20Thumbnail%402x.png",
+      "source": "og:image of https://www.submagic.co",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "World-class auto captions, b-roll, music, effects, long-to.",
+      "exports:json": "Content-Type\" : \"application/json\" , }, body : JSON .",
+      "apiPricing": "Text-based trimming Export in 1080p & 30 FPS API & Integrations (10min/mo) MOST POPULAR Pro For pros to create impactful shorts with AI $39 /member/mo 120 credits Generate AI videos and AI images = 40 vide.",
+      "autonomy": "Edit any video instantly with AI Edit videos in one click."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "timebolt",
+    "name": "TimeBolt",
+    "url": "https://www.timebolt.io",
+    "pricingUrl": "https://www.timebolt.io/pricing",
+    "summary": "TimeBolt removes silence, filler words, and bad takes, jump cutting an hour of video in 13 seconds with precise, reviewable waveform control.",
+    "categories": [
+      "silence-cutters"
+    ],
+    "controlSurface": [
+      "mcp",
+      "plugin"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "silence-removal",
+      "filler-removal",
+      "bad-takes"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4",
+      "gif",
+      "xml-premiere",
+      "fcpxml",
+      "premiere",
+      "resolve",
+      "fcp"
+    ],
+    "hosting": [
+      "desktop"
+    ],
+    "pricingModel": [
+      "one-time",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=V3i-fyXSppk",
+      "source": "embedded on official site https://www.timebolt.io",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Not watchable AI Prompt (optional) MCP TimeBolt Waveform Cut Inspect Visible and reversible Use.",
+      "controlSurface:plugin": "Single File Multiple Files XML-Sequence Premiere Pro Extension Premiere Pro XML Integration DaVinci Resolve FCPXML.",
+      "exports:mp4": "Export each chapter. Four ready-to-use clips. Recording.mp4 05:55 Intro Demo Tips Outro ↓ ↓ ↓ ↓ ▷ MP4 Intro.mp4 0:42.",
+      "exports:gif": "Share the finished cut as an unlisted link with a GIF preview. One recording. Mark the chapters.",
+      "exports:xml-premiere": "Make or Export I’m editing: Single File Multiple Files XML-Sequence Premiere Pro Extension Premiere Pro XML Integration DaVinci Resolve FCPXML Multi-Cam.",
+      "exports:fcpxml": "Pro Extension Premiere Pro XML Integration DaVinci Resolve FCPXML Multi-Cam Final Cut Pro TSCPROJ Camtasia MP4 Export.",
+      "exports:premiere": "Watch the SRT export workflow Make or Export I’m editing: Single File Multiple Files XML-Sequence Premiere Pro Extension Premiere Pro XML Integration DaVinci Resolve.",
+      "exports:resolve": "Editing Riverside Banger Premiere Pro Final Cut Pro DaVinci Resolve Vault Account YouTube Podcasts Export Assistant Company FAQs Update Log Affiliat.",
+      "exports:fcp": "Files XML-Sequence Premiere Pro Extension Premiere Pro XML Integration DaVinci Resolve FCPXML Multi-Cam Final Cut Pro TSCPROJ Camtasia MP4 Export as Clips Direct Export.",
+      "freeTier": "Free Try the full editor — exports are watermarked $0 Forever free ✓ Video only ✓ Silence detection & remov.",
+      "autonomy": "Account The Video Subtractor Auto remove silence, filler words, and bad takes from long video and."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "twelvelabs",
+    "name": "Twelve Labs",
+    "url": "https://www.twelvelabs.io",
+    "pricingUrl": "https://www.twelvelabs.io/pricing",
+    "summary": "TwelveLabs delivers enterprise video AI powered by multimodal intelligence. Search, analyze, and understand video across vision, audio, and language.",
+    "categories": [
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "search",
+      "selects",
+      "summarize"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "usage-based"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://framerusercontent.com/images/HCQkFF3Rw3hgP3u68YqGAP4s.webp",
+      "source": "og:image of https://www.twelvelabs.io",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "Single video, one API call Built for every video work.",
+      "freeTier": "Monthly Annual (-17%) Free Explore and test our APIs $0 /month Start for Free Managed Intelligence 3 GB Cumulative stor."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "veed",
+    "name": "VEED",
+    "url": "https://www.veed.io",
+    "pricingUrl": "https://www.veed.io/pricing",
+    "summary": "Generate and edit in one workflow. Create talking heads, edit with AI, dub videos, and add subtitles — all in VEED. Built for marketers and solopreneurs",
+    "categories": [
+      "chat-editors",
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "app"
+    ],
+    "autonomy": null,
+    "editOps": [
+      "captions",
+      "silence-removal",
+      "audio-cleanup",
+      "reframe"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=5uhfQAsl4cM",
+      "source": "embedded on official site https://www.veed.io",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:api": "Removal API Background Removal Fast API Green Screen API Clean Audio API Live Avatar API Waitlist Resourc.",
+      "exports:mp4": "Add Photo to Video Player Convert Video Converter MP4 to MP3 Converter GIF Maker Subtitles & Translation."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "vibeframe",
+    "name": "VibeFrame",
+    "url": "https://github.com/vericontext/vibeframe",
+    "pricingUrl": "https://github.com/vericontext/vibeframe",
+    "summary": "Frontier AI video generation for coding agents - Seedance, Runway, Veo, Kling on your own keys, behind a hard cost cap. CLI + MCP. - vericontext/vibeframe",
+    "categories": [
+      "agent-skills",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "silence-removal",
+      "captions",
+      "generate"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "byok"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/9887bd0fcf1e25ae8a9968351d7380e44e35db71c00c691608353b88b7eb0c7f/vericontext/vibeframe",
+      "source": "og:image of https://github.com/vericontext/vibeframe",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:mcp": "VibeFrame is a CLI and MCP server for Claude Code, Codex, Cursor, or any bash-capable.",
+      "controlSurface:cli": "VibeFrame is a CLI and MCP server for Claude Code, Codex, Cursor, or any bash.",
+      "exports:mp4": "Runway, Kling, Gemini Omni), and renders a finished MP4.",
+      "autonomy": "VibeFrame Let your coding agent generate real video, on your own provider keys, under a spe."
+    },
+    "agent_features_since": "2026-02",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/vericontext/vibeframe",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "video-jungle",
+    "name": "Video Jungle",
+    "url": "https://www.video-jungle.com",
+    "pricingUrl": "https://app.video-jungle.com/pricing",
+    "summary": "Video Editing Agents for the future of media.",
+    "categories": [
+      "mcp-servers",
+      "agent-native-editors"
+    ],
+    "controlSurface": [],
+    "autonomy": null,
+    "editOps": [
+      "search",
+      "rough-cut",
+      "compose"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {},
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "video-use",
+    "name": "video-use",
+    "url": "https://github.com/browser-use/video-use",
+    "pricingUrl": "https://github.com/browser-use/video-use",
+    "summary": "Edit videos with coding agents. Contribute to browser-use/video-use development by creating an account on GitHub.",
+    "categories": [
+      "agent-skills"
+    ],
+    "controlSurface": [
+      "chat",
+      "cli",
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "filler-removal",
+      "color",
+      "captions",
+      "render"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4",
+      "edl"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/ce9a0fdc3833b4dd1f0479af394e49ae18a8240310392cb1d25366fd3f89e8bd/browser-use/video-use",
+      "source": "og:image of https://github.com/browser-use/video-use",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:chat": "Drop raw footage in a folder, chat with Claude Code, get final.mp4 back.",
+      "controlSurface:cli": "Install deps cd ~ /Developer/video-use uv sync # or: pip install -e .",
+      "controlSurface:skill": "Then read SKILL.md for daily usage, and always read helpers/ because that's.",
+      "exports:mp4": "Works for any content — talking heads, montages, tuto.",
+      "exports:edl": "Pipeline Transcribe ──> Pack ──> LLM Reasons ──> EDL ──> Render ──> Self-Eval │ └─ issue?"
+    },
+    "agent_features_since": "2026-04",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/browser-use/video-use",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "visla",
+    "name": "Visla",
+    "url": "https://www.visla.us",
+    "pricingUrl": "https://www.visla.us/pricing",
+    "summary": "AI video creation is easy with Visla, which handles the storyboard, script, B-roll, voice-over, subtitles, and more. With collaborative features for asset management, editing, and review, your team can work together seam",
+    "categories": [
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "api",
+      "no-code"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "b-roll",
+      "captions",
+      "voiceover",
+      "rough-cut"
+    ],
+    "inputs": [
+      "prompt",
+      "script",
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=I-1bpWxx__o",
+      "source": "embedded on official site https://www.visla.us",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:no-code": "Zoom Integration Canva Addon Adobe Express Addon Zapier Integration ChatGPT Plugin Video Maker GPT Custom.",
+      "freeTier": "Free plan videos will carry the Visla watermark.",
+      "autonomy": "Automatically generate translated subtitles, on-screen text, and voiceovers while."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "vizard",
+    "name": "Vizard",
+    "url": "https://vizard.ai",
+    "pricingUrl": "https://vizard.ai/pricing",
+    "summary": "Vizard turns your long form videos into engaging viral clips with AI. Make your engaging social-ready videos with just a few clicks.",
+    "categories": [
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "api",
+      "no-code"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "clipping",
+      "captions",
+      "reframe"
+    ],
+    "inputs": [
+      "video",
+      "url"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=qeu9ek_HygM",
+      "source": "official YouTube channel: Vizard",
+      "license": "YouTube standard license; embed via YouTube player only"
+    },
+    "evidence": {
+      "controlSurface:api": "Knowledge Base API for free Build with Vizard API Automate Social-ready Shorts Generation via API START BUILD.",
+      "controlSurface:no-code": "API START BUILDING READ Integrate and Scale n8n This ready-to-use n8n workflow template automates your enti.",
+      "exports:json": "How it works 1 JSON Get the pre-configured n8n workflow template.",
+      "freeTier": "Join Knowledge Base API for free PLANS & Choose the perfect plan for you Monthly Yearly.",
+      "autonomy": "SOCIAL-READY CLIPS WITH AI Turn long video into 30+ clips, in one click."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "weftcut",
+    "name": "WeftCut",
+    "url": "https://github.com/WeftCut/WeftCut",
+    "pricingUrl": "https://github.com/WeftCut/WeftCut",
+    "summary": "Free, open-source AI video editor for macOS, Windows and Linux — drive the whole timeline from any MCP client. - WeftCut/WeftCut",
+    "categories": [
+      "agent-native-editors",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli",
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "captions",
+      "b-roll"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "open-source-self-host",
+      "desktop"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://repository-images.githubusercontent.com/1246738326/e0f03072-6a50-4835-823e-7e62baac71c3",
+      "source": "og:image of https://github.com/WeftCut/WeftCut",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:mcp": "AI agent can drive like you do. Point Codex, Claude, or any MCP client at a real desktop NLE — and watch every edit land.",
+      "controlSurface:skill": "The authoring spec ships inside the app as an agent skill, so the model gets the contract without you pasting documen.",
+      "freeTier": "Star History License WeftCut is licensed under the MIT License .",
+      "autonomy": "WeftCut The video editor your AI agent can drive like you do."
+    },
+    "agent_features_since": "2026-05",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/WeftCut/WeftCut",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": true
+  },
+  {
+    "slug": "wisecut",
+    "name": "Wisecut",
+    "url": "https://www.wisecut.ai",
+    "pricingUrl": "https://www.wisecut.ai/pricing",
+    "summary": "Turn long videos into AI-edited clips. Customize with Wish, automate content creation and publishing with Autopilot, and track your results.",
+    "categories": [
+      "captions-shorts",
+      "silence-cutters"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "clipping",
+      "silence-removal",
+      "captions"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://wisecut.ai/__l5e/assets-v1/a2219915-e7ab-4aef-85d9-6ecda0fef565/og-home.jpg",
+      "source": "og:image of https://www.wisecut.ai",
+      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
+    },
+    "evidence": {
+      "controlSurface:api": "Agent Accounts per network N/A 1 3 Integrations and API MCP (connect your AI) API access and services Email Priority Contrac.",
+      "controlSurface:mcp": "EN s Wish Autopilot MCP Live Clipping Highlights Clean Edit Captions Autoc.",
+      "autonomy": "Business EN s Wish Autopilot MCP Live Clipping Highlights Clean Edit Captions."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "firered-openstoryline",
+    "name": "FireRed-OpenStoryline",
+    "url": "https://github.com/FireRedTeam/FireRed-OpenStoryline",
+    "pricingUrl": null,
+    "summary": "Open-source AI video editing agent: conversational refinement, ASR rough-cut skill, reusable editing Skills, Claude Code/OpenClaw skills.",
+    "categories": [
+      "agent-native-editors",
+      "agent-skills"
+    ],
+    "controlSurface": [
+      "chat",
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "filler-removal",
+      "search",
+      "generative-edit",
+      "b-roll"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "Apache-2.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/FireRedTeam/FireRed-OpenStoryline",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; Apache-2.0"
+    },
+    "evidence": {
+      "controlSurface:chat": "💬 **Conversational Refinement**: Rapidly cut, swap, or resequence clips.",
+      "controlSurface:skill": "FireRed-OpenStoryline supports usage through Agent Skills.",
+      "editOps:rough-cut": "🚀 **2026-03-22**: Introduced an **ASR-based rough cut skill for speech videos**, enabling automatic removal of filler words, disfluencies, and repeated sentences, with timestamp-aligned segmentation for cleaner and more efficient speech editing workflows.",
+      "editOps:generative-edit": "🎬 **2026-04-02**: Added the **AI Transition Generation** feature, which automatically creates transition shots based on the ending frame of one clip, the opening frame of the next, and a natural-language description, making scene transitions smoother and the narrative more coherent."
+    },
+    "agent_features_since": "2026-02",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/FireRedTeam/FireRed-OpenStoryline",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "premiere-pro-mcp-hetpatel",
+    "name": "Adobe Premiere Pro MCP (hetpatel-11)",
+    "url": "https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP",
+    "pricingUrl": null,
+    "summary": "Open-source MCP server + CEP bridge exposing 283 Premiere Pro tools to Codex, Claude Code and other MCP clients; ships a Premiere editing skill.",
+    "categories": [
+      "mcp-servers",
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli",
+      "skill",
+      "plugin"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit"
+    ],
+    "inputs": [
+      "premiere-project"
+    ],
+    "exports": [
+      "premiere"
+    ],
+    "hosting": [
+      "local-desktop",
+      "plugin"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/hetpatel-11/Adobe_Premiere_Pro_MCP",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:mcp": "283 Premiere tools behind `search_tools` / `invoke_tool`, 13 context resources, and 10 guided prompts for Codex, Claude Code, Claude Desktop, and other MCP clients.",
+      "controlSurface:plugin": "`--install-cep` installs the CEP bridge, enables the required Adobe CEP debug setting, prepares the bridge directory, and configures supported local MCP clients.",
+      "controlSurface:skill": "From a clone of this repository, install the Codex plugin that bundles the MCP configuration and Premiere editing skill:",
+      "hosting:local-desktop": "Install the npm package on the same computer as Premiere Pro and your MCP client:"
+    },
+    "agent_features_since": "2025-07",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP",
+    "verified_at": "2026-11-04",
+    "note": "Distinct from catalog entry premiere-mcp (mikechambers/adb-mcp). Homepage premiere-mcp.com listed on repo.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "velorn",
+    "name": "Velorn",
+    "url": "https://github.com/VelornLabs/velorn",
+    "pricingUrl": null,
+    "summary": "Open-source AI video workstation: real multitrack editor plus a local MCP server with 100+ tools so agents build timelines, captions and exports.",
+    "categories": [
+      "agent-native-editors",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "app",
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "captions",
+      "generate",
+      "effects",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "GPL-3.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/VelornLabs/velorn",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; GPL-3.0"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Velorn includes a local MCP server with 100+ tools for Codex, Claude Code, Cursor-compatible tools, and other MCP clients.",
+      "controlSurface:app": "It brings planning, generation, asset management, timeline editing, captions, effects, and export into one project-based app.",
+      "editOps:captions": "Captions can be generated from edited timeline audio and styled in-app."
+    },
+    "agent_features_since": "2026-03",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/VelornLabs/velorn",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "concat",
+    "name": "Concat",
+    "url": "https://github.com/jub0t/Concat",
+    "pricingUrl": null,
+    "summary": "Free open-source CapCut alternative (desktop + Android) with offline AI captions/TTS and a built-in MCP server and JSON-RPC API for agents.",
+    "categories": [
+      "agent-native-editors",
+      "mcp-servers",
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "app",
+      "mcp",
+      "api"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "captions",
+      "voiceover",
+      "timeline-edit",
+      "effects"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "AGPL-3.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/jub0t/Concat",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; AGPL-3.0"
+    },
+    "evidence": {
+      "controlSurface:mcp": "🤖 **Scriptable.** An MCP server built in, so Claude and other AI agents can edit with it ([one line to set up](docs/MCP.md)), and a JSON-RPC API for scripts.",
+      "controlSurface:app": "Concat is a free, open-source video editor and a CapCut alternative for macOS, Windows, Linux and Android.",
+      "editOps:captions": "It covers what people actually open CapCut for: auto-captions, text-to-speech, background removal, keyframe animation, effects and titles, multi-track cutting, 4K export.",
+      "hosting:local-desktop": "The AI models for captions, voices and cutout download once from Settings and work offline after that."
+    },
+    "agent_features_since": "2026-08",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/jub0t/Concat",
+    "verified_at": "2026-11-04",
+    "note": "controlSurface api = local JSON-RPC API (not hosted REST).",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "ffmpeg-skill",
+    "name": "ffmpeg-skill",
+    "url": "https://github.com/kajisho5/ffmpeg-skill",
+    "pricingUrl": null,
+    "summary": "Local FFmpeg editing engine for coding agents: 42 tools as CLI + MCP with a machine-readable contract and post-render verification.",
+    "categories": [
+      "agent-skills",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "skill",
+      "mcp",
+      "cli"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "concat",
+      "captions",
+      "transcode",
+      "render",
+      "transcription"
+    ],
+    "inputs": [
+      "video",
+      "audio"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/kajisho5/ffmpeg-skill",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Claude Code, Cursor, Codex or any MCP client edits your footage with local FFmpeg, then checks its own output.",
+      "controlSurface:cli": "**Standalone**, this is a local FFmpeg engine: probe → edit → verify, `npx ffmpeg-skill` and nothing else.",
+      "autonomy": "It does not decide what to cut, whether a deliverable is approvable, what makes a highlight interesting, or what a caption should say (the user's cue text is burned as written, never rewritten to fit) — those are a *brain*'s job, sitting in front of this engine, not inside it."
+    },
+    "agent_features_since": "2026-09",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/kajisho5/ffmpeg-skill",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "openchatcut",
+    "name": "OpenChatCut",
+    "url": "https://github.com/0xsline/OpenChatCut",
+    "pricingUrl": null,
+    "summary": "Open-source local-first conversational video editor: multitrack timeline, transcript-driven cuts, built-in agent + MCP, exports MP4 and FCPXML.",
+    "categories": [
+      "agent-native-editors",
+      "chat-editors",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "chat",
+      "app",
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "transcription",
+      "silence-removal",
+      "captions",
+      "reframe",
+      "zoom",
+      "effects"
+    ],
+    "inputs": [
+      "video",
+      "transcript"
+    ],
+    "exports": [
+      "mp4",
+      "fcpxml",
+      "json"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "AGPL-3.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/0xsline/OpenChatCut",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; AGPL-3.0"
+    },
+    "evidence": {
+      "controlSurface:mcp": "🤖 **Agent-native**: the built-in agent and external MCP agents share the same editing tools.",
+      "controlSurface:chat": "OpenChatCut is an **open-source ChatCut alternative**: a video editor that brings **conversational agents** and **professional timeline editing** into the same workspace.",
+      "exports:fcpxml": "📦 **Production-ready exports**: MP4, audio, captions, FCPXML, and complete project data.",
+      "editOps:transcription": "📝 **Transcript-driven editing**: word-level transcription, text-based cuts, pause handling, speakers, and linked captions."
+    },
+    "agent_features_since": "2026-07",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/0xsline/OpenChatCut",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "fablecut",
+    "name": "FableCut",
+    "url": "https://github.com/ronak-create/FableCut",
+    "pricingUrl": null,
+    "summary": "Zero-dependency browser NLE whose whole timeline is one JSON document; agents drive it over MCP/REST with per-edit undo and versions.",
+    "categories": [
+      "agent-native-editors",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "app",
+      "mcp",
+      "api"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "silence-removal",
+      "reframe"
+    ],
+    "inputs": [
+      "video",
+      "json"
+    ],
+    "exports": [
+      "json"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/ronak-create/FableCut",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:mcp": "from the UI, or let an AI agent (Claude Code, Claude Desktop, or anything that speaks MCP/REST) cut your video for you while you watch the timeline update",
+      "controlSurface:app": "FableCut is a Premiere-style non-linear video editor that runs entirely in your browser — and exposes its whole timeline as one JSON document.",
+      "editOps:silence-removal": "big operation (cutting silences, snapping to the beat, reframing), and every"
+    },
+    "agent_features_since": "2026-07",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/ronak-create/FableCut",
+    "verified_at": "2026-11-04",
+    "note": "README wraps lines; evidence snippets joined across line breaks. editOps silence-removal/reframe evidence is a fragment of the Versions description — treat as medium.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "pireel",
+    "name": "Pireel",
+    "url": "https://github.com/pireel/pireel",
+    "pricingUrl": null,
+    "summary": "Open-source CapCut/ChatCut alternative for humans and AI agents: edit in Studio, by Chat, or through Codex/Claude Code; reusable editing Skills.",
+    "categories": [
+      "agent-native-editors",
+      "chat-editors"
+    ],
+    "controlSurface": [
+      "app",
+      "chat",
+      "mcp",
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "captions",
+      "clipping"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "AGPL-3.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/pireel/pireel",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; AGPL-3.0"
+    },
+    "evidence": {
+      "controlSurface:chat": "**With Chat** by describing cuts, pacing, captions, layouts, and visual ideas",
+      "controlSurface:app": "**Directly in Studio** for hands-on canvas and timeline editing",
+      "controlSurface:mcp": "The open-source alternative to Capcut、ChatCut. Drivable by any AI agent over MCP.",
+      "editOps:clipping": "Short clips made from longer recordings"
+    },
+    "agent_features_since": "2026-07",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/pireel/pireel",
+    "verified_at": "2026-11-04",
+    "note": "controlSurface:mcp evidence is the official GitHub repo description; agent plugin licensed Apache-2.0.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "splicekit",
+    "name": "SpliceKit",
+    "url": "https://github.com/elliotttate/SpliceKit",
+    "pricingUrl": null,
+    "summary": "Final Cut Pro command palette + MCP server (~200 tools) that talks to FCP internals so Claude can cut, remove silences, caption and export.",
+    "categories": [
+      "mcp-servers",
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "mcp",
+      "plugin"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "silence-removal",
+      "captions",
+      "rough-cut",
+      "color",
+      "markers",
+      "effects"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "fcp"
+    ],
+    "hosting": [
+      "local-desktop",
+      "plugin"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/elliotttate/SpliceKit",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:mcp": "SpliceKit ships with an MCP server that exposes ~200 tools covering every major FCP subsystem.",
+      "controlSurface:plugin": "Once the SpliceKit dylib is loaded into Final Cut Pro, the entire ObjC runtime (78,000+ classes, including all private APIs) is open for plugins to use.",
+      "editOps:silence-removal": "*\"remove the silences from this podcast, add captions, and export\"*"
+    },
+    "agent_features_since": "2026-03",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/elliotttate/SpliceKit",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "fcp-mcp-server",
+    "name": "fcp-mcp-server",
+    "url": "https://github.com/DareDev256/fcp-mcp-server",
+    "pricingUrl": null,
+    "summary": "MCP server for Final Cut Pro XML: Claude reads, edits and generates FCPXML timelines (trims, silence removal, rough cuts) and pushes into a running FCP.",
+    "categories": [
+      "mcp-servers",
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "silence-removal",
+      "rough-cut",
+      "markers",
+      "b-roll"
+    ],
+    "inputs": [
+      "transcript",
+      "video"
+    ],
+    "exports": [
+      "fcpxml",
+      "fcp"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/DareDev256/fcp-mcp-server",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:mcp": "claude mcp add fcpxml -e FCP_PROJECTS_DIR=~/Movies -- uvx fcp-mcp-server",
+      "editOps:silence-removal": "**Cut it.** 15 grouped tools, 102 operations: trims, splits, silence removal,",
+      "exports:fcp": "transcript edits, cross-NLE export, and a push into a running Final Cut Pro."
+    },
+    "agent_features_since": "2026-01",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/DareDev256/fcp-mcp-server",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "jianying-mcp",
+    "name": "JianYing MCP",
+    "url": "https://github.com/hey-jian-wei/jianying-mcp",
+    "pricingUrl": null,
+    "summary": "MCP server that lets AI assistants build JianYing (CapCut China) drafts by natural language: tracks, clips, effects, transitions, export as editable draft.",
+    "categories": [
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "effects",
+      "templates"
+    ],
+    "inputs": [
+      "video",
+      "audio",
+      "prompt"
+    ],
+    "exports": [
+      "capcut-draft"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "Apache-2.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/hey-jian-wei/jianying-mcp",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; Apache-2.0"
+    },
+    "evidence": {
+      "controlSurface:mcp": "一个基于 Model Context Protocol (MCP) 的剪映视频制作自动化工具，让 AI 助手能够通过自然语言创建专业的视频内容。",
+      "exports:capcut-draft": "📤 **导出为剪映可编辑的项目文件**"
+    },
+    "agent_features_since": "2025-08",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/hey-jian-wei/jianying-mcp",
+    "verified_at": "2026-11-04",
+    "note": "License from README badge (Apache 2.0); GitHub API reports no license file detected.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "cutcli",
+    "name": "cutcli",
+    "url": "https://github.com/xuliang2024/cutcli-cookbook",
+    "pricingUrl": null,
+    "summary": "Single-binary CLI that turns shell commands or JSON into editable CapCut/JianYing drafts, usable from Cursor/Claude Code/MCP agents, with optional cloud render.",
+    "categories": [
+      "agent-skills",
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "cli",
+      "mcp"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "templates",
+      "captions",
+      "render"
+    ],
+    "inputs": [
+      "json"
+    ],
+    "exports": [
+      "capcut-draft",
+      "mp4"
+    ],
+    "hosting": [
+      "local-desktop",
+      "cloud"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/xuliang2024/cutcli-cookbook",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:cli": "cutcli is a single-binary command-line tool that turns shell commands or JSON into a standard **CapCut / Jianying (剪映) draft folder**.",
+      "controlSurface:mcp": "Generate editable video drafts from code, Cursor, Claude Code or any MCP agent.",
+      "exports:capcut-draft": "cutcli generates standard CapCut / Jianying drafts that the desktop app can open directly."
+    },
+    "agent_features_since": "2026-04",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/xuliang2024/cutcli-cookbook",
+    "verified_at": "2026-11-04",
+    "note": "Repo is the MIT-licensed cookbook; the cutcli binary itself and cloud render (API key) are not shown as open source. Docs: https://docs.cutcli.com",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "mcp-kdenlive",
+    "name": "mcp-kdenlive",
+    "url": "https://github.com/D-Ogi/mcp-kdenlive",
+    "pricingUrl": null,
+    "summary": "MCP server giving an AI agent NLE control over a running Kdenlive via D-Bus: import, build timelines, transitions, markers, effects, render.",
+    "categories": [
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "markers",
+      "effects",
+      "render"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/D-Ogi/mcp-kdenlive",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; license not asserted"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Gives an AI agent full NLE control over a running Kdenlive instance via D-Bus: import media, build timelines, add transitions, markers, effects, and render.",
+      "editOps:render": "Gives an AI agent full NLE control over a running Kdenlive instance via D-Bus: import media, build timelines, add transitions, markers, effects, and render."
+    },
+    "agent_features_since": "2026-01",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/D-Ogi/mcp-kdenlive",
+    "verified_at": "2026-11-04",
+    "note": "No license file detected on GitHub (2026-11-04).",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "shotcut-mcp",
+    "name": "Shotcut MCP",
+    "url": "https://github.com/matrodrigs/shotcut-mcp",
+    "pricingUrl": null,
+    "summary": "Transactional MCP server that edits, previews and renders native Shotcut .mlt timelines (tracks, clips, transitions, subtitles).",
+    "categories": [
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "captions",
+      "render",
+      "effects"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "shotcut",
+      "mp4"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/matrodrigs/shotcut-mcp",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:mcp": "You need **Python 3.10+**, **Shotcut** (recommended **26.8.1**, bundled MLT **7.41.0**), and an MCP client that supports local `stdio` servers.",
+      "exports:shotcut": "The result stays an editable `.mlt` timeline, with transactional writes that protect the project as you work.",
+      "editOps:timeline-edit": "**Edit the timeline:** work with tracks, clips, transitions, speed changes, titles, and subtitles; discover source media in a folder and apply up to 500 operations in one transaction."
+    },
+    "agent_features_since": "2026-07",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/matrodrigs/shotcut-mcp",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "tesseract-mirage",
+    "name": "Tesseract (Mirage)",
+    "url": "https://github.com/mirage-hq/Tesseract",
+    "pricingUrl": null,
+    "summary": "Mirage's CLI + agent skills that let a coding agent build, preview and locally render editable .tsrct video projects.",
+    "categories": [
+      "agent-skills"
+    ],
+    "controlSurface": [
+      "skill",
+      "cli"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "compose",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "local-desktop"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/mirage-hq/Tesseract",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; license not asserted"
+    },
+    "evidence": {
+      "controlSurface:skill": "Tesseract brings professional creative tools into your agent workflow.",
+      "controlSurface:cli": "The skills guide your agent through CLI setup when needed.",
+      "hosting:local-desktop": "Preview the result, direct a revision, and render the finished video locally."
+    },
+    "agent_features_since": "2026-09",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/mirage-hq/Tesseract",
+    "verified_at": "2026-11-04",
+    "note": "GitHub license: NOASSERTION; homepage mirage.app/tesseract. Mirage is the company behind Captions (in catalog).",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "vlog-auto-edit-skill",
+    "name": "Vlog Auto Edit skill",
+    "url": "https://github.com/znyupup/ai-video-editing-skill",
+    "pricingUrl": null,
+    "summary": "SKILL.md workflow for Claude Code/OpenClaw agents to turn raw travel footage into a finished vlog with ffmpeg + Whisper + a vision model.",
+    "categories": [
+      "agent-skills",
+      "silence-cutters"
+    ],
+    "controlSurface": [
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "rough-cut",
+      "selects",
+      "captions",
+      "transcription"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss",
+      "byok"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/znyupup/ai-video-editing-skill",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:skill": "这是一份给 AI Agent（Claude Code / Hermes / OpenClaw / GPT 等）使用的 **Skill 文件**，定义了从原始素材到成品视频的完整自动剪辑工作流。",
+      "autonomy": "**你唯一需要做的就是第 ❸ 步——看一眼方案，说\"可以\"。** 其他全是 Agent 自动完成。"
+    },
+    "agent_features_since": "2026-04",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/znyupup/ai-video-editing-skill",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "unofficial-davinci-mcp",
+    "name": "unofficial-davinci-mcp",
+    "url": "https://github.com/wassermanproductions/unofficial-davinci-mcp",
+    "pricingUrl": null,
+    "summary": "MCP server that drives DaVinci Resolve Studio live or writes FCPXML/LUT/premix import files for the free edition: beat cuts, looks, loudness.",
+    "categories": [
+      "mcp-servers",
+      "nle-plugins"
+    ],
+    "controlSurface": [
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "color",
+      "audio-mix",
+      "markers"
+    ],
+    "inputs": [
+      "video",
+      "audio"
+    ],
+    "exports": [
+      "fcpxml",
+      "resolve"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "Apache-2.0",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/wassermanproductions/unofficial-davinci-mcp",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; Apache-2.0"
+    },
+    "evidence": {
+      "controlSurface:mcp": "**Let any AI agent run DaVinci Resolve for you** — Claude Code, Codex, Cursor, Hermes, or any MCP client.",
+      "exports:fcpxml": "The server does the deterministic, numeric work an LLM shouldn't guess at — beat grids, LUT math, EBU R128 loudness, FCPXML — and hands back files and plans you can trust.",
+      "hosting:local-desktop": "No cloud rendering, no black boxes: every engine is stdlib + numpy + ffmpeg, and every mutating tool previews before it touches anything."
+    },
+    "agent_features_since": "2026-07",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/wassermanproductions/unofficial-davinci-mcp",
+    "verified_at": "2026-11-04",
+    "note": "Distinct from catalog davinci-resolve-mcp (samuelgursky); notable for free-edition support via interchange files.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "capcut-ai-editor",
+    "name": "capcut-ai-editor (SmartCut)",
+    "url": "https://github.com/mrbuslov/capcut-ai-editor",
+    "pricingUrl": null,
+    "summary": "MCP server that reads CapCut auto-captions to remove silences and duplicate takes directly in a CapCut project.",
+    "categories": [
+      "mcp-servers",
+      "silence-cutters"
+    ],
+    "controlSurface": [
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "silence-removal",
+      "bad-takes"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "capcut-draft"
+    ],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/mrbuslov/capcut-ai-editor",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:mcp": "MCP server for automated \"talking head\" video editing.",
+      "editOps:silence-removal": "Reads CapCut's auto-generated subtitles to find and remove silences and duplicate takes — directly in the CapCut project."
+    },
+    "agent_features_since": "2026-02",
+    "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/mrbuslov/capcut-ai-editor",
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "cartcut",
+    "name": "CartCut",
+    "url": "https://github.com/cartesiancs/cartcut",
+    "pricingUrl": null,
+    "summary": "Open-source desktop video editor for AI agents: Claude plugin/skill + MCP connection to cut from transcript, subtitle, trim and add effects.",
+    "categories": [
+      "agent-native-editors",
+      "agent-skills"
+    ],
+    "controlSurface": [
+      "app",
+      "mcp",
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "transcription",
+      "captions",
+      "effects",
+      "audio-mix"
+    ],
+    "inputs": [
+      "video",
+      "transcript"
+    ],
+    "exports": [],
+    "hosting": [
+      "local-desktop",
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://opengraph.githubassets.com/1/cartesiancs/cartcut",
+      "source": "GitHub social preview of official repo",
+      "license": "repo preview image; MIT"
+    },
+    "evidence": {
+      "controlSurface:skill": "npx skills add cartesiancs/cartcut --skill cartcut-editing -a claude-code -g",
+      "controlSurface:mcp": "Any other MCP client (Claude Desktop, Cursor, Codex) connects through",
+      "editOps:captions": "can edit the project you are looking at: cutting from a transcript, adding subtitles, trimming, restaging clips, motion, transitions and effects."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": "Repo dates to 2022; agent features added later (exact month not found).",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "videodb",
+    "name": "VideoDB",
+    "url": "https://videodb.io",
+    "pricingUrl": null,
+    "summary": "Video infrastructure for agents: index, search, clip, reframe and subtitle video via SDK, hosted MCP and agent skills.",
+    "categories": [
+      "video-apis",
+      "mcp-servers",
+      "agent-skills"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "skill"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "search",
+      "clipping",
+      "reframe",
+      "captions",
+      "summarize"
+    ],
+    "inputs": [
+      "video",
+      "url"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://videodb.io/og/home.png",
+      "source": "og:image of https://videodb.io",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Any MCP clienthttps://mcp.videodb.io/mcpCopy",
+      "controlSurface:skill": "Skills give agents like Claude Code and Codex structured perception primitives - capture, search, edit, stream - without writing infrastructure code.",
+      "editOps:captions": "\"Cut 1:10 to 1:40, make it vertical for Shorts, and burn in white subtitles on a black box\"",
+      "editOps:search": "Asked to put both in one clip, it returns a 9.8-second clip."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": "controlSurface:mcp snippet is the MCP endpoint block on the homepage; skills repo github.com/video-db/skills (MIT). Agent toolkit Director also on GitHub. Pricing page redirects to /contact.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "rendi",
+    "name": "Rendi",
+    "url": "https://www.rendi.dev",
+    "pricingUrl": "https://www.rendi.dev/pricing",
+    "summary": "Hosted FFmpeg API: POST FFmpeg commands, poll results; docs MCP for coding agents; Make/Zapier/n8n automation.",
+    "categories": [
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "mcp",
+      "no-code"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "concat",
+      "captions",
+      "transcode",
+      "render",
+      "reframe"
+    ],
+    "inputs": [
+      "media-url"
+    ],
+    "exports": [
+      "mp4",
+      "gif",
+      "webm"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "usage-based"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://www.rendi.dev/og-image.png",
+      "source": "og:image of https://www.rendi.dev",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:api": "Send your FFmpeg commands as a POST request to our REST API and poll for the results, no installation required.",
+      "controlSurface:mcp": "Install it in Claude Code, Cursor, or any MCP-compatible assistant, and the assistant gets authoritative access to Rendi's full docs: endpoint schemas, pricing tiers, quickstarts, and examples.",
+      "controlSurface:no-code": "Use make, Zapier, n8n, Supabase or any other platform for your video automations.",
+      "freeTier": "We require a credit card to verify your identity and prevent abuse."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": "MCP is a documentation MCP, not an execution server. Free tier requires a credit card.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "transloadit",
+    "name": "Transloadit",
+    "url": "https://transloadit.com",
+    "pricingUrl": "https://transloadit.com/pricing/",
+    "summary": "File processing API (incl. video encoding/editing Robots) pitched at AI agents, with SDKs and an AI assistant that writes processing Templates.",
+    "categories": [
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "transcode",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "media-url"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "usage-based"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://transloadit.com/opengraph-image/",
+      "source": "og:image of https://transloadit.com",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:api": "One API covers all of it, so your team ships features instead of maintaining a file pipeline.",
+      "controlSurface:sdk": "Drop Uppy, the open source file uploader we maintain, into your app, or send files through one of our SDKs.",
+      "freeTier": "The Community plan’s 5 GB allowance replenishes every month and remains free forever."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": "Peripheral fit: processing/transcoding more than creative editing. Homepage tagline: \"Power AI agents and teams with file infrastructure.\"",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "zapcap",
+    "name": "ZapCap",
+    "url": "https://zapcap.ai",
+    "pricingUrl": "https://zapcap.ai/pricing/",
+    "summary": "Animated caption web editor plus a captioning REST API that returns finished burned-in MP4s, overlays or green-screen layers.",
+    "categories": [
+      "captions-shorts",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "app",
+      "api"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "captions",
+      "translate"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "credits"
+    ],
+    "freeTier": true,
+    "apiPricing": "credits",
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://media.zapcap.store/uploads/meta-home-social.jpg",
+      "source": "og:image of https://zapcap.ai",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:api": "Backend-first — a clean REST API for SaaS, agencies, and ad ops — with the zapcap.ai web editor when you want a UI.",
+      "exports:mp4": "Pick from 50+ animated caption styles, edit wording on the timeline, then export as MP4 or download SRT, VTT, or TXT.",
+      "freeTier": "Yes, ZapCap offers a free version with basic features, which is perfect for getting started.",
+      "apiPricing": "API access on the Pro plan · buy render credits in the dashboard"
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "wayinvideo",
+    "name": "WayinVideo",
+    "url": "https://wayin.ai",
+    "pricingUrl": null,
+    "summary": "AI clipping (long video and live streams → captioned vertical clips) with an API, agent skills and N8N/MCP/Make integrations.",
+    "categories": [
+      "captions-shorts",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "app",
+      "api",
+      "skill",
+      "mcp",
+      "no-code"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "clipping",
+      "captions",
+      "reframe",
+      "search",
+      "summarize"
+    ],
+    "inputs": [
+      "video",
+      "url"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://dc4ujhw2ggyxi.cloudfront.net/upload/WayinVideo-default-og-image_ef91ce8a.webp",
+      "source": "og:image of https://wayin.ai",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:api": "Integrate WayinVideo API with OpenClaw, Claude Code, or any AI agent to search inside videos using natural language, extract key moments, and generate summaries—all through simple API calls.",
+      "controlSurface:skill": "Build custom agent skills to automate video workflows.",
+      "controlSurface:no-code": "Integrate seamlessly with N8N, MCP, and Make for powerful automation.",
+      "editOps:clipping": "Automatically ingest long videos, detect viral moments, generate clips with animated captions, and export in multiple formats—all in one workflow."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "cloudinary-video",
+    "name": "Cloudinary Video",
+    "url": "https://cloudinary.com/products/video",
+    "pricingUrl": "https://cloudinary.com/pricing",
+    "summary": "Media API with video transformations, AI transcripts/subtitles/chapters, plus agent skills and remote/local MCP servers.",
+    "categories": [
+      "video-apis",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "skill"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "transcode",
+      "captions",
+      "chapters",
+      "transcription"
+    ],
+    "inputs": [
+      "video",
+      "media-url"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://res.cloudinary.com/cloudinary-marketing/images/c_scale,w_auto,dpr_auto/f_auto,q_auto/v1738019501/Cld-Video_OG_2x_1200/Cld-Video_OG_2x_1200.png?_i=AA",
+      "source": "og:image of https://cloudinary.com/products/video",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:mcp": "MCP servers: Remote and local endpoints that expose Cloudinary capabilities to AI agents for performing operations and generating code.",
+      "controlSurface:skill": "Cloudinary Skills: Installable agent skills that steer LLMs toward correct patterns when answering Cloudinary questions or writing integration code.",
+      "controlSurface:api": "Meet any custom video requirement for your web or mobile application with a scalable API solution.",
+      "editOps:captions": "Built-in AI automatically generates localized transcripts, subtitles, chapters, and metadata so every video is accessible and discoverable from day one."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "clueso",
+    "name": "Clueso",
+    "url": "https://www.clueso.io",
+    "pricingUrl": "https://www.clueso.io/pricing",
+    "summary": "Agentic video platform for product/training videos: agent plans, records, voices and edits; chat edits; Clueso MCP for Claude/ChatGPT/Cursor.",
+    "categories": [
+      "chat-editors",
+      "prompt-to-video",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "chat",
+      "app",
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "captions",
+      "translate",
+      "voiceover",
+      "zoom",
+      "avatar"
+    ],
+    "inputs": [
+      "recording",
+      "prompt",
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "subscription",
+      "credits",
+      "enterprise"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://www.clueso.io/og/default-v3.jpg",
+      "source": "og:image of https://www.clueso.io",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Connect Clueso to Claude, ChatGPT, Cursor, or any other AI client to create and edit videos.Explore Clueso MCP",
+      "controlSurface:chat": "Ask the agent to make changes for you, or fine-tune every detail yourself.",
+      "freeTier": "You'll have access to many features and can export up to 10 minutes of video a month with the free plan.",
+      "pricingModel:credits": "AI credits are consumed for these operations: video creation via chat, editing via chat, AI Avatars, motion graphics, and AI image generation."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "nexrender",
+    "name": "Nexrender",
+    "url": "https://www.nexrender.com",
+    "pricingUrl": "https://www.nexrender.com/pricing",
+    "summary": "After Effects template automation: swap text/images/audio/layers and launch renders by API or Google Sheets, managed or self-hosted.",
+    "categories": [
+      "video-apis",
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "api",
+      "no-code"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "templates",
+      "render"
+    ],
+    "inputs": [
+      "template-ae",
+      "json"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud",
+      "self-host"
+    ],
+    "pricingModel": [
+      "usage-based"
+    ],
+    "freeTier": null,
+    "apiPricing": "per-minute",
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://www.nexrender.com/opengraph.png",
+      "source": "og:image of https://www.nexrender.com",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:api": "Nexrender offers a flexible API to connect and replace any assets in your After Effects templates.",
+      "controlSurface:no-code": "Launch renders using API or Google Spreadsheets, one by one or in bulk - up to you.",
+      "inputs:template-ae": "Upload an After Effects template and choose the elements you want to swap – such as text, images, audio, layers – and we'll help you generate thousands of videos.",
+      "pricingModel:usage-based": "For the Pay-as-You-Go plan, you pay a flat fee at the start of the month, then settle render-minute charges at the end of the month together with the next flat fee."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": "No agent/MCP surface found; included as programmatic AE render API (open-source core). Hosting self-host inferred from \"both are available\" managed option sentence.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "swiftia",
+    "name": "Swiftia",
+    "url": "https://swiftia.io",
+    "pricingUrl": "https://swiftia.io/pricing/",
+    "summary": "AI clipping API: long video → captioned shorts with caption animation engine and filler-word removal, up to 4K.",
+    "categories": [
+      "captions-shorts",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "clipping",
+      "captions",
+      "filler-removal"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://pprd-main.swiftia.io/wp-content/uploads/2024/11/cropped-cropped-banner-Swiftia-banner-16-9.jpg",
+      "source": "og:image of https://swiftia.io",
+      "license": "vendor-owned; link/preview only"
+    },
+    "evidence": {
+      "controlSurface:api": "Our advanced API streamlines AI clips generation and repurposing for businesses and content creators, facilitating seamless sharing across various online platforms.",
+      "editOps:filler-removal": "Employ our advanced Filler Word Removal Algorithm to automatically eliminate extraneous filler words, ensuring a pristine and polished audio output for your videos.",
+      "editOps:captions": "Enhance viewer engagement and retention by leveraging our sophisticated Caption Animation Engine, offering a diverse range of animations to optimize watch time."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": "Pricing page renders client-side; prices not captured.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "revid",
+    "name": "Revid AI",
+    "url": "https://www.revid.ai",
+    "pricingUrl": null,
+    "summary": "Prompt/script/link → editable short video project with captions and voice; API, MCP, CLI and agent skills.",
+    "categories": [
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "app",
+      "api",
+      "mcp",
+      "cli",
+      "skill"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "generate",
+      "captions",
+      "voiceover",
+      "story"
+    ],
+    "inputs": [
+      "prompt",
+      "script",
+      "url",
+      "audio"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "subscription",
+      "credits"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:mcp": "Revid combines generation, editing, captions, voice, publishing, automation, API, MCP, and CLI access in one product.",
+      "inputs:url": "Revid turns a prompt, script, link, product page, audio file, or PDF into an editable video workflow.",
+      "pricingModel:credits": "Our most popular plan starts at just $39/month and includes 2,000 credits, access to all premium features, and priority support."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-11-04",
+    "note": "Mostly generation; included because output is an editable project and it exposes API/MCP/CLI. Weak fit for edit-of-existing-footage.",
+    "existingInCatalog": false
+  }
+]

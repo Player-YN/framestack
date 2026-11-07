@@ -1,0 +1,13 @@
+{
+  "redirects": [
+    { "source": "/tools/:slug([^&]+)&:rest*", "destination": "/tools/:slug", "permanent": true },
+    { "source": "/zh/tools/:slug([^&]+)&:rest*", "destination": "/zh/tools/:slug", "permanent": true },
+    { "source": "/alternatives/:slug([^&]+)&:rest*", "destination": "/alternatives/:slug", "permanent": true },
+    { "source": "/zh/alternatives/:slug([^&]+)&:rest*", "destination": "/zh/alternatives/:slug", "permanent": true },
+    { "source": "/category/:slug([^&]+)&:rest*", "destination": "/category/:slug", "permanent": true },
+    { "source": "/categories/:slug([^&]+)&:rest*", "destination": "/categories/:slug", "permanent": true },
+    { "source": "/zh/category/:slug([^&]+)&:rest*", "destination": "/zh/category/:slug", "permanent": true },
+    { "source": "/compare/:slug([^&]+)&:rest*", "destination": "/compare/:slug", "permanent": true },
+    { "source": "/zh/compare/:slug([^&]+)&:rest*", "destination": "/zh/compare/:slug", "permanent": true }
+  ]
+}

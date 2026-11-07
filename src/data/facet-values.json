@@ -1,0 +1,48 @@
+{
+ "control": [
+  "mcp",
+  "app",
+  "api",
+  "cli",
+  "sdk",
+  "skill",
+  "no-code",
+  "plugin",
+  "chat",
+  "scripting-api"
+ ],
+ "export": [
+  "mp4",
+  "premiere",
+  "resolve",
+  "fcp",
+  "edl",
+  "xml-premiere",
+  "avid",
+  "webm",
+  "gif",
+  "xml",
+  "capcut-draft",
+  "fcpxml"
+ ],
+ "hosting": [
+  "cloud",
+  "open-source-self-host",
+  "desktop",
+  "plugin",
+  "local-desktop",
+  "embedded",
+  "self-host"
+ ],
+ "pricing": [
+  "subscription",
+  "free-oss",
+  "credits",
+  "one-time",
+  "freemium",
+  "usage-based",
+  "enterprise",
+  "source-available-license",
+  "byok"
+ ]
+}

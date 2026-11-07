@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="54" viewBox="0 0 200 54" role="img" aria-label="Listed on FrameStack">
+<title>Listed on FrameStack</title>
+<rect x="0.5" y="0.5" width="199" height="53" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+<g transform="translate(14 13)" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"><rect x="2" y="9" width="22" height="16" rx="3"/><path d="M6 5h14M9 1h8"/><path d="M11 13.5v7l6-3.5z" fill="#111111" stroke="none"/></g>
+<text x="50" y="22" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" letter-spacing="1" fill="#111111" opacity="0.7">LISTED ON</text>
+<text x="50" y="40" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#111111">FrameStack</text>
+</svg>

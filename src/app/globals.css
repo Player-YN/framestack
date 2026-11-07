@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    /* Darkroom cutting bay. Locked dark — no paper theme. */
+    --background: 240 15% 5%;             /* #0B0B0F */
+    --foreground: 240 13% 95%;            /* #F2F2F5 */
+
+    --card: 240 13% 9%;                   /* #14141A */
+    --card-foreground: 240 13% 95%;
+
+    --popover: 240 13% 9%;
+    --popover-foreground: 240 13% 95%;
+
+    --primary: 255 92% 76%;               /* #A78BFA */
+    --primary-foreground: 240 15% 5%;
+
+    --secondary: 188 86% 53%;             /* #22D3EE */
+    --secondary-foreground: 240 15% 5%;
+
+    --muted: 240 10% 12%;
+    --muted-foreground: 240 8% 57%;       /* #8B8B9A */
+
+    --accent: 255 30% 16%;
+    --accent-foreground: 240 13% 95%;
+
+    --destructive: 0 91% 71%;             /* #F87171 */
+    --destructive-foreground: 240 15% 5%;
+
+    --border: 240 9% 17%;                 /* #27272F */
+    --input: 240 9% 17%;
+    --ring: 255 92% 76%;
+
+    --radius: 0.5rem;
+
+    --highlight: 255 92% 76%;
+    --link: 188 86% 53%;
+    --link-hover: 188 90% 68%;
+    --caption: 240 8% 57%;
+    --divider: 240 9% 17%;
+    --success: 158 64% 52%;               /* #34D399 */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Editorial link styling */
+  a:not([class]) {
+    @apply text-[hsl(var(--link))] underline underline-offset-2 decoration-[hsl(var(--link))/40];
+    @apply hover:text-[hsl(var(--link-hover))] hover:decoration-[hsl(var(--link-hover))];
+    @apply transition-colors duration-200;
+  }
+
+  /* Selection highlight */
+  ::selection {
+    @apply bg-[hsl(var(--highlight))] text-foreground;
+  }
+
+  /* Focus visible for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Smooth scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+/* Editorial prose styling for MDX content */
+@layer components {
+  .prose-editorial {
+    @apply prose prose-lg max-w-none;
+
+    /* Headings */
+    @apply prose-headings:font-heading prose-headings:tracking-tight;
+    @apply prose-h1:text-display prose-h1:font-semibold prose-h1:mb-8;
+    @apply prose-h2:text-headline prose-h2:font-semibold prose-h2:mt-16 prose-h2:mb-6;
+    @apply prose-h3:text-title prose-h3:font-medium prose-h3:mt-12 prose-h3:mb-4;
+
+    /* Body text */
+    @apply prose-p:text-body-lg prose-p:leading-relaxed prose-p:text-foreground/90;
+    @apply prose-p:mb-6;
+
+    /* Links */
+    @apply prose-a:text-[hsl(var(--link))] prose-a:font-medium;
+    @apply prose-a:underline prose-a:underline-offset-2;
+    @apply prose-a:decoration-[hsl(var(--link))/40];
+
+    /* Lists */
+    @apply prose-li:text-body-lg prose-li:text-foreground/90;
+    @apply prose-ul:my-6 prose-ol:my-6;
+
+    /* Blockquotes - editorial pull quote style */
+    @apply prose-blockquote:border-l-4 prose-blockquote:border-primary;
+    @apply prose-blockquote:pl-6 prose-blockquote:py-1;
+    @apply prose-blockquote:text-title prose-blockquote:font-heading;
+    @apply prose-blockquote:italic prose-blockquote:text-foreground/80;
+    @apply prose-blockquote:not-italic prose-blockquote:my-10;
+
+    /* Code */
+    @apply prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5;
+    @apply prose-code:rounded prose-code:text-[0.9em];
+    @apply prose-code:before:content-none prose-code:after:content-none;
+
+    /* Pre/code blocks */
+    @apply prose-pre:bg-[hsl(20,15%,10%)] prose-pre:text-[hsl(35,20%,92%)];
+    @apply prose-pre:rounded-lg prose-pre:my-8;
+
+    /* Images */
+    @apply prose-img:rounded-lg prose-img:my-10;
+
+    /* Figures & captions */
+    @apply prose-figcaption:text-caption prose-figcaption:text-center;
+    @apply prose-figcaption:text-[hsl(var(--caption))] prose-figcaption:mt-3;
+
+    /* Horizontal rule - editorial divider */
+    @apply prose-hr:border-[hsl(var(--divider))] prose-hr:my-16;
+
+    /* Strong/bold */
+    @apply prose-strong:font-semibold prose-strong:text-foreground;
+
+    /* Tables */
+    @apply prose-table:my-8;
+    @apply prose-th:font-heading prose-th:font-semibold;
+    @apply prose-td:text-body;
+  }
+}
+
+/* Animation utilities */
+@layer utilities {
+  .bay-card {
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .bay-card:hover {
+    border-color: #a78bfa;
+    box-shadow:
+      0 0 0 1px rgba(167, 139, 250, 0.55),
+      0 0 20px rgba(34, 211, 238, 0.14);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Stagger children animation delays */
+  .stagger-children > * {
+    @apply animate-slide-up opacity-0;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 50ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 100ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 150ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 200ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 250ms; }
+  .stagger-children > *:nth-child(7) { animation-delay: 300ms; }
+  .stagger-children > *:nth-child(8) { animation-delay: 350ms; }
+  .stagger-children > *:nth-child(9) { animation-delay: 400ms; }
+}
+
+
+/* ---------- v3 information hierarchy ---------- */
+@layer components {
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[11px] leading-4 transition-[background-color,border-color,transform] duration-150;
+  }
+  .chip-control { @apply border-info-control/45 bg-info-control/10 text-info-control; }
+  .chip-export { @apply border-info-export/45 bg-info-export/10 text-info-export; }
+  .chip-autonomy { @apply border-info-autonomy/45 bg-info-autonomy/10 text-info-autonomy; }
+  .chip-price { @apply border-info-price/45 bg-info-price/10 text-info-price; }
+  .chip-ops { @apply border-zinc-600 bg-zinc-800/40 text-zinc-300; }
+  .chip-cat { @apply border-border bg-surface-2 text-foreground/80; }
+  .chip-unverified { @apply border-dashed border-zinc-700 bg-transparent text-muted-foreground; }
+  .chip .tick { @apply text-info-verified; }
+  .meta { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground; }
+  .h1 { @apply font-heading text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl; }
+  .h2 { @apply font-heading text-2xl font-semibold leading-tight tracking-tight sm:text-3xl; }
+  .h3 { @apply font-heading text-base font-semibold leading-snug; }
+  .panel { @apply rounded-xl border border-border bg-surface-1; }
+  .panel-inset { @apply rounded-lg border border-border/70 bg-surface-2; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-[0_0_0_1px_rgba(167,139,250,.6),0_8px_24px_-8px_rgba(167,139,250,.6)] transition-transform hover:-translate-y-px; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface-2 px-4 py-2.5 text-sm text-foreground transition-colors hover:border-primary/60; }
+  .facet-chip { @apply inline-flex min-h-8 items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[11px] transition-[background-color,border-color,transform,color] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring; }
+}
