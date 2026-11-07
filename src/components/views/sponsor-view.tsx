@@ -1,9 +1,13 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sponsorPlans, type SponsorPlanId } from "@/lib/plans";
+import { SPONSOR_INQUIRY_CLICK, SPONSOR_OFFER_VIEW, sponsorInquiryCta, sponsorInquiryTerms, sponsorOfferAnalytics } from "@/lib/sponsor-inquiry";
 import type { Locale } from "@/lib/types";
+
+const viewedOffers = new Set<string>();
 
 const groups = [
   { slot: "carousel", en: "Homepage carousel", zh: "首页轮播", descEn: "One card in the homepage Featured row (max 1 of 4 cards).", descZh: "首页「精选」行中的一张卡片（4 张中最多 1 张）。" },
@@ -14,10 +18,22 @@ const groups = [
 
 export function SponsorView({ locale, success, stripeConfigured }: { locale: Locale; success?: boolean; stripeConfigured: boolean }) {
   const zh = locale === "zh";
+  const terms = sponsorInquiryTerms[locale];
   const [pending, setPending] = useState<SponsorPlanId | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [errorPlan, setErrorPlan] = useState<SponsorPlanId | null>(null);
   const errorRefs = useRef<Partial<Record<SponsorPlanId, HTMLParagraphElement | null>>>({});
+  useEffect(() => {
+    // Analytics installs window.va in its own effect, which runs after this one.
+    const id = window.setTimeout(() => {
+      for (const plan of sponsorPlans) {
+        if (viewedOffers.has(plan.id)) continue;
+        viewedOffers.add(plan.id);
+        track(SPONSOR_OFFER_VIEW, sponsorOfferAnalytics(plan));
+      }
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
 
   function fail(plan: SponsorPlanId, message: string) {
     setError(message);
@@ -75,25 +91,46 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
               <h2 className="h3">{zh ? g.zh : g.en}</h2>
               <p className="text-sm text-muted-foreground">{zh ? g.descZh : g.descEn}</p>
               <div className="mt-auto flex flex-col gap-3">
-                {options.map(plan => (
-                  <div key={plan.id} className="flex flex-col gap-2">
-                    <p><span className="font-heading text-3xl font-semibold">${plan.amount / 100}</span><span className="ml-2 text-sm text-muted-foreground">{plan.interval === "week" ? zh ? "/周" : "/week" : zh ? "/月" : "/month"}</span></p>
-                    <button
-                      type="button"
-                      className={bundle ? "btn-primary" : "btn-secondary"}
-                      disabled={!stripeConfigured || pending !== null}
-                      aria-disabled={!stripeConfigured || pending !== null}
-                      onClick={() => checkout(plan.id)}
-                    >
-                      {buyLabel(plan)}
-                    </button>
-                    {error && errorPlan === plan.id ? (
-                      <p ref={(el) => { errorRefs.current[plan.id] = el; }} role="alert" className="rounded-md border border-destructive p-3 text-sm text-destructive">{error}</p>
-                    ) : null}
-                  </div>
-                ))}
+                {options.map(plan => {
+                  const inquiry = sponsorInquiryCta(plan, locale);
+                  return (
+                    <div key={plan.id} className="flex flex-col gap-2">
+                      <div className="flex flex-col gap-2">
+                        <p><span className="font-heading text-3xl font-semibold">${plan.amount / 100}</span><span className="ml-2 text-sm text-muted-foreground">{plan.interval === "week" ? zh ? "/周" : "/week" : zh ? "/月" : "/month"}</span></p>
+                        <a
+                          href={inquiry.href}
+                          className="btn-secondary w-full min-w-0 whitespace-normal text-center"
+                          data-sponsor-inquiry={plan.id}
+                          aria-describedby={`sponsor-inquiry-terms-${g.slot}`}
+                          onClick={() => track(SPONSOR_INQUIRY_CLICK, sponsorOfferAnalytics(plan))}
+                        >
+                          {inquiry.label}
+                          <span className="sr-only">{zh ? `：${plan.nameZh}` : `: ${plan.name}`}</span>
+                        </a>
+                      </div>
+                      <button
+                        type="button"
+                        className={bundle ? "btn-primary" : "btn-secondary"}
+                        disabled={!stripeConfigured || pending !== null}
+                        aria-disabled={!stripeConfigured || pending !== null}
+                        onClick={() => checkout(plan.id)}
+                      >
+                        {buyLabel(plan)}
+                      </button>
+                      {error && errorPlan === plan.id ? (
+                        <p ref={(el) => { errorRefs.current[plan.id] = el; }} role="alert" className="rounded-md border border-destructive p-3 text-sm text-destructive">{error}</p>
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
-              <p className="text-xs text-muted-foreground">{zh ? "自动续订，可随时取消。" : "Renews automatically. Cancel anytime."}</p>
+              <div className="flex flex-col gap-2">
+                <p className="text-xs font-semibold text-foreground">{zh ? "咨询条款" : "Inquiry terms"}</p>
+                <ul id={`sponsor-inquiry-terms-${g.slot}`} className="list-disc space-y-1 pl-4 text-xs text-muted-foreground">
+                  {terms.map(line => <li key={line}>{line}</li>)}
+                </ul>
+              </div>
+              {stripeConfigured ? <p className="text-xs text-muted-foreground">{zh ? "自动续订，可随时取消。" : "Renews automatically. Cancel anytime."}</p> : null}
             </section>
           );
         })}
@@ -104,6 +141,7 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
           <li>{zh ? "所有赞助位标注「Sponsored」，链接使用 rel=\"sponsored noopener\"。" : "Every paid slot is labeled “Sponsored”; links use rel=\"sponsored noopener\"."}</li>
           <li>{zh ? "付费内容最多占首屏 30%；未售出的位置显示自然结果。" : "Paid entries take at most 30% of the first screen; unsold slots show organic results."}</li>
           <li>{zh ? "赞助不改变工具页、证据、自然排序或 MCP/API 输出。" : "Sponsorship never changes tool pages, evidence, organic ranking, or MCP/API output."}</li>
+          {terms.map(line => <li key={line}>{line}</li>)}
           <li>{zh ? "投放前人工审核素材，不符合目录主题的可退款。" : "Creative is reviewed before going live; off-topic placements are refunded."}</li>
         </ul>
       </section>
