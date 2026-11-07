@@ -110,10 +110,16 @@ const config: Config = {
   		fontFamily: {
   			heading: [
   				'var(--font-heading)',
-                    ...fontFamily.sans
+  				'Songti SC',
+  				'Noto Serif SC',
+  				'PMingLiU',
+  				'serif',
                 ],
   			body: [
   				'var(--font-body)',
+  				'PingFang SC',
+  				'Noto Sans SC',
+  				'Microsoft YaHei',
                     ...fontFamily.sans
                 ],
   			mono: [
@@ -160,17 +166,17 @@ const config: Config = {
   			caption: 'hsl(var(--caption))',
   			divider: 'hsl(var(--divider))',
   			info: {
-  				control: '#22D3EE',
-  				export: '#F0ABFC',
-  				autonomy: '#60A5FA',
-  				verified: '#34D399',
-  				price: '#FBBF24',
-  				ops: '#D4D4D8'
+  				control: '#E2A01A',
+  				export: '#E7A090',
+  				autonomy: '#8FBFB0',
+  				verified: '#8FCBAA',
+  				price: '#E7C27A',
+  				ops: '#D2C6B6'
   			},
   			surface: {
-  				1: 'hsl(240 13% 9%)',
-  				2: 'hsl(240 12% 12%)',
-  				3: 'hsl(240 11% 15%)'
+  				1: 'hsl(30 21% 11%)',
+  				2: 'hsl(34 20% 14%)',
+  				3: 'hsl(30 16% 20%)'
   			}
   		},
   		spacing: {

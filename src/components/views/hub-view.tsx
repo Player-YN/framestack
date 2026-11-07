@@ -24,7 +24,7 @@ export function HubView({ hub, locale, state }: { hub: Hub; locale: Locale; stat
   const faq = hub.faq.map((f) => ({ q: zh ? f.qZh : f.q, a: zh ? f.aZh : f.a }));
   const path = `${p}/category/${hub.slug}`;
   return (
-    <div className="mx-auto flex max-w-content flex-col gap-12 px-4 py-8">
+    <div className="mx-auto flex min-w-0 max-w-content flex-col gap-12 px-4 py-8">
       <JsonLd
         data={[
           breadcrumbSchema([

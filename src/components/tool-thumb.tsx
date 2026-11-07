@@ -13,12 +13,12 @@ export function thumbUrl(tool: Tool): string | null {
 export function ToolThumb({ tool }: { tool: Tool }) {
   const src = thumbUrl(tool);
   return (
-    <div className="relative aspect-[16/8] w-full overflow-hidden rounded-t-xl border-b border-border bg-surface-2">
+    <div className="relative aspect-[16/8] w-full overflow-hidden border-b border-border bg-surface-2">
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="size-full object-cover opacity-85" />
       ) : (
-        <div className="grid size-full place-items-center font-heading text-3xl font-semibold text-zinc-700">{tool.name.slice(0, 2)}</div>
+        <div className="grid size-full place-items-center font-heading text-3xl font-semibold text-muted-foreground/40">{tool.name.slice(0, 2)}</div>
       )}
       {tool.demo?.type === "youtube" ? (
         <span className="absolute bottom-2 right-2 rounded-sm bg-black/70 px-1.5 py-0.5 font-mono text-[10px] text-white">▶ demo</span>

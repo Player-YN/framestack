@@ -5,43 +5,43 @@
 @layer base {
   :root,
   .dark {
-    /* Darkroom cutting bay. Locked dark — no paper theme. */
-    --background: 240 15% 5%;             /* #0B0B0F */
-    --foreground: 240 13% 95%;            /* #F2F2F5 */
+    /* Cutting bay: warm black, leader amber, paper only on receipts. */
+    --background: 34 19% 7%;              /* #16130F */
+    --foreground: 39 39% 93%;             /* #F4EFE6 */
 
-    --card: 240 13% 9%;                   /* #14141A */
-    --card-foreground: 240 13% 95%;
+    --card: 30 21% 11%;                   /* #221C16 */
+    --card-foreground: 39 39% 93%;
 
-    --popover: 240 13% 9%;
-    --popover-foreground: 240 13% 95%;
+    --popover: 30 21% 11%;
+    --popover-foreground: 39 39% 93%;
 
-    --primary: 255 92% 76%;               /* #A78BFA */
-    --primary-foreground: 240 15% 5%;
+    --primary: 40 79% 49%;                /* #E2A01A leader amber */
+    --primary-foreground: 34 37% 8%;      /* #1A140C */
 
-    --secondary: 188 86% 53%;             /* #22D3EE */
-    --secondary-foreground: 240 15% 5%;
+    --secondary: 32 17% 15%;
+    --secondary-foreground: 39 39% 93%;
 
-    --muted: 240 10% 12%;
-    --muted-foreground: 240 8% 57%;       /* #8B8B9A */
+    --muted: 30 20% 10%;
+    --muted-foreground: 34 24% 77%;       /* #D2C6B6 */
 
-    --accent: 255 30% 16%;
-    --accent-foreground: 240 13% 95%;
+    --accent: 32 17% 16%;
+    --accent-foreground: 39 39% 93%;
 
-    --destructive: 0 91% 71%;             /* #F87171 */
-    --destructive-foreground: 240 15% 5%;
+    --destructive: 4 76% 64%;
+    --destructive-foreground: 34 37% 8%;
 
-    --border: 240 9% 17%;                 /* #27272F */
-    --input: 240 9% 17%;
-    --ring: 255 92% 76%;
+    --border: 33 14% 43%;                 /* #7D6F5E, 3:1 against the bay */
+    --input: 33 14% 43%;
+    --ring: 40 79% 49%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
-    --highlight: 255 92% 76%;
-    --link: 188 86% 53%;
-    --link-hover: 188 90% 68%;
-    --caption: 240 8% 57%;
-    --divider: 240 9% 17%;
-    --success: 158 64% 52%;               /* #34D399 */
+    --highlight: 40 79% 49%;
+    --link: 40 82% 68%;                   /* #F0C36A */
+    --link-hover: 40 90% 78%;
+    --caption: 34 24% 77%;
+    --divider: 30 16% 20%;
+    --success: 147 37% 68%;
   }
 }
 
@@ -78,9 +78,14 @@
     @apply transition-colors duration-200;
   }
 
-  /* Selection highlight */
+  /* Selection, caret, and scrollbar belong to the bay, not the browser default. */
   ::selection {
-    @apply bg-[hsl(var(--highlight))] text-foreground;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  input, textarea {
+    caret-color: hsl(var(--primary));
   }
 
   /* Focus visible for accessibility */
@@ -130,9 +135,8 @@
     @apply prose-li:text-body-lg prose-li:text-foreground/90;
     @apply prose-ul:my-6 prose-ol:my-6;
 
-    /* Blockquotes - editorial pull quote style */
-    @apply prose-blockquote:border-l-4 prose-blockquote:border-primary;
-    @apply prose-blockquote:pl-6 prose-blockquote:py-1;
+    /* Blockquotes */
+    @apply prose-blockquote:border-0 prose-blockquote:pl-0 prose-blockquote:py-1;
     @apply prose-blockquote:text-title prose-blockquote:font-heading;
     @apply prose-blockquote:italic prose-blockquote:text-foreground/80;
     @apply prose-blockquote:not-italic prose-blockquote:my-10;
@@ -173,10 +177,8 @@
   }
 
   .bay-card:hover {
-    border-color: #a78bfa;
-    box-shadow:
-      0 0 0 1px rgba(167, 139, 250, 0.55),
-      0 0 20px rgba(34, 211, 238, 0.14);
+    border-color: hsl(var(--primary));
+    box-shadow: 0 12px 28px -18px rgba(20, 16, 10, 0.9);
   }
 
   .animate-fade-in {
@@ -247,17 +249,108 @@
   .chip-export { @apply border-info-export/45 bg-info-export/10 text-info-export; }
   .chip-autonomy { @apply border-info-autonomy/45 bg-info-autonomy/10 text-info-autonomy; }
   .chip-price { @apply border-info-price/45 bg-info-price/10 text-info-price; }
-  .chip-ops { @apply border-zinc-600 bg-zinc-800/40 text-zinc-300; }
+  .chip-ops { @apply border-[hsl(34_24%_77%/0.45)] bg-[hsl(34_24%_77%/0.1)] text-[hsl(34_24%_77%)]; }
   .chip-cat { @apply border-border bg-surface-2 text-foreground/80; }
-  .chip-unverified { @apply border-dashed border-zinc-700 bg-transparent text-muted-foreground; }
+  .chip-unverified { @apply border-dashed border-border bg-transparent text-muted-foreground; }
   .chip .tick { @apply text-info-verified; }
-  .meta { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground; }
-  .h1 { @apply font-heading text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl; }
+  .meta { @apply font-mono text-xs text-muted-foreground; }
+  .h1 { @apply font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl; }
   .h2 { @apply font-heading text-2xl font-semibold leading-tight tracking-tight sm:text-3xl; }
   .h3 { @apply font-heading text-base font-semibold leading-snug; }
-  .panel { @apply rounded-xl border border-border bg-surface-1; }
-  .panel-inset { @apply rounded-lg border border-border/70 bg-surface-2; }
-  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-[0_0_0_1px_rgba(167,139,250,.6),0_8px_24px_-8px_rgba(167,139,250,.6)] transition-transform hover:-translate-y-px; }
-  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface-2 px-4 py-2.5 text-sm text-foreground transition-colors hover:border-primary/60; }
-  .facet-chip { @apply inline-flex min-h-8 items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[11px] transition-[background-color,border-color,transform,color] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring; }
+  .panel { @apply max-w-full rounded-md border border-border bg-surface-1; }
+  .panel-inset { @apply rounded-sm border border-border/70 bg-surface-2; }
+  .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-[0_10px_24px_-14px_hsl(40_79%_30%)] transition-transform hover:-translate-y-px; }
+  .btn-secondary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border bg-surface-2 px-4 py-2.5 text-sm text-foreground transition-colors hover:border-primary/70; }
+  .facet-chip { @apply inline-flex min-h-11 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs transition-[background-color,border-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring; }
+
+  .leader-bar {
+    height: 10px;
+    background-color: hsl(var(--primary));
+    background-image: radial-gradient(circle at 7px 50%, hsl(var(--background)) 3px, transparent 3.25px);
+    background-size: 16px 10px;
+    background-repeat: repeat-x;
+  }
+
+  .filmstrip {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.35rem;
+    scrollbar-color: hsl(var(--border)) transparent;
+    scrollbar-width: thin;
+  }
+
+  .filmstrip::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .filmstrip-item {
+    flex: 0 0 15.5rem;
+    max-width: 82%;
+    scroll-snap-align: start;
+  }
+
+  .film-frame {
+    display: flex;
+    height: 100%;
+    min-height: 7.25rem;
+    flex-direction: column;
+    gap: 0.35rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 2px;
+    background-color: hsl(var(--card));
+    background-image:
+      radial-gradient(circle, hsl(var(--background)) 2.5px, transparent 2.8px),
+      radial-gradient(circle, hsl(var(--background)) 2.5px, transparent 2.8px);
+    background-position: 8px 7px, 8px calc(100% - 7px);
+    background-size: 14px 10px, 14px 10px;
+    background-repeat: repeat-x, repeat-x;
+    padding: 1.15rem 0.9rem 1rem;
+  }
+
+  .film-frame:hover {
+    border-color: hsl(var(--primary));
+  }
+
+  .receipt {
+    border-radius: 2px 2px 12px 12px;
+    background-color: #f6f1e8;
+    background-image: radial-gradient(circle at 10px 0, hsl(var(--card)) 6px, transparent 6.5px);
+    background-size: 20px 12px;
+    background-repeat: repeat-x;
+    color: #241c14;
+    padding: 0.95rem 0.9rem 0.8rem;
+  }
+
+  .receipt summary {
+    color: #3e5c48;
+  }
+
+  .catalog-toggle {
+    display: flex;
+    min-height: 3.25rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+  }
+
+  .catalog-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .catalog-toggle::after {
+    content: "+";
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: hsl(var(--primary));
+  }
+
+  details[open] > .catalog-toggle::after {
+    content: "–";
+  }
 }

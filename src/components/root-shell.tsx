@@ -16,12 +16,12 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
   const hubOptions = hubs.map((h) => ({ slug: h.slug, name: locale === "zh" ? h.titleZh : h.title }));
   return (
     <html lang={locale === "zh" ? "zh-CN" : "en"} className="dark" suppressHydrationWarning>
-      <body className={cn("flex min-h-screen flex-col bg-background font-body text-foreground antialiased", fontHeading.variable, fontBody.variable, fontMono.variable)}>
+      <body className={cn("flex min-h-screen min-w-0 flex-col overflow-x-clip bg-background font-body text-foreground antialiased", fontHeading.variable, fontBody.variable, fontMono.variable)}>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <ThemeProvider>
           <StudioShell hits={hits} categories={hubOptions} locale={locale}>
             <SiteHeader locale={locale} />
-            <main className="flex-1">{children}</main>
+            <main className="w-full min-w-0 flex-1">{children}</main>
             <SiteFooter locale={locale} />
             <Toaster />
           </StudioShell>

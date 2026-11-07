@@ -10,6 +10,11 @@ export const metadata = pageMetadata({
   alt: { en: "/", zh: "/zh" },
 });
 
+function wantsCatalog(value: string | string[] | undefined) {
+  return value === "1" || (Array.isArray(value) && value.includes("1"));
+}
+
 export default async function HomePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  return <HomeView locale="en" state={parseFilters(await searchParams)} />;
+  const params = await searchParams;
+  return <HomeView locale="en" state={parseFilters(params)} showCatalog={wantsCatalog(params.catalog)} />;
 }

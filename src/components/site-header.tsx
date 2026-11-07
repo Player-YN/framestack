@@ -21,13 +21,18 @@ export function SiteHeader({ locale = "en" }: { locale?: "en" | "zh" }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex min-h-14 max-w-content flex-wrap items-center gap-2 px-4 py-2">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95">
+      <div aria-hidden className="leader-bar" />
+      <div className="mx-auto flex min-h-14 min-w-0 max-w-content flex-wrap items-center gap-2 px-4 py-2">
         <Link href={home} className="flex items-center gap-2">
-          <span aria-hidden className="grid size-7 place-items-center rounded-sm border border-primary">
-            <span className="size-2.5 bg-primary" />
-          </span>
-          <span className="font-heading text-sm font-semibold tracking-tight">FrameStack</span>
+          <svg viewBox="0 0 28 20" className="h-5 w-7 text-primary" aria-hidden>
+            <rect x="1.25" y="1.25" width="25.5" height="17.5" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="6" cy="5.5" r="1.15" fill="currentColor" />
+            <circle cx="6" cy="14.5" r="1.15" fill="currentColor" />
+            <circle cx="22" cy="5.5" r="1.15" fill="currentColor" />
+            <circle cx="22" cy="14.5" r="1.15" fill="currentColor" />
+          </svg>
+          <span className="font-heading text-lg font-semibold leading-none tracking-tight">FrameStack</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
@@ -43,7 +48,7 @@ export function SiteHeader({ locale = "en" }: { locale?: "en" | "zh" }) {
         >
           <Search />
           <span>{zh ? "搜索工具" : "Search tools"}</span>
-          <kbd className="ml-auto font-mono text-[10px] text-secondary">⌘K</kbd>
+          <kbd className="ml-auto font-mono text-[10px] text-primary">⌘K</kbd>
         </button>
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <LangSwitch />

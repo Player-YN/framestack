@@ -166,15 +166,15 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
                   </div>
                 ))}
                 {evidences.length ? (
-                  <details className="panel-inset group p-3">
-                    <summary className="cursor-pointer list-none text-xs font-medium text-info-verified">
-                      <span className="mr-1 inline-block transition-transform group-open:rotate-90">›</span>
+                  <details className="receipt">
+                    <summary className="cursor-pointer text-xs font-medium">
                       {zh ? `查看 ${evidences.length} 条官网证据` : `Show ${evidences.length} evidence snippet${evidences.length > 1 ? "s" : ""}`}
                     </summary>
                     <ul className="mt-2 flex flex-col gap-2">
                       {evidences.map((e) => (
-                        <li key={`${e.field}-${e.v}`} className="text-xs leading-relaxed text-muted-foreground">
-                          <span className="font-mono text-foreground">{vl(e.v, locale)}</span> — “…{e.ev}…”
+                        <li key={`${e.field}-${e.v}`} className="text-xs leading-relaxed text-[#5e5348]">
+                          <span className="font-mono text-[#241c14]">{vl(e.v, locale)}</span>
+                          {" "}“…{e.ev}…”
                         </li>
                       ))}
                     </ul>

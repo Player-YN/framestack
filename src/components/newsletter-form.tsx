@@ -37,7 +37,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-2">
       {compact ? null : <Label htmlFor="newsletter-email">Email</Label>}
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
         <Input
           id={compact ? "footer-email" : "newsletter-email"}
           type="email"

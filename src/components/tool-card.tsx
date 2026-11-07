@@ -1,5 +1,4 @@
 import Link from "next/link";
-import SpotlightCard from "@/components/SpotlightCard";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { ToolThumb } from "@/components/tool-thumb";
 import { hasEvidence, hostOf, summaryFor } from "@/lib/catalog";
@@ -10,14 +9,7 @@ export function ToolCard({ tool, locale = "en" }: { tool: Tool; locale?: Locale 
   const href = `${zh ? "/zh" : ""}/tools/${tool.slug}`;
   const exportsShown = tool.exports.filter((v) => v !== "mp4").slice(0, 4);
   return (
-    <SpotlightCard
-      className="!rounded-xl !p-0 flex h-full flex-col border border-border transition-colors hover:border-primary/60"
-      style={{ ["--spotlight-card-surface" as string]: "hsl(240 13% 9%)" }}
-      spotlightColor="#A78BFA"
-      intensity={0.12}
-      proximity={0}
-      flare={false}
-    >
+    <article className="bay-card flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card">
       <Link href={href} className="group flex h-full flex-col focus-visible:outline-none" aria-label={tool.name}>
         <ToolThumb tool={tool} />
         <div className="flex flex-1 flex-col gap-3 p-4">
@@ -25,7 +17,7 @@ export function ToolCard({ tool, locale = "en" }: { tool: Tool; locale?: Locale 
             <h3 className="font-heading text-lg font-semibold leading-tight group-hover:text-primary">{tool.name}</h3>
             <p className="font-mono text-[11px] text-muted-foreground">{hostOf(tool.url)}</p>
           </div>
-          <p className="line-clamp-2 break-words text-sm leading-snug text-foreground/80 [overflow-wrap:anywhere]">{summaryFor(tool, locale)}</p>
+          <p className="line-clamp-2 break-words text-sm leading-snug text-foreground/85 [overflow-wrap:anywhere]">{summaryFor(tool, locale)}</p>
           <div className="mt-auto flex flex-col gap-1.5">
             <div className="flex flex-wrap gap-1">
               {tool.controlSurface.length ? (
@@ -57,6 +49,6 @@ export function ToolCard({ tool, locale = "en" }: { tool: Tool; locale?: Locale 
           {tool.openSource ? <span className="text-info-verified">{tool.license ?? "OSS"}</span> : null}
         </div>
       </Link>
-    </SpotlightCard>
+    </article>
   );
 }

@@ -69,7 +69,6 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
   return (
     <div className="mx-auto flex max-w-content flex-col gap-8 px-4 py-10">
       <header className="flex max-w-3xl flex-col gap-4">
-        <p className="meta">{zh ? "赞助广告位" : "Sponsor placement"}</p>
         <h1 className="h1">{zh ? "赞助 FrameStack 首页广告位" : "Sponsor a FrameStack homepage slot"}</h1>
         <p className="text-lg text-muted-foreground">{zh
           ? "把你的工具放在正在挑选 AI 视频剪辑与 Agent 工具的人面前。赞助位明确标注「Sponsored」，不影响自然排序、证据或 MCP/API 数据。"
@@ -77,7 +76,11 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
         {stripeConfigured ? (
           <p className="text-sm text-info-price">{zh ? "Stripe 测试模式 · 仅使用测试支付信息。" : "Stripe Test Mode · Use test payment details only."}</p>
         ) : (
-          <p className="text-sm text-muted-foreground" role="status">{zh ? "支付即将开放。赞助结账尚未启用。" : "Payments coming soon. Sponsor checkout is not enabled yet."}</p>
+          <p className="max-w-xl text-sm leading-relaxed text-foreground/85" role="status">
+            {zh
+              ? "结账尚未开放。发邮件咨询版位。咨询不保留位置、不收款，也不改变排名。"
+              : "Checkout is not open. Ask about a slot by email. An inquiry does not reserve the slot, take payment, or change ranking."}
+          </p>
         )}
         {success ? <p role="status" className="rounded-md border border-primary p-3 text-sm">{zh ? "测试结账已完成。我们会在投放前核对你的素材。" : "Test checkout complete. We review your creative before the slot goes live."}</p> : null}
       </header>
@@ -86,9 +89,8 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
           const options = sponsorPlans.filter(p => p.slot === g.slot);
           const bundle = g.slot === "bundle";
           return (
-            <section key={g.slot} data-slot={g.slot} className={`panel flex flex-col gap-4 p-6 ${bundle ? "border-primary ring-2 ring-primary" : ""}`} aria-label={zh ? g.zh : g.en}>
-              <p className={`min-h-5 text-xs font-semibold ${bundle ? "text-primary" : "text-muted-foreground"}`}>{bundle ? zh ? "赞助套餐" : "Sponsor bundle" : zh ? "赞助广告位" : "Sponsor placement"}</p>
-              <h2 className="h3">{zh ? g.zh : g.en}</h2>
+            <section key={g.slot} data-slot={g.slot} className={`panel flex min-w-0 flex-col gap-4 p-6 ${bundle ? "border-primary" : ""}`} aria-label={zh ? g.zh : g.en}>
+              <h2 className="h3 text-lg">{zh ? g.zh : g.en}</h2>
               <p className="text-sm text-muted-foreground">{zh ? g.descZh : g.descEn}</p>
               <div className="mt-auto flex flex-col gap-3">
                 {options.map(plan => {
@@ -99,24 +101,26 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
                         <p><span className="font-heading text-3xl font-semibold">${plan.amount / 100}</span><span className="ml-2 text-sm text-muted-foreground">{plan.interval === "week" ? zh ? "/周" : "/week" : zh ? "/月" : "/month"}</span></p>
                         <a
                           href={inquiry.href}
-                          className="btn-secondary w-full min-w-0 whitespace-normal text-center"
+                          className={`${stripeConfigured ? "btn-secondary" : "btn-primary"} w-full min-w-0 whitespace-normal text-center`}
                           data-sponsor-inquiry={plan.id}
-                          aria-describedby={`sponsor-inquiry-terms-${g.slot}`}
+                          aria-describedby="sponsor-inquiry-terms"
                           onClick={() => track(SPONSOR_INQUIRY_CLICK, sponsorOfferAnalytics(plan))}
                         >
                           {inquiry.label}
                           <span className="sr-only">{zh ? `：${plan.nameZh}` : `: ${plan.name}`}</span>
                         </a>
                       </div>
-                      <button
-                        type="button"
-                        className={bundle ? "btn-primary" : "btn-secondary"}
-                        disabled={!stripeConfigured || pending !== null}
-                        aria-disabled={!stripeConfigured || pending !== null}
-                        onClick={() => checkout(plan.id)}
-                      >
-                        {buyLabel(plan)}
-                      </button>
+                      {stripeConfigured ? (
+                        <button
+                          type="button"
+                          className={bundle ? "btn-primary" : "btn-secondary"}
+                          disabled={pending !== null}
+                          aria-disabled={pending !== null}
+                          onClick={() => checkout(plan.id)}
+                        >
+                          {buyLabel(plan)}
+                        </button>
+                      ) : null}
                       {error && errorPlan === plan.id ? (
                         <p ref={(el) => { errorRefs.current[plan.id] = el; }} role="alert" className="rounded-md border border-destructive p-3 text-sm text-destructive">{error}</p>
                       ) : null}
@@ -124,20 +128,16 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
                   );
                 })}
               </div>
-              <div className="flex flex-col gap-2">
-                <p className="text-xs font-semibold text-foreground">{zh ? "咨询条款" : "Inquiry terms"}</p>
-                <ul id={`sponsor-inquiry-terms-${g.slot}`} className="list-disc space-y-1 pl-4 text-xs text-muted-foreground">
-                  {terms.map(line => <li key={line}>{line}</li>)}
-                </ul>
-              </div>
-              {stripeConfigured ? <p className="text-xs text-muted-foreground">{zh ? "自动续订，可随时取消。" : "Renews automatically. Cancel anytime."}</p> : null}
+              {stripeConfigured ? <p className="text-xs text-muted-foreground">{zh ? "自动续订，可随时取消。" : "Renews automatically. Cancel anytime."}</p> : (
+                <p className="text-xs text-muted-foreground">{zh ? "咨询不会扣款，也不保留版位。" : "An inquiry does not take payment or hold the slot."}</p>
+              )}
             </section>
           );
         })}
       </div>
       <section className="panel flex flex-col gap-2 p-6 text-sm text-muted-foreground">
         <h2 className="h3 text-lg text-foreground">{zh ? "规则" : "Rules"}</h2>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul id="sponsor-inquiry-terms" className="list-disc space-y-1 pl-5">
           <li>{zh ? "所有赞助位标注「Sponsored」，链接使用 rel=\"sponsored noopener\"。" : "Every paid slot is labeled “Sponsored”; links use rel=\"sponsored noopener\"."}</li>
           <li>{zh ? "付费内容最多占首屏 30%；未售出的位置显示自然结果。" : "Paid entries take at most 30% of the first screen; unsold slots show organic results."}</li>
           <li>{zh ? "赞助不改变工具页、证据、自然排序或 MCP/API 输出。" : "Sponsorship never changes tool pages, evidence, organic ranking, or MCP/API output."}</li>

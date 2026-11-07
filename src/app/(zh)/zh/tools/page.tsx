@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Crumbs } from "@/components/crumbs";
+import { JobEntry } from "@/components/job-entry";
 import { clampWords, tools, zhSummary } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
@@ -16,7 +17,7 @@ export const metadata = pageMetadata({
 export default function ZhToolsIndex() {
   const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name));
   return (
-    <div className="mx-auto flex max-w-content flex-col gap-6 px-gutter py-10">
+    <div className="mx-auto flex min-w-0 max-w-content flex-col gap-8 px-4 py-10">
       <JsonLd
         data={[
           breadcrumbSchema([
@@ -32,10 +33,16 @@ export default function ZhToolsIndex() {
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "工具" }]} />
       <h1 className="font-heading text-4xl font-semibold">工具</h1>
-      <p className="max-w-2xl text-sm text-muted-foreground">
+      <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
         共 {sorted.length} 款 AI Agent 剪辑工具。每个属性都来自厂商官网的证据片段；未确认的字段显示为「未核验」。
       </p>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <JobEntry
+        locale="zh"
+        title="从任务开始"
+        desc="分类按你要做的事分组。下面是全部收录，按名称排列。"
+      />
+      <h2 className="font-heading text-xl font-semibold">全部收录</h2>
+      <ul className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {sorted.map((t) => (
           <li key={t.slug}>
             <Link

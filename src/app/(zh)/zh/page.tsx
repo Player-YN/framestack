@@ -11,6 +11,11 @@ export const metadata = pageMetadata({
   locale: "zh",
 });
 
+function wantsCatalog(value: string | string[] | undefined) {
+  return value === "1" || (Array.isArray(value) && value.includes("1"));
+}
+
 export default async function ZhHome({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  return <HomeView locale="zh" state={parseFilters(await searchParams)} />;
+  const params = await searchParams;
+  return <HomeView locale="zh" state={parseFilters(params)} showCatalog={wantsCatalog(params.catalog)} />;
 }

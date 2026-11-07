@@ -41,8 +41,8 @@ const selectedClass: Record<InfoKind, string> = {
   autonomy: "border-info-autonomy bg-info-autonomy/20 text-info-autonomy",
   export: "border-info-export bg-info-export/20 text-info-export",
   price: "border-info-price bg-info-price/20 text-info-price",
-  ops: "border-zinc-300 bg-zinc-300/15 text-zinc-100",
-  cat: "border-zinc-400 bg-zinc-400/15 text-zinc-100",
+  ops: "border-[hsl(34_24%_77%)] bg-[hsl(34_24%_77%/0.15)] text-[hsl(34_30%_88%)]",
+  cat: "border-border bg-surface-3 text-foreground",
 };
 
 function FacetGroups({ list, state, basePath, locale }: { list: Tool[]; state: FilterState; basePath: string; locale: Locale }) {
@@ -71,7 +71,7 @@ function FacetGroups({ list, state, basePath, locale }: { list: Tool[]; state: F
                   aria-pressed={selected}
                   className={cn(
                     "facet-chip",
-                    selected ? selectedClass[facetKind[facet.key]] : "border-border bg-background/40 text-muted-foreground hover:border-zinc-500 hover:text-foreground",
+                    selected ? selectedClass[facetKind[facet.key]] : "border-border bg-background/40 text-muted-foreground hover:border-primary/60 hover:text-foreground",
                     count === 0 && !selected && "pointer-events-none opacity-30"
                   )}
                 >

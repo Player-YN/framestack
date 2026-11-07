@@ -1,128 +1,200 @@
 import Link from "next/link";
-import GradientText from "@/components/GradientText";
-import ShinyText from "@/components/ShinyText";
 import { FacetDirectory } from "@/components/facet-directory";
 import { FirstScreenPicks } from "@/components/sponsored-blocks";
 import { HubNav } from "@/components/hub-nav";
-import { SectionHeader } from "@/components/section-header";
-import { hubs, tools, type FilterState } from "@/lib/catalog";
+import { ToolCard } from "@/components/tool-card";
+import {
+  applyFilters,
+  facets,
+  filterHref,
+  toggleHref,
+  tools,
+  type FacetKey,
+  type FilterState,
+} from "@/lib/catalog";
+import { vl } from "@/lib/labels";
 import { JsonLd, itemListSchema } from "@/lib/structured-data";
 import type { Locale } from "@/lib/types";
 
-export function HomeView({ locale, state }: { locale: Locale; state: FilterState }) {
+const shortKeys = ["control", "autonomy", "free"] as const satisfies readonly FacetKey[];
+
+const questions: Record<(typeof shortKeys)[number], { en: string; zh: string }> = {
+  control: { en: "How should the agent drive it?", zh: "Agent 怎么驱动它？" },
+  autonomy: { en: "How much should it decide?", zh: "它自己决定多少？" },
+  free: { en: "Need a free tier the vendor states?", zh: "需要官网写明的免费档？" },
+};
+
+function catalogHref(basePath: string, state: FilterState) {
+  const href = filterHref(basePath, state);
+  return href.includes("?") ? `${href}&catalog=1` : `${basePath}?catalog=1`;
+}
+
+export function HomeView({
+  locale,
+  state,
+  showCatalog = false,
+}: {
+  locale: Locale;
+  state: FilterState;
+  showCatalog?: boolean;
+}) {
   const zh = locale === "zh";
   const p = zh ? "/zh" : "";
-  const mcp = tools.filter((t) => t.controlSurface.includes("mcp")).length;
-  const evidence = tools.reduce((n, t) => n + Object.keys(t.evidence ?? {}).length, 0);
-  const steps = zh
-    ? [
-        ["选分类", "从 11 个分类进入"],
-        ["按属性筛选", "MCP、导出格式、免费档…"],
-        ["看证据", "每个 ✓ 都有官网原文"],
-      ]
-    : [
-        ["Pick a hub", "11 hubs, by job to be done"],
-        ["Filter", "MCP, export format, free tier…"],
-        ["Check the receipt", "every ✓ quotes the vendor page"],
-      ];
-  const stats: Array<[string, string]> = [
-    [String(tools.length), zh ? "个工具" : "tools"],
-    [String(mcp), zh ? "支持 MCP" : "with MCP"],
-    [String(evidence), zh ? "条官网证据" : "evidence snippets"],
-    [String(hubs.length), zh ? "个分类" : "hubs"],
-  ];
+  const basePath = zh ? "/zh" : "/";
+  const shortKeySet = new Set<FacetKey>(shortKeys);
+  const otherActive = facets.some((facet) => !shortKeySet.has(facet.key) && (state[facet.key]?.length ?? 0) > 0);
+  const shortActive = shortKeys.some((key) => (state[key]?.length ?? 0) > 0);
+  const catalogOpen = showCatalog || Boolean(state.q) || otherActive;
+  const matches = applyFilters(tools, state);
+  const preview = shortActive && !catalogOpen ? matches.slice(0, 6) : [];
+
   return (
-    <div className="mx-auto flex max-w-content flex-col gap-14 px-4 py-10">
+    <div className="mx-auto flex min-w-0 max-w-content flex-col gap-16 px-4 py-10 [&>*]:min-w-0">
       <JsonLd
-        data={itemListSchema(zh ? "AI Agent 视频剪辑工具" : "AI agent video editing tools", zh ? "/zh" : "/", tools.map((t) => ({ name: t.name, path: `${p}/tools/${t.slug}` })))}
+        data={itemListSchema(
+          zh ? "AI Agent 视频剪辑工具" : "AI agent video editing tools",
+          zh ? "/zh" : "/",
+          tools.map((tool) => ({ name: tool.name, path: `${p}/tools/${tool.slug}` })),
+        )}
       />
 
-      {/* 1 · Hero */}
-      <section className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
-        <div className="flex flex-col gap-5">
-          <p className="meta">
-            <ShinyText text={zh ? "AI Agent 视频剪辑 · 2026-11-04 核验" : "AI agent video editing · verified 2026-11-04"} color="#8B8B9A" shineColor="#22D3EE" speed={3} delay={4} />
-          </p>
+      <section className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="flex max-w-xl flex-col gap-5">
           <h1 className="h1">
-            {zh ? (
-              <>
-                让 AI 剪片的工具，
-                <br />
-                <GradientText colors={["#A78BFA", "#22D3EE", "#A78BFA"]} animationSpeed={10}>每项都有官网证据</GradientText>
-              </>
-            ) : (
-              <>
-                AI agent video editing tools,{" "}
-                <GradientText colors={["#A78BFA", "#22D3EE", "#A78BFA"]} animationSpeed={10}>with receipts.</GradientText>
-              </>
-            )}
+            {zh ? "让 AI 剪片的工具，每项都有官网证据" : "AI agent video editing tools, with receipts."}
           </h1>
-          <p className="max-w-xl text-base text-muted-foreground sm:text-lg">
+          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
             {zh
               ? "对话式剪辑、Premiere/达芬奇/剪映 MCP、剪辑 API、自动粗剪、字幕与切片。没确认的字段就留空。"
               : "Chat editors, MCP servers for Premiere, Resolve and CapCut, editing APIs, auto rough cut, captions and clipping. If the vendor's page doesn't say it, we leave it blank."}
           </p>
+          <p className="text-sm text-muted-foreground">{zh ? "核验日期 2026-11-04。" : "Verified 2026-11-04."}</p>
           <div className="flex flex-wrap gap-3">
-            <a href="#hubs" className="btn-primary">{zh ? "按分类浏览" : "Browse hubs"} ↓</a>
-            <a href="#tools" className="btn-secondary">{zh ? "筛选全部工具" : "Filter all tools"}</a>
+            <a href="#hubs" className="btn-primary">{zh ? "选一个分类" : "Pick a hub"}</a>
+            <a href="#questions" className="btn-secondary">{zh ? "回答三个问题" : "Answer three questions"}</a>
           </div>
-          <dl className="grid max-w-xl grid-cols-4 gap-2 pt-2">
-            {stats.map(([n, label]) => (
-              <div key={label} className="flex flex-col">
-                <dt className="sr-only">{label}</dt>
-                <dd className="font-heading text-2xl font-semibold tabular-nums">{n}</dd>
-                <span className="text-[11px] text-muted-foreground">{label}</span>
-              </div>
-            ))}
-          </dl>
         </div>
-        <figure aria-labelledby="howto" className="panel flex flex-col gap-3 p-3">
+        <figure className="film-frame min-h-0 gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={zh ? "/how-to-zh.webp" : "/how-to.webp"}
             width={640}
             height={400}
             alt={zh ? "FrameStack 使用演示：选择分类、勾选 MCP 筛选、打开工具页查看证据" : "FrameStack walkthrough: open a hub, tick the MCP filter, open a tool page with evidence"}
-            className="w-full rounded-lg border border-border"
+            className="aspect-[16/10] w-full rounded-sm object-cover"
           />
-          <figcaption>
-            <p id="howto" className="sr-only">{zh ? "如何使用 FrameStack" : "How to use FrameStack"}</p>
-            <ol className="grid grid-cols-3 gap-2">
-              {steps.map(([title, body], i) => (
-                <li key={title} className="flex flex-col gap-0.5 rounded-md bg-surface-2 p-2">
-                  <span className="font-mono text-[10px] text-primary">0{i + 1}</span>
-                  <span className="text-xs font-semibold">{title}</span>
-                  <span className="text-[11px] leading-snug text-muted-foreground">{body}</span>
-                </li>
-              ))}
-            </ol>
+          <figcaption className="text-sm leading-snug text-muted-foreground">
+            {zh ? "选分类，或回答三个问题。完整目录收在页面下方。" : "Pick a hub, or answer three questions. The full catalog stays folded below."}
           </figcaption>
         </figure>
       </section>
 
+      <section id="hubs" className="flex scroll-mt-28 flex-col gap-4">
+        <div className="flex max-w-2xl flex-col gap-2">
+          <h2 className="h2">{zh ? "选一个分类" : "Pick a hub"}</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {zh ? "每个分类有简答、对比表和常见问题。" : "Each hub opens with a short answer, a comparison table and an FAQ."}
+          </p>
+        </div>
+        <HubNav locale={locale} filmstrip />
+      </section>
+
+      <section id="questions" className="flex scroll-mt-24 flex-col gap-5">
+        <div className="flex max-w-2xl flex-col gap-2">
+          <h2 className="h2">{zh ? "或者回答三个问题" : "Or answer three questions"}</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {zh
+              ? "控制方式、自主程度、免费档。带 ✓ 的选项已逐项对照官网。"
+              : "Control surface, autonomy, and free tier. Checked values quote the vendor page."}
+          </p>
+        </div>
+        <div className="flex flex-col gap-5">
+          {shortKeys.map((key) => {
+            const facet = facets.find((item) => item.key === key);
+            if (!facet) return null;
+            return (
+              <fieldset key={key} className="flex min-w-0 flex-col gap-2">
+                <legend className="mb-1 text-sm font-semibold">{questions[key][locale]}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {facet.values.map((value) => {
+                    const selected = state[key]?.includes(value) ?? false;
+                    const label = key === "free" ? (zh ? "有免费档" : "Has free tier") : vl(value, locale);
+                    return (
+                      <Link
+                        key={value}
+                        href={toggleHref(basePath, state, key, value)}
+                        rel="nofollow"
+                        scroll={false}
+                        aria-pressed={selected}
+                        className={selected ? "facet-chip border-primary bg-primary/15 text-foreground" : "facet-chip border-border bg-card text-muted-foreground hover:border-primary/70 hover:text-foreground"}
+                      >
+                        {selected ? <span aria-hidden>✓</span> : null}
+                        {label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            );
+          })}
+        </div>
+        {shortActive ? (
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-sm text-muted-foreground">
+                <span className="font-heading text-lg font-semibold text-foreground tabular-nums">{matches.length}</span>
+                {zh ? " 个工具符合这些回答" : matches.length === 1 ? " tool matches these answers" : " tools match these answers"}
+              </p>
+              <Link href={filterHref(basePath, {})} className="text-sm text-primary underline underline-offset-2">
+                {zh ? "清除回答" : "Clear answers"}
+              </Link>
+            </div>
+            {preview.length ? (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {preview.map((tool) => (
+                  <ToolCard key={tool.slug} tool={tool} locale={locale} />
+                ))}
+              </div>
+            ) : (
+              <p className="rounded-md border border-dashed border-border p-5 text-sm text-muted-foreground">
+                {zh ? "没有工具同时满足这些回答。去掉一个条件再试。" : "No tools match these answers. Remove one to widen the set."}
+              </p>
+            )}
+            {matches.length > preview.length ? (
+              <a href={catalogHref(basePath, state)} className="text-sm font-semibold text-primary underline underline-offset-2">
+                {zh ? `在目录中查看全部 ${matches.length} 个` : `See all ${matches.length} in the catalog`}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+      </section>
+
       <FirstScreenPicks locale={locale} />
 
-      {/* 2 · Hubs */}
-      <section className="flex flex-col gap-5">
-        <SectionHeader eyebrow={zh ? "第一步" : "Step 1"} title={zh ? "按分类浏览" : "Browse by hub"} desc={zh ? "每个分类有简答、对比表和常见问题。" : "Each hub opens with a short answer, a comparison table and an FAQ."} />
-        <HubNav locale={locale} />
-      </section>
+      <details id="tools" className="panel scroll-mt-24 p-4 sm:p-5" {...(catalogOpen ? { open: true } : {})}>
+        <summary className="catalog-toggle font-heading text-lg font-semibold">
+          {shortActive || otherActive || state.q
+            ? zh
+              ? `浏览全部 ${matches.length} 个匹配`
+              : `Browse all ${matches.length} matches`
+            : zh
+              ? `浏览全部 ${tools.length} 个工具`
+              : `Browse all ${tools.length} tools`}
+        </summary>
+        <div className="mt-5 min-w-0">
+          <FacetDirectory list={tools} state={state} basePath={basePath} locale={locale} />
+        </div>
+      </details>
 
-      {/* 3 · Filters + results */}
-      <section id="tools" className="flex scroll-mt-20 flex-col gap-5">
-        <SectionHeader eyebrow={zh ? "第二步" : "Step 2"} title={zh ? "筛选全部工具" : "Filter all tools"} desc={zh ? "筛选条件保存在链接里，可直接分享。" : "Filters live in the URL, so any view is shareable."} />
-        <FacetDirectory list={tools} state={state} basePath={zh ? "/zh" : "/"} locale={locale} />
-      </section>
-
-      <section className="panel flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
-        <div className="flex flex-col gap-1">
-          <h2 className="h3 text-lg">{zh ? "收录你的工具" : "List your tool"}</h2>
+      <section className="flex flex-col items-start justify-between gap-4 border-t border-border pt-8 sm:flex-row sm:items-center">
+        <div className="flex max-w-xl flex-col gap-1">
+          <h2 className="font-heading text-2xl font-semibold">{zh ? "收录你的工具" : "List your tool"}</h2>
           <p className="text-sm text-muted-foreground">
             {zh ? "免费提交工具，所有属性按官网证据审核。" : "Submit your tool for free. Every attribute is reviewed against official sources."}
           </p>
         </div>
         <Link href={zh ? "/zh/submit" : "/submit"} className="btn-secondary">
-          {zh ? "提交收录" : "Submit a listing"} →
+          {zh ? "提交收录" : "Submit a listing"}
         </Link>
       </section>
     </div>

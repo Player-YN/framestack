@@ -32,8 +32,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
     },
   ];
   return (
-    <footer className="mt-10 border-t border-border">
-      <div className="mx-auto grid max-w-content gap-10 px-gutter py-section-sm md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="mt-10 min-w-0 max-w-full border-t border-border">
+      <div className="mx-auto grid min-w-0 max-w-content gap-10 px-4 py-section-sm md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
           <p className="font-heading text-2xl">FrameStack</p>
           <p className="max-w-sm text-sm text-muted-foreground">
@@ -45,7 +45,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
         </div>
         {columns.map((column) => (
           <div key={column.title} className="flex flex-col gap-3">
-            <p className="text-overline uppercase text-primary">{column.title}</p>
+            <p className="text-sm font-semibold text-foreground">{column.title}</p>
             <ul className="flex flex-col gap-2">
               {column.links.map((link) => (
                 <li key={link.href}>
@@ -59,23 +59,23 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
         ))}
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-content flex-col gap-3 px-gutter py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex min-w-0 max-w-content flex-col gap-4 px-4 py-4">
           <p className="text-xs text-muted-foreground">
             © <CopyrightYear /> FrameStack. Built on the MIT nextjs-directory-boilerplate.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a href="https://aitop10.tools/" target="_blank">AiTop10 Tools</a>
-            <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0 text-xs text-muted-foreground underline-offset-2 hover:underline">
-              Listed on Twelve Tools
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="w-full text-xs text-muted-foreground">{zh ? "也被这些目录收录" : "Also listed on"}</p>
+            <a href="https://aitop10.tools/" target="_blank" className="text-xs text-muted-foreground">AiTop10 Tools</a>
+            <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground underline-offset-2 hover:underline">
+              Twelve Tools
             </a>
             <a href="https://startupfa.me/s/framestack?utm_source=framestack.tools" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
               {/* Startup Fame free Verified listing badge (homepage requirement). */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://startupfa.me/badges/featured-badge-small.webp"
-                width={224}
-                height={36}
                 alt="FrameStack - Featured on Startup Fame"
+                className="h-5 w-auto max-w-full"
               />
             </a>
             <a href="https://fazier.com" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
@@ -83,8 +83,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
-                width={120}
                 alt="Fazier badge"
+                className="h-5 w-auto max-w-full"
               />
             </a>
             <a href="https://findly.tools/framestack?utm_source=framestack" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
@@ -92,9 +92,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://findly.tools/badges/findly-tools-badge-light.svg"
-                width={140}
-                height={40}
                 alt="Featured on Findly.tools"
+                className="h-5 w-auto max-w-full"
               />
             </a>
             <a href="https://www.indietools.app/products/framestack" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
@@ -102,9 +101,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://www.indietools.app/badges/listed-on-indietools-light.png"
-                width={176}
-                height={56}
                 alt="Listed on IndieTools"
+                className="h-5 w-auto max-w-full"
               />
             </a>
             <a href="https://theaitoolsdir.com/product/framestack?ref=badge" target="_blank" rel="dofollow noopener noreferrer" className="w-fit shrink-0">
@@ -112,9 +110,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://theaitoolsdir.com/badge/framestack.svg"
-                width={160}
-                height={44}
                 alt="Featured on TheAIToolsDir"
+                className="h-5 w-auto max-w-full"
               />
             </a>
             <a href="https://www.launchvault.dev" target="_blank" title="Feature On Launch Vault" className="w-fit shrink-0">
@@ -122,10 +119,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://www.launchvault.dev/images/badges/launch-valut-badge.svg"
-                width={195}
-                height={40}
                 alt="Feature On Launch Vault"
-                style={{ width: 195, height: "auto" }}
+                className="h-5 w-auto max-w-full"
               />
             </a>
           </div>

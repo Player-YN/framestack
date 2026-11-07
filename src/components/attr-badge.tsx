@@ -57,7 +57,7 @@ export function KindDot({ kind }: { kind: InfoKind }) {
     autonomy: "bg-info-autonomy",
     price: "bg-info-price",
     ops: "bg-info-ops",
-    cat: "bg-zinc-500",
+    cat: "bg-[hsl(34_16%_55%)]",
   };
   return <span aria-hidden className={cn("inline-block size-2 rounded-full", color[kind])} />;
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Crumbs } from "@/components/crumbs";
+import { JobEntry } from "@/components/job-entry";
 import { clampWords, enSummary, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
@@ -15,7 +16,7 @@ export const metadata = pageMetadata({
 export default function ToolsIndex() {
   const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name));
   return (
-    <div className="mx-auto flex max-w-content flex-col gap-6 px-gutter py-10">
+    <div className="mx-auto flex min-w-0 max-w-content flex-col gap-8 px-4 py-10">
       <JsonLd
         data={[
           breadcrumbSchema([
@@ -31,10 +32,16 @@ export default function ToolsIndex() {
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Tools" }]} />
       <h1 className="font-heading text-4xl font-semibold">Tools</h1>
-      <p className="max-w-2xl text-sm text-muted-foreground">
+      <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
         {sorted.length} AI agent video editing tools. Every attribute comes from an evidence snippet on the vendor&apos;s own page.
       </p>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <JobEntry
+        locale="en"
+        title="Start from the job"
+        desc="Hubs group tools by the work you are doing. The index below is every listing, A to Z."
+      />
+      <h2 className="font-heading text-xl font-semibold">Every listing</h2>
+      <ul className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {sorted.map((t) => (
           <li key={t.slug}>
             <Link
