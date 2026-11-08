@@ -89,7 +89,7 @@ export function StudioShell({
         <CommandInput placeholder={zh ? "搜索 AI Agent 剪辑工具" : "Search AI agent editing tools"} />
         <CommandList>
           <CommandEmpty>
-            <div className="flex flex-col gap-2 px-2 py-3 text-left text-sm">
+            <div className="flex flex-col gap-2 px-2 py-3 text-left text-base">
               <p>{zh ? "没有匹配的工具。" : "No tools match."}</p>
               <p className="text-muted-foreground">{zh ? "试试这些分类：" : "Try a hub instead:"}</p>
               <div className="flex flex-wrap gap-2">
@@ -97,7 +97,7 @@ export function StudioShell({
                   <button
                     key={category.slug}
                     type="button"
-                    className="rounded-md border border-border px-2 py-1 text-xs"
+                    className="min-h-11 rounded-md border border-border px-3 py-1.5 text-base"
                     onClick={() => {
                       setSearchOpen(false);
                       router.push(`${prefix}/category/${category.slug}`);
@@ -122,7 +122,7 @@ export function StudioShell({
                   >
                     <span className="flex w-full items-center justify-between gap-2">
                       <span>{hit.name}</span>
-                      <span className="truncate font-mono text-[10px] text-muted-foreground">{category.name}</span>
+                      <span className="truncate text-sm text-muted-foreground">{category.name}</span>
                     </span>
                   </CommandItem>
                 ))}

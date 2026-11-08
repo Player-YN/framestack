@@ -19,9 +19,9 @@ export function HubNav({ locale, active, compact = false, filmstrip = false }: {
                   aria-current={current ? "page" : undefined}
                   className={cn("film-frame", current && "border-primary")}
                 >
-                  <span className="text-sm font-semibold leading-snug">{zh ? hub.titleZh : hub.title}</span>
-                  <span className="text-xs leading-snug text-muted-foreground">{zh ? hub.keywordZh : hub.keyword}</span>
-                  <span className="mt-auto font-mono text-xs tabular-nums text-foreground/80">{n}</span>
+                  <span className="text-base font-semibold leading-snug">{zh ? hub.titleZh : hub.title}</span>
+                  <span className="text-base leading-snug text-muted-foreground">{zh ? hub.keywordZh : hub.keyword}</span>
+                  <span className="mt-auto font-mono text-base tabular-nums text-foreground/90">{n}</span>
                 </Link>
               </li>
             );
@@ -45,10 +45,10 @@ export function HubNav({ locale, active, compact = false, filmstrip = false }: {
             )}
           >
             <span className="flex items-start justify-between gap-2">
-              <span className="text-sm font-semibold leading-snug group-hover:text-primary">{zh ? hub.titleZh : hub.title}</span>
-              <span className="shrink-0 rounded-sm bg-surface-3 px-1.5 font-mono text-[11px] tabular-nums text-foreground/80">{n}</span>
+              <span className="text-base font-semibold leading-snug group-hover:text-primary">{zh ? hub.titleZh : hub.title}</span>
+              <span className="shrink-0 rounded-sm bg-surface-3 px-2 font-mono text-base tabular-nums text-foreground/90">{n}</span>
             </span>
-            {compact ? null : <span className="font-mono text-[11px] text-muted-foreground">{zh ? hub.keywordZh : hub.keyword}</span>}
+            {compact ? null : <span className="text-base text-muted-foreground">{zh ? hub.keywordZh : hub.keyword}</span>}
           </Link>
         );
       })}

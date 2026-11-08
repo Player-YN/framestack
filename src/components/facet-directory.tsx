@@ -52,10 +52,10 @@ function FacetGroups({ list, state, basePath, locale }: { list: Tool[]; state: F
       {facets.map((facet) => (
         <fieldset key={facet.key} className="panel-inset flex flex-col gap-2 p-2.5">
           <legend className="sr-only">{facetTitle[facet.key][locale]}</legend>
-          <p aria-hidden className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+          <p aria-hidden className="flex items-center gap-1.5 text-base font-semibold text-foreground">
             <KindDot kind={facetKind[facet.key]} />
             {facetTitle[facet.key][locale]}
-            {facet.verified ? <span className="ml-auto font-mono text-[10px] font-normal text-info-verified" title={zh ? "逐项官网核验" : "Checked value by value on official pages"}>✓ {zh ? "核验" : "verified"}</span> : null}
+            {facet.verified ? <span className="ml-auto font-mono text-sm font-normal text-info-verified" title={zh ? "逐项官网核验" : "Checked value by value on official pages"}>✓ {zh ? "核验" : "verified"}</span> : null}
           </p>
           <div className="flex flex-wrap gap-1" role="group" aria-label={facetTitle[facet.key][locale]}>
             {facet.values.map((value) => {
@@ -104,13 +104,13 @@ export function FacetDirectory({
   const facetOnly = active - (state.q ? 1 : 0);
   const hidden = facets.flatMap((f) => (state[f.key]?.length ? [[f.key, state[f.key]!.join(",")]] : []));
   return (
-    <div className="grid gap-6 lg:grid-cols-[17rem_1fr]">
+    <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
       <aside className="hidden lg:block">
         <div className="panel sticky top-20 flex max-h-[calc(100vh-6rem)] flex-col gap-3 overflow-y-auto p-3">
           <div className="flex items-center justify-between px-1">
             <p className="h3">{zh ? "筛选" : "Filters"}</p>
             {active ? (
-              <Link href={filterHref(basePath, {})} scroll={false} className="font-mono text-[11px] text-primary hover:underline">
+              <Link href={filterHref(basePath, {})} scroll={false} className="text-base text-primary hover:underline">
                 {zh ? "清除" : "Clear"} ({active})
               </Link>
             ) : null}
@@ -127,14 +127,14 @@ export function FacetDirectory({
             name="q"
             defaultValue={state.q ?? ""}
             placeholder={zh ? "搜索工具或能力（如 captions、MCP）" : "Search tools or ops (e.g. captions, MCP)"}
-            className="h-11 min-w-0 flex-1 rounded-md border border-border bg-surface-1 px-3 text-sm focus:border-primary focus:outline-none"
+            className="h-11 min-w-0 flex-1 rounded-md border border-border bg-surface-1 px-3 text-base focus:border-primary focus:outline-none"
           />
           <button type="submit" className="btn-secondary h-11">
             {zh ? "搜索" : "Search"}
           </button>
         </form>
         <details className="panel p-3 lg:hidden" open={active > 0}>
-          <summary className="cursor-pointer font-heading text-sm font-semibold">
+          <summary className="cursor-pointer font-heading text-lg font-semibold">
             {zh ? "筛选" : "Filters"} {active ? `(${active})` : ""}
           </summary>
           <div className="mt-3">
@@ -142,13 +142,13 @@ export function FacetDirectory({
           </div>
         </details>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm" aria-live="polite">
-            <span className="font-heading text-lg font-semibold tabular-nums">{results.length}</span>
+          <p className="text-base" aria-live="polite">
+            <span className="font-heading text-2xl font-semibold tabular-nums">{results.length}</span>
             <span className="text-muted-foreground"> / {list.length} {zh ? "个工具" : "tools"}</span>
           </p>
           <Legend locale={locale} />
           {active ? (
-            <Link href={filterHref(basePath, {})} className="font-mono text-xs text-primary hover:underline">
+            <Link href={filterHref(basePath, {})} className="text-base text-primary hover:underline">
               {zh ? "清除筛选" : "Clear filters"}
             </Link>
           ) : null}
@@ -160,7 +160,7 @@ export function FacetDirectory({
             ))}
           </div>
         ) : (
-          <p className="rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">
+          <p className="rounded-lg border border-dashed border-border p-6 text-base text-muted-foreground">
             {facetOnly
               ? (zh ? "没有工具同时满足这些条件。试试去掉一个筛选。" : "No tools match these filters. Remove a filter to widen the results.")
               : state.q
@@ -168,7 +168,7 @@ export function FacetDirectory({
                 : (zh ? "没有工具可显示。" : "No tools match.")}
           </p>
         )}
-        <p className="text-xs text-muted-foreground">
+        <p className="text-base leading-relaxed text-muted-foreground">
           {zh
             ? `带 ✓ 的筛选（${fl("controlSurface", "zh")}、${fl("autonomy", "zh")}、${fl("exports", "zh")}、${fl("freeTier", "zh")}）已逐项对照官网核验；其余来自官网扫描，尚未逐项核验。`
             : "Facets marked ✓ (control surface, autonomy, export formats, free tier) were checked value by value against official pages. The others come from an official-page scan and are not yet checked field by field."}

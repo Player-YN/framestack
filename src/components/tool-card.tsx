@@ -15,9 +15,9 @@ export function ToolCard({ tool, locale = "en" }: { tool: Tool; locale?: Locale 
         <div className="flex flex-1 flex-col gap-3 p-4">
           <div className="flex flex-col gap-1">
             <h3 className="font-heading text-lg font-semibold leading-tight group-hover:text-primary">{tool.name}</h3>
-            <p className="font-mono text-[11px] text-muted-foreground">{hostOf(tool.url)}</p>
+            <p className="font-mono text-sm text-muted-foreground">{hostOf(tool.url)}</p>
           </div>
-          <p className="line-clamp-2 break-words text-sm leading-snug text-foreground/85 [overflow-wrap:anywhere]">{summaryFor(tool, locale)}</p>
+          <p className="line-clamp-3 break-words text-base leading-snug text-foreground/90 [overflow-wrap:anywhere]">{summaryFor(tool, locale)}</p>
           <div className="mt-auto flex flex-col gap-1.5">
             <div className="flex flex-wrap gap-1">
               {tool.controlSurface.length ? (
