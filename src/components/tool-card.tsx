@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
+import SpotlightCard from "@/components/SpotlightCard";
 import { ToolThumb } from "@/components/tool-thumb";
 import { hasEvidence, hostOf, summaryFor } from "@/lib/catalog";
 import type { Locale, Tool } from "@/lib/types";
 
-export function ToolCard({ tool, locale = "en" }: { tool: Tool; locale?: Locale }) {
+export function ToolCard({ tool, locale = "en", spotlight = false }: { tool: Tool; locale?: Locale; spotlight?: boolean }) {
   const zh = locale === "zh";
   const href = `${zh ? "/zh" : ""}/tools/${tool.slug}`;
   const exportsShown = tool.exports.filter((v) => v !== "mp4").slice(0, 4);
-  return (
-    <article className="bay-card flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card">
+  const frame = "bay-card flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card";
+  const link = (
       <Link href={href} className="group flex h-full flex-col focus-visible:outline-none" aria-label={tool.name}>
         <ToolThumb tool={tool} />
         <div className="flex flex-1 flex-col gap-3 p-4">
@@ -38,7 +39,7 @@ export function ToolCard({ tool, locale = "en" }: { tool: Tool; locale?: Locale 
             ) : null}
           </div>
         </div>
-        <div className="flex items-center justify-between gap-2 border-t border-border px-4 py-2.5 font-mono text-[11px]">
+        <div className="flex items-center justify-between gap-2 border-t border-border px-4 py-2.5 font-mono text-base">
           {tool.freeTier === true ? (
             <span className="text-info-price">
               <span className="text-info-verified">✓</span> {zh ? "有免费档" : "Free tier"}
@@ -49,6 +50,22 @@ export function ToolCard({ tool, locale = "en" }: { tool: Tool; locale?: Locale 
           {tool.openSource ? <span className="text-info-verified">{tool.license ?? "OSS"}</span> : null}
         </div>
       </Link>
-    </article>
+  );
+  if (!spotlight) return <article className={frame}>{link}</article>;
+  return (
+    <SpotlightCard
+      className={frame}
+      spotlightColor="#E2A01A"
+      intensity={0.16}
+      spotlightSize={200}
+      softness={0.8}
+      borderGlow={0.35}
+      proximity={36}
+      flare={false}
+      grain={0}
+      ambient={false}
+    >
+      {link}
+    </SpotlightCard>
   );
 }

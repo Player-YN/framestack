@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FadeContent from "@/components/FadeContent";
 import { FacetDirectory } from "@/components/facet-directory";
 import { FirstScreenPicks } from "@/components/sponsored-blocks";
 import { HubNav } from "@/components/hub-nav";
@@ -59,6 +60,7 @@ export function HomeView({
         )}
       />
 
+      <FadeContent trigger="mount" duration={0.45} initialOpacity={0.84} blur={false} ease="power2.out" className="min-w-0">
       <section className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)]">
         <div className="flex min-w-0 max-w-[44rem] flex-col gap-6">
           <h1 className="h1">
@@ -93,6 +95,7 @@ export function HomeView({
           </figcaption>
         </figure>
       </section>
+      </FadeContent>
 
       <section id="hubs" className="flex scroll-mt-28 flex-col gap-4">
         <div className="flex max-w-2xl flex-col gap-2">
@@ -157,7 +160,7 @@ export function HomeView({
             {preview.length ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {preview.map((tool) => (
-                  <ToolCard key={tool.slug} tool={tool} locale={locale} />
+                  <ToolCard key={tool.slug} tool={tool} locale={locale} spotlight />
                 ))}
               </div>
             ) : (

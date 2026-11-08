@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SpotlightCard from "@/components/SpotlightCard";
 import { summaryFor } from "@/lib/catalog";
 import { firstScreen, type Entry } from "@/lib/sponsors";
 import type { Locale } from "@/lib/types";
@@ -11,29 +12,75 @@ function Badge({ zh }: { zh: boolean }) {
   );
 }
 
-function EntryLink({ entry, locale, framed }: { entry: Entry; locale: Locale; framed?: boolean }) {
+function EntryBody({ entry, locale }: { entry: Entry; locale: Locale }) {
   const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
-  const frame = framed ? "film-frame h-full min-h-0 hover:border-primary" : "flex h-full flex-col gap-1 border-b border-border py-2.5";
   if (entry.kind === "sponsored") {
     const s = entry.sponsor;
     return (
-      <a href={s.url} target="_blank" rel="sponsored noopener" data-sponsored="true" className={`${frame} ${framed ? "border-primary/50" : ""}`}>
+      <>
         <span className="flex flex-wrap items-center gap-2">
           <span className="text-base font-semibold">{s.name}</span>
           <Badge zh={zh} />
         </span>
         <span className="line-clamp-3 text-base leading-snug text-muted-foreground">{zh ? s.taglineZh || s.tagline : s.tagline}</span>
-      </a>
+      </>
     );
   }
   const t = entry.tool;
   return (
-    <Link href={`${p}/tools/${t.slug}`} className={`${frame} hover:border-primary`}>
+    <>
       <span className="text-base font-semibold">{t.name}</span>
       <span className="line-clamp-3 text-base leading-snug text-muted-foreground">{summaryFor(t, locale)}</span>
-    </Link>
+    </>
   );
+}
+
+function EntryLink({ entry, locale, framed }: { entry: Entry; locale: Locale; framed?: boolean }) {
+  const zh = locale === "zh";
+  const p = zh ? "/zh" : "";
+  const body = <EntryBody entry={entry} locale={locale} />;
+  if (!framed) {
+    const className = "flex h-full flex-col gap-1 border-b border-border py-2.5 hover:border-primary";
+    if (entry.kind === "sponsored") {
+      const s = entry.sponsor;
+      return (
+        <a href={s.url} target="_blank" rel="sponsored noopener" data-sponsored="true" className={className}>
+          {body}
+        </a>
+      );
+    }
+    return (
+      <Link href={`${p}/tools/${entry.tool.slug}`} className={className}>
+        {body}
+      </Link>
+    );
+  }
+  const linkClass = "flex h-full min-h-0 flex-col gap-2";
+  const card = (
+    <SpotlightCard
+      className={`film-frame h-full min-h-0 hover:border-primary ${entry.kind === "sponsored" ? "border-primary/50" : ""}`}
+      spotlightColor="#E2A01A"
+      intensity={0.2}
+      spotlightSize={168}
+      softness={0.82}
+      borderGlow={0.4}
+      proximity={40}
+      flare={false}
+      grain={0}
+      ambient={false}
+    >
+      {entry.kind === "sponsored" ? (
+        <a href={entry.sponsor.url} target="_blank" rel="sponsored noopener" data-sponsored="true" className={linkClass}>
+          {body}
+        </a>
+      ) : (
+        <Link href={`${p}/tools/${entry.tool.slug}`} className={linkClass}>
+          {body}
+        </Link>
+      )}
+    </SpotlightCard>
+  );
+  return card;
 }
 
 export function FirstScreenPicks({ locale }: { locale: Locale }) {
