@@ -66,7 +66,7 @@ export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
         <SectionHeader id="compare" title={zh ? "对比表" : "Comparison table"} desc={zh ? "✓ 表示该值在厂商官网上有原文证据（电脑悬停查看；手机长按查看）。" : "✓ = quoted on the vendor's own page (hover on desktop, long-press on mobile)."} />
         <div className="overflow-x-auto rounded-3xl border border-border/70 bg-card">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="bg-surface-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+            <thead className="bg-surface-2 font-mono text-sm uppercase tracking-widest text-muted-foreground">
               <tr>
                 <th className="p-3">{zh ? "工具" : "Tool"}</th>
                 <th className="p-3">{zh ? "控制方式" : "Control surface"}</th>

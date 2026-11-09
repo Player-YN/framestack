@@ -21,7 +21,9 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <ThemeProvider>
           <StudioShell hits={hits} categories={hubOptions} locale={locale}>
             <SiteHeader locale={locale} />
-            <main className="w-full min-w-0 flex-1">{children}</main>
+            <main id="main" tabIndex={-1} className="w-full min-w-0 flex-1 scroll-mt-20 focus-visible:outline-none">
+              {children}
+            </main>
             <SiteFooter locale={locale} />
             <Toaster />
           </StudioShell>

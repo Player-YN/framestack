@@ -43,7 +43,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3">
             {columns.map((column) => (
               <nav key={column.title} aria-label={column.title} className="min-w-0">
-                <h2 className="mb-5 inline-flex rounded-md bg-surface-2 px-2 py-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                <h2 className="mb-5 inline-flex rounded-md bg-surface-2 px-2 py-1 text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   {column.title}
                 </h2>
                 <ul className="flex flex-col gap-3">

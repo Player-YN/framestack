@@ -58,7 +58,7 @@ export function Hero18({
   submitHref: string;
 }) {
   const zh = locale === "zh";
-  const { openSearch } = useStudio();
+  const { openSearch, preloadSearch } = useStudio();
   return (
     <section className="relative w-full overflow-hidden px-4 pb-10 pt-10 sm:pt-14">
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -82,6 +82,8 @@ export function Hero18({
           <button
             type="button"
             onClick={openSearch}
+            onPointerEnter={preloadSearch}
+            onFocus={preloadSearch}
             className="flex w-full items-center gap-3 rounded-t-3xl border-b border-border/60 px-5 py-4 text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={placeholder}
             aria-haspopup="dialog"
@@ -100,7 +102,7 @@ export function Hero18({
               <Link
                 key={chip.href}
                 href={chip.href}
-                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-background/40 px-3 text-sm font-medium text-foreground/85 transition-colors hover:border-primary hover:text-foreground"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-background/40 px-3 text-sm font-medium text-foreground/85 transition-colors hover:border-primary hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {chip.label}
                 <span className="font-mono tabular-nums text-muted-foreground">{chip.count}</span>
@@ -108,7 +110,7 @@ export function Hero18({
             ))}
           </nav>
 
-          <p className="px-5 pb-1 pt-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{zh ? "证据最充分" : "Most evidence-backed"}</p>
+          <p className="px-5 pb-1 pt-4 text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">{zh ? "证据最充分" : "Most evidence-backed"}</p>
 
           <ul className="flex flex-col gap-0.5 px-2 pb-2">
             {results.map((r, i) => (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
+import { HotlinkImage } from "@/components/hotlink-image";
 import type { CompactTool } from "@/lib/filter-core";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -14,18 +15,13 @@ export function ToolThumb({ tool, eager = false }: { tool: Pick<CompactTool, "th
   return (
     <div className="relative aspect-[2/1] w-full overflow-hidden bg-surface-2">
       {tool.thumb ? (
-        // Hotlinked vendor/YouTube thumbnail, never rehosted (see catalog.thumbUrl), so next/image's optimizer is not used.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <HotlinkImage
           src={tool.thumb}
-          alt=""
           width={320}
           height={160}
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-          fetchPriority={eager ? "auto" : "low"}
-          referrerPolicy="no-referrer"
-          className="size-full object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          eager={eager}
+          className="absolute inset-0 size-full object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          fallback={<div className="grid size-full place-items-center font-heading text-3xl font-semibold text-muted-foreground/40">{tool.name.slice(0, 2)}</div>}
         />
       ) : (
         <div className="grid size-full place-items-center font-heading text-3xl font-semibold text-muted-foreground/40">{tool.name.slice(0, 2)}</div>
@@ -95,7 +91,7 @@ export function ToolCard({ tool, locale = "en", className, eagerThumb = false }:
             target="_blank"
             rel="noopener"
             aria-label={zh ? `${tool.name} 官网（新标签页）` : `${tool.name} official site (opens in a new tab)`}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
           >
             <ArrowUpRight className="size-4" aria-hidden />
           </a>

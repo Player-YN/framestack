@@ -13,6 +13,8 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { HotlinkImage } from "@/components/hotlink-image";
+import { carouselActiveIndex } from "@/lib/carousel-index";
 import { cn } from "@/lib/utils";
 
 export interface TrendItem {
@@ -37,16 +39,16 @@ export function Showcase8({
   title: string;
   description: string;
   items: TrendItem[];
-  labels: { prev: string; next: string; pause: string; play: string; region: string; sponsored: string; of: string };
+  labels: { prev: string; next: string; pause: string; play: string; region: string; sponsored: string; external: string; of: string };
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef(0);
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const [hold, setHold] = useState(false);
-  const [reduced, setReduced] = useState(true);
+  const [reduced, setReduced] = useState(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const readScroll = useCallback(() => {
@@ -58,25 +60,22 @@ export function Showcase8({
     setCanPrev(left > 8);
     const cards = Array.from(node.children) as HTMLElement[];
     if (!cards.length) return;
-    const start = cards[0].offsetLeft;
-    let nearest = 0;
-    let smallest = Infinity;
-    cards.forEach((card, index) => {
-      const distance = Math.abs(card.offsetLeft - start - left);
-      if (distance < smallest) {
-        smallest = distance;
-        nearest = index;
-      }
-    });
-    if (max - left < 8) nearest = cards.length - 1;
-    setActive(nearest);
+    setActive(
+      carouselActiveIndex(
+        cards.map((card) => card.offsetLeft),
+        cards.map((card) => card.offsetLeft + card.offsetWidth),
+        left,
+        node.clientWidth,
+        node.scrollWidth,
+      ),
+    );
   }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const apply = () => {
       setReduced(mq.matches);
-      setPlaying(!mq.matches);
+      if (mq.matches) setPlaying(false);
     };
     apply();
     mq.addEventListener("change", apply);
@@ -101,6 +100,14 @@ export function Showcase8({
       if (!cards.length) return;
       const i = ((index % cards.length) + cards.length) % cards.length;
       const max = node.scrollWidth - node.clientWidth;
+      if (i === cards.length - 1) {
+        // Hold snap off so mandatory snap-start cannot pull back to the last
+        // reachable start edge (that was the 10/12 stop). Swipes re-enable it.
+        node.style.scrollSnapType = "none";
+        node.scrollTo({ left: max, behavior: "auto" });
+        return;
+      }
+      node.style.scrollSnapType = "";
       node.scrollTo({ left: Math.min(max, cards[i].offsetLeft - cards[0].offsetLeft), behavior: reduced ? "auto" : "smooth" });
     },
     [reduced],
@@ -110,11 +117,23 @@ export function Showcase8({
     (direction: number) => {
       const node = trackRef.current;
       if (!node) return;
-      const atEnd = node.scrollLeft >= node.scrollWidth - node.clientWidth - 8;
-      if (direction > 0 && atEnd) goTo(0);
-      else goTo(active + direction);
+      const max = node.scrollWidth - node.clientWidth;
+      const atEnd = node.scrollLeft >= max - 32;
+      if (direction > 0 && atEnd) {
+        goTo(0);
+        return;
+      }
+      if (direction < 0 && atEnd) {
+        // The last few cards cannot start-align, so "previous" steps back one card width.
+        const card = node.children[0] as HTMLElement | undefined;
+        const stride = card ? card.offsetWidth + 20 : 420;
+        node.style.scrollSnapType = "";
+        node.scrollTo({ left: Math.max(0, max - stride), behavior: reduced ? "auto" : "smooth" });
+        return;
+      }
+      goTo(active + direction);
     },
-    [active, goTo],
+    [active, goTo, reduced],
   );
 
   // Auto-advance.
@@ -148,17 +167,15 @@ export function Showcase8({
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">{description}</p>
         </div>
         <div className="flex items-center gap-3">
-          {!reduced ? (
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-pressed={!playing}
-              aria-label={playing ? labels.pause : labels.play}
-              className="grid size-11 place-items-center rounded-full border border-border/80 text-foreground transition-colors hover:bg-surface-2"
-            >
-              {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-            </button>
-          ) : null}
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            aria-pressed={!playing}
+            aria-label={playing ? labels.pause : labels.play}
+            className="grid size-11 place-items-center rounded-full border border-border/80 text-foreground transition-colors hover:bg-surface-2 motion-reduce:hidden"
+          >
+            {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+          </button>
           <button
             type="button"
             onClick={() => step(-1)}
@@ -183,6 +200,10 @@ export function Showcase8({
         <div
           ref={trackRef}
           onScroll={() => {
+            const node = trackRef.current;
+            if (node && node.style.scrollSnapType === "none" && node.scrollWidth - node.clientWidth - node.scrollLeft > 40) {
+              node.style.scrollSnapType = "";
+            }
             cancelAnimationFrame(frameRef.current);
             frameRef.current = requestAnimationFrame(readScroll);
           }}
@@ -198,25 +219,20 @@ export function Showcase8({
           role="group"
           aria-label={`${title}: ${labels.of.replace("{n}", String(active + 1)).replace("{total}", String(items.length))}`}
           tabIndex={0}
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-4 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory scroll-pe-4 gap-5 overflow-x-auto overscroll-x-contain px-4 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden"
         >
           {items.map((item, index) => {
             const body = (
               <>
                 <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border/70 bg-surface-2">
                   {item.thumb ? (
-                    // Hotlinked vendor/YouTube thumbnail (never rehosted). First card eager, rest lazy.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <HotlinkImage
                       src={item.thumb}
-                      alt=""
                       width={420}
                       height={236}
-                      loading={index === 0 ? "eager" : "lazy"}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      draggable={false}
+                      eager={index === 0}
                       className="absolute inset-0 size-full object-cover opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      fallback={<div className="absolute inset-0 grid place-items-center font-heading text-5xl font-semibold text-muted-foreground/30">{item.name.slice(0, 2)}</div>}
                     />
                   ) : (
                     <div className="absolute inset-0 grid place-items-center font-heading text-5xl font-semibold text-muted-foreground/30">{item.name.slice(0, 2)}</div>
@@ -242,10 +258,11 @@ export function Showcase8({
                 </div>
               </>
             );
-            const cls = "group w-[80vw] max-w-[400px] shrink-0 snap-start scroll-ml-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:w-[360px] lg:w-[400px]";
+            const cls = "group w-[80vw] max-w-[400px] shrink-0 snap-start scroll-ml-4 last:snap-end focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:w-[360px] lg:w-[400px]";
             return item.sponsored ? (
               <a key={item.key} href={item.href} target="_blank" rel="sponsored noopener" data-sponsored="true" className={cls} aria-roledescription="slide">
                 {body}
+                <span className="sr-only">, {labels.external}</span>
               </a>
             ) : (
               <a key={item.key} href={item.href} className={cls} aria-roledescription="slide">

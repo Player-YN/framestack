@@ -33,6 +33,7 @@ function markReady(img: HTMLImageElement | null, setReady: (ready: boolean) => v
 export function DemoMedia({ demo, name, locale }: { demo: Demo; name: string; locale: Locale }) {
   const [play, setPlay] = useState(false);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
   const zh = locale === "zh";
   const id = demo.type === "youtube" ? youtubeId(demo.url) : null;
   const initials = name.replace(/[^A-Za-z0-9\u4e00-\u9fff]/g, "").slice(0, 2) || name.slice(0, 2);
@@ -59,35 +60,47 @@ export function DemoMedia({ demo, name, locale }: { demo: Demo; name: string; lo
             />
           ) : (
             <button type="button" onClick={() => setPlay(true)} className="group absolute inset-0 z-10" aria-label={zh ? `播放 ${name} 演示` : `Play ${name} demo`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {failed ? null : (
+              /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 ref={(node) => markReady(node, setReady)}
                 src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
                 alt={`${name} demo video thumbnail`}
                 className="size-full object-cover"
+                width={480}
+                height={360}
                 loading="eager"
                 decoding="async"
                 onLoad={() => setReady(true)}
+                onError={() => setFailed(true)}
               />
+              )}
               <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary bg-background/80 text-2xl text-primary transition-transform group-hover:scale-105">▶</span>
             </button>
           )
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
+          failed ? null : (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img
             ref={(node) => markReady(node, setReady)}
             src={demo.url}
             alt={`${name} official preview image`}
             className="relative z-10 size-full object-contain"
+            width={1280}
+            height={720}
             loading="eager"
             decoding="async"
             referrerPolicy="no-referrer"
             onLoad={() => setReady(true)}
-            onError={() => setReady(false)}
+            onError={() => {
+              setReady(false);
+              setFailed(true);
+            }}
           />
+          )
         )}
       </div>
-      <figcaption className="font-mono text-[11px] text-muted-foreground">
+      <figcaption className="font-mono text-sm text-muted-foreground">
         {zh ? "来源：" : "Source: "}
         <a href={demo.url} rel="noopener nofollow" target="_blank" className="underline hover:text-foreground">
           {zh ? zhSource(demo.source) : demo.source}

@@ -68,7 +68,7 @@ function FeaturedRow({ locale }: { locale: Locale }) {
   return (
     <section aria-labelledby="featured-title" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 id="featured-title" className="font-heading text-2xl font-semibold">{zh ? "精选" : "Featured"}</h2>
+        <h2 id="featured-title" className="h2">{zh ? "精选" : "Featured"}</h2>
         <Link href={zh ? "/zh/sponsor" : "/sponsor"} className="text-base text-muted-foreground underline-offset-2 hover:text-primary hover:underline">
           {zh ? "赞助位明确标注，不影响排序" : "Sponsored slots are labeled and never change ranking"}
         </Link>
@@ -163,6 +163,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             play: zh ? "继续自动轮播" : "Resume auto-rotation",
             region: zh ? "热门工具轮播" : "Trending tools carousel",
             sponsored: zh ? "赞助" : "Sponsored",
+            external: zh ? "在新标签页打开" : "opens in a new tab",
             of: zh ? "第 {n} / {total} 个" : "{n} of {total}",
           }}
         />

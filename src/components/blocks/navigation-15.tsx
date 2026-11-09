@@ -8,16 +8,18 @@
  * - the underline travels with CSS transforms (no motion/react layoutId => no motion in the
  *   shared layout chunk); it snaps instantly under prefers-reduced-motion
  * - keeps the ⌘K search trigger, the EN/中文 switcher and a persistent "Submit" CTA (top right)
- * - mobile drawer uses the existing Radix Sheet (focus trap, Esc, titled dialog)
+ * - mobile drawer is a separate chunk (Radix Sheet: focus trap, Esc, titled dialog), loaded on open
  */
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, Search } from "lucide-react";
 import { LangSwitch } from "@/components/lang-switch";
 import { useStudio } from "@/components/studio-shell";
-import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+
+const MobileNav = dynamic(() => import("@/components/blocks/mobile-nav").then((m) => m.MobileNav), { ssr: false });
 
 export interface NavLinkItem {
   href: string;
@@ -49,7 +51,13 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
   const zh = locale === "zh";
   const home = zh ? "/zh" : "/";
   const pathname = usePathname() || "/";
-  const { openSearch } = useStudio();
+  const { openSearch, preloadSearch } = useStudio();
+  const [menuOn, setMenuOn] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const openMenu = () => {
+    setMenuOn(true);
+    setMenuOpen(true);
+  };
   const current = links.find((l) => l.match !== "#" && (pathname === l.match || pathname.startsWith(`${l.match}/`)))?.href ?? null;
   const [hovered, setHovered] = useState<string | null>(null);
   const target = hovered ?? current;
@@ -75,6 +83,12 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-primary-foreground"
+      >
+        {zh ? "跳到主要内容" : "Skip to content"}
+      </a>
       <div aria-hidden className="leader-bar" />
       <nav aria-label={zh ? "主导航" : "Primary"} className="mx-auto flex min-h-16 w-full min-w-0 max-w-content items-center gap-3 px-4 py-2.5">
         <Link href={home} className={cn("flex shrink-0 items-center gap-2.5 rounded-sm", focusRing)}>
@@ -111,6 +125,8 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
           <button
             type="button"
             onClick={openSearch}
+            onPointerEnter={preloadSearch}
+            onFocus={preloadSearch}
             className={cn(
               "hidden h-11 min-w-[12rem] items-center gap-2 rounded-full border border-border/70 bg-surface-1 px-4 text-base text-foreground/85 transition-colors duration-150 hover:border-primary lg:flex",
               focusRing,
@@ -136,50 +152,28 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
           <button
             type="button"
             onClick={openSearch}
+            onPointerEnter={preloadSearch}
+            onFocus={preloadSearch}
             aria-label={zh ? "搜索工具" : "Search tools"}
             className={cn("grid size-11 place-items-center rounded-full border border-border/70 text-foreground lg:hidden", focusRing)}
           >
             <Search className="size-5" aria-hidden />
           </button>
-          <Sheet>
-            <SheetTrigger asChild>
-              <button
-                type="button"
-                aria-label={zh ? "打开菜单" : "Open menu"}
-                className={cn("grid size-11 place-items-center rounded-full border border-border/70 text-foreground xl:hidden", focusRing)}
-              >
-                <Menu className="size-5" aria-hidden />
-              </button>
-            </SheetTrigger>
-            <SheetContent side="right" className="flex flex-col">
-              <SheetHeader>
-                <SheetTitle className="font-heading text-2xl">FrameStack</SheetTitle>
-              </SheetHeader>
-              <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{zh ? "菜单" : "Menu"}</p>
-              <div className="mt-2 flex flex-col">
-                {links.map((link) => (
-                  <SheetClose key={link.href} asChild>
-                    <Link
-                      href={link.href}
-                      aria-current={current === link.href ? "page" : undefined}
-                      className={cn("group flex items-center justify-between border-b border-border/60 py-4", focusRing)}
-                    >
-                      <span className="text-xl font-semibold tracking-tight text-foreground group-hover:text-primary">{link.label}</span>
-                      <ArrowUpRight className="size-5 text-muted-foreground group-hover:text-primary" aria-hidden />
-                    </Link>
-                  </SheetClose>
-                ))}
-              </div>
-              <div className="mt-auto flex flex-col gap-3 pt-8">
-                <LangSwitch />
-                <SheetClose asChild>
-                  <Link href={submit.href} className="btn-primary rounded-full">
-                    {submit.label}
-                  </Link>
-                </SheetClose>
-              </div>
-            </SheetContent>
-          </Sheet>
+          <button
+            type="button"
+            onClick={openMenu}
+            onPointerEnter={() => setMenuOn(true)}
+            onFocus={() => setMenuOn(true)}
+            aria-expanded={menuOpen}
+            aria-haspopup="dialog"
+            aria-label={zh ? "打开菜单" : "Open menu"}
+            className={cn("grid size-11 place-items-center rounded-full border border-border/70 text-foreground xl:hidden", focusRing)}
+          >
+            <Menu className="size-5" aria-hidden />
+          </button>
+          {menuOn ? (
+            <MobileNav open={menuOpen} onOpenChange={setMenuOpen} locale={locale} links={links} current={current} submit={submit} />
+          ) : null}
         </div>
       </nav>
     </header>

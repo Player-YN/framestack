@@ -47,16 +47,6 @@
   --text-overline--letter-spacing: 0.1em;
   --text-overline--font-weight: 600;
 
-  --font-heading:
-    var(--font-heading), Songti SC, Noto Serif SC, PMingLiU, serif;
-  --font-body:
-    var(--font-body), PingFang SC, Noto Sans SC, Microsoft YaHei, ui-sans-serif,
-    system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-    'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-mono:
-    var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
-
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -227,6 +217,19 @@
       opacity: 1;
     }
   }
+}
+
+/* next/font sets --font-heading/--font-body/--font-mono on <body>. Inline so the
+   CJK fallbacks stay in the utility instead of being overwritten by those variables. */
+@theme inline {
+  --font-heading: var(--font-heading), "Songti SC", "Noto Serif SC", "PMingLiU", serif;
+  --font-body:
+    var(--font-body), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif,
+    system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
 }
 
 /*
@@ -552,6 +555,8 @@
 
   html {
     @apply scroll-smooth;
+    color-scheme: dark;
+    touch-action: manipulation;
   }
 
   body {

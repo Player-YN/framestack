@@ -88,7 +88,7 @@ export function SubmitForm({
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="contact">{zh ? "联系邮箱" : "Contact email"}</Label>
-          <Input id="contact" name="email" type="email" required maxLength={200} />
+          <Input id="contact" name="email" type="email" required maxLength={200} autoComplete="email" spellCheck={false} />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="pricing-url">{zh ? "价格页链接" : "Pricing page URL"}</Label>

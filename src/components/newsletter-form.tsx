@@ -46,6 +46,8 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@studio.com"
           aria-label="Email address"
+          autoComplete="email"
+          spellCheck={false}
         />
         <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : "Join the list"}
