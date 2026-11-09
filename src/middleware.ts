@@ -3,10 +3,13 @@ import type { NextRequest } from "next/server";
 import { dirtyPathRedirect } from "./lib/dirty-path";
 
 /**
- * Broken trackers sometimes glue `&`, `=`, `?`, `#`, or `+` junk into the
- * pathname, either raw (`/tools/final-cut-pro&ct=ga`, `/tools/descript?utm=1`,
- * `/tools/descript+utm`) or percent-encoded (`/tools/final-cut-pro%26ct%3Dga`,
- * `/tools/descript%3Futm=1`, `/tools/descript%23frag`, `/tools/descript%2Butm`).
+ * Broken trackers sometimes glue `&`, `=`, `?`, `#`, `+`, space, `,`, `:`,
+ * `@`, or `%` junk into the pathname, either raw
+ * (`/tools/final-cut-pro&ct=ga`, `/tools/descript?utm=1`, `/tools/descript+utm`,
+ * `/tools/descript@utm`) or percent-encoded (`/tools/final-cut-pro%26ct%3Dga`,
+ * `/tools/descript%3Futm=1`, `/tools/descript%23frag`, `/tools/descript%2Butm`,
+ * `/tools/descript%40utm`, `/tools/descript%20utm`, `/tools/descript%2Cutm`,
+ * `/tools/descript%3Autm`, `/tools/descript%25utm`).
  * 308 that junk back to the clean slug so [...missing] stops 404-ing real
  * tool pages.
  *

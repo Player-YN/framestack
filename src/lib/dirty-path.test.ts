@@ -91,6 +91,70 @@ test("raw hash and plus suffixes redirect the same way", () => {
   assert.equal(dirtyPathRedirect("/compare/foo#section"), "/compare/foo");
 });
 
+test("space, comma, colon, at, and percent glue redirect to the clean slug", () => {
+  assert.equal(dirtyPathRedirect("/tools/descript%20utm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%20UTM"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%2Cutm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%2cutm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%3Autm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%3autm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%40utm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%40UTM"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%25utm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%25UTM"), "/tools/descript");
+  assert.equal(
+    dirtyPathRedirect("/alternatives/descript%40utm"),
+    "/alternatives/descript",
+  );
+  assert.equal(
+    dirtyPathRedirect("/alternatives/descript%20utm"),
+    "/alternatives/descript",
+  );
+  assert.equal(
+    dirtyPathRedirect("/alternatives/descript%2Cutm"),
+    "/alternatives/descript",
+  );
+  assert.equal(
+    dirtyPathRedirect("/alternatives/descript%3Autm"),
+    "/alternatives/descript",
+  );
+  assert.equal(
+    dirtyPathRedirect("/alternatives/descript%25utm"),
+    "/alternatives/descript",
+  );
+  assert.equal(dirtyPathRedirect("/zh/tools/descript%2Cutm"), "/zh/tools/descript");
+  assert.equal(
+    dirtyPathRedirect("/zh/alternatives/descript%3Autm"),
+    "/zh/alternatives/descript",
+  );
+  assert.equal(
+    dirtyPathRedirect("/tools/descript%40utm%26ct%3Dga"),
+    "/tools/descript",
+  );
+  assert.equal(
+    dirtyPathRedirect("/tools/final-cut-pro%2Fextra%40utm"),
+    "/tools/final-cut-pro%2Fextra",
+  );
+  assert.equal(
+    dirtyPathRedirect("/category/captions%20x"),
+    "/category/captions",
+  );
+});
+
+test("raw space, comma, colon, at, and percent suffixes redirect the same way", () => {
+  assert.equal(dirtyPathRedirect("/tools/descript utm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript,utm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript:utm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript@utm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%utm"), "/tools/descript");
+  assert.equal(
+    dirtyPathRedirect("/alternatives/final-cut-pro@ref"),
+    "/alternatives/final-cut-pro",
+  );
+  assert.equal(dirtyPathRedirect("/compare/foo,1"), "/compare/foo");
+  assert.equal(dirtyPathRedirect("/zh/tools/descript:utm"), "/zh/tools/descript");
+});
+
 test("clean paths and unknown tools are not rewritten", () => {
   assert.equal(dirtyPathRedirect("/tools/final-cut-pro"), null);
   assert.equal(dirtyPathRedirect("/tools/descript"), null);
@@ -102,6 +166,12 @@ test("clean paths and unknown tools are not rewritten", () => {
   assert.equal(dirtyPathRedirect("/tools/%3Futm=1"), null);
   assert.equal(dirtyPathRedirect("/tools/%23frag"), null);
   assert.equal(dirtyPathRedirect("/tools/%2Butm"), null);
+  assert.equal(dirtyPathRedirect("/tools/%20utm"), null);
+  assert.equal(dirtyPathRedirect("/tools/%2Cutm"), null);
+  assert.equal(dirtyPathRedirect("/tools/%3Autm"), null);
+  assert.equal(dirtyPathRedirect("/tools/%40utm"), null);
+  assert.equal(dirtyPathRedirect("/tools/%25utm"), null);
+  assert.equal(dirtyPathRedirect("/tools/final-cut-pro%2Fextra"), null);
   assert.equal(dirtyPathRedirect("/pricing&plan=pro"), null);
   assert.equal(dirtyPathRedirect("/tools/%66inal-cut-pro"), null);
 });
