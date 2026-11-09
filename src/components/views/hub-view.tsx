@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { Crumbs } from "@/components/crumbs";
-import { FacetDirectory } from "@/components/facet-directory";
+import { DirectoryBrowser } from "@/components/directory-browser";
+import { Faq1 } from "@/components/blocks/faq-1";
+import { Hero20 } from "@/components/blocks/hero-20";
 import { HubNav } from "@/components/hub-nav";
 import { SectionHeader } from "@/components/section-header";
-import { hasEvidence, toolsInHub, type FilterState } from "@/lib/catalog";
+import { facets, hasEvidence, toCompact, toolsInHub } from "@/lib/catalog";
 import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 import type { Hub, Locale } from "@/lib/types";
 
-export function HubView({ hub, locale, state }: { hub: Hub; locale: Locale; state: FilterState }) {
+export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
   const zh = locale === "zh";
   const p = zh ? "/zh" : "";
   const list = toolsInHub(hub.slug);
@@ -36,27 +38,35 @@ export function HubView({ hub, locale, state }: { hub: Hub; locale: Locale; stat
         ]}
       />
       <Crumbs items={[{ name: zh ? "目录" : "Directory", href: zh ? "/zh" : "/" }, { name: title }]} />
-      <header className="flex flex-col gap-5">
-        <div className="flex flex-col gap-3">
-          <p className="meta text-secondary">{zh ? hub.keywordZh : hub.keyword} · {list.length} {zh ? "个工具" : "tools"}</p>
-          <h1 className="h1 max-w-4xl">{title}</h1>
-          <p className="max-w-3xl text-base text-muted-foreground sm:text-lg">{zh ? hub.introZh : hub.intro}</p>
-        </div>
-        <div className="panel max-w-4xl border-l-4 border-l-primary p-4">
-          <p className="meta mb-1 text-primary">{zh ? "简答" : "Short answer"}</p>
-          <p className="text-base leading-relaxed">{answer.replace(/^(Short answer: |简答：)/, "")}</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <a href="#compare" className="btn-primary">{zh ? "看对比表" : "See comparison"} ↓</a>
-          <a href="#filter" className="btn-secondary">{zh ? "筛选本分类" : "Filter this hub"}</a>
-        </div>
-      </header>
+      <Hero20
+        eyebrow={`${zh ? hub.keywordZh : hub.keyword} · ${list.length} ${zh ? "个工具" : "tools"}`}
+        title={title}
+        description={<p>{zh ? hub.introZh : hub.intro}</p>}
+        actions={
+          <>
+            <a href="#compare" className="btn-primary rounded-full">{zh ? "看对比表" : "See comparison"} ↓</a>
+            <a href="#filter" className="btn-secondary rounded-full">{zh ? "筛选本分类" : "Filter this hub"}</a>
+          </>
+        }
+        aside={
+          <div className="rounded-2xl border border-primary/40 bg-background/60 p-5">
+            <p className="meta mb-2 text-primary">{zh ? "简答" : "Short answer"}</p>
+            <p className="text-base leading-relaxed">{answer.replace(/^(Short answer: |简答：)/, "")}</p>
+          </div>
+        }
+        metrics={[
+          { value: list.length, label: zh ? "工具" : "Tools" },
+          { value: mcp, label: "MCP" },
+          { value: api, label: "API" },
+          { value: free, label: zh ? "确认免费档" : "Free tier confirmed" },
+        ]}
+      />
 
       <section className="flex scroll-mt-20 flex-col gap-4">
         <SectionHeader id="compare" title={zh ? "对比表" : "Comparison table"} desc={zh ? "✓ 表示该值在厂商官网上有原文证据（电脑悬停查看；手机长按查看）。" : "✓ = quoted on the vendor's own page (hover on desktop, long-press on mobile)."} />
-        <div className="panel overflow-x-auto">
+        <div className="overflow-x-auto rounded-3xl border border-border/70 bg-card">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="bg-surface-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
+            <thead className="bg-surface-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
               <tr>
                 <th className="p-3">{zh ? "工具" : "Tool"}</th>
                 <th className="p-3">{zh ? "控制方式" : "Control surface"}</th>
@@ -92,20 +102,15 @@ export function HubView({ hub, locale, state }: { hub: Hub; locale: Locale; stat
 
       <section className="flex scroll-mt-20 flex-col gap-4">
         <SectionHeader id="filter" title={zh ? "筛选本分类" : "Filter this hub"} />
-        <FacetDirectory list={list} state={state} basePath={path} locale={locale} />
+        <DirectoryBrowser items={list.map((t) => toCompact(t, locale))} facets={facets} basePath={path} locale={locale} />
       </section>
 
-      <section className="flex scroll-mt-20 flex-col gap-4">
-        <SectionHeader title={zh ? "常见问题" : "FAQ"} />
-        <div className="flex flex-col gap-2">
-          {faq.map((f) => (
-            <details key={f.q} className="panel group p-4 open:border-primary/50">
-              <summary className="h3 cursor-pointer list-none marker:hidden"><span className="mr-2 text-primary group-open:rotate-90 inline-block transition-transform">›</span>{f.q}</summary>
-              <p className="mt-2 pl-5 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <Faq1
+        id="faq"
+        title={zh ? "常见问题" : "FAQ"}
+        description={zh ? `关于「${title}」，每个回答都以厂商官网为准。` : `About ${title.toLowerCase()}. Every answer is grounded in vendor pages.`}
+        items={faq}
+      />
 
       <section className="flex scroll-mt-20 flex-col gap-4">
         <SectionHeader title={zh ? "其他分类" : "Other hubs"} />

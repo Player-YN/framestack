@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { HubView } from "@/components/views/hub-view";
-import { getHub, hubs, parseFilters, toolsInHub } from "@/lib/catalog";
+import { getHub, hubs, toolsInHub } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
@@ -22,9 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-export default async function ZhHubPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function ZhHubPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const hub = getHub(slug);
   if (!hub) notFound();
-  return <HubView hub={hub} locale="zh" state={parseFilters(await searchParams)} />;
+  return <HubView hub={hub} locale="zh" />;
 }

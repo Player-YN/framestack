@@ -1,0 +1,117 @@
+/**
+ * Client-safe filtering core. No dataset imports here, so client components can
+ * filter a compact tool list without bundling src/data/tools.json.
+ * catalog.ts binds these helpers to the full facet list for server use.
+ */
+export type FacetKey = "control" | "autonomy" | "ops" | "export" | "hosting" | "pricing" | "free" | "oss";
+
+export interface FacetDef {
+  key: FacetKey;
+  field: string;
+  verified: boolean;
+  values: string[];
+}
+
+export type FilterState = Partial<Record<FacetKey, string[]>> & { q?: string };
+
+/** Fields the filter needs. Both the full Tool and CompactTool satisfy it. */
+export interface Filterable {
+  slug: string;
+  name: string;
+  summary?: string;
+  search?: string;
+  controlSurface: string[];
+  autonomy: string | null;
+  editOps: string[];
+  exports: string[];
+  hosting: string[];
+  pricingModel: string[];
+  freeTier: boolean | null;
+  openSource: boolean;
+}
+
+/** Card/table payload sent to the client directory. Evidence is reduced to flags. */
+export interface CompactTool extends Filterable {
+  host: string;
+  url: string;
+  summaryText: string;
+  license: string | null;
+  thumb: string | null;
+  youtube: boolean;
+  /** Values that carry an official-page snippet, as "field:value" or "field". */
+  ev: string[];
+}
+
+export const FACET_KEYS: FacetKey[] = ["control", "autonomy", "ops", "export", "hosting", "pricing", "free", "oss"];
+
+export function parseFilterParams(
+  get: (key: string) => string | string[] | null | undefined,
+  facets: FacetDef[],
+): FilterState {
+  const state: FilterState = {};
+  for (const facet of facets) {
+    const raw = get(facet.key);
+    const str = Array.isArray(raw) ? raw.join(",") : raw;
+    if (str) {
+      const list = str.split(",").filter((v) => facet.values.includes(v));
+      if (list.length) state[facet.key] = [...new Set(list)];
+    }
+  }
+  const rawQ = get("q");
+  const q = Array.isArray(rawQ) ? rawQ[0] : rawQ;
+  if (q && q.trim()) state.q = q.trim().slice(0, 80);
+  return state;
+}
+
+function matchesFacet(tool: Filterable, facet: FacetDef, selected: string[]): boolean {
+  if (facet.key === "free") return tool.freeTier === true;
+  if (facet.key === "oss") return tool.openSource === true;
+  const raw = (tool as unknown as Record<string, unknown>)[facet.field];
+  const list = Array.isArray(raw) ? (raw as string[]) : raw ? [String(raw)] : [];
+  return selected.some((v) => list.includes(v));
+}
+
+export function filterList<T extends Filterable>(list: T[], state: FilterState, facets: FacetDef[], skip?: FacetKey): T[] {
+  const q = state.q?.toLowerCase();
+  return list.filter((tool) => {
+    if (q) {
+      const hay = tool.search ?? `${tool.name} ${tool.summary ?? ""} ${tool.slug} ${tool.editOps.join(" ")}`;
+      if (!hay.toLowerCase().includes(q)) return false;
+    }
+    for (const facet of facets) {
+      if (facet.key === skip) continue;
+      const selected = state[facet.key];
+      if (selected?.length && !matchesFacet(tool, facet, selected)) return false;
+    }
+    return true;
+  });
+}
+
+export function countFacet<T extends Filterable>(list: T[], state: FilterState, facets: FacetDef[], facet: FacetDef, value: string): number {
+  return filterList(list, state, facets, facet.key).filter((tool) => matchesFacet(tool, facet, [value])).length;
+}
+
+export function buildFilterHref(basePath: string, state: FilterState, facets: FacetDef[], extra?: Record<string, string | undefined>): string {
+  const params = new URLSearchParams();
+  if (state.q) params.set("q", state.q);
+  for (const facet of facets) {
+    const list = state[facet.key];
+    if (list?.length) params.set(facet.key, list.join(","));
+  }
+  for (const [k, v] of Object.entries(extra ?? {})) if (v) params.set(k, v);
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
+}
+
+export function toggleState(state: FilterState, key: FacetKey, value: string): FilterState {
+  const next: FilterState = { ...state };
+  const current = new Set(next[key] ?? []);
+  if (current.has(value)) current.delete(value);
+  else current.add(value);
+  next[key] = [...current];
+  return next;
+}
+
+export function countActive(state: FilterState, facets: FacetDef[]): number {
+  return facets.reduce((n, f) => n + (state[f.key]?.length ?? 0), 0) + (state.q ? 1 : 0);
+}

@@ -1,5 +1,4 @@
 import { HomeView } from "@/components/views/home-view";
-import { parseFilters } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
 
@@ -10,11 +9,9 @@ export const metadata = pageMetadata({
   alt: { en: "/", zh: "/zh" },
 });
 
-function wantsCatalog(value: string | string[] | undefined) {
-  return value === "1" || (Array.isArray(value) && value.includes("1"));
+export default function HomePage() {
+  return <HomeView locale="en" />;
 }
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const params = await searchParams;
-  return <HomeView locale="en" state={parseFilters(params)} showCatalog={wantsCatalog(params.catalog)} />;
-}
+/** Static + ISR: no searchParams, so / and /zh are cacheable. Hourly refresh keeps sponsor windows current. */
+export const revalidate = 3600;

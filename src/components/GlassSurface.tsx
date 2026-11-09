@@ -894,7 +894,7 @@ const GlassSurface = ({
   return (
     <div
       ref={containerRef}
-      className={`relative flex items-center justify-center overflow-hidden transition-opacity duration-[260ms] ease-out focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:[outline-color:light-dark(#007aff,#0a84ff)] ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden transition-opacity duration-260 ease-out focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[light-dark(#007aff,#0a84ff)] ${className}`}
       style={containerStyle}
     >
       <svg
@@ -1015,7 +1015,7 @@ const GlassSurface = ({
         />
       )}
 
-      <div className="relative z-[1] flex h-full w-full items-center justify-center rounded-[inherit] p-2">
+      <div className="relative z-1 flex h-full w-full items-center justify-center rounded-[inherit] p-2">
         {children}
       </div>
     </div>

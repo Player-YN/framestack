@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Crumbs } from "@/components/crumbs";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
@@ -30,9 +31,9 @@ export default function ContactPageZh() {
       </p>
       <p className="text-sm text-muted-foreground">
         想推荐新工具或修正属性，也可使用{" "}
-        <a className="underline" href="/zh/submit">
+        <Link className="underline" href="/zh/submit">
           提交收录
-        </a>{" "}
+        </Link>{" "}
         表单。
       </p>
     </article>

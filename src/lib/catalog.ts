@@ -2,6 +2,18 @@ import toolsJson from "@/data/tools.json";
 import { hubs } from "@/data/hubs";
 import type { ComparePair, Hub, Locale, Tool } from "@/lib/types";
 import { vl } from "@/lib/labels";
+import {
+  buildFilterHref,
+  countActive,
+  countFacet,
+  filterList,
+  parseFilterParams,
+  toggleState,
+  type CompactTool,
+  type FacetDef,
+  type FacetKey,
+  type FilterState,
+} from "@/lib/filter-core";
 
 export const tools = (toolsJson as unknown as Tool[]).slice().sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
 export { hubs };
@@ -78,14 +90,7 @@ export function hasEvidence(tool: Tool, field: string, value?: string): string |
 
 /* ---------- facets ---------- */
 
-export type FacetKey = "control" | "autonomy" | "ops" | "export" | "hosting" | "pricing" | "free" | "oss";
-
-export interface FacetDef {
-  key: FacetKey;
-  field: string;
-  verified: boolean;
-  values: string[];
-}
+export type { FacetKey, FacetDef, FilterState, CompactTool } from "@/lib/filter-core";
 
 function valuesOf(field: keyof Tool, limit?: number): string[] {
   const counts = new Map<string, number>();
@@ -109,71 +114,68 @@ export const facets: FacetDef[] = [
   { key: "oss", field: "openSource", verified: false, values: ["1"] },
 ];
 
-export type FilterState = Partial<Record<FacetKey, string[]>> & { q?: string };
-
 export function parseFilters(params: Record<string, string | string[] | undefined>): FilterState {
-  const state: FilterState = {};
-  for (const facet of facets) {
-    const raw = params[facet.key];
-    const str = Array.isArray(raw) ? raw.join(",") : raw;
-    if (str) {
-      const list = str.split(",").filter((v) => facet.values.includes(v));
-      if (list.length) state[facet.key] = list;
-    }
-  }
-  const q = Array.isArray(params.q) ? params.q[0] : params.q;
-  if (q && q.trim()) state.q = q.trim().slice(0, 80);
-  return state;
-}
-
-function matchesFacet(tool: Tool, facet: FacetDef, selected: string[]): boolean {
-  if (facet.key === "free") return tool.freeTier === true;
-  if (facet.key === "oss") return tool.openSource === true;
-  const raw = tool[facet.field as keyof Tool];
-  const list = Array.isArray(raw) ? (raw as string[]) : raw ? [String(raw)] : [];
-  return selected.some((v) => list.includes(v));
+  return parseFilterParams((k) => params[k], facets);
 }
 
 export function applyFilters(list: Tool[], state: FilterState, skip?: FacetKey): Tool[] {
-  const q = state.q?.toLowerCase();
-  return list.filter((tool) => {
-    if (q && !`${tool.name} ${tool.summary} ${tool.slug} ${tool.editOps.join(" ")}`.toLowerCase().includes(q)) return false;
-    for (const facet of facets) {
-      if (facet.key === skip) continue;
-      const selected = state[facet.key];
-      if (selected?.length && !matchesFacet(tool, facet, selected)) return false;
-    }
-    return true;
-  });
+  return filterList(list, state, facets, skip);
 }
 
 export function facetCount(list: Tool[], state: FilterState, facet: FacetDef, value: string): number {
-  const base = applyFilters(list, state, facet.key);
-  return base.filter((tool) => matchesFacet(tool, facet, [value])).length;
+  return countFacet(list, state, facets, facet, value);
 }
 
 export function toggleHref(basePath: string, state: FilterState, key: FacetKey, value: string): string {
-  const next: FilterState = { ...state };
-  const current = new Set(next[key] ?? []);
-  if (current.has(value)) current.delete(value);
-  else current.add(value);
-  next[key] = [...current];
-  return filterHref(basePath, next);
+  return buildFilterHref(basePath, toggleState(state, key, value), facets);
 }
 
 export function filterHref(basePath: string, state: FilterState): string {
-  const params = new URLSearchParams();
-  if (state.q) params.set("q", state.q);
-  for (const facet of facets) {
-    const list = state[facet.key];
-    if (list?.length) params.set(facet.key, list.join(","));
-  }
-  const qs = params.toString();
-  return qs ? `${basePath}?${qs}` : basePath;
+  return buildFilterHref(basePath, state, facets);
 }
 
 export function activeCount(state: FilterState): number {
-  return facets.reduce((n, f) => n + (state[f.key]?.length ?? 0), 0) + (state.q ? 1 : 0);
+  return countActive(state, facets);
+}
+
+/** Compact, client-safe projection of a tool for the directory browser. */
+export function toCompact(tool: Tool, locale: Locale): CompactTool {
+  const ev: string[] = [];
+  for (const v of tool.controlSurface) if (hasEvidence(tool, "controlSurface", v)) ev.push(`controlSurface:${v}`);
+  for (const v of tool.exports) if (hasEvidence(tool, "exports", v)) ev.push(`exports:${v}`);
+  if (hasEvidence(tool, "autonomy")) ev.push("autonomy");
+  if (hasEvidence(tool, "freeTier")) ev.push("freeTier");
+  const thumb = thumbUrl(tool);
+  return {
+    slug: tool.slug,
+    name: tool.name,
+    search: `${tool.name} ${tool.slug} ${tool.summary} ${tool.editOps.join(" ")}`.slice(0, 400),
+    controlSurface: tool.controlSurface,
+    autonomy: tool.autonomy,
+    editOps: tool.editOps,
+    exports: tool.exports,
+    hosting: tool.hosting,
+    pricingModel: tool.pricingModel,
+    freeTier: tool.freeTier,
+    openSource: tool.openSource,
+    license: tool.license,
+    host: hostOf(tool.url),
+    url: tool.url,
+    summaryText: clampWords(summaryFor(tool, locale), 160),
+    thumb,
+    youtube: tool.demo?.type === "youtube",
+    ev,
+  };
+}
+
+/** Thumbnail hotlinked from YouTube's image CDN or the vendor's own og:image. Never rehosted. */
+export function thumbUrl(tool: Tool): string | null {
+  if (!tool.demo) return null;
+  if (tool.demo.type === "youtube") {
+    const m = tool.demo.url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+    return m ? `https://i.ytimg.com/vi/${m[1]}/mqdefault.jpg` : null;
+  }
+  return tool.demo.url;
 }
 
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/crumbs";
 import { ToolCard } from "@/components/tool-card";
-import { alternativesFor, compareSlug, getTool, relatedPairs, tools } from "@/lib/catalog";
+import { alternativesFor, compareSlug, getTool, relatedPairs, toCompact, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 
@@ -56,7 +56,7 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
       </nav>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {alts.map((t) => (
-          <ToolCard key={t.slug} tool={t} />
+          <ToolCard key={t.slug} tool={toCompact(t, "en")} />
         ))}
       </div>
     </div>

@@ -3,6 +3,7 @@ import { SubmitForm } from "@/components/submit-form";
 import { hubs } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
+import { Hero20 } from "@/components/blocks/hero-20";
 
 export const metadata = pageMetadata({
   title: "提交收录",
@@ -22,12 +23,12 @@ export default function SubmitPageZh() {
         ])}
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "提交收录" }]} />
-      <header className="flex flex-col gap-3">
-        <h1 className="font-heading text-5xl">提交收录</h1>
-        <p className="text-lg text-muted-foreground">
-          免费提交 AI Agent 视频剪辑工具。每个属性都会对照官网证据核验后，才会标记为已核验。
-        </p>
-      </header>
+      <Hero20
+        eyebrow={"免费收录"}
+        title="提交收录"
+        description={<>免费提交 AI Agent 视频剪辑工具。每个属性都会对照官网证据核验后，才会标记为已核验。</>}
+        metrics={[{ value: "免费", label: "收录费用" }, { value: "官网证据", label: "核验方式" }, { value: hubs.length, label: "分类" }]}
+      />
       <SubmitForm
         locale="zh"
         categories={hubs.map(({ slug, titleZh, title }) => ({ slug, name: titleZh || title }))}

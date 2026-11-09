@@ -4,7 +4,8 @@ import { SectionHeader } from "@/components/section-header";
 import { Crumbs } from "@/components/crumbs";
 import { DemoMedia } from "@/components/demo-media";
 import { ToolCard } from "@/components/tool-card";
-import { alternativesFor, compareSlug, getHub, getTool, hasEvidence, hostOf, relatedPairs, summaryFor } from "@/lib/catalog";
+import { Hero20 } from "@/components/blocks/hero-20";
+import { alternativesFor, compareSlug, getHub, getTool, hasEvidence, hostOf, relatedPairs, summaryFor, toCompact } from "@/lib/catalog";
 import { fl, vl } from "@/lib/labels";
 import { breadcrumbSchema, JsonLd, softwareSchema } from "@/lib/structured-data";
 import type { Locale, Tool } from "@/lib/types";
@@ -67,66 +68,62 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
           { name: tool.name },
         ]}
       />
-      <div className="panel grid gap-8 p-5 sm:p-6 lg:grid-cols-[1.1fr_1fr]">
-        <header className="flex flex-col gap-4">
-          <p className="meta">{hostOf(tool.url)}</p>
-          <h1 className="h1">{tool.name}</h1>
-          <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">{summary}</p>
-          <div className="flex flex-wrap gap-1">
-            {tool.categories.map((c) => {
-              const h = getHub(c);
-              return h ? (
-                <Link key={c} href={`${p}/category/${c}`} className="chip chip-cat hover:border-zinc-500">
-                  {zh ? h.titleZh : h.title}
-                </Link>
-              ) : null;
-            })}
+      <Hero20
+        eyebrow={hostOf(tool.url)}
+        title={tool.name}
+        description={
+          <div className="flex flex-col gap-4">
+            <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">{summary}</p>
+            <div className="flex flex-wrap gap-1">
+              {tool.categories.map((c) => {
+                const h = getHub(c);
+                return h ? (
+                  <Link key={c} href={`${p}/category/${c}`} className="chip chip-cat hover:border-zinc-500">
+                    {zh ? h.titleZh : h.title}
+                  </Link>
+                ) : null;
+              })}
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <a href={tool.url} target="_blank" rel="noopener" className="btn-primary">
+        }
+        actions={
+          <>
+            <a href={tool.url} target="_blank" rel="noopener" className="btn-primary rounded-full">
               {zh ? "官网" : "Official site"} ↗
             </a>
             {tool.pricingUrl ? (
-              <a href={tool.pricingUrl} target="_blank" rel="noopener" className="btn-secondary">
+              <a href={tool.pricingUrl} target="_blank" rel="noopener" className="btn-secondary rounded-full">
                 {zh ? "价格页" : "Pricing page"} ↗
               </a>
             ) : null}
-          </div>
-          <dl className="grid grid-cols-2 gap-2 font-mono text-xs">
-            <div className="panel-inset p-3">
-              <dt className="text-muted-foreground">{fl("freeTier", locale)}</dt>
-              <dd className="mt-1">{tool.freeTier === true ? <AttrBadge value={zh ? "有" : "Yes"} raw locale={locale} kind="price" evidence={hasEvidence(tool, "freeTier")} /> : <NotVerified locale={locale} />}</dd>
-            </div>
-            <div className="panel-inset p-3">
-              <dt className="text-muted-foreground">{fl("openSource", locale)}</dt>
-              <dd className="mt-1">{tool.openSource ? tool.license ?? (zh ? "是" : "Yes") : zh ? "否 / 未声明" : "No / not stated"}</dd>
-            </div>
-            <div className="panel-inset p-3">
-              <dt className="text-muted-foreground">{fl("agent_features_since", locale)}</dt>
-              <dd className="mt-1">
-                {tool.agent_features_since ? (
-                  <span title={tool.agent_features_source ?? undefined}>{tool.agent_features_since}</span>
-                ) : (
-                  <NotVerified locale={locale} />
-                )}
-              </dd>
-            </div>
-            <div className="panel-inset p-3">
-              <dt className="text-muted-foreground">{fl("verified_at", locale)}</dt>
-              <dd className="mt-1">{tool.verified_at}</dd>
-            </div>
-          </dl>
-        </header>
-        <div>
-          {tool.demo ? (
+          </>
+        }
+        aside={
+          tool.demo ? (
             <DemoMedia demo={tool.demo} name={tool.name} locale={locale} />
           ) : (
-            <div className="grid aspect-video place-items-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
+            <div className="grid aspect-video place-items-center rounded-2xl border border-dashed border-border text-sm text-muted-foreground">
               {zh ? "暂无官方演示素材" : "No official demo media found"}
             </div>
-          )}
-        </div>
-      </div>
+          )
+        }
+        metrics={[
+          {
+            label: fl("freeTier", locale),
+            value: tool.freeTier === true ? <AttrBadge value={zh ? "有" : "Yes"} raw locale={locale} kind="price" evidence={hasEvidence(tool, "freeTier")} /> : <NotVerified locale={locale} />,
+          },
+          { label: fl("openSource", locale), value: <span className="font-mono text-base">{tool.openSource ? tool.license ?? (zh ? "是" : "Yes") : zh ? "否 / 未声明" : "No / not stated"}</span> },
+          {
+            label: fl("agent_features_since", locale),
+            value: tool.agent_features_since ? (
+              <span className="font-mono text-base" title={tool.agent_features_source ?? undefined}>{tool.agent_features_since}</span>
+            ) : (
+              <NotVerified locale={locale} />
+            ),
+          },
+          { label: fl("verified_at", locale), value: <span className="font-mono text-base">{tool.verified_at}</span> },
+        ]}
+      />
 
       <section className="flex flex-col gap-4">
         <SectionHeader
@@ -218,7 +215,7 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {alts.slice(0, 3).map((t) => (
-              <ToolCard key={t.slug} tool={t} locale={locale} />
+              <ToolCard key={t.slug} tool={toCompact(t, locale)} locale={locale} />
             ))}
           </div>
         </section>

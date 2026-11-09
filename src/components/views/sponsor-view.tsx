@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { sponsorPlans, type SponsorPlanId } from "@/lib/plans";
 import { SPONSOR_INQUIRY_CLICK, SPONSOR_OFFER_VIEW, sponsorInquiryCta, sponsorInquiryTerms, sponsorOfferAnalytics } from "@/lib/sponsor-inquiry";
 import type { Locale } from "@/lib/types";
+import { Hero20 } from "@/components/blocks/hero-20";
 
 const viewedOffers = new Set<string>();
 
@@ -68,8 +69,10 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
 
   return (
     <div className="mx-auto flex max-w-content flex-col gap-8 px-4 py-10">
-      <header className="flex max-w-3xl flex-col gap-4">
-        <h1 className="h1">{zh ? "赞助 FrameStack 首页广告位" : "Sponsor a FrameStack homepage slot"}</h1>
+      <Hero20
+        eyebrow={zh ? "赞助" : "Sponsor"}
+        title={zh ? "赞助 FrameStack 首页广告位" : "Sponsor a FrameStack homepage slot"}
+        description={<div className="flex max-w-3xl flex-col gap-4">
         <p className="text-lg text-muted-foreground">{zh
           ? "把你的工具放在正在挑选 AI 视频剪辑与 Agent 工具的人面前。赞助位明确标注「Sponsored」，不影响自然排序、证据或 MCP/API 数据。"
           : "Put your tool in front of people choosing AI video editing and agent tools. Sponsored slots are clearly labeled “Sponsored” and never change organic ranking, evidence, or MCP/API data."}</p>
@@ -83,7 +86,13 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
           </p>
         )}
         {success ? <p role="status" className="rounded-md border border-primary p-3 text-sm">{zh ? "测试结账已完成。我们会在投放前核对你的素材。" : "Test checkout complete. We review your creative before the slot goes live."}</p> : null}
-      </header>
+        </div>}
+        metrics={[
+          { value: "≤30%", label: zh ? "首屏付费占比上限" : "Paid share of first screen" },
+          { value: "#1", label: zh ? "热门第一永不出售" : "Trending #1 never for sale" },
+          { value: "rel=sponsored", label: zh ? "所有赞助链接" : "On every sponsored link" },
+        ]}
+      />
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {groups.map(g => {
           const options = sponsorPlans.filter(p => p.slot === g.slot);

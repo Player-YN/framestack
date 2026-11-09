@@ -3,6 +3,7 @@ import { SubmitForm } from "@/components/submit-form";
 import { hubs } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
+import { Hero20 } from "@/components/blocks/hero-20";
 
 export const metadata = pageMetadata({
   title: "Submit a listing",
@@ -23,12 +24,12 @@ export default function SubmitPage() {
         ])}
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Submit a listing" }]} />
-      <header className="flex flex-col gap-3">
-        <h1 className="font-heading text-5xl">Submit a listing</h1>
-        <p className="text-lg text-muted-foreground">
-          List an AI agent video editing tool for free. Every attribute is checked against your official pages before it appears as verified.
-        </p>
-      </header>
+      <Hero20
+        eyebrow={"Free listing"}
+        title="Submit a listing"
+        description={<>List an AI agent video editing tool for free. Every attribute is checked against your official pages before it appears as verified.</>}
+        metrics={[{ value: "Free", label: "Listing fee" }, { value: "Vendor pages", label: "Verified against" }, { value: hubs.length, label: "Hubs" }]}
+      />
       <SubmitForm categories={hubs.map(({ slug, title }) => ({ slug, name: title }))} />
     </div>
   );

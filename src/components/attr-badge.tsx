@@ -24,19 +24,22 @@ export function AttrBadge({
   evidence,
   kind = "ops",
   raw = false,
+  verified = false,
 }: {
   value: string;
   locale: Locale;
   evidence?: string;
+  /** Tick without the snippet tooltip (compact client payloads carry flags only). */
+  verified?: boolean;
   kind?: InfoKind;
   raw?: boolean;
 }) {
   return (
     <span
-      title={evidence ? `${locale === "zh" ? "官网证据" : "Official page"}: “…${evidence}…”` : undefined}
+      title={evidence ? `${locale === "zh" ? "官网证据" : "Official page"}: “…${evidence}…”` : verified ? (locale === "zh" ? "官网有原文证据，详见工具页" : "Quoted on the vendor's page; see the tool page") : undefined}
       className={cn("chip", `chip-${kind}`)}
     >
-      {evidence ? (
+      {evidence || verified ? (
         <span aria-label={locale === "zh" ? "已核验" : "verified"} className="tick">
           ✓
         </span>

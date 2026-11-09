@@ -16,7 +16,19 @@ import { dirtyPathRedirect } from "./lib/dirty-path";
  * Matcher is intentionally broad: narrow `/tools/:path*` matchers can
  * miss pathnames that contain a literal `&`.
  */
+/** Facet/search params the home page used to read. `/` and `/zh` are now static, so send them to the catalog. */
+const HOME_FACET_PARAMS = ["control", "autonomy", "ops", "export", "hosting", "pricing", "free", "oss", "q", "page", "view", "catalog"];
+
 export function middleware(request: NextRequest) {
+  const { pathname, searchParams } = request.nextUrl;
+  if ((pathname === "/" || pathname === "/zh") && HOME_FACET_PARAMS.some((k) => searchParams.has(k))) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname === "/zh" ? "/zh/tools" : "/tools";
+    url.searchParams.delete("catalog");
+    url.hash = "directory";
+    return NextResponse.redirect(url, 308);
+  }
+
   const cleanPath = dirtyPathRedirect(request.nextUrl.pathname);
   if (!cleanPath) return NextResponse.next();
 

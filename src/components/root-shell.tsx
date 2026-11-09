@@ -1,4 +1,4 @@
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StudioShell } from "@/components/studio-shell";
@@ -26,7 +26,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
             <Toaster />
           </StudioShell>
         </ThemeProvider>
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

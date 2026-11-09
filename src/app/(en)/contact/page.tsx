@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Crumbs } from "@/components/crumbs";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
@@ -28,9 +29,9 @@ export default function ContactPage() {
       </p>
       <p className="text-sm text-muted-foreground">
         To suggest a new tool or fix an attribute, you can also use the{" "}
-        <a className="underline" href="/submit">
+        <Link className="underline" href="/submit">
           submit
-        </a>{" "}
+        </Link>{" "}
         form.
       </p>
     </article>
