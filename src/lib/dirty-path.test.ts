@@ -56,6 +56,41 @@ test("percent-encoded question marks redirect to the clean slug", () => {
   assert.equal(dirtyPathRedirect("/zh/tools/descript%3Futm=1"), "/zh/tools/descript");
 });
 
+test("percent-encoded hash and plus suffixes redirect to the clean slug", () => {
+  assert.equal(dirtyPathRedirect("/tools/descript%23frag"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%2Butm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%2butm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%23FRAG"), "/tools/descript");
+  assert.equal(
+    dirtyPathRedirect("/tools/descript%23frag%2Butm"),
+    "/tools/descript",
+  );
+  assert.equal(
+    dirtyPathRedirect("/alternatives/descript%23frag"),
+    "/alternatives/descript",
+  );
+  assert.equal(dirtyPathRedirect("/zh/tools/descript%2Butm"), "/zh/tools/descript");
+  assert.equal(
+    dirtyPathRedirect("/tools/final-cut-pro%2Fextra%23frag"),
+    "/tools/final-cut-pro%2Fextra",
+  );
+  assert.equal(
+    dirtyPathRedirect("/category/captions%2Bx"),
+    "/category/captions",
+  );
+});
+
+test("raw hash and plus suffixes redirect the same way", () => {
+  assert.equal(dirtyPathRedirect("/tools/descript#frag"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript+utm"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript+utm=1"), "/tools/descript");
+  assert.equal(
+    dirtyPathRedirect("/alternatives/final-cut-pro+ref"),
+    "/alternatives/final-cut-pro",
+  );
+  assert.equal(dirtyPathRedirect("/compare/foo#section"), "/compare/foo");
+});
+
 test("clean paths and unknown tools are not rewritten", () => {
   assert.equal(dirtyPathRedirect("/tools/final-cut-pro"), null);
   assert.equal(dirtyPathRedirect("/tools/descript"), null);
@@ -65,6 +100,8 @@ test("clean paths and unknown tools are not rewritten", () => {
   assert.equal(dirtyPathRedirect("/tools/"), null);
   assert.equal(dirtyPathRedirect("/tools/%26ct=ga"), null);
   assert.equal(dirtyPathRedirect("/tools/%3Futm=1"), null);
+  assert.equal(dirtyPathRedirect("/tools/%23frag"), null);
+  assert.equal(dirtyPathRedirect("/tools/%2Butm"), null);
   assert.equal(dirtyPathRedirect("/pricing&plan=pro"), null);
   assert.equal(dirtyPathRedirect("/tools/%66inal-cut-pro"), null);
 });
