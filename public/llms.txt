@@ -1,0 +1,47 @@
+# FrameStack
+
+> Directory of AI agent video editing tools. Canonical site: https://framestack.tools
+
+FrameStack lists tools where an AI edits video: by chat, through an API, MCP server, SDK, or CLI, or automatically (rough cut, captions, B-roll, reframe). A listing describes a tool and the attributes matched to a snippet on that vendor's own page. A listing is not the product and not the vendor. Unconfirmed fields stay blank. How those checks work is on the about page.
+
+The site is English. Chinese pages exist under /zh where this file links them. There is no other locale prefix.
+
+## Browse
+
+- [Home](https://framestack.tools/): Directory home
+- [Chinese home](https://framestack.tools/zh): Chinese mirror of the home page
+- [Tools](https://framestack.tools/tools): Tool index. A tool page is /tools/{slug}
+- [Tools (zh)](https://framestack.tools/zh/tools): Chinese tool index. A Chinese tool page is /zh/tools/{slug}
+- [Alternatives](https://framestack.tools/alternatives): Alternatives index. A tool's alternatives page is /alternatives/{slug}
+- [Alternatives (zh)](https://framestack.tools/zh/alternatives): Chinese alternatives index. Per-tool alternatives pages are English only
+- [Compare](https://framestack.tools/compare): Comparison index. A pair page is /compare/{slug}-vs-{slug}
+- [Compare (zh)](https://framestack.tools/zh/compare): Chinese comparison index. Pair pages are English only
+- [Sitemap](https://framestack.tools/sitemap.xml): Indexable URLs
+
+## Categories
+
+A category page is /category/{slug}. Each category also has a Chinese page at /zh/category/{slug}.
+
+- [Chat & transcript AI video editors](https://framestack.tools/category/chat-editors)
+- [Agent-native video editors](https://framestack.tools/category/agent-native-editors)
+- [Video editing MCP servers](https://framestack.tools/category/mcp-servers)
+- [Video skills for Claude Code, Codex & Cursor](https://framestack.tools/category/agent-skills)
+- [Programmatic video frameworks](https://framestack.tools/category/code-frameworks)
+- [Video editing APIs & SDKs](https://framestack.tools/category/video-apis)
+- [AI assistants for Premiere, Resolve & Final Cut](https://framestack.tools/category/nle-plugins)
+- [Silence & filler removal / automated rough cut](https://framestack.tools/category/silence-cutters)
+- [Auto captions, clipping & reframe](https://framestack.tools/category/captions-shorts)
+- [Prompt-to-video agents (B-roll + voice-over)](https://framestack.tools/category/prompt-to-video)
+- [Generative video editing (in-shot edits)](https://framestack.tools/category/generative-edit)
+
+## Submit and site
+
+- [Submit a listing](https://framestack.tools/submit): Free vendor listing application. Chinese: https://framestack.tools/zh/submit
+- [Sponsor](https://framestack.tools/sponsor): Homepage sponsor slots. Chinese: https://framestack.tools/zh/sponsor
+- [About](https://framestack.tools/about): What the directory covers and how attributes are checked. Chinese: https://framestack.tools/zh/about
+- [Pricing](https://framestack.tools/pricing): Agent MCP/API access. Chinese: https://framestack.tools/zh/pricing
+- [Badge](https://framestack.tools/badge): Listed-on-FrameStack badge. Chinese: https://framestack.tools/zh/badge
+- [Contact](https://framestack.tools/contact): contact@framestack.tools. Chinese: https://framestack.tools/zh/contact
+- [Newsletter](https://framestack.tools/newsletter): Email signup. Chinese: https://framestack.tools/zh/newsletter
+- [Privacy](https://framestack.tools/privacy): Chinese: https://framestack.tools/zh/privacy
+- [Terms](https://framestack.tools/terms): Chinese: https://framestack.tools/zh/terms
