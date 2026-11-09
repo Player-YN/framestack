@@ -15,6 +15,7 @@ import { AttrBadge, KindDot, Legend, NotVerified, type InfoKind } from "@/compon
 import { ToolCard } from "@/components/tool-card";
 import {
   buildFilterHref,
+  canonicalizeFacetSearchParams,
   countActive,
   countFacet,
   filterList,
@@ -388,9 +389,16 @@ function DirectoryView({
 function LiveDirectory(props: Props & { pageSize: number }) {
   const sp = useSearchParams();
   const { facets, basePath } = props;
-  const state = useMemo(() => parseFilterParams((k) => sp.get(k), facets), [sp, facets]);
+  const state = useMemo(() => parseFilterParams((k) => sp.getAll(k), facets), [sp, facets]);
   const view: View = sp.get("view") === "table" ? "table" : "grid";
   const page = Math.min(50, Math.max(1, Number.parseInt(sp.get("page") ?? "1", 10) || 1));
+  useEffect(() => {
+    const params = new URLSearchParams(sp.toString());
+    if (!canonicalizeFacetSearchParams(params, facets)) return;
+    const qs = params.toString();
+    const hash = window.location.hash;
+    window.history.replaceState(null, "", `${basePath}${qs ? `?${qs}` : ""}${hash}`);
+  }, [sp, facets, basePath]);
   const nav = useCallback<Nav>((href) => window.history.pushState(null, "", href), []);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const onQuery = useCallback(

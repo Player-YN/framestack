@@ -44,6 +44,69 @@ export interface CompactTool extends Filterable {
 
 export const FACET_KEYS: FacetKey[] = ["control", "autonomy", "ops", "export", "hosting", "pricing", "free", "oss"];
 
+/** Query keys that used to live on the home page and now belong on /tools. */
+export const HOME_FILTER_PARAMS = ["control", "autonomy", "ops", "export", "hosting", "pricing", "free", "oss", "q", "page", "view", "catalog"] as const;
+
+/**
+ * Map a raw facet token onto the catalog's slug, ignoring case and surrounding space.
+ * "MCP" → "mcp". Unknown tokens are dropped.
+ */
+export function canonicalFacetToken(raw: string, values: readonly string[]): string | undefined {
+  const token = raw.trim().toLowerCase();
+  if (!token) return undefined;
+  return values.find((value) => value.toLowerCase() === token);
+}
+
+/** Split a comma list and keep each token's canonical slug, in request order, without duplicates. */
+export function canonicalFacetList(raw: string, values: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const list: string[] = [];
+  for (const part of raw.split(",")) {
+    const canonical = canonicalFacetToken(part, values);
+    if (!canonical || seen.has(canonical)) continue;
+    seen.add(canonical);
+    list.push(canonical);
+  }
+  return list;
+}
+
+/**
+ * Rewrite facet params to canonical slugs. Repeated keys are joined, unknown tokens are removed.
+ * Returns true when the query string changed.
+ */
+export function canonicalizeFacetSearchParams(
+  params: URLSearchParams,
+  facets: readonly { key: string; values: readonly string[] }[],
+): boolean {
+  let changed = false;
+  for (const facet of facets) {
+    const rawParts = params.getAll(facet.key);
+    if (!rawParts.length) continue;
+    const next = canonicalFacetList(rawParts.join(","), facet.values).join(",");
+    const current = rawParts.join(",");
+    if (next === current && rawParts.length === 1) continue;
+    changed = true;
+    params.delete(facet.key);
+    if (next) params.append(facet.key, next);
+  }
+  return changed;
+}
+
+/**
+ * Old home filter URLs (`/?control=MCP`, `/zh?autonomy=AGENTIC`) 308 to the catalog
+ * with canonical facet slugs and `#directory`.
+ */
+export function redirectHomeFilters(url: URL, facets: readonly { key: string; values: readonly string[] }[]): URL | null {
+  if (url.pathname !== "/" && url.pathname !== "/zh") return null;
+  if (!HOME_FILTER_PARAMS.some((key) => url.searchParams.has(key))) return null;
+  const next = new URL(url.href);
+  next.pathname = url.pathname === "/zh" ? "/zh/tools" : "/tools";
+  next.searchParams.delete("catalog");
+  canonicalizeFacetSearchParams(next.searchParams, facets);
+  next.hash = "directory";
+  return next;
+}
+
 export function parseFilterParams(
   get: (key: string) => string | string[] | null | undefined,
   facets: FacetDef[],
@@ -53,8 +116,8 @@ export function parseFilterParams(
     const raw = get(facet.key);
     const str = Array.isArray(raw) ? raw.join(",") : raw;
     if (str) {
-      const list = str.split(",").filter((v) => facet.values.includes(v));
-      if (list.length) state[facet.key] = [...new Set(list)];
+      const list = canonicalFacetList(str, facet.values);
+      if (list.length) state[facet.key] = list;
     }
   }
   const rawQ = get("q");

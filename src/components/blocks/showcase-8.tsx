@@ -49,7 +49,18 @@ export function Showcase8({
   const [playing, setPlaying] = useState(true);
   const [hold, setHold] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const hoverRef = useRef(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  const pauseHover = () => {
+    hoverRef.current = true;
+    setHold(true);
+  };
+  const resumeHover = (current: HTMLElement, next: EventTarget | null) => {
+    if (next instanceof Node && current.contains(next)) return;
+    hoverRef.current = false;
+    setHold(false);
+  };
 
   const readScroll = useCallback(() => {
     const node = trackRef.current;
@@ -139,7 +150,10 @@ export function Showcase8({
   // Auto-advance.
   useEffect(() => {
     if (!playing || hold || reduced || items.length < 2) return;
-    const id = setInterval(() => step(1), INTERVAL);
+    const id = setInterval(() => {
+      if (hoverRef.current) return;
+      step(1);
+    }, INTERVAL);
     return () => clearInterval(id);
   }, [playing, hold, reduced, step, items.length]);
 
@@ -154,8 +168,26 @@ export function Showcase8({
       aria-roledescription="carousel"
       aria-label={labels.region}
       className="w-full"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setHold(false)}
+      tabIndex={0}
+      onMouseEnter={pauseHover}
+      onMouseOver={pauseHover}
+      onMouseLeave={(e) => resumeHover(e.currentTarget, e.relatedTarget)}
+      onMouseOut={(e) => resumeHover(e.currentTarget, e.relatedTarget)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") pauseHover();
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") resumeHover(e.currentTarget, e.relatedTarget);
+      }}
+      onKeyDown={(e) => {
+        if (e.altKey || e.metaKey || e.ctrlKey) return;
+        const tag = (e.target as HTMLElement).tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+        else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+        else if (e.key === "End") { e.preventDefault(); goTo(items.length - 1); }
+      }}
       onFocusCapture={() => setHold(true)}
       onBlurCapture={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHold(false);
@@ -209,13 +241,6 @@ export function Showcase8({
           }}
           onPointerDown={pauseBriefly}
           onTouchStart={pauseBriefly}
-          onKeyDown={(e) => {
-            if (e.target !== e.currentTarget) return;
-            if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-            else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-            else if (e.key === "Home") { e.preventDefault(); goTo(0); }
-            else if (e.key === "End") { e.preventDefault(); goTo(items.length - 1); }
-          }}
           role="group"
           aria-label={`${title}: ${labels.of.replace("{n}", String(active + 1)).replace("{total}", String(items.length))}`}
           tabIndex={0}
