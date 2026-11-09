@@ -96,6 +96,26 @@ export function canonicalizeFacetSearchParams(
  * Old home filter URLs (`/?control=MCP`, `/zh?autonomy=AGENTIC`) 308 to the catalog
  * with canonical facet slugs and `#directory`.
  */
+/**
+ * URL to replace when a tools query uses non-canonical facet values.
+ * A rewrite with no existing hash gains `#directory`, matching the home redirect.
+ * Returns null when the address is already canonical.
+ */
+export function canonicalToolsHref(
+  basePath: string,
+  search: string,
+  hash: string,
+  facets: readonly { key: string; values: readonly string[] }[],
+): string | null {
+  const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+  const changed = canonicalizeFacetSearchParams(params, facets);
+  const currentHash = !hash || hash === "#" ? "" : hash.startsWith("#") ? hash : `#${hash}`;
+  const nextHash = currentHash || (changed ? "#directory" : "");
+  if (!changed && nextHash === currentHash) return null;
+  const qs = params.toString();
+  return `${basePath}${qs ? `?${qs}` : ""}${nextHash}`;
+}
+
 export function redirectHomeFilters(url: URL, facets: readonly { key: string; values: readonly string[] }[]): URL | null {
   if (url.pathname !== "/" && url.pathname !== "/zh") return null;
   if (!HOME_FILTER_PARAMS.some((key) => url.searchParams.has(key))) return null;

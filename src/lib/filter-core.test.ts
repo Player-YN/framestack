@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   canonicalizeFacetSearchParams,
+  canonicalToolsHref,
   parseFilterParams,
   redirectHomeFilters,
   type FacetDef,
@@ -92,6 +93,20 @@ test("home redirect drops unknown comma tokens such as Agent", () => {
 
 test("pages other than home are not rewritten", () => {
   assert.equal(redirectHomeFilters(new URL("https://framestack.tools/tools?control=MCP"), sample), null);
+});
+
+test("canonicalizing a tools query without a hash adds #directory", () => {
+  assert.equal(
+    canonicalToolsHref("/tools", "control=MCP,CLI", "", sample),
+    "/tools?control=mcp%2Ccli#directory",
+  );
+  assert.equal(
+    canonicalToolsHref("/zh/tools", "?autonomy=AGENTIC", "", sample),
+    "/zh/tools?autonomy=agentic#directory",
+  );
+  assert.equal(canonicalToolsHref("/tools", "control=MCP", "#notes", sample), "/tools?control=mcp#notes");
+  assert.equal(canonicalToolsHref("/tools", "control=mcp,cli", "", sample), null);
+  assert.equal(canonicalToolsHref("/tools", "control=mcp", "#directory", sample), null);
 });
 
 test("canonicalizeFacetSearchParams rewrites mixed case and drops Agent", () => {

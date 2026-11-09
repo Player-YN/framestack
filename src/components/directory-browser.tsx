@@ -15,7 +15,7 @@ import { AttrBadge, KindDot, Legend, NotVerified, type InfoKind } from "@/compon
 import { ToolCard } from "@/components/tool-card";
 import {
   buildFilterHref,
-  canonicalizeFacetSearchParams,
+  canonicalToolsHref,
   countActive,
   countFacet,
   filterList,
@@ -393,11 +393,13 @@ function LiveDirectory(props: Props & { pageSize: number }) {
   const view: View = sp.get("view") === "table" ? "table" : "grid";
   const page = Math.min(50, Math.max(1, Number.parseInt(sp.get("page") ?? "1", 10) || 1));
   useEffect(() => {
-    const params = new URLSearchParams(sp.toString());
-    if (!canonicalizeFacetSearchParams(params, facets)) return;
-    const qs = params.toString();
-    const hash = window.location.hash;
-    window.history.replaceState(null, "", `${basePath}${qs ? `?${qs}` : ""}${hash}`);
+    const hadHash = window.location.hash;
+    const next = canonicalToolsHref(basePath, sp.toString(), hadHash, facets);
+    if (!next) return;
+    window.history.replaceState(null, "", next);
+    if (!hadHash && next.endsWith("#directory")) {
+      document.getElementById("directory")?.scrollIntoView({ block: "start" });
+    }
   }, [sp, facets, basePath]);
   const nav = useCallback<Nav>((href) => window.history.pushState(null, "", href), []);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);

@@ -1,39 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useSyncExternalStore } from "react";
+import { localeSwitchHrefs } from "@/lib/locale-href";
 
-const zhStaticPaths = new Set([
-  "/about",
-  "/alternatives",
-  "/badge",
-  "/compare",
-  "/contact",
-  "/newsletter",
-  "/pricing",
-  "/pricing/success",
-  "/privacy",
-  "/sponsor",
-  "/submit",
-  "/terms",
-  "/tools",
-]);
-
-/** Equivalent URL in the other language. Untranslated paths fall back to that language's home. */
-function pairFor(pathname: string) {
-  const isZh = pathname === "/zh" || pathname.startsWith("/zh/");
-  const bare = isZh ? pathname.replace(/^\/zh/, "") || "/" : pathname;
-  const hasZh = bare === "/" || zhStaticPaths.has(bare) || /^\/(category|tools)\/[^/]+$/.test(bare);
-  return {
-    isZh,
-    enHref: bare,
-    zhHref: hasZh ? (bare === "/" ? "/zh" : `/zh${bare}`) : "/zh",
-  };
+function subscribeHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
 }
 
-/** Real locale routes, both labels visible, current locale marked. */
-export function LangSwitch() {
-  const { isZh, enHref, zhHref } = pairFor(usePathname() || "/");
+function LangSwitchView({ isZh, enHref, zhHref }: { isZh: boolean; enHref: string; zhHref: string }) {
   return (
     <nav className="lang-switch" aria-label={isZh ? "语言" : "Language"}>
       {isZh ? (
@@ -55,5 +32,27 @@ export function LangSwitch() {
         </Link>
       )}
     </nav>
+  );
+}
+
+function LangSwitchLive() {
+  const pathname = usePathname() || "/";
+  const search = useSearchParams().toString();
+  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
+  const hrefs = localeSwitchHrefs(pathname, search, hash);
+  return <LangSwitchView {...hrefs} />;
+}
+
+function LangSwitchFallback() {
+  const pathname = usePathname() || "/";
+  return <LangSwitchView {...localeSwitchHrefs(pathname)} />;
+}
+
+/** Real locale routes, both labels visible, current locale marked. Query and hash ride along. */
+export function LangSwitch() {
+  return (
+    <Suspense fallback={<LangSwitchFallback />}>
+      <LangSwitchLive />
+    </Suspense>
   );
 }
