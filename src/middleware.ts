@@ -3,10 +3,11 @@ import type { NextRequest } from "next/server";
 import { dirtyPathRedirect } from "./lib/dirty-path";
 
 /**
- * Broken trackers sometimes glue `&ct=...&cd=...` into the pathname, either
- * raw (`/tools/final-cut-pro&ct=ga`) or percent-encoded
- * (`/tools/final-cut-pro%26ct%3Dga`). 308 that junk back to the clean slug
- * so [...missing] stops 404-ing real tool pages.
+ * Broken trackers sometimes glue `&`, `=`, or `?` query junk into the
+ * pathname, either raw (`/tools/final-cut-pro&ct=ga`, `/tools/descript?utm=1`)
+ * or percent-encoded (`/tools/final-cut-pro%26ct%3Dga`,
+ * `/tools/descript%3Futm=1`). 308 that junk back to the clean slug so
+ * [...missing] stops 404-ing real tool pages.
  *
  * Matcher is intentionally broad: narrow `/tools/:path*` matchers can
  * miss pathnames that contain a literal `&`.

@@ -40,12 +40,31 @@ test("raw ampersand and equals suffixes redirect the same way", () => {
   assert.equal(dirtyPathRedirect("/category/captions%3Dx"), "/category/captions");
 });
 
+test("percent-encoded question marks redirect to the clean slug", () => {
+  assert.equal(dirtyPathRedirect("/tools/descript%3Futm=1"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/opus-clip%3Fref=1"), "/tools/opus-clip");
+  assert.equal(
+    dirtyPathRedirect("/tools/descript%3Futm%26ct%3Dga"),
+    "/tools/descript",
+  );
+  assert.equal(dirtyPathRedirect("/tools/descript%3futm=1"), "/tools/descript");
+  assert.equal(dirtyPathRedirect("/tools/descript%3Futm"), "/tools/descript");
+  assert.equal(
+    dirtyPathRedirect("/tools/final-cut-pro%2Fextra%3Futm=1"),
+    "/tools/final-cut-pro%2Fextra",
+  );
+  assert.equal(dirtyPathRedirect("/zh/tools/descript%3Futm=1"), "/zh/tools/descript");
+});
+
 test("clean paths and unknown tools are not rewritten", () => {
   assert.equal(dirtyPathRedirect("/tools/final-cut-pro"), null);
+  assert.equal(dirtyPathRedirect("/tools/descript"), null);
+  assert.equal(dirtyPathRedirect("/tools/opus-clip"), null);
   assert.equal(dirtyPathRedirect("/tools/this-is-not-a-real-tool"), null);
   assert.equal(dirtyPathRedirect("/"), null);
   assert.equal(dirtyPathRedirect("/tools/"), null);
   assert.equal(dirtyPathRedirect("/tools/%26ct=ga"), null);
+  assert.equal(dirtyPathRedirect("/tools/%3Futm=1"), null);
   assert.equal(dirtyPathRedirect("/pricing&plan=pro"), null);
   assert.equal(dirtyPathRedirect("/tools/%66inal-cut-pro"), null);
 });
