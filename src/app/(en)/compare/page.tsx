@@ -2,10 +2,10 @@ import Link from "next/link";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
 import { JobEntry } from "@/components/job-entry";
-import { compareIndexSections, compareSlug, getTool } from "@/lib/catalog";
+import { compareIndexEntries, compareIndexSections, compareSlug, getTool } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { compareIndexPageFaq } from "@/lib/page-faq";
-import { breadcrumbSchema, faqSchema, JsonLd } from "@/lib/structured-data";
+import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "Compare AI agent video editing tools",
@@ -24,6 +24,11 @@ export default function CompareIndex() {
             { name: "Directory", path: "/" },
             { name: "Compare", path: "/compare" },
           ]),
+          itemListSchema(
+            "Compare AI agent video editing tools · FrameStack",
+            "/compare",
+            compareIndexEntries(),
+          ),
           faqSchema(faq),
         ]}
       />

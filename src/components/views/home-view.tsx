@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Cta12 } from "@/components/blocks/cta-12";
 import { Cta14 } from "@/components/blocks/cta-14";
+import { Faq1 } from "@/components/blocks/faq-1";
 import { Features5 } from "@/components/blocks/features-5";
 import { Hero18 } from "@/components/blocks/hero-18";
 import { Showcase8, type TrendItem } from "@/components/blocks/showcase-8";
@@ -9,8 +10,9 @@ import { ToolCard } from "@/components/tool-card";
 import { siteConfig } from "@/config/site";
 import { facets, getHub, hostOf, hubs, summaryFor, thumbUrl, toCompact, tools, toolsInHub, clampWords } from "@/lib/catalog";
 import { vl } from "@/lib/labels";
+import { homePageFaq } from "@/lib/page-faq";
 import { firstScreen, type Entry } from "@/lib/sponsors";
-import { JsonLd, itemListSchema } from "@/lib/structured-data";
+import { faqSchema, JsonLd, itemListSchema } from "@/lib/structured-data";
 import type { Locale, Tool } from "@/lib/types";
 
 const shortKeys = ["control", "autonomy", "free"] as const;
@@ -111,15 +113,19 @@ export function HomeView({ locale }: { locale: Locale }) {
     return { href: `${p}/tools/${t.slug}`, name: t.name, meta: hub ? (zh ? hub.keywordZh : hub.keyword) : hostOf(t.url) };
   });
   const tags = [...new Set(hubs.map((h) => (zh ? h.keywordZh : h.keyword)).concat(facets.find((f) => f.key === "ops")?.values.slice(0, 8).map((v) => vl(v, locale)) ?? []))];
+  const faq = homePageFaq(locale);
 
   return (
     <div className="flex min-w-0 flex-col">
       <JsonLd
-        data={itemListSchema(
-          zh ? "AI Agent 视频剪辑工具" : "AI agent video editing tools",
-          zh ? "/zh" : "/",
-          tools.map((tool) => ({ name: tool.name, path: `${p}/tools/${tool.slug}` })),
-        )}
+        data={[
+          itemListSchema(
+            zh ? "AI Agent 视频剪辑工具" : "AI agent video editing tools",
+            zh ? "/zh" : "/",
+            tools.map((tool) => ({ name: tool.name, path: `${p}/tools/${tool.slug}` })),
+          ),
+          faqSchema(faq),
+        ]}
       />
 
       <Hero18
@@ -257,6 +263,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           secondary={{ href: `${p}/contact`, label: zh ? "联系我们" : "Contact" }}
           terminal={zh ? "#1 永不出售 · rel=sponsored · 不影响排名" : "#1 is never for sale · rel=sponsored · no ranking change"}
         />
+
+        <Faq1 id="faq" title={zh ? "常见问题" : "FAQ"} items={faq} />
       </div>
     </div>
   );

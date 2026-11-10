@@ -249,6 +249,15 @@ export function compareSlug(a: string, b: string): string {
   return `${a}-vs-${b}`;
 }
 
+/** Comparison rows in the same order /compare and /zh/compare render them. */
+export function compareIndexEntries(): Array<{ name: string; path: string }> {
+  const { sections, rest } = compareIndexSections();
+  return [...sections.flatMap((section) => section.pairs), ...rest].map((pair) => ({
+    name: `${getTool(pair.a)?.name} vs ${getTool(pair.b)?.name}`,
+    path: `/compare/${compareSlug(pair.a, pair.b)}`,
+  }));
+}
+
 /** Same hub grouping /compare and /zh/compare render: first tool’s hub, then any leftover pairs. */
 export function compareIndexSections(): { sections: Array<{ hub: Hub; pairs: ComparePair[] }>; rest: ComparePair[] } {
   const grouped = new Set<string>();

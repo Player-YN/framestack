@@ -7,10 +7,10 @@ import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { siteConfig } from "../config/site.ts";
-import { alternativesFor, compareIndexSections, comparePairs, compareSlug, facets, getHub, getPair, getTool, hasEvidence, hubs, relatedPairs, toCompact, tools } from "./catalog.ts";
+import { alternativesFor, compareIndexEntries, compareIndexSections, comparePairs, compareSlug, facets, getHub, getPair, getTool, hasEvidence, hubs, relatedPairs, toCompact, tools, toolsInHub } from "./catalog.ts";
 import { countFacet } from "./filter-core.ts";
 import { fl, ui, vl } from "./labels.ts";
-import { alternativesIndexPageFaq, alternativesPageFaq, compareIndexPageFaq, comparePageFaq, faqPageLd, formatToolCardFacts, toolAttributeGroups, toolPageFaq, toolsIndexPageFaq, type CardFactTool, type FaqItem, type ToolPageCard } from "./page-faq.ts";
+import { alternativesIndexPageFaq, alternativesPageFaq, compareIndexPageFaq, comparePageFaq, faqPageLd, formatToolCardFacts, homePageFaq, toolAttributeGroups, toolPageFaq, toolsIndexPageFaq, type CardFactTool, type FaqItem, type ToolPageCard } from "./page-faq.ts";
 import type { Locale, Tool } from "./types.ts";
 
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
@@ -818,7 +818,7 @@ test("alternatives and compare index FAQs repeat only the facts already shown on
   assert.match(enAlt, /itemListSchema\(/);
   assert.match(zhAlt, /itemListSchema\(/);
   assert.match(zhCompare, /itemListSchema\(/);
-  assert.equal(enCompare.includes("itemListSchema"), false);
+  assert.match(enCompare, /itemListSchema\(\s*"Compare AI agent video editing tools · FrameStack",\s*"\/compare",\s*compareIndexEntries\(\)/);
   assert.match(enCompare, /name: "Compare", path: "\/compare"/);
   assert.match(enCompare, /compareIndexSections\(\)/);
   assert.match(zhCompare, /compareIndexSections\(\)/);
@@ -858,5 +858,135 @@ test("alternatives and compare index FAQs repeat only the facts already shown on
     const source = read(file);
     assert.equal(source.includes("alternativesIndexPageFaq"), false, file);
     assert.equal(source.includes("compareIndexPageFaq"), false, file);
+  }
+});
+
+test("english compare ItemList uses the same comparison links the page renders", () => {
+  const { sections, rest } = compareIndexSections();
+  const visible = [...sections.flatMap((section) => section.pairs), ...rest];
+  const entries = compareIndexEntries();
+  assert.equal(entries.length, visible.length);
+  assert.equal(entries.length, comparePairs.length);
+  assert.ok(entries.length > 0);
+  assert.deepEqual(
+    entries,
+    visible.map((pair) => ({
+      name: `${getTool(pair.a)?.name} vs ${getTool(pair.b)?.name}`,
+      path: `/compare/${compareSlug(pair.a, pair.b)}`,
+    })),
+  );
+  assert.equal(new Set(entries.map((entry) => entry.path)).size, entries.length);
+  const page = read("app/(en)/compare/page.tsx");
+  assert.match(page, /compareIndexSections\(\)/);
+  assert.match(page, /compareIndexEntries\(\)/);
+  assert.equal(page.includes("numberOfItems: 76"), false);
+  assert.match(page, /breadcrumbSchema\(/);
+  assert.match(page, /faqSchema\(faq\)/);
+  const zh = read("app/(zh)/zh/compare/page.tsx");
+  assert.match(zh, /itemListSchema\(\s*"AI Agent 视频剪辑工具对比"/);
+  assert.equal(zh.includes("compareIndexEntries"), false);
+});
+
+function expectedHomeFaq(locale: "en" | "zh"): FaqItem[] {
+  const zh = locale === "zh";
+  const listed = tools.length;
+  const sep = zh ? "、" : ", ";
+  const hubsLinked = hubs
+    .map((hub) => {
+      const title = zh ? hub.titleZh : hub.title;
+      const count = toolsInHub(hub.slug).length;
+      const path = zh ? `/zh/category/${hub.slug}` : `/category/${hub.slug}`;
+      return zh ? `${title}（${count} 个工具，${path}）` : `${title} (${count} tools, ${path})`;
+    })
+    .join(sep);
+  if (zh) {
+    return [
+      {
+        q: "本页怎么介绍这个目录？",
+        a: `AI Agent 视频剪辑工具目录，每项都有官网证据。对话式剪辑、Premiere/达芬奇/剪映 MCP、剪辑 API、自动粗剪、字幕与切片。没确认的字段就留空。核验日期 ${siteConfig.verifiedOn} · 收录 ${listed} 个工具。搜索 ${listed} 个工具、能力或分类…浏览全部 ${listed} 个工具。`,
+      },
+      {
+        q: "精选和热门显示什么？",
+        a: "精选。赞助位明确标注，不影响排序。热门与新动态。热门按官网证据数量排序；“新增 Agent 功能”按厂商公布的上线月份。赞助位单独标注。",
+      },
+      {
+        q: "本页链接哪些分类，三个问题是什么？",
+        a: `选一个分类。每个分类有简答、对比表和常见问题。${hubsLinked}。全部工具。筛选、表格对比、A–Z 索引。或者回答三个问题。控制方式、自主程度、免费档。点选后在完整目录里查看匹配结果。Agent 怎么驱动它？它自己决定多少？需要官网写明的免费档？选分类，或回答三个问题，然后打开工具页看官网证据。`,
+      },
+      {
+        q: "免费提交如何对照官网核验？",
+        a: "收录你的工具。免费提交，按官网证据审核。填写官网与价格页链接。每个属性都要在官网找到原文才会标为已核验；找不到就显示“未核验”。免费收录。提交不收费，按队列人工审核。证据优先。控制方式、导出格式、免费档逐项对照官网。赞助与收录分开。赞助位单独标注，不改变自然排序或数据。",
+      },
+      {
+        q: "赞助区怎么说？",
+        a: "赞助。把你的工具放在正在挑选的人面前。首页精选卡片与热门第 2、3 位可赞助，明确标注 Sponsored，首屏付费占比不超过 30%。#1 永不出售 · rel=sponsored · 不影响排名。查看赞助位。联系我们。",
+      },
+    ];
+  }
+  return [
+    {
+      q: "What does this page say this directory is?",
+      a: `A directory of AI agent video editing tools, with receipts. Chat editors, MCP servers for Premiere, Resolve and CapCut, editing APIs, auto rough cut, captions and clipping. If the vendor's page doesn't say it, we leave it blank. Verified ${siteConfig.verifiedOn} · ${listed} tools. Search ${listed} tools, ops or hubs… Browse all ${listed} tools.`,
+    },
+    {
+      q: "What do Featured and Trending show?",
+      a: "Featured. Sponsored slots are labeled and never change ranking. Trending now, and what's new. Trending ranks by evidence-backed attributes; “new agent features” uses the month the vendor shipped them. Sponsored slots are labeled.",
+    },
+    {
+      q: "Which hubs does this page link to, and what are the three questions?",
+      a: `Pick a hub. Each hub opens with a short answer, a comparison table and an FAQ. ${hubsLinked}. Every tool. Filters, table compare, A–Z index. Or answer three questions. Control surface, autonomy, and free tier. Each answer opens the full directory with that filter applied. How should the agent drive it? How much should it decide? Need a free tier the vendor states? Pick a hub or answer three questions, then open a tool page to read the vendor evidence.`,
+    },
+    {
+      q: "How does a free submission get checked?",
+      a: "List your tool. Submit for free. We check it against your own pages. Send the official site and pricing page. An attribute shows as verified only when your own page says it; otherwise it reads Not verified. Free listing. No fee to be listed; submissions are reviewed in order. Evidence first. Control surface, exports and free tier are checked value by value. Sponsorship is separate. Sponsored slots are labeled and never change organic order or data.",
+    },
+    {
+      q: "What does the sponsor section offer?",
+      a: "Sponsor. Put your tool in front of people choosing one. A Featured card and Trending #2/#3 are available. Each is labeled Sponsored, and paid entries never exceed 30% of the first screen. #1 is never for sale · rel=sponsored · no ranking change. See sponsor slots. Contact.",
+    },
+  ];
+}
+
+test("homepages show a FAQ that repeats visible copy and emits FAQPage JSON-LD", async () => {
+  const han = /[\u4e00-\u9fff]/;
+  for (const locale of ["en", "zh"] as const) {
+    const faq = homePageFaq(locale);
+    assert.equal(faq.length, 5);
+    assert.deepEqual(faq, expectedHomeFaq(locale));
+    await assertSameFaqText(faq);
+    for (const item of faq) {
+      assert.equal(han.test(item.q), locale === "zh", item.q);
+      assert.equal(han.test(item.a), locale === "zh", item.a);
+    }
+  }
+
+  const home = read("components/views/home-view.tsx");
+  assert.match(home, /homePageFaq\(locale\)/);
+  assert.match(home, /faqSchema\(faq\)/);
+  assert.match(home, /itemListSchema\(/);
+  assert.match(home, /<Faq1 id="faq" title=\{zh \? "常见问题" : "FAQ"\} items=\{faq\} \/>/);
+  assert.match(read("components/root-shell.tsx"), /organizationSchema\(\)/);
+  assert.match(read("components/root-shell.tsx"), /websiteSchema\(\)/);
+  assert.match(read("lib/structured-data.tsx"), /SearchAction/);
+  assert.match(read("app/(en)/page.tsx"), /path: "\/"/);
+  assert.match(read("app/(zh)/zh/page.tsx"), /path: "\/zh"/);
+  assert.match(read("app/(en)/page.tsx"), /alt: \{ en: "\/", zh: "\/zh" \}/);
+  assert.match(read("app/(zh)/zh/page.tsx"), /alt: \{ en: "\/", zh: "\/zh" \}/);
+
+  for (const file of [
+    "app/(en)/submit/page.tsx",
+    "app/(zh)/zh/submit/page.tsx",
+    "app/(en)/sponsor/page.tsx",
+    "app/(zh)/zh/sponsor/page.tsx",
+    "app/(en)/about/page.tsx",
+    "app/(zh)/zh/about/page.tsx",
+    "app/(en)/pricing/page.tsx",
+    "app/(zh)/zh/pricing/page.tsx",
+    "app/(en)/newsletter/page.tsx",
+    "app/(zh)/zh/newsletter/page.tsx",
+  ]) {
+    const source = read(file);
+    assert.equal(source.includes("homePageFaq"), false, file);
+    assert.equal(source.includes("<Faq1"), false, file);
   }
 });
