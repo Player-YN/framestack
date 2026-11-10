@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Crumbs } from "@/components/crumbs";
 import { DirectoryBrowser } from "@/components/directory-browser";
+import { Faq1 } from "@/components/blocks/faq-1";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { JobEntry } from "@/components/job-entry";
 import { siteConfig } from "@/config/site";
 import { facets, tools, toCompact } from "@/lib/catalog";
-import { breadcrumbSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
+import { toolsIndexPageFaq } from "@/lib/page-faq";
+import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 import type { Locale } from "@/lib/types";
 
 /** /tools and /zh/tools: static page, client-side URL filters, plus a crawlable A–Z index. */
@@ -18,6 +20,7 @@ export function ToolsIndexView({ locale }: { locale: Locale }) {
   const mcp = tools.filter((t) => t.controlSurface.includes("mcp")).length;
   const api = tools.filter((t) => t.controlSurface.includes("api")).length;
   const free = tools.filter((t) => t.freeTier === true).length;
+  const faq = toolsIndexPageFaq(locale);
   return (
     <div className="mx-auto flex min-w-0 max-w-content flex-col gap-10 px-4 py-8">
       <JsonLd
@@ -27,6 +30,7 @@ export function ToolsIndexView({ locale }: { locale: Locale }) {
             { name: zh ? "工具" : "Tools", path: basePath },
           ]),
           itemListSchema(zh ? "AI Agent 剪辑工具目录" : "AI agent video editing tools", basePath, sorted.map((t) => ({ name: t.name, path: `${p}/tools/${t.slug}` }))),
+          faqSchema(faq),
         ]}
       />
       <Crumbs items={[{ name: zh ? "目录" : "Directory", href: zh ? "/zh" : "/" }, { name: zh ? "工具" : "Tools" }]} />
@@ -68,6 +72,7 @@ export function ToolsIndexView({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </section>
+      <Faq1 id="faq" title={zh ? "常见问题" : "FAQ"} items={faq} />
     </div>
   );
 }

@@ -1,4 +1,7 @@
+import { siteConfig } from "@/config/site";
 import { cardAutonomyValue, cardControlValues, cardExportValues, cardFreeTierCopy, cardOpenSourceLabel, type CardFactTool } from "@/lib/card-facts";
+import { facets, hubs, tools } from "@/lib/catalog";
+import { countFacet, type FacetKey } from "@/lib/filter-core";
 import { fl, ui, vl } from "@/lib/labels";
 import type { Locale, Tool } from "@/lib/types";
 
@@ -276,6 +279,89 @@ export function toolPageFaq(input: {
     a: cards.length ? `${cards.map((card) => formatToolCardFacts(card, locale)).join(" ")} ${zh ? "全部。" : "All alternatives."}` : zh ? "本页未列出替代品。" : "This page lists no alternative cards.",
   });
   return items;
+}
+
+const indexFacetField: Record<FacetKey, string> = {
+  control: "controlSurface",
+  autonomy: "autonomy",
+  ops: "editOps",
+  export: "exports",
+  hosting: "hosting",
+  pricing: "pricingModel",
+  free: "freeTier",
+  oss: "openSource",
+};
+
+function indexFacetValueLabel(key: FacetKey, value: string, locale: Locale) {
+  if (key === "free") return locale === "zh" ? "有免费档" : "Has free tier";
+  if (key === "oss") return locale === "zh" ? "开源" : "Open source";
+  return vl(value, locale);
+}
+
+/** Same facts the /tools and /zh/tools index already render. Not used on tool detail pages. */
+export function toolsIndexPageFaq(locale: Locale): FaqItem[] {
+  const zh = locale === "zh";
+  const listed = tools.length;
+  const mcp = tools.filter((tool) => tool.controlSurface.includes("mcp")).length;
+  const api = tools.filter((tool) => tool.controlSurface.includes("api")).length;
+  const free = tools.filter((tool) => tool.freeTier === true).length;
+  const hubLabels = hubs.map((hub) => (zh ? hub.titleZh : hub.title));
+  const names = [...tools].sort((a, b) => a.name.localeCompare(b.name)).map((tool) => tool.name);
+  const pageSize = 24;
+  const groups = facets
+    .map((facet) => {
+      const title = fl(indexFacetField[facet.key], locale);
+      const head = facet.verified ? `${title} ✓ ${zh ? "核验" : "verified"}` : title;
+      const values = facet.values
+        .map((value) => `${indexFacetValueLabel(facet.key, value, locale)} ${countFacet(tools, {}, facets, facet, value)}`)
+        .join(zh ? "、" : ", ");
+      return zh ? `${head}：${values}。` : `${head}: ${values}.`;
+    })
+    .join(" ");
+  const more =
+    listed > pageSize
+      ? zh
+        ? `再显示 ${Math.min(pageSize, listed - pageSize)} 个（共 ${listed}）。`
+        : `Show ${Math.min(pageSize, listed - pageSize)} more (${listed} total).`
+      : "";
+  const filters = zh
+    ? `筛选目录。筛选。${groups} ${listed} / ${listed} 个工具。网格。表格。搜索工具或能力（如 captions、MCP）。搜索。${more ? `${more} ` : ""}带 ✓ 的筛选（控制方式、自主程度、导出、免费档）已逐项对照官网核验；其余来自官网扫描，尚未逐项核验。控制方式。自主程度。导出格式。价格/免费档。剪辑能力。✓ 官网核验。`
+    : `Filter the directory. Filters. ${groups} ${listed} / ${listed} tools. Grid. Table. Search tools or ops (e.g. captions, MCP). Search. ${more ? `${more} ` : ""}Facets marked ✓ (control surface, autonomy, export formats, free tier) were checked value by value against official pages. The others come from an official-page scan and are not yet checked field by field. Control surface. Autonomy. Exports. Pricing / free. Edit ops. ✓ verified on official page.`;
+  return [
+    {
+      q: zh ? "本页如何介绍收录的工具？" : "What does this page say about the tools it lists?",
+      a: zh
+        ? `${listed} 个 AI Agent 视频剪辑工具。每个属性都来自厂商官网的证据片段。用筛选缩小范围，或切换到表格逐项对比。`
+        : `${listed} AI agent video editing tools. Every attribute comes from an evidence snippet on the vendor's own page. Filter down, or switch to the table to compare field by field.`,
+    },
+    {
+      q: zh ? "本页显示哪些收录数量？" : "What listing counts does this page show?",
+      a: zh
+        ? `${listed} 收录工具。${mcp} 支持 MCP。${api} 提供 API。${free} 确认免费档。`
+        : `${listed} Tools listed. ${mcp} MCP servers. ${api} Editing APIs. ${free} Free tier confirmed.`,
+    },
+    {
+      q: zh ? "本页显示的核验日期是什么？" : "What verification date does this page show?",
+      a: zh ? `核验日期 ${siteConfig.verifiedOn}` : `Verified ${siteConfig.verifiedOn}`,
+    },
+    {
+      q: zh ? "「从任务出发」怎么说？" : "What does Start from the job say?",
+      a: zh ? "分类按你要做的工作归组。下面是全部工具，可筛选。" : "Hubs group tools by the work you are doing. Every listing is below, filterable.",
+    },
+    {
+      q: zh ? "本页链接到哪些分类？" : "Which hub pages does this page link to?",
+      a: zh ? `${hubLabels.join("、")}。` : `${hubLabels.join(", ")}.`,
+    },
+    { q: zh ? "筛选目录显示哪些筛选？" : "Which filters does this directory show?", a: filters },
+    {
+      q: zh ? "「A–Z 全部工具」列出哪些？" : "What does the A–Z section list?",
+      a: zh ? `A–Z 全部工具：${names.join("、")}。` : `Every listing, A to Z: ${names.join(", ")}.`,
+    },
+    {
+      q: zh ? "页头显示哪些链接？" : "Which header links does this page show?",
+      a: zh ? "工具、分类、对比、Agent 方案、赞助、提交收录。" : "Tools, Hubs, Compare, Agent pricing, Sponsor, Submit a listing.",
+    },
+  ];
 }
 
 export function alternativesPageFaq(input: { name: string; alternatives: CardFactTool[]; relatedLabels: string[] }): FaqItem[] {
