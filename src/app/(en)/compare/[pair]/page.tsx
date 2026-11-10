@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AttrBadge, fieldKind, NotVerified } from "@/components/attr-badge";
+import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
 import { comparePairs, compareSlug, getPair, hasEvidence } from "@/lib/catalog";
 import { fl } from "@/lib/labels";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbSchema, JsonLd } from "@/lib/structured-data";
+import { compareAttributeFields, comparePageFaq, compareValueList, freeTierCellText, openSourceCellText, type CompareAttributeField } from "@/lib/page-faq";
+import { breadcrumbSchema, faqSchema, JsonLd } from "@/lib/structured-data";
 import type { Tool } from "@/lib/types";
 
 export const dynamicParams = false;
@@ -25,17 +27,13 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
   });
 }
 
-const fields = ["controlSurface", "autonomy", "exports", "editOps", "hosting", "pricingModel"] as const;
-
-function cell(tool: Tool, field: (typeof fields)[number]) {
-  const raw = tool[field];
-  const values = Array.isArray(raw) ? raw : raw ? [raw] : [];
-  if (!values.length) return <NotVerified locale="en" />;
-  const verified = field === "controlSurface" || field === "autonomy" || field === "exports";
+function cell(tool: Tool, field: CompareAttributeField) {
+  const values = compareValueList(tool, field, hasEvidence);
+  if (!values) return <NotVerified locale="en" />;
   return (
     <div className="flex flex-wrap gap-1">
       {values.map((v) => (
-        <AttrBadge key={v} value={v} locale="en" kind={fieldKind[field] ?? "ops"} evidence={verified ? (field === "autonomy" ? hasEvidence(tool, field) : hasEvidence(tool, field, v)) : undefined} />
+        <AttrBadge key={v.value} value={v.value} locale="en" kind={fieldKind[field] ?? "ops"} evidence={v.evidence} />
       ))}
     </div>
   );
@@ -46,9 +44,15 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
   const found = getPair(pair);
   if (!found) notFound();
   const { a, b } = found;
+  const faq = comparePageFaq(a, b, hasEvidence);
   return (
     <div className="mx-auto flex max-w-content flex-col gap-6 px-4 py-8">
-      <JsonLd data={breadcrumbSchema([{ name: "Directory", path: "/" }, { name: "Compare", path: "/compare" }, { name: `${a.name} vs ${b.name}`, path: `/compare/${pair}` }])} />
+      <JsonLd
+        data={[
+          breadcrumbSchema([{ name: "Directory", path: "/" }, { name: "Compare", path: "/compare" }, { name: `${a.name} vs ${b.name}`, path: `/compare/${pair}` }]),
+          faqSchema(faq),
+        ]}
+      />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Compare", href: "/compare" }, { name: `${a.name} vs ${b.name}` }]} />
       <h1 className="h1">{a.name} vs {b.name}</h1>
       <nav aria-label="Related pages" className="flex flex-col gap-3">
@@ -73,7 +77,7 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
             </tr>
           </thead>
           <tbody>
-            {fields.map((f) => (
+            {compareAttributeFields.map((f) => (
               <tr key={f} className="border-t border-border align-top">
                 <th scope="row" className="w-40 p-3 font-mono text-[11px] font-normal uppercase text-muted-foreground">{fl(f, "en")}</th>
                 <td className="p-3">{cell(a, f)}</td>
@@ -83,19 +87,20 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
             <tr className="border-t border-border">
               <th scope="row" className="p-3 font-mono text-[11px] font-normal uppercase text-muted-foreground">Free tier</th>
               {[a, b].map((t) => (
-                <td key={t.slug} className="p-3 font-mono text-xs">{t.freeTier === true ? "✓ Yes" : <NotVerified locale="en" />}</td>
+                <td key={t.slug} className="p-3 font-mono text-xs">{t.freeTier === true ? freeTierCellText(t.freeTier) : <NotVerified locale="en" />}</td>
               ))}
             </tr>
             <tr className="border-t border-border">
               <th scope="row" className="p-3 font-mono text-[11px] font-normal uppercase text-muted-foreground">Open source</th>
               {[a, b].map((t) => (
-                <td key={t.slug} className="p-3 font-mono text-xs">{t.openSource ? t.license ?? "Yes" : "No / not stated"}</td>
+                <td key={t.slug} className="p-3 font-mono text-xs">{openSourceCellText(t)}</td>
               ))}
             </tr>
           </tbody>
         </table>
       </div>
       <p className="text-xs text-muted-foreground">✓ = quoted on the vendor&apos;s official page (hover or long-press for the snippet). Edit ops, hosting and pricing model come from an official-page scan and are not yet checked field by field.</p>
+      <Faq1 id="faq" title="FAQ" description="Answers repeat the comparison table on this page." items={faq} />
     </div>
   );
 }

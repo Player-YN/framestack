@@ -54,13 +54,7 @@ export function itemListSchema(name: string, path: string, entries: Array<{ name
   };
 }
 
-export function faqSchema(items: Array<{ q: string; a: string }>) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
-  };
-}
+export { faqPageLd as faqSchema } from "@/lib/page-faq";
 
 export function softwareSchema(tool: Tool, description: string) {
   return {

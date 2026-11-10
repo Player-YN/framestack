@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { HotlinkImage } from "@/components/hotlink-image";
+import { cardAutonomyValue, cardControlValues, cardExportValues, cardFreeTierCopy, cardOpenSourceLabel } from "@/lib/card-facts";
 import type { CompactTool } from "@/lib/filter-core";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -36,8 +37,11 @@ export function ToolThumb({ tool, eager = false }: { tool: Pick<CompactTool, "th
 export function ToolCard({ tool, locale = "en", className, eagerThumb = false }: { tool: CompactTool; locale?: Locale; className?: string; eagerThumb?: boolean }) {
   const zh = locale === "zh";
   const href = `${zh ? "/zh" : ""}/tools/${tool.slug}`;
-  const ev = new Set(tool.ev);
-  const exportsShown = tool.exports.filter((v) => v !== "mp4").slice(0, 4);
+  const control = cardControlValues(tool, locale);
+  const autonomy = cardAutonomyValue(tool, locale);
+  const exportsShown = cardExportValues(tool, locale);
+  const freeTier = cardFreeTierCopy(locale, tool.freeTier);
+  const openSource = cardOpenSourceLabel(tool);
   return (
     <article
       className={cn(
@@ -58,34 +62,30 @@ export function ToolCard({ tool, locale = "en", className, eagerThumb = false }:
         <p className="line-clamp-2 text-base leading-snug text-foreground/90 wrap-anywhere">{tool.summaryText}</p>
         <div className="mt-auto flex flex-col gap-1.5">
           <div className="flex flex-wrap gap-1">
-            {tool.controlSurface.length ? (
-              tool.controlSurface.slice(0, 4).map((v) => (
-                <AttrBadge key={v} value={v} locale={locale} kind="control" verified={ev.has(`controlSurface:${v}`)} />
-              ))
+            {control.length ? (
+              control.map((v) => <AttrBadge key={v.value} value={v.value} locale={locale} kind="control" verified={v.verified} />)
             ) : (
               <NotVerified locale={locale} />
             )}
-            {tool.autonomy ? <AttrBadge value={tool.autonomy} locale={locale} kind="autonomy" verified={ev.has("autonomy")} /> : null}
+            {autonomy ? <AttrBadge value={autonomy.value} locale={locale} kind="autonomy" verified={autonomy.verified} /> : null}
           </div>
           {exportsShown.length ? (
             <div className="flex flex-wrap gap-1">
-              {exportsShown.map((v) => (
-                <AttrBadge key={v} value={v} locale={locale} kind="export" verified={ev.has(`exports:${v}`)} />
-              ))}
+              {exportsShown.map((v) => <AttrBadge key={v.value} value={v.value} locale={locale} kind="export" verified={v.verified} />)}
             </div>
           ) : null}
         </div>
       </div>
       <div className="relative z-10 flex items-center justify-between gap-2 border-t border-border/70 px-4 py-2.5 font-mono text-sm">
-        {tool.freeTier === true ? (
+        {freeTier.verified ? (
           <span className="text-info-price">
-            <span className="text-info-verified">✓</span> {zh ? "有免费档" : "Free tier"}
+            <span className="text-info-verified">✓</span> {freeTier.label}
           </span>
         ) : (
-          <span className="text-muted-foreground">{zh ? "免费档未核验" : "Free tier not verified"}</span>
+          <span className="text-muted-foreground">{freeTier.label}</span>
         )}
         <span className="flex items-center gap-3">
-          {tool.openSource ? <span className="text-info-verified">{tool.license ?? "OSS"}</span> : null}
+          {openSource ? <span className="text-info-verified">{openSource}</span> : null}
           <a
             href={tool.url}
             target="_blank"

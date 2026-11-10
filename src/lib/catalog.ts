@@ -1,4 +1,4 @@
-import toolsJson from "@/data/tools.json";
+import toolsJson from "@/data/tools.json" with { type: "json" };
 import { hubs } from "@/data/hubs";
 import type { ComparePair, Hub, Locale, Tool } from "@/lib/types";
 import { vl } from "@/lib/labels";
