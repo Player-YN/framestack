@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
 import { clampWords, enSummary, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
+import { alternativesIndexPageFaq } from "@/lib/page-faq";
+import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "Alternatives to AI agent video tools",
@@ -13,6 +15,7 @@ export const metadata = pageMetadata({
 
 export default function AlternativesIndex() {
   const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name));
+  const faq = alternativesIndexPageFaq("en");
   return (
     <div className="mx-auto flex max-w-content flex-col gap-6 px-gutter py-10">
       <JsonLd
@@ -26,6 +29,7 @@ export default function AlternativesIndex() {
             "/alternatives",
             sorted.map((t) => ({ name: `${t.name} alternatives`, path: `/alternatives/${t.slug}` })),
           ),
+          faqSchema(faq),
         ]}
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Alternatives" }]} />
@@ -46,6 +50,7 @@ export default function AlternativesIndex() {
           </li>
         ))}
       </ul>
+      <Faq1 id="faq" title="FAQ" items={faq} />
     </div>
   );
 }

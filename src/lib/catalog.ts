@@ -249,6 +249,25 @@ export function compareSlug(a: string, b: string): string {
   return `${a}-vs-${b}`;
 }
 
+/** Same hub grouping /compare and /zh/compare render: first tool’s hub, then any leftover pairs. */
+export function compareIndexSections(): { sections: Array<{ hub: Hub; pairs: ComparePair[] }>; rest: ComparePair[] } {
+  const grouped = new Set<string>();
+  const sections = hubs
+    .map((hub) => {
+      const pairs = comparePairs.filter((pair) => {
+        const slug = compareSlug(pair.a, pair.b);
+        if (grouped.has(slug)) return false;
+        if (getTool(pair.a)?.categories[0] !== hub.slug) return false;
+        grouped.add(slug);
+        return true;
+      });
+      return { hub, pairs };
+    })
+    .filter((section) => section.pairs.length > 0);
+  const rest = comparePairs.filter((pair) => !grouped.has(compareSlug(pair.a, pair.b)));
+  return { sections, rest };
+}
+
 export function getPair(slug: string): { a: Tool; b: Tool } | undefined {
   const pair = comparePairs.find((p) => compareSlug(p.a, p.b) === slug);
   if (!pair) return undefined;

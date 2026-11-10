@@ -7,10 +7,10 @@ import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { siteConfig } from "../config/site.ts";
-import { alternativesFor, facets, getHub, getPair, getTool, hasEvidence, hubs, relatedPairs, toCompact, tools } from "./catalog.ts";
+import { alternativesFor, compareIndexSections, comparePairs, compareSlug, facets, getHub, getPair, getTool, hasEvidence, hubs, relatedPairs, toCompact, tools } from "./catalog.ts";
 import { countFacet } from "./filter-core.ts";
 import { fl, ui, vl } from "./labels.ts";
-import { alternativesPageFaq, comparePageFaq, faqPageLd, formatToolCardFacts, toolAttributeGroups, toolPageFaq, toolsIndexPageFaq, type CardFactTool, type FaqItem, type ToolPageCard } from "./page-faq.ts";
+import { alternativesIndexPageFaq, alternativesPageFaq, compareIndexPageFaq, comparePageFaq, faqPageLd, formatToolCardFacts, toolAttributeGroups, toolPageFaq, toolsIndexPageFaq, type CardFactTool, type FaqItem, type ToolPageCard } from "./page-faq.ts";
 import type { Locale, Tool } from "./types.ts";
 
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
@@ -598,5 +598,265 @@ test("tools index FAQ repeats only the facts already shown on /tools and /zh/too
     "app/(zh)/zh/tools/[slug]/page.tsx",
   ]) {
     assert.equal(read(file).includes("toolsIndexPageFaq"), false, file);
+  }
+});
+
+function legacyCompareSections() {
+  const grouped = new Set<string>();
+  const sections = hubs
+    .map((hub) => {
+      const pairs = comparePairs.filter((pair) => {
+        const slug = compareSlug(pair.a, pair.b);
+        if (grouped.has(slug)) return false;
+        if (getTool(pair.a)?.categories[0] !== hub.slug) return false;
+        grouped.add(slug);
+        return true;
+      });
+      return { hub, pairs };
+    })
+    .filter((section) => section.pairs.length > 0);
+  const rest = comparePairs.filter((pair) => !grouped.has(compareSlug(pair.a, pair.b)));
+  return { sections, rest };
+}
+
+function expectedAlternativesIndexFaq(locale: "en" | "zh"): FaqItem[] {
+  const zh = locale === "zh";
+  const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name));
+  const sep = zh ? "、" : ", ";
+  const cards = sorted
+    .map((tool) => (zh ? `${tool.name} 替代方案（/alternatives/${tool.slug}）` : `${tool.name} alternatives (/alternatives/${tool.slug})`))
+    .join(sep);
+  const first = sorted[0];
+  const example = first
+    ? zh
+      ? `例如「${first.name} 替代方案」链接到 /alternatives/${first.slug}。`
+      : `For example, “${first.name} alternatives” links to /alternatives/${first.slug}.`
+    : zh
+      ? "本页没有卡片。"
+      : "This page lists no cards.";
+  return [
+    {
+      q: zh ? "本页怎么介绍替代方案？" : "What does this page say about finding alternatives?",
+      a: zh
+        ? "想换掉当前工具栈？打开任意一款我们收录的 AI Agent 视频剪辑工具的替代方案页。"
+        : "Looking past your current stack? Open an alternatives page for any AI agent video editing tool we cover.",
+    },
+    {
+      q: zh ? "本页列出多少个替代方案页？" : "How many alternatives pages does this index list?",
+      a: zh ? `共 ${sorted.length} 个替代方案页，每种工具一张卡片，按工具名 A–Z 排列。` : `${sorted.length} alternatives pages, one card per tool, listed A to Z.`,
+    },
+    {
+      q: zh ? "本页列出哪些替代方案卡片？" : "Which alternatives cards does this index list?",
+      a: zh ? `A–Z：${cards}。` : `A to Z: ${cards}.`,
+    },
+    {
+      q: zh ? "怎样打开某一工具的替代方案页？" : "How do I open an alternatives page for one tool?",
+      a: zh ? `打开标题为工具名加「替代方案」的卡片。${example}每张卡片都这样链接。` : `Open a card whose title is the tool name followed by alternatives. ${example} Every card links the same way.`,
+    },
+    {
+      q: zh ? "每张卡片除了链接还显示什么？" : "What does each alternatives card show besides the link?",
+      a: zh ? "卡片标题是工具名加「替代方案」，下面是该工具的简短介绍。" : "The card title is the tool name followed by alternatives, plus a short summary of that tool.",
+    },
+  ];
+}
+
+function expectedCompareIndexFaq(locale: "en" | "zh"): FaqItem[] {
+  const zh = locale === "zh";
+  const { sections, rest } = legacyCompareSections();
+  const sep = zh ? "、" : ", ";
+  const label = (pair: { a: string; b: string }) => `${getTool(pair.a)?.name} vs ${getTool(pair.b)?.name}`;
+  const row = (pair: { a: string; b: string }) => `${label(pair)} (/compare/${compareSlug(pair.a, pair.b)})`;
+  const groups = sections.map(({ hub, pairs }) => {
+    const title = zh ? hub.titleZh : hub.title;
+    const hubPath = zh ? `/zh/category/${hub.slug}` : `/category/${hub.slug}`;
+    const rows = pairs.map(row).join(sep);
+    return zh ? `${title}（${pairs.length}，${hubPath}）：${rows}。` : `${title} (${pairs.length}, ${hubPath}): ${rows}.`;
+  });
+  if (rest.length) {
+    const rows = rest.map(row).join(sep);
+    groups.push(zh ? `其他对比（${rest.length}）：${rows}。` : `Other pairs (${rest.length}): ${rows}.`);
+  }
+  const listed = sections.reduce((count, section) => count + section.pairs.length, 0) + rest.length;
+  const hubLinks = hubs
+    .map((hub) => {
+      const title = zh ? hub.titleZh : hub.title;
+      const path = zh ? `/zh/category/${hub.slug}` : `/category/${hub.slug}`;
+      return zh ? `${title}（${path}）` : `${title} (${path})`;
+    })
+    .join(sep);
+  const examplePair = sections.flatMap((section) => section.pairs)[0] ?? rest[0];
+  const example = examplePair
+    ? zh
+      ? `例如「${label(examplePair)}」链接到 /compare/${compareSlug(examplePair.a, examplePair.b)}。`
+      : `For example, “${label(examplePair)}” links to /compare/${compareSlug(examplePair.a, examplePair.b)}.`
+    : zh
+      ? "本页没有对比行。"
+      : "This page lists no comparison rows.";
+  const grouping = zh
+    ? `在分类里对比。打开分类查看完整对比表，或在下面选择一对工具。工具对按第一个工具所属分类分组。${groups.join("")}`
+    : `Compare inside a job. Open a hub for its comparison table, or pick a pair below. Pairs are grouped by the first tool’s hub. ${groups.join(" ")}`;
+  return [
+    {
+      q: zh ? "本页怎么介绍这些对比？" : "What does this page say about these comparisons?",
+      a: zh
+        ? "并排查看工具。详情页仍使用英文路径；字段以官网核验证据为准，没确认的留空。"
+        : "Side-by-side checks of AI video editing tools. Attributes still come from the vendor page, including the blanks.",
+    },
+    { q: zh ? "对比是怎样分组的？" : "How are the comparisons grouped?", a: grouping },
+    {
+      q: zh ? "本页列出多少个对比页？" : "How many comparison pages does this index link to?",
+      a: zh ? `共 ${listed} 个对比页。` : `${listed} comparison pages.`,
+    },
+    {
+      q: zh ? "「在分类里对比」链接到哪些分类？" : "Which hub pages does Compare inside a job link to?",
+      a: zh ? `在分类里对比。${hubLinks}。` : `Compare inside a job. ${hubLinks}.`,
+    },
+    {
+      q: zh ? "怎样打开某一组对比？" : "How do I open one comparison?",
+      a: zh ? `每一行是两个工具名，中间是 vs。${example}详情页仍使用英文路径。` : `Each row shows the two tool names with vs between them. ${example}`,
+    },
+  ];
+}
+
+test("alternatives and compare index FAQs repeat only the facts already shown on those hubs", async () => {
+  const legacy = legacyCompareSections();
+  const shared = compareIndexSections();
+  assert.deepEqual(
+    shared.sections.map((section) => ({ slug: section.hub.slug, pairs: section.pairs })),
+    legacy.sections.map((section) => ({ slug: section.hub.slug, pairs: section.pairs })),
+  );
+  assert.deepEqual(shared.rest, legacy.rest);
+  const listedPairs = legacy.sections.reduce((count, section) => count + section.pairs.length, 0) + legacy.rest.length;
+  assert.equal(listedPairs, comparePairs.length);
+  assert.equal(tools.length, 102);
+
+  for (const locale of ["en", "zh"] as const) {
+    const alternatives = alternativesIndexPageFaq(locale);
+    const compare = compareIndexPageFaq(locale);
+    assert.deepEqual(alternatives, expectedAlternativesIndexFaq(locale));
+    assert.deepEqual(compare, expectedCompareIndexFaq(locale));
+    await assertSameFaqText(alternatives);
+    await assertSameFaqText(compare);
+    const han = /[\u4e00-\u9fff]/;
+    for (const item of [...alternatives, ...compare]) {
+      assert.equal(han.test(item.q), locale === "zh", item.q);
+      assert.equal(han.test(item.a), locale === "zh", item.a);
+    }
+  }
+
+  const altEn = alternativesIndexPageFaq("en");
+  const altZh = alternativesIndexPageFaq("zh");
+  const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name));
+  assert.equal(answer(altEn, "How many alternatives pages does this index list?"), `${tools.length} alternatives pages, one card per tool, listed A to Z.`);
+  assert.equal(answer(altZh, "本页列出多少个替代方案页？"), `共 ${tools.length} 个替代方案页，每种工具一张卡片，按工具名 A–Z 排列。`);
+  const altList = answer(altEn, "Which alternatives cards does this index list?");
+  const altListZh = answer(altZh, "本页列出哪些替代方案卡片？");
+  for (const tool of sorted) {
+    assert.equal(altList.includes(`${tool.name} alternatives (/alternatives/${tool.slug})`), true, tool.slug);
+    assert.equal(altListZh.includes(`${tool.name} 替代方案（/alternatives/${tool.slug}）`), true, tool.slug);
+  }
+  assert.equal(altEn.some((item) => item.a.includes("/zh/alternatives/")), false);
+  assert.equal(altZh.some((item) => item.a.includes("/zh/alternatives/")), false);
+  assert.equal(JSON.stringify(altZh).includes("Looking past your current stack"), false);
+  assert.equal(JSON.stringify(altEn).includes("想换掉当前工具栈"), false);
+
+  const compareEn = compareIndexPageFaq("en");
+  const compareZh = compareIndexPageFaq("zh");
+  assert.equal(answer(compareEn, "How many comparison pages does this index link to?"), `${comparePairs.length} comparison pages.`);
+  assert.equal(answer(compareZh, "本页列出多少个对比页？"), `共 ${comparePairs.length} 个对比页。`);
+  const grouped = answer(compareEn, "How are the comparisons grouped?");
+  const groupedZh = answer(compareZh, "对比是怎样分组的？");
+  for (const section of legacy.sections) {
+    assert.equal(grouped.includes(`${section.hub.title} (${section.pairs.length}, /category/${section.hub.slug})`), true, section.hub.slug);
+    assert.equal(groupedZh.includes(`${section.hub.titleZh}（${section.pairs.length}，/zh/category/${section.hub.slug}）`), true, section.hub.slug);
+    for (const pair of section.pairs) {
+      const slug = compareSlug(pair.a, pair.b);
+      const label = `${getTool(pair.a)?.name} vs ${getTool(pair.b)?.name}`;
+      assert.equal(grouped.includes(`${label} (/compare/${slug})`), true, slug);
+      assert.equal(groupedZh.includes(`${label} (/compare/${slug})`), true, slug);
+    }
+  }
+  for (const pair of legacy.rest) {
+    const slug = compareSlug(pair.a, pair.b);
+    assert.equal(grouped.includes(`(/compare/${slug})`), true, slug);
+    assert.equal(groupedZh.includes(`(/compare/${slug})`), true, slug);
+  }
+  assert.equal(grouped.includes("Other pairs"), legacy.rest.length > 0);
+  assert.equal(groupedZh.includes("其他对比"), legacy.rest.length > 0);
+  assert.equal(compareEn.some((item) => item.a.includes("/zh/compare/")), false);
+  assert.equal(compareZh.some((item) => item.a.includes("/zh/compare/")), false);
+  assert.equal(answer(compareZh, "怎样打开某一组对比？").includes("详情页仍使用英文路径"), true);
+  assert.equal(JSON.stringify(compareEn).includes("详情页仍使用英文路径"), false);
+  assert.equal(JSON.stringify(compareZh).includes("Side-by-side checks"), false);
+  const hubsEn = answer(compareEn, "Which hub pages does Compare inside a job link to?");
+  const hubsZh = answer(compareZh, "「在分类里对比」链接到哪些分类？");
+  for (const hub of hubs) {
+    assert.equal(hubsEn.includes(`${hub.title} (/category/${hub.slug})`), true, hub.slug);
+    assert.equal(hubsZh.includes(`${hub.titleZh}（/zh/category/${hub.slug}）`), true, hub.slug);
+  }
+
+  const enAlt = read("app/(en)/alternatives/page.tsx");
+  const zhAlt = read("app/(zh)/zh/alternatives/page.tsx");
+  const enCompare = read("app/(en)/compare/page.tsx");
+  const zhCompare = read("app/(zh)/zh/compare/page.tsx");
+  assert.match(enAlt, /alternativesIndexPageFaq\("en"\)/);
+  assert.match(zhAlt, /alternativesIndexPageFaq\("zh"\)/);
+  assert.match(enCompare, /compareIndexPageFaq\("en"\)/);
+  assert.match(zhCompare, /compareIndexPageFaq\("zh"\)/);
+  for (const file of [enAlt, zhAlt, enCompare, zhCompare]) {
+    assert.match(file, /faqSchema\(faq\)/);
+    assert.match(file, /breadcrumbSchema\(/);
+    assert.match(file, /<Faq1 /);
+    assert.equal(file.includes("noIndex"), false);
+    assert.equal(file.includes("toolPageFaq"), false);
+    assert.equal(file.includes("toolsIndexPageFaq"), false);
+  }
+  assert.match(enAlt, /<Faq1 id="faq" title="FAQ" items=\{faq\} \/>/);
+  assert.match(zhAlt, /<Faq1 id="faq" title="常见问题" items=\{faq\} \/>/);
+  assert.match(enCompare, /<Faq1 id="faq" title="FAQ" items=\{faq\} \/>/);
+  assert.match(zhCompare, /<Faq1 id="faq" title="常见问题" items=\{faq\} \/>/);
+  assert.match(enAlt, /itemListSchema\(/);
+  assert.match(zhAlt, /itemListSchema\(/);
+  assert.match(zhCompare, /itemListSchema\(/);
+  assert.equal(enCompare.includes("itemListSchema"), false);
+  assert.match(enCompare, /name: "Compare", path: "\/compare"/);
+  assert.match(enCompare, /compareIndexSections\(\)/);
+  assert.match(zhCompare, /compareIndexSections\(\)/);
+  assert.match(enAlt, /Looking past your current stack\? Open an alternatives page for any AI agent video editing tool we cover\./);
+  assert.match(zhAlt, /想换掉当前工具栈？打开任意一款我们收录的 AI Agent 视频剪辑工具的替代方案页。/);
+  assert.match(enCompare, /Side-by-side checks of AI video editing tools\. Attributes still come from the vendor page, including the blanks\./);
+  assert.match(enCompare, /Compare inside a job/);
+  assert.match(enCompare, /Pairs are grouped by the first tool’s hub\./);
+  assert.match(zhCompare, /并排查看工具。详情页仍使用英文路径；字段以官网核验证据为准，没确认的留空。/);
+  assert.match(zhCompare, /在分类里对比/);
+  assert.match(zhCompare, /工具对按第一个工具所属分类分组。/);
+  assert.match(zhAlt, /href=\{`\/alternatives\/\$\{t\.slug\}`\}/);
+  assert.doesNotMatch(zhAlt, /\/zh\/alternatives\/\$\{/);
+  assert.match(zhCompare, /href=\{`\/compare\/\$\{compareSlug/);
+  assert.doesNotMatch(zhCompare, /\/zh\/compare\/\$\{/);
+
+  for (const file of [
+    "components/views/tool-view.tsx",
+    "components/views/hub-view.tsx",
+    "components/views/home-view.tsx",
+    "components/views/tools-index-view.tsx",
+    "app/(en)/alternatives/[tool]/page.tsx",
+    "app/(en)/compare/[pair]/page.tsx",
+    "app/(en)/category/[slug]/page.tsx",
+    "app/(zh)/zh/category/[slug]/page.tsx",
+    "app/(en)/tools/page.tsx",
+    "app/(zh)/zh/tools/page.tsx",
+    "app/(en)/tools/[slug]/page.tsx",
+    "app/(zh)/zh/tools/[slug]/page.tsx",
+    "app/(en)/page.tsx",
+    "app/(zh)/zh/page.tsx",
+    "app/(en)/pricing/page.tsx",
+    "app/(zh)/zh/pricing/page.tsx",
+    "app/(en)/sponsor/page.tsx",
+    "app/(zh)/zh/sponsor/page.tsx",
+  ]) {
+    const source = read(file);
+    assert.equal(source.includes("alternativesIndexPageFaq"), false, file);
+    assert.equal(source.includes("compareIndexPageFaq"), false, file);
   }
 });

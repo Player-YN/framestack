@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
 import { clampWords, tools, zhSummary } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
+import { alternativesIndexPageFaq } from "@/lib/page-faq";
+import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "AI Agent 剪辑工具替代方案",
@@ -15,6 +17,7 @@ export const metadata = pageMetadata({
 
 export default function ZhAlternativesIndex() {
   const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name));
+  const faq = alternativesIndexPageFaq("zh");
   return (
     <div className="mx-auto flex max-w-content flex-col gap-6 px-gutter py-10">
       <JsonLd
@@ -28,6 +31,7 @@ export default function ZhAlternativesIndex() {
             "/zh/alternatives",
             sorted.map((t) => ({ name: `${t.name} 替代方案`, path: `/alternatives/${t.slug}` })),
           ),
+          faqSchema(faq),
         ]}
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "替代方案" }]} />
@@ -48,6 +52,7 @@ export default function ZhAlternativesIndex() {
           </li>
         ))}
       </ul>
+      <Faq1 id="faq" title="常见问题" items={faq} />
     </div>
   );
 }

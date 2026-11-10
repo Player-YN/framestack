@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
 import { JobEntry } from "@/components/job-entry";
-import { comparePairs, compareSlug, getTool, hubs } from "@/lib/catalog";
+import { compareIndexSections, comparePairs, compareSlug, getTool } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
+import { compareIndexPageFaq } from "@/lib/page-faq";
+import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "对比 AI Agent 视频剪辑工具",
@@ -15,20 +17,8 @@ export const metadata = pageMetadata({
 });
 
 export default function ZhCompareIndex() {
-  const grouped = new Set<string>();
-  const sections = hubs
-    .map((hub) => {
-      const pairs = comparePairs.filter((pair) => {
-        const slug = compareSlug(pair.a, pair.b);
-        if (grouped.has(slug)) return false;
-        if (getTool(pair.a)?.categories[0] !== hub.slug) return false;
-        grouped.add(slug);
-        return true;
-      });
-      return { hub, pairs };
-    })
-    .filter((section) => section.pairs.length > 0);
-  const rest = comparePairs.filter((pair) => !grouped.has(compareSlug(pair.a, pair.b)));
+  const { sections, rest } = compareIndexSections();
+  const faq = compareIndexPageFaq("zh");
   return (
     <div className="mx-auto flex min-w-0 max-w-content flex-col gap-8 px-4 py-10">
       <JsonLd
@@ -45,6 +35,7 @@ export default function ZhCompareIndex() {
               path: `/compare/${compareSlug(p.a, p.b)}`,
             })),
           ),
+          faqSchema(faq),
         ]}
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "对比" }]} />
@@ -89,6 +80,7 @@ export default function ZhCompareIndex() {
           </ul>
         </section>
       ) : null}
+      <Faq1 id="faq" title="常见问题" items={faq} />
     </div>
   );
 }

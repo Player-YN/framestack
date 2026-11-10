@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { cardAutonomyValue, cardControlValues, cardExportValues, cardFreeTierCopy, cardOpenSourceLabel, type CardFactTool } from "@/lib/card-facts";
-import { facets, hubs, tools } from "@/lib/catalog";
+import { compareIndexSections, compareSlug, facets, getTool, hubs, tools } from "@/lib/catalog";
 import { countFacet, type FacetKey } from "@/lib/filter-core";
 import { fl, ui, vl } from "@/lib/labels";
 import type { Locale, Tool } from "@/lib/types";
@@ -377,5 +377,118 @@ export function alternativesPageFaq(input: { name: string; alternatives: CardFac
     { q: `What free tier does each listed ${name} alternative show?`, a: value(freeSentence) },
     { q: `What open-source license does each listed ${name} alternative show?`, a: value(ossSentence) },
     { q: `Which related pages does this ${name} alternatives page link to?`, a: `${relatedLabels.join(", ")}.` },
+  ];
+}
+
+function sortedToolsByName() {
+  return [...tools].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function pairLabel(pair: { a: string; b: string }) {
+  return `${getTool(pair.a)?.name} vs ${getTool(pair.b)?.name}`;
+}
+
+/** Facts already rendered on /alternatives and /zh/alternatives. Not used on alternatives detail pages. */
+export function alternativesIndexPageFaq(locale: Locale): FaqItem[] {
+  const zh = locale === "zh";
+  const sorted = sortedToolsByName();
+  const sep = zh ? "、" : ", ";
+  const cards = sorted
+    .map((tool) => (zh ? `${tool.name} 替代方案（/alternatives/${tool.slug}）` : `${tool.name} alternatives (/alternatives/${tool.slug})`))
+    .join(sep);
+  const first = sorted[0];
+  const example = first
+    ? zh
+      ? `例如「${first.name} 替代方案」链接到 /alternatives/${first.slug}。`
+      : `For example, “${first.name} alternatives” links to /alternatives/${first.slug}.`
+    : zh
+      ? "本页没有卡片。"
+      : "This page lists no cards.";
+  return [
+    {
+      q: zh ? "本页怎么介绍替代方案？" : "What does this page say about finding alternatives?",
+      a: zh
+        ? "想换掉当前工具栈？打开任意一款我们收录的 AI Agent 视频剪辑工具的替代方案页。"
+        : "Looking past your current stack? Open an alternatives page for any AI agent video editing tool we cover.",
+    },
+    {
+      q: zh ? "本页列出多少个替代方案页？" : "How many alternatives pages does this index list?",
+      a: zh ? `共 ${sorted.length} 个替代方案页，每种工具一张卡片，按工具名 A–Z 排列。` : `${sorted.length} alternatives pages, one card per tool, listed A to Z.`,
+    },
+    {
+      q: zh ? "本页列出哪些替代方案卡片？" : "Which alternatives cards does this index list?",
+      a: zh ? `A–Z：${cards}。` : `A to Z: ${cards}.`,
+    },
+    {
+      q: zh ? "怎样打开某一工具的替代方案页？" : "How do I open an alternatives page for one tool?",
+      a: zh ? `打开标题为工具名加「替代方案」的卡片。${example}每张卡片都这样链接。` : `Open a card whose title is the tool name followed by alternatives. ${example} Every card links the same way.`,
+    },
+    {
+      q: zh ? "每张卡片除了链接还显示什么？" : "What does each alternatives card show besides the link?",
+      a: zh ? "卡片标题是工具名加「替代方案」，下面是该工具的简短介绍。" : "The card title is the tool name followed by alternatives, plus a short summary of that tool.",
+    },
+  ];
+}
+
+/** Facts already rendered on /compare and /zh/compare. Not used on comparison detail pages. */
+export function compareIndexPageFaq(locale: Locale): FaqItem[] {
+  const zh = locale === "zh";
+  const { sections, rest } = compareIndexSections();
+  const sep = zh ? "、" : ", ";
+  const row = (pair: { a: string; b: string }) => `${pairLabel(pair)} (/compare/${compareSlug(pair.a, pair.b)})`;
+  const groups = sections.map(({ hub, pairs }) => {
+    const title = zh ? hub.titleZh : hub.title;
+    const hubPath = zh ? `/zh/category/${hub.slug}` : `/category/${hub.slug}`;
+    const rows = pairs.map(row).join(sep);
+    return zh ? `${title}（${pairs.length}，${hubPath}）：${rows}。` : `${title} (${pairs.length}, ${hubPath}): ${rows}.`;
+  });
+  if (rest.length) {
+    const rows = rest.map(row).join(sep);
+    groups.push(zh ? `其他对比（${rest.length}）：${rows}。` : `Other pairs (${rest.length}): ${rows}.`);
+  }
+  const listed = sections.reduce((count, section) => count + section.pairs.length, 0) + rest.length;
+  const hubLinks = hubs
+    .map((hub) => {
+      const title = zh ? hub.titleZh : hub.title;
+      const path = zh ? `/zh/category/${hub.slug}` : `/category/${hub.slug}`;
+      return zh ? `${title}（${path}）` : `${title} (${path})`;
+    })
+    .join(sep);
+  const examplePair = sections.flatMap((section) => section.pairs)[0] ?? rest[0];
+  const example = examplePair
+    ? zh
+      ? `例如「${pairLabel(examplePair)}」链接到 /compare/${compareSlug(examplePair.a, examplePair.b)}。`
+      : `For example, “${pairLabel(examplePair)}” links to /compare/${compareSlug(examplePair.a, examplePair.b)}.`
+    : zh
+      ? "本页没有对比行。"
+      : "This page lists no comparison rows.";
+  const grouping = zh
+    ? `在分类里对比。打开分类查看完整对比表，或在下面选择一对工具。工具对按第一个工具所属分类分组。${groups.join("")}`
+    : `Compare inside a job. Open a hub for its comparison table, or pick a pair below. Pairs are grouped by the first tool’s hub. ${groups.join(" ")}`;
+  return [
+    {
+      q: zh ? "本页怎么介绍这些对比？" : "What does this page say about these comparisons?",
+      a: zh
+        ? "并排查看工具。详情页仍使用英文路径；字段以官网核验证据为准，没确认的留空。"
+        : "Side-by-side checks of AI video editing tools. Attributes still come from the vendor page, including the blanks.",
+    },
+    {
+      q: zh ? "对比是怎样分组的？" : "How are the comparisons grouped?",
+      a: grouping,
+    },
+    {
+      q: zh ? "本页列出多少个对比页？" : "How many comparison pages does this index link to?",
+      a: zh ? `共 ${listed} 个对比页。` : `${listed} comparison pages.`,
+    },
+    {
+      q: zh ? "「在分类里对比」链接到哪些分类？" : "Which hub pages does Compare inside a job link to?",
+      a: zh ? `在分类里对比。${hubLinks}。` : `Compare inside a job. ${hubLinks}.`,
+    },
+    {
+      q: zh ? "怎样打开某一组对比？" : "How do I open one comparison?",
+      a: zh
+        ? `每一行是两个工具名，中间是 vs。${example}详情页仍使用英文路径。`
+        : `Each row shows the two tool names with vs between them. ${example}`,
+    },
   ];
 }

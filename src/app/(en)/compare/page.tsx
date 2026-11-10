@@ -1,8 +1,11 @@
 import Link from "next/link";
+import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
 import { JobEntry } from "@/components/job-entry";
-import { comparePairs, compareSlug, getTool, hubs } from "@/lib/catalog";
+import { compareIndexSections, compareSlug, getTool } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
+import { compareIndexPageFaq } from "@/lib/page-faq";
+import { breadcrumbSchema, faqSchema, JsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "Compare AI agent video editing tools",
@@ -11,22 +14,19 @@ export const metadata = pageMetadata({
 });
 
 export default function CompareIndex() {
-  const grouped = new Set<string>();
-  const sections = hubs
-    .map((hub) => {
-      const pairs = comparePairs.filter((pair) => {
-        const slug = compareSlug(pair.a, pair.b);
-        if (grouped.has(slug)) return false;
-        if (getTool(pair.a)?.categories[0] !== hub.slug) return false;
-        grouped.add(slug);
-        return true;
-      });
-      return { hub, pairs };
-    })
-    .filter((section) => section.pairs.length > 0);
-  const rest = comparePairs.filter((pair) => !grouped.has(compareSlug(pair.a, pair.b)));
+  const { sections, rest } = compareIndexSections();
+  const faq = compareIndexPageFaq("en");
   return (
     <div className="mx-auto flex min-w-0 max-w-content flex-col gap-8 px-4 py-10">
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: "Directory", path: "/" },
+            { name: "Compare", path: "/compare" },
+          ]),
+          faqSchema(faq),
+        ]}
+      />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Compare" }]} />
       <header className="flex max-w-2xl flex-col gap-3">
         <h1 className="font-heading text-4xl font-semibold">Comparisons</h1>
@@ -69,6 +69,7 @@ export default function CompareIndex() {
           </ul>
         </section>
       ) : null}
+      <Faq1 id="faq" title="FAQ" items={faq} />
     </div>
   );
 }
