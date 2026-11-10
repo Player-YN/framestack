@@ -6,9 +6,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
-import { alternativesFor, getPair, getTool, hasEvidence, relatedPairs, toCompact } from "./catalog.ts";
-import { fl, vl } from "./labels.ts";
-import { alternativesPageFaq, comparePageFaq, faqPageLd, type CardFactTool, type FaqItem } from "./page-faq.ts";
+import { alternativesFor, getHub, getPair, getTool, hasEvidence, relatedPairs, toCompact, tools } from "./catalog.ts";
+import { fl, ui, vl } from "./labels.ts";
+import { alternativesPageFaq, comparePageFaq, faqPageLd, formatToolCardFacts, toolAttributeGroups, toolPageFaq, type CardFactTool, type FaqItem, type ToolPageCard } from "./page-faq.ts";
+import type { Locale, Tool } from "./types.ts";
 
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -231,6 +232,185 @@ test("remotion vs hyperframes FAQ repeats every comparison-table cell", async ()
   await assertSameFaqText(faq);
 });
 
+function pageFacts(tool: Tool, locale: Locale) {
+  const hubLabels = tool.categories.flatMap((slug) => {
+    const hub = getHub(slug);
+    return hub ? [locale === "zh" ? hub.titleZh : hub.title] : [];
+  });
+  const compareLabels = relatedPairs(tool).map((pair) => {
+    const other = getTool(pair.a === tool.slug ? pair.b : pair.a);
+    return `${tool.name} vs ${other?.name}`;
+  });
+  const cards = alternativesFor(tool).slice(0, 3).map((entry) => toCompact(entry, locale));
+  return { hubLabels, compareLabels, cards, faq: toolPageFaq({ tool, locale, evidence: hasEvidence, hubLabels, compareLabels, cards }) };
+}
+
+function answer(faq: FaqItem[], q: string) {
+  const item = faq.find((entry) => entry.q === q);
+  assert.ok(item, q);
+  return item.a;
+}
+
+function expectedCell(tool: Tool, field: string, locale: Locale) {
+  const row = toolAttributeGroups(tool).flatMap((group) => group.rows).find((entry) => entry.field === field);
+  assert.ok(row, field);
+  if (!row.values.length) return ui.notVerified[locale];
+  const sep = locale === "zh" ? "、" : ", ";
+  return row.values
+    .map((value) => {
+      const label = vl(value, locale);
+      const tick = row.verified && Boolean(field === "autonomy" || field === "apiPricing" ? hasEvidence(tool, field) : hasEvidence(tool, field, value));
+      return tick ? `✓ ${label}` : label;
+    })
+    .join(sep);
+}
+
+function expectedCard(card: ToolPageCard, locale: Locale) {
+  const zh = locale === "zh";
+  const sep = zh ? "、" : ", ";
+  const mark = (label: string, verified: boolean) => (verified ? `✓ ${label}` : label);
+  const control = card.controlSurface.slice(0, 4);
+  const controlText = control.length ? control.map((value) => mark(vl(value, locale), card.ev.includes(`controlSurface:${value}`))).join(sep) : ui.notVerified[locale];
+  const parts = [zh ? `控制方式：${controlText}` : `Control surface: ${controlText}`];
+  if (card.autonomy) {
+    const label = mark(vl(card.autonomy, locale), card.ev.includes("autonomy"));
+    parts.push(zh ? `自主程度：${label}` : `Autonomy: ${label}`);
+  }
+  const exportsShown = card.exports.filter((value) => value !== "mp4").slice(0, 4);
+  if (exportsShown.length) {
+    const text = exportsShown.map((value) => mark(vl(value, locale), card.ev.includes(`exports:${value}`))).join(sep);
+    parts.push(zh ? `导出：${text}` : `Export formats: ${text}`);
+  }
+  parts.push(card.freeTier === true ? (zh ? "✓ 有免费档" : "✓ Free tier") : zh ? "免费档未核验" : "Free tier not verified");
+  if (card.openSource) parts.push(zh ? `开源：${card.license ?? "OSS"}` : `Open source: ${card.license ?? "OSS"}`);
+  const facts = zh ? `${parts.join("。")}。` : `${parts.join(". ")}.`;
+  const head = zh ? `${card.name}（${card.host}）：${card.summaryText}` : `${card.name} (${card.host}): ${card.summaryText}`;
+  return `${head.trimEnd()} ${facts}`;
+}
+
+function expectedEvidence(tool: Tool, locale: Locale) {
+  const shown = toolAttributeGroups(tool)
+    .map((group) => {
+      let count = 0;
+      for (const row of group.rows) {
+        if (!row.verified) continue;
+        for (const value of row.values) {
+          const snippet = row.field === "autonomy" || row.field === "apiPricing" ? hasEvidence(tool, row.field) : hasEvidence(tool, row.field, value);
+          if (snippet) count += 1;
+        }
+      }
+      return { group, count };
+    })
+    .filter((entry) => entry.count > 0);
+  if (!shown.length) return locale === "zh" ? "本页未显示官网证据。" : "This page shows no evidence snippets.";
+  return shown
+    .map(({ group, count }) => (locale === "zh" ? `${group.titleZh}：查看 ${count} 条官网证据。` : `${group.title}: Show ${count} evidence snippet${count > 1 ? "s" : ""}.`))
+    .join(" ");
+}
+
+test("remotion and opus-clip tool FAQs repeat the cells those pages show", async () => {
+  const remotion = getTool("remotion");
+  const opus = getTool("opus-clip");
+  assert.ok(remotion);
+  assert.ok(opus);
+  for (const locale of ["en", "zh"] as const) {
+    const zh = locale === "zh";
+    for (const tool of [remotion, opus]) {
+      const { hubLabels, compareLabels, cards, faq } = pageFacts(tool, locale);
+      const row = (field: string) => (zh ? `${tool.name} 的${fl(field, locale)}显示什么？` : `What does the ${fl(field, locale)} row list for ${tool.name}?`);
+      assert.equal(answer(faq, zh ? `${tool.name} 属于哪个分类？` : `Which hub does this page list ${tool.name} under?`), zh ? `属于${hubLabels.map((label) => `「${label}」`).join("、")}。` : hubLabels.join(", "));
+      assert.equal(answer(faq, row("freeTier")), tool.freeTier === true ? (hasEvidence(tool, "freeTier") ? `✓ ${zh ? "有" : "Yes"}` : zh ? "有" : "Yes") : ui.notVerified[locale]);
+      assert.equal(answer(faq, row("openSource")), tool.openSource ? tool.license ?? (zh ? "是" : "Yes") : zh ? "否 / 未声明" : "No / not stated");
+      assert.equal(answer(faq, row("agent_features_since")), tool.agent_features_since ?? ui.notVerified[locale]);
+      assert.equal(answer(faq, row("verified_at")), tool.verified_at);
+      for (const field of ["controlSurface", "autonomy", "exports", "editOps", "inputs", "apiPricing", "pricingModel", "hosting"]) {
+        assert.equal(answer(faq, row(field)), expectedCell(tool, field, locale));
+      }
+      assert.equal(answer(faq, zh ? `「属性与证据」为 ${tool.name} 显示多少条官网证据？` : `What evidence counts does the Attributes & evidence section show for ${tool.name}?`), expectedEvidence(tool, locale));
+      assert.equal(answer(faq, zh ? `本页为 ${tool.name} 列出哪些对比？` : `Which compare links does this page show for ${tool.name}?`), zh ? compareLabels.join("、") : compareLabels.join(", "));
+      assert.equal(
+        answer(faq, zh ? `「${tool.name} 的替代品」列出哪些？` : `Which alternative cards does this page show for ${tool.name}?`),
+        `${cards.map((card) => expectedCard(card, locale)).join(" ")} ${zh ? "全部。" : "All alternatives."}`,
+      );
+      for (const card of cards) assert.equal(formatToolCardFacts(card, locale), expectedCard(card, locale));
+      assert.equal(JSON.stringify(faq).includes(zh ? "Not verified" : "未核验"), false);
+      await assertSameFaqText(faq);
+    }
+  }
+
+  const remotionEn = pageFacts(remotion, "en");
+  assert.equal(answer(remotionEn.faq, "Which hub does this page list Remotion under?"), "Programmatic video frameworks");
+  assert.equal(answer(remotionEn.faq, "What does the Export formats row list for Remotion?"), "Not verified");
+  assert.equal(answer(remotionEn.faq, "What does the Free tier row list for Remotion?"), "Not verified");
+  assert.equal(answer(remotionEn.faq, "What does the Open source row list for Remotion?"), "Yes");
+  assert.equal(answer(remotionEn.faq, "What does the Edit ops row list for Remotion?"), "Compose, Captions, Render");
+  assert.equal(answer(remotionEn.faq, "What does the Edit ops row list for Remotion?").includes("✓"), false);
+  assert.equal(answer(remotionEn.faq, "What does the Inputs row list for Remotion?"), "code-react");
+  assert.ok(remotionEn.compareLabels.length >= 2);
+  assert.equal(remotionEn.compareLabels.every((label) => label.startsWith("Remotion vs ")), true);
+  const hidden = alternativesFor(remotion)[3];
+  assert.ok(hidden);
+  assert.equal(remotionEn.cards.some((card) => card.name === hidden.name), false);
+  assert.equal(answer(remotionEn.faq, "Which alternative cards does this page show for Remotion?").includes(`${hidden.name} (`), false);
+
+  const remotionZh = pageFacts(remotion, "zh");
+  assert.equal(answer(remotionZh.faq, "Remotion 属于哪个分类？"), "属于「程序化视频框架」。");
+  assert.equal(answer(remotionZh.faq, "Remotion 的导出显示什么？"), "未核验");
+  assert.equal(answer(remotionZh.faq, "Remotion 的开源显示什么？"), "是");
+  assert.equal(answer(remotionZh.faq, "Remotion 的控制方式显示什么？").includes("命令行"), true);
+  assert.equal(remotionZh.faq.some((item) => item.q.includes("说明")), false);
+
+  const opusEn = pageFacts(opus, "en");
+  assert.equal(answer(opusEn.faq, "Which hub does this page list OpusClip under?"), "Auto captions, clipping & reframe");
+  assert.equal(answer(opusEn.faq, "What does the Open source row list for OpusClip?"), "No / not stated");
+  assert.equal(answer(opusEn.faq, "What does the Free tier row list for OpusClip?").includes("Yes"), true);
+  assert.equal(answer(opusEn.faq, "What does the Control surface row list for OpusClip?").split(", ").length, 5);
+  assert.equal(answer(opusEn.faq, "What does the Export formats row list for OpusClip?").includes("MP4"), true);
+  const opusZh = pageFacts(opus, "zh");
+  assert.equal(answer(opusZh.faq, "OpusClip 属于哪个分类？"), "属于「自动字幕·切片·横转竖」。");
+  assert.equal(answer(opusZh.faq, "OpusClip 的免费档显示什么？").includes("有"), true);
+  assert.equal(answer(opusZh.faq, "OpusClip 的开源显示什么？"), "否 / 未声明");
+});
+
+test("tool FAQs stay on catalog cells for every tool, including empty and noted pages", () => {
+  const groups = toolAttributeGroups(getTool("remotion")!);
+  assert.deepEqual(groups.map((group) => group.rows.map((row) => [row.field, row.verified])), [
+    [["controlSurface", true], ["autonomy", true]],
+    [["exports", true]],
+    [["editOps", false], ["inputs", false]],
+    [["apiPricing", true], ["pricingModel", false], ["hosting", false]],
+  ]);
+  const noted = tools.find((tool) => tool.note);
+  assert.ok(noted);
+  for (const tool of tools) {
+    for (const locale of ["en", "zh"] as const) {
+      const zh = locale === "zh";
+      const { hubLabels, compareLabels, cards, faq } = pageFacts(tool, locale);
+      const row = (field: string) => (zh ? `${tool.name} 的${fl(field, locale)}显示什么？` : `What does the ${fl(field, locale)} row list for ${tool.name}?`);
+      assert.equal(
+        answer(faq, zh ? `${tool.name} 属于哪个分类？` : `Which hub does this page list ${tool.name} under?`),
+        hubLabels.length ? (zh ? `属于${hubLabels.map((label) => `「${label}」`).join("、")}。` : hubLabels.join(", ")) : zh ? "本页未显示分类。" : "This page shows no hub label.",
+        tool.slug,
+      );
+      assert.equal(answer(faq, row("editOps")).includes("✓"), false, tool.slug);
+      assert.equal(answer(faq, row("pricingModel")).includes("✓"), false, tool.slug);
+      assert.equal(answer(faq, row("hosting")).includes("✓"), false, tool.slug);
+      assert.equal(answer(faq, row("exports")), expectedCell(tool, locale === "zh" ? "exports" : "exports", locale));
+      assert.equal(answer(faq, row("freeTier")), tool.freeTier === true ? (hasEvidence(tool, "freeTier") ? `✓ ${zh ? "有" : "Yes"}` : zh ? "有" : "Yes") : ui.notVerified[locale]);
+      assert.equal(answer(faq, row("openSource")), tool.openSource ? tool.license ?? (zh ? "是" : "Yes") : zh ? "否 / 未声明" : "No / not stated");
+      assert.equal(answer(faq, row("verified_at")), tool.verified_at);
+      assert.equal(answer(faq, zh ? `本页为 ${tool.name} 列出哪些对比？` : `Which compare links does this page show for ${tool.name}?`), compareLabels.length ? (zh ? compareLabels.join("、") : compareLabels.join(", ")) : zh ? "本页未列出对比。" : "This page lists no compare links.");
+      if (!cards.length) {
+        assert.equal(answer(faq, zh ? `「${tool.name} 的替代品」列出哪些？` : `Which alternative cards does this page show for ${tool.name}?`), zh ? "本页未列出替代品。" : "This page lists no alternative cards.");
+      }
+      if (tool.note) assert.equal(answer(faq, zh ? `本页为 ${tool.name} 显示哪条说明？` : `What note does this page show for ${tool.name}?`), tool.note);
+      else assert.equal(faq.some((item) => item.q.includes("note") || item.q.includes("说明")), false);
+    }
+  }
+  assert.equal(tools.length, 102);
+  assert.equal(answer(pageFacts(noted, "en").faq, `What note does this page show for ${noted.name}?`), noted.note);
+});
+
 test("alternatives and compare pages emit the shared FAQ visibly and as FAQPage JSON-LD", () => {
   const alternatives = read("app/(en)/alternatives/[tool]/page.tsx");
   const compare = read("app/(en)/compare/[pair]/page.tsx");
@@ -259,4 +439,20 @@ test("alternatives and compare pages emit the shared FAQ visibly and as FAQPage 
   assert.match(card, /cardExportValues\(/);
   assert.match(card, /cardFreeTierCopy\(/);
   assert.match(card, /cardOpenSourceLabel\(/);
+
+  const toolView = read("components/views/tool-view.tsx");
+  assert.match(toolView, /toolAttributeGroups\(tool\)/);
+  assert.match(toolView, /toolPageFaq\(/);
+  assert.match(toolView, /toolFreeTierValue\(locale\)/);
+  assert.match(toolView, /toolOpenSourceText\(tool, locale\)/);
+  assert.match(toolView, /attributeEvidence\(tool, field, v, hasEvidence\)/);
+  assert.match(toolView, /faqSchema\(faq\)/);
+  assert.match(toolView, /softwareSchema\(tool, summary\)/);
+  assert.match(toolView, /breadcrumbSchema\(/);
+  assert.match(toolView, /<Faq1[\s\S]*title=\{zh \? "常见问题" : "FAQ"\}[\s\S]*items=\{faq\}/);
+  assert.match(toolView, /compareLabels\[index\]/);
+  assert.equal(read("app/(en)/tools/page.tsx").includes("toolPageFaq"), false);
+  assert.equal(read("app/(zh)/zh/tools/page.tsx").includes("toolPageFaq"), false);
+  assert.match(shell, /organizationSchema\(\)/);
+  assert.match(shell, /websiteSchema\(\)/);
 });

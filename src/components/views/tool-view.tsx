@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AttrBadge, fieldKind, KindDot, Legend, NotVerified } from "@/components/attr-badge";
+import { Faq1 } from "@/components/blocks/faq-1";
 import { SectionHeader } from "@/components/section-header";
 import { Crumbs } from "@/components/crumbs";
 import { DemoMedia } from "@/components/demo-media";
@@ -7,48 +8,28 @@ import { ToolCard } from "@/components/tool-card";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { alternativesFor, compareSlug, getHub, getTool, hasEvidence, hostOf, relatedPairs, summaryFor, toCompact } from "@/lib/catalog";
 import { fl, vl } from "@/lib/labels";
-import { breadcrumbSchema, JsonLd, softwareSchema } from "@/lib/structured-data";
+import { attributeEvidence, toolAttributeGroups, toolFreeTierValue, toolOpenSourceText, toolPageFaq } from "@/lib/page-faq";
+import { breadcrumbSchema, faqSchema, JsonLd, softwareSchema } from "@/lib/structured-data";
 import type { Locale, Tool } from "@/lib/types";
-
-type Row = { field: string; values: string[]; verified: boolean };
-type Group = { title: string; titleZh: string; rows: Row[] };
 
 export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
   const zh = locale === "zh";
   const p = zh ? "/zh" : "";
   const hub = getHub(tool.categories[0]);
   const summary = summaryFor(tool, locale);
-  const groups: Group[] = [
-    {
-      title: "How you drive it",
-      titleZh: "如何驱动",
-      rows: [
-        { field: "controlSurface", values: tool.controlSurface, verified: true },
-        { field: "autonomy", values: tool.autonomy ? [tool.autonomy] : [], verified: true },
-      ],
-    },
-    { title: "What it outputs", titleZh: "输出什么", rows: [{ field: "exports", values: tool.exports, verified: true }] },
-    {
-      title: "What it edits",
-      titleZh: "剪辑什么",
-      rows: [
-        { field: "editOps", values: tool.editOps, verified: false },
-        { field: "inputs", values: tool.inputs, verified: false },
-      ],
-    },
-    {
-      title: "Cost & hosting",
-      titleZh: "价格与部署",
-      rows: [
-        { field: "apiPricing", values: tool.apiPricing ? [tool.apiPricing] : [], verified: true },
-        { field: "pricingModel", values: tool.pricingModel, verified: false },
-        { field: "hosting", values: tool.hosting, verified: false },
-      ],
-    },
-  ];
-  const evKey = (field: string, v: string) => (field === "autonomy" || field === "apiPricing" ? hasEvidence(tool, field) : hasEvidence(tool, field, v));
-  const alts = alternativesFor(tool);
+  const groups = toolAttributeGroups(tool);
+  const evKey = (field: string, v: string) => attributeEvidence(tool, field, v, hasEvidence);
+  const hubsShown = tool.categories.flatMap((c) => {
+    const h = getHub(c);
+    return h ? [{ slug: c, label: zh ? h.titleZh : h.title }] : [];
+  });
   const pairs = relatedPairs(tool);
+  const compareLabels = pairs.map((pair) => {
+    const other = getTool(pair.a === tool.slug ? pair.b : pair.a);
+    return `${tool.name} vs ${other?.name}`;
+  });
+  const cards = alternativesFor(tool).slice(0, 3).map((entry) => toCompact(entry, locale));
+  const faq = toolPageFaq({ tool, locale, evidence: hasEvidence, hubLabels: hubsShown.map((h) => h.label), compareLabels, cards });
   return (
     <article className="mx-auto flex max-w-content flex-col gap-12 px-4 py-8">
       <JsonLd
@@ -59,6 +40,7 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
             ...(hub ? [{ name: zh ? hub.titleZh : hub.title, path: `${p}/category/${hub.slug}` }] : []),
             { name: tool.name, path: `${p}/tools/${tool.slug}` },
           ]),
+          faqSchema(faq),
         ]}
       />
       <Crumbs
@@ -75,14 +57,11 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
           <div className="flex flex-col gap-4">
             <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">{summary}</p>
             <div className="flex flex-wrap gap-1">
-              {tool.categories.map((c) => {
-                const h = getHub(c);
-                return h ? (
-                  <Link key={c} href={`${p}/category/${c}`} className="chip chip-cat hover:border-zinc-500">
-                    {zh ? h.titleZh : h.title}
-                  </Link>
-                ) : null;
-              })}
+              {hubsShown.map((h) => (
+                <Link key={h.slug} href={`${p}/category/${h.slug}`} className="chip chip-cat hover:border-zinc-500">
+                  {h.label}
+                </Link>
+              ))}
             </div>
           </div>
         }
@@ -110,9 +89,9 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
         metrics={[
           {
             label: fl("freeTier", locale),
-            value: tool.freeTier === true ? <AttrBadge value={zh ? "有" : "Yes"} raw locale={locale} kind="price" evidence={hasEvidence(tool, "freeTier")} /> : <NotVerified locale={locale} />,
+            value: tool.freeTier === true ? <AttrBadge value={toolFreeTierValue(locale)} raw locale={locale} kind="price" evidence={hasEvidence(tool, "freeTier")} /> : <NotVerified locale={locale} />,
           },
-          { label: fl("openSource", locale), value: <span className="font-mono text-base">{tool.openSource ? tool.license ?? (zh ? "是" : "Yes") : zh ? "否 / 未声明" : "No / not stated"}</span> },
+          { label: fl("openSource", locale), value: <span className="font-mono text-base">{toolOpenSourceText(tool, locale)}</span> },
           {
             label: fl("agent_features_since", locale),
             value: tool.agent_features_since ? (
@@ -193,19 +172,16 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
         <section className="flex flex-col gap-3">
           <SectionHeader title={zh ? "对比" : "Compare"} />
           <div className="flex flex-wrap gap-2">
-            {pairs.map((pair) => {
-              const other = getTool(pair.a === tool.slug ? pair.b : pair.a);
-              return (
-                <Link key={compareSlug(pair.a, pair.b)} href={`/compare/${compareSlug(pair.a, pair.b)}`} className="btn-secondary">
-                  {tool.name} vs {other?.name}
-                </Link>
-              );
-            })}
+            {pairs.map((pair, index) => (
+              <Link key={compareSlug(pair.a, pair.b)} href={`/compare/${compareSlug(pair.a, pair.b)}`} className="btn-secondary">
+                {compareLabels[index]}
+              </Link>
+            ))}
           </div>
         </section>
       ) : null}
 
-      {alts.length ? (
+      {cards.length ? (
         <section className="flex flex-col gap-3">
           <div className="flex items-end justify-between">
             <SectionHeader title={zh ? `${tool.name} 的替代品` : `Alternatives to ${tool.name}`} />
@@ -214,12 +190,19 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {alts.slice(0, 3).map((t) => (
-              <ToolCard key={t.slug} tool={toCompact(t, locale)} locale={locale} />
+            {cards.map((t) => (
+              <ToolCard key={t.slug} tool={t} locale={locale} />
             ))}
           </div>
         </section>
       ) : null}
+
+      <Faq1
+        id="faq"
+        title={zh ? "常见问题" : "FAQ"}
+        description={zh ? "回答复述本页已经显示的属性、分类、对比和替代品。" : "Answers repeat the attributes, hub, compare links, and alternative cards already shown on this page."}
+        items={faq}
+      />
     </article>
   );
 }
