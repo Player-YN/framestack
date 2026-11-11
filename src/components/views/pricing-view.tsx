@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { agentAccessInquiry } from "@/lib/agent-inquiry";
 import { plans, type PlanId } from "@/lib/plans";
 import type { Locale } from "@/lib/types";
 
-export function PricingView({ locale, stripeConfigured }: { locale: Locale; stripeConfigured: boolean }) {
+export function PricingView({ locale, stripeConfigured, faq }: { locale: Locale; stripeConfigured: boolean; faq: ReactNode }) {
   const zh = locale === "zh";
   const [pending, setPending] = useState<PlanId | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -120,6 +120,7 @@ export function PricingView({ locale, stripeConfigured }: { locale: Locale; stri
       <p className="text-sm text-muted-foreground">{zh ? "想推广你的工具？" : "Want to promote your tool?"}{" "}
         <Link href={zh ? "/zh/sponsor" : "/sponsor"} className="text-primary underline">{zh ? "赞助首页广告位" : "Sponsor a homepage slot"}</Link>
       </p>
+      {faq}
     </div>
   );
 }

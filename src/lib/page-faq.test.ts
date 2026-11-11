@@ -10,7 +10,10 @@ import { siteConfig } from "../config/site.ts";
 import { alternativesFor, compareIndexEntries, compareIndexSections, comparePairs, compareSlug, facets, getHub, getPair, getTool, hasEvidence, hubs, relatedPairs, toCompact, tools, toolsInHub } from "./catalog.ts";
 import { countFacet } from "./filter-core.ts";
 import { fl, ui, vl } from "./labels.ts";
-import { alternativesIndexPageFaq, alternativesPageFaq, compareIndexPageFaq, comparePageFaq, faqPageLd, formatToolCardFacts, homePageFaq, toolAttributeGroups, toolPageFaq, toolsIndexPageFaq, type CardFactTool, type FaqItem, type ToolPageCard } from "./page-faq.ts";
+import { agentAccessInquiry } from "./agent-inquiry.ts";
+import { plans, sponsorPlans } from "./plans.ts";
+import { alternativesIndexPageFaq, alternativesPageFaq, compareIndexPageFaq, comparePageFaq, faqPageLd, formatToolCardFacts, homePageFaq, pricingPageFaq, sponsorPageFaq, submitPageFaq, toolAttributeGroups, toolPageFaq, toolsIndexPageFaq, type CardFactTool, type FaqItem, type ToolPageCard } from "./page-faq.ts";
+import { sponsorInquiryCta, sponsorInquiryTerms } from "./sponsor-inquiry.ts";
 import type { Locale, Tool } from "./types.ts";
 
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
@@ -987,6 +990,323 @@ test("homepages show a FAQ that repeats visible copy and emits FAQPage JSON-LD",
   ]) {
     const source = read(file);
     assert.equal(source.includes("homePageFaq"), false, file);
-    assert.equal(source.includes("<Faq1"), false, file);
+  }
+  for (const file of [
+    "app/(en)/sponsor/page.tsx",
+    "app/(zh)/zh/sponsor/page.tsx",
+    "app/(en)/about/page.tsx",
+    "app/(zh)/zh/about/page.tsx",
+    "app/(en)/pricing/page.tsx",
+    "app/(zh)/zh/pricing/page.tsx",
+    "app/(en)/newsletter/page.tsx",
+    "app/(zh)/zh/newsletter/page.tsx",
+  ]) {
+    assert.equal(read(file).includes("<Faq1"), false, file);
+  }
+});
+
+function money(cents: number) {
+  return `$${cents / 100}`;
+}
+
+function assertPhrase(source: string, phrase: string) {
+  assert.equal(source.includes(phrase), true, phrase);
+}
+
+test("pricing, sponsor, and submit FAQs repeat the prices and rules already on those pages", async () => {
+  const han = /[\u4e00-\u9fff]/;
+  const pricingView = read("components/views/pricing-view.tsx");
+  const sponsorView = read("components/views/sponsor-view.tsx");
+  const submitEnPage = read("app/(en)/submit/page.tsx");
+  const submitZhPage = read("app/(zh)/zh/submit/page.tsx");
+  const form = read("components/submit-form.tsx");
+  const monthly = plans.find((plan) => plan.id === "monthly");
+  const annual = plans.find((plan) => plan.id === "annual");
+  const lifetime = plans.find((plan) => plan.id === "lifetime");
+  assert.ok(monthly && annual && lifetime);
+  assert.deepEqual(
+    [monthly.amount, annual.amount, lifetime.amount],
+    [2900, 29000, 59900],
+  );
+  assert.deepEqual(
+    ["sponsor-carousel-week", "sponsor-carousel-month", "sponsor-trending2-week", "sponsor-trending2-month", "sponsor-trending3-week", "sponsor-trending3-month", "sponsor-bundle-month"].map(
+      (id) => sponsorPlans.find((plan) => plan.id === id)?.amount,
+    ),
+    [5900, 17900, 9900, 29900, 6900, 19900, 32900],
+  );
+
+  const pricingPlansEn = `Monthly ${money(monthly.amount)}/month. Start with a monthly subscription. Agent MCP/API access. Annual ${money(annual.amount)}/year. 10× monthly pricing for a full year. Agent MCP/API access. Lifetime ${money(lifetime.amount)} once. Default plan. About 20× monthly pricing, for lifetime access. Agent MCP/API access.`;
+  const pricingPlansZh = `月付 ${money(monthly.amount)}/月。按月订阅，灵活开始。Agent MCP/API 访问。年付 ${money(annual.amount)}/年。10 倍月费，覆盖全年。Agent MCP/API 访问。终身 ${money(lifetime.amount)} 一次性。默认方案。约 20 倍月费，终身访问。Agent MCP/API 访问。`;
+  const slotOrder = ["carousel", "trending-2", "trending-3", "bundle"] as const;
+  const slotNames = {
+    en: ["Homepage carousel", "Trending #2", "Trending #3", "Bundle"],
+    zh: ["首页轮播", "Trending 第 2 位", "Trending 第 3 位", "组合套餐"],
+  };
+  const slotDesc = {
+    en: [
+      "One card in the homepage Featured row (max 1 of 4 cards).",
+      "Fixed #2 position in the homepage Trending list. #1 is never for sale.",
+      "Fixed #3 position in the homepage Trending list.",
+      "Carousel + Trending #2 + Trending #3 for a month (saves $348 vs. separate).",
+    ],
+    zh: [
+      "首页「精选」行中的一张卡片（4 张中最多 1 张）。",
+      "首页 Trending 固定第 2 位。第 1 位永不出售。",
+      "首页 Trending 固定第 3 位。",
+      "轮播 + Trending 第 2、3 位，一个月（比单买省 $348）。",
+    ],
+  };
+  function slotsAnswer(locale: "en" | "zh") {
+    const zh = locale === "zh";
+    return slotOrder
+      .map((slot, index) => {
+        const prices = sponsorPlans
+          .filter((plan) => plan.slot === slot)
+          .map((plan) => `${money(plan.amount)}${plan.interval === "week" ? (zh ? "/周" : "/week") : zh ? "/月" : "/month"}`)
+          .join(zh ? "。" : ". ");
+        const name = slotNames[locale][index];
+        const desc = slotDesc[locale][index];
+        return zh ? `${name}。${desc}${prices}。` : `${name}. ${desc} ${prices}.`;
+      })
+      .join(zh ? "" : " ");
+  }
+
+  for (const locale of ["en", "zh"] as const) {
+    const pricing = pricingPageFaq(locale);
+    const sponsor = sponsorPageFaq(locale);
+    const submit = submitPageFaq(locale);
+    assert.equal(pricing.length, 6);
+    assert.equal(sponsor.length, 7);
+    assert.equal(submit.length, 6);
+    assert.ok(pricing.length >= 5 && pricing.length <= 8);
+    assert.ok(sponsor.length >= 5 && sponsor.length <= 8);
+    assert.ok(submit.length >= 5 && submit.length <= 8);
+    await assertSameFaqText(pricing);
+    await assertSameFaqText(sponsor);
+    await assertSameFaqText(submit);
+    for (const item of [...pricing, ...sponsor, ...submit]) {
+      assert.equal(han.test(item.q), locale === "zh", item.q);
+      assert.equal(han.test(item.a), locale === "zh", item.a);
+      assert.equal(item.a.includes("/api/checkout"), false, item.a);
+    }
+    assert.equal(pricing.find((item) => item.a.includes(locale === "zh" ? "结账尚未开放" : "Checkout is not open"))?.a.includes("Stripe"), false);
+    assert.equal(sponsor.find((item) => item.a.includes(locale === "zh" ? "结账尚未开放" : "Checkout is not open"))?.a.includes("Stripe"), false);
+  }
+
+  const pricingEn = pricingPageFaq("en");
+  const pricingZh = pricingPageFaq("zh");
+  const sponsorEn = sponsorPageFaq("en");
+  const sponsorZh = sponsorPageFaq("zh");
+  const submitEn = submitPageFaq("en");
+  const submitZh = submitPageFaq("zh");
+  const answer = (items: FaqItem[], q: string) => {
+    const found = items.find((item) => item.q === q);
+    assert.ok(found, q);
+    return found.a;
+  };
+
+  assert.equal(
+    answer(pricingEn, "Which plans and prices does this page list?"),
+    pricingPlansEn,
+  );
+  assert.equal(answer(pricingZh, "本页列出哪些方案和价格？"), pricingPlansZh);
+  assert.match(pricingPlansEn, /\$29\/month/);
+  assert.match(pricingPlansEn, /\$290\/year/);
+  assert.match(pricingPlansEn, /\$599 once/);
+  assert.match(pricingPlansZh, /\$29\/月/);
+  assert.match(pricingPlansZh, /\$290\/年/);
+  assert.match(pricingPlansZh, /\$599 一次性/);
+
+  for (const phrase of [
+    "Choose a plan for your agent",
+    "The directory is free to browse. Paid plans are for Agent MCP/API access, separate from vendor listings and sponsor placements.",
+    "Checkout is not open. Request a plan by email. This page does not charge a card or start a subscription.",
+    "Start with a monthly subscription.",
+    "10× monthly pricing for a full year.",
+    "Default plan",
+    "About 20× monthly pricing, for lifetime access.",
+    "Agent MCP/API access",
+    "The request does not take payment.",
+    "Free trial: 100 calls per month",
+    "No card required. Trial key issuance is coming later; this describes the trial allowance.",
+    "Submitting a listing for review is also free.",
+    "Submit a listing",
+    "Want to promote your tool?",
+    "Sponsor a homepage slot",
+    "为你的 Agent 选择方案",
+    "目录浏览永久免费。付费方案用于 Agent MCP/API 访问，与工具收录和赞助广告位分开。",
+    "结账尚未开放。发邮件咨询方案，此页不会扣款，也不会开通订阅。",
+    "按月订阅，灵活开始。",
+    "10 倍月费，覆盖全年。",
+    "默认方案",
+    "约 20 倍月费，终身访问。",
+    "咨询不会扣款。",
+    "免费试用：每月 100 次调用",
+    "无需信用卡。试用密钥发放功能将稍后开放；目前此处仅说明试用额度。",
+    "提交收录供人工审核同样免费。",
+    "想推广你的工具？",
+    "赞助首页广告位",
+  ]) {
+    assertPhrase(pricingView, phrase);
+    assert.equal([...pricingEn, ...pricingZh].some((item) => item.a.includes(phrase)), true, phrase);
+  }
+  assert.equal(answer(pricingEn, "How do you request a plan, and does the request take payment?"), `${agentAccessInquiry(monthly, "en").label}. The request does not take payment.`);
+  assert.equal(answer(pricingZh, "怎样咨询方案，咨询会扣款吗？"), `${agentAccessInquiry(monthly, "zh").label}。咨询不会扣款。`);
+  assert.equal(agentAccessInquiry(monthly, "en").label, "Request this plan");
+  assert.equal(agentAccessInquiry(monthly, "zh").label, "咨询此方案");
+
+  const pricingOpen = pricingPageFaq("en", true).map((item) => item.a).join(" ");
+  assert.match(pricingOpen, /Stripe Test Mode · Use test payment details only\./);
+  assert.match(pricingOpen, /Choose Monthly\. Choose Annual\. Choose Lifetime\./);
+  assert.match(pricingOpen, /Renews automatically\. Cancel anytime\. One payment\. No renewal\./);
+  assert.equal(pricingOpen.includes("Checkout is not open"), false);
+  assertPhrase(pricingView, "Stripe Test Mode · Use test payment details only.");
+  assertPhrase(pricingView, "Renews automatically. Cancel anytime.");
+  assertPhrase(pricingView, "One payment. No renewal.");
+
+  assert.equal(answer(sponsorEn, "Which slots and prices does this page list?"), slotsAnswer("en"));
+  assert.equal(answer(sponsorZh, "本页列出哪些版位和价格？"), slotsAnswer("zh"));
+  for (const phrase of ["$59/week", "$179/month", "$99/week", "$299/month", "$69/week", "$199/month", "$329/month"]) {
+    assert.match(slotsAnswer("en"), new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+  for (const phrase of ["$59/周", "$179/月", "$99/周", "$299/月", "$69/周", "$199/月", "$329/月"]) {
+    assert.equal(slotsAnswer("zh").includes(phrase), true, phrase);
+  }
+  for (const phrase of [
+    "Sponsor a FrameStack homepage slot",
+    "Put your tool in front of people choosing AI video editing and agent tools. Sponsored slots are clearly labeled “Sponsored” and never change organic ranking, evidence, or MCP/API data.",
+    "Checkout is not open. Ask about a slot by email. An inquiry does not reserve the slot, take payment, or change ranking.",
+    "≤30%",
+    "Paid share of first screen",
+    "Trending #1 never for sale",
+    "rel=sponsored",
+    "On every sponsored link",
+    ...slotDesc.en,
+    "An inquiry does not take payment or hold the slot.",
+    "Paid entries take at most 30% of the first screen; unsold slots show organic results.",
+    "Sponsorship never changes tool pages, evidence, organic ranking, or MCP/API output.",
+    "Creative is reviewed before going live; off-topic placements are refunded.",
+    "Just want a free listing?",
+    "赞助 FrameStack 首页广告位",
+    "把你的工具放在正在挑选 AI 视频剪辑与 Agent 工具的人面前。赞助位明确标注「Sponsored」，不影响自然排序、证据或 MCP/API 数据。",
+    "结账尚未开放。发邮件咨询版位。咨询不保留位置、不收款，也不改变排名。",
+    "首屏付费占比上限",
+    "热门第一永不出售",
+    "所有赞助链接",
+    ...slotDesc.zh,
+    "咨询不会扣款，也不保留版位。",
+    "付费内容最多占首屏 30%；未售出的位置显示自然结果。",
+    "赞助不改变工具页、证据、自然排序或 MCP/API 输出。",
+    "投放前人工审核素材，不符合目录主题的可退款。",
+    "只想免费收录？",
+  ]) {
+    assertPhrase(sponsorView, phrase);
+    assert.equal([...sponsorEn, ...sponsorZh].some((item) => item.a.includes(phrase)), true, phrase);
+  }
+  assert.match(sponsorView, /\{terms\.map/);
+  for (const line of sponsorInquiryTerms.en) assert.equal(sponsorEn.some((item) => item.a.includes(line)), true, line);
+  for (const line of sponsorInquiryTerms.zh) assert.equal(sponsorZh.some((item) => item.a.includes(line)), true, line);
+  assertPhrase(sponsorView, "links use rel=\\\"sponsored noopener\\\".");
+  assertPhrase(sponsorView, "链接使用 rel=\\\"sponsored noopener\\\"。");
+  assert.match(answer(sponsorEn, "What rules does this page list?"), /links use rel="sponsored noopener"\./);
+  assert.match(answer(sponsorZh, "规则列出什么？"), /链接使用 rel="sponsored noopener"。/);
+  assert.match(answer(sponsorEn, "What does the inquiry button say, and does an inquiry take payment?"), new RegExp(`^${sponsorInquiryCta(sponsorPlans[0], "en").label}\\. An inquiry does not take payment or hold the slot\\.$`));
+  assert.equal(sponsorInquiryCta(sponsorPlans[0], "en").label, "Inquire about this slot");
+  assert.equal(sponsorInquiryCta(sponsorPlans[0], "zh").label, "了解赞助（暂未开放支付）");
+  assert.match(answer(sponsorEn, "What rules does this page list?"), /This inquiry does not guarantee traffic or ranking\./);
+  assert.match(answer(sponsorZh, "规则列出什么？"), /此咨询不保证流量或排名。/);
+  const sponsorOpen = sponsorPageFaq("en", true).map((item) => item.a).join(" ");
+  assert.match(sponsorOpen, /Stripe Test Mode · Use test payment details only\./);
+  assert.match(sponsorOpen, /Buy weekly\. Buy monthly\. Renews automatically\. Cancel anytime\./);
+  assert.equal(sponsorOpen.includes("Checkout is not open"), false);
+  assertPhrase(sponsorView, "Buy weekly");
+  assertPhrase(sponsorView, "Buy monthly");
+
+  const submitPages = `${submitEnPage}\n${submitZhPage}\n${form}`;
+  for (const phrase of [
+    "Free listing",
+    "Submit a listing",
+    "List an AI agent video editing tool for free. Every attribute is checked against your official pages before it appears as verified.",
+    "Listing fee",
+    "Vendor pages",
+    "Verified against",
+    "Required: tool name, website, hub, contact email, and pitch.",
+    "Pricing page URL",
+    "Official demo (YouTube/Vimeo URL)",
+    "Control surface (how an agent or user drives it)",
+    "Export formats",
+    "Hosting",
+    "Pricing model",
+    "Free tier on your pricing page?",
+    "Not sure",
+    "Short pitch",
+    "What the agent can do with it (cut, caption, reframe…), and the official page that says so.",
+    "Every attribute you select is checked against official pages before it appears as verified.",
+    "Choose a hub",
+    "免费收录",
+    "提交收录",
+    "免费提交 AI Agent 视频剪辑工具。每个属性都会对照官网证据核验后，才会标记为已核验。",
+    "收录费用",
+    "官网证据",
+    "核验方式",
+    "必填：工具名称、官网、分类、联系邮箱和简介。",
+    "价格页链接",
+    "官方演示（YouTube/Vimeo 链接）",
+    "控制方式",
+    "导出格式",
+    "部署方式",
+    "计费方式",
+    "官网是否提供免费档？",
+    "不确定",
+    "简短介绍",
+    "说明 Agent 能执行的剪辑操作，并附上官网证据页面。",
+    "勾选的属性将根据官网原文逐项审核，确认后才标记为已核验。",
+    "选择分类",
+  ]) {
+    assertPhrase(submitPages, phrase);
+    assert.equal([...submitEn, ...submitZh].some((item) => item.a.includes(phrase)), true, phrase);
+  }
+  const submitBlob = [...submitEn, ...submitZh].map((item) => `${item.q} ${item.a}`).join("\n");
+  assert.equal(/sponsor/i.test(submitEn.map((item) => `${item.q} ${item.a}`).join("\n")), false);
+  assert.equal(submitBlob.includes("赞助"), false);
+  assert.equal(submitBlob.includes("/sponsor"), false);
+  const hubNames = hubs.map((hub) => hub.title).join(", ");
+  assert.equal(answer(submitEn, "Which hubs can you choose?"), `${hubs.length} Hubs. Choose a hub. ${hubNames}.`);
+  assert.equal(answer(submitZh, "可以选择哪些分类？"), `${hubs.length} 分类。选择分类。${hubs.map((hub) => hub.titleZh).join("、")}。`);
+
+  const pricingWrap = read("components/views/pricing-with-faq.tsx");
+  const sponsorWrap = read("components/views/sponsor-with-faq.tsx");
+  assert.match(pricingWrap, /pricingPageFaq\(locale, stripeConfigured\)/);
+  assert.match(pricingWrap, /faqSchema\(faq\)/);
+  assert.match(pricingWrap, /<Faq1 id="faq" title=\{zh \? "常见问题" : "FAQ"\} items=\{faq\} \/>/);
+  assert.match(pricingView, /\{faq\}/);
+  assert.match(read("app/(en)/pricing/page.tsx"), /<PricingWithFaq locale="en" \/>/);
+  assert.match(read("app/(zh)/zh/pricing/page.tsx"), /<PricingWithFaq locale="zh" \/>/);
+  assert.match(sponsorWrap, /sponsorPageFaq\(locale, stripeConfigured\)/);
+  assert.match(sponsorWrap, /faqSchema\(faq\)/);
+  assert.match(sponsorWrap, /<Faq1 id="faq" title=\{zh \? "常见问题" : "FAQ"\} items=\{faq\} \/>/);
+  assert.match(sponsorView, /\{faq\}/);
+  assert.match(read("app/(en)/sponsor/page.tsx"), /<SponsorWithFaq locale="en" success=\{params\.checkout === "success"\} \/>/);
+  assert.match(read("app/(zh)/zh/sponsor/page.tsx"), /<SponsorWithFaq locale="zh" success=\{params\.checkout === "success"\} \/>/);
+  assert.match(submitEnPage, /submitPageFaq\("en"\)/);
+  assert.match(submitEnPage, /faqSchema\(faq\)/);
+  assert.match(submitEnPage, /<Faq1 id="faq" title="FAQ" items=\{faq\} \/>/);
+  assert.match(submitZhPage, /submitPageFaq\("zh"\)/);
+  assert.match(submitZhPage, /faqSchema\(faq\)/);
+  assert.match(submitZhPage, /<Faq1 id="faq" title="常见问题" items=\{faq\} \/>/);
+  for (const file of [
+    "components/views/home-view.tsx",
+    "components/views/tools-index-view.tsx",
+    "components/views/tool-view.tsx",
+    "components/views/hub-view.tsx",
+    "app/(en)/compare/page.tsx",
+    "app/(en)/alternatives/page.tsx",
+    "app/(en)/about/page.tsx",
+    "app/(en)/newsletter/page.tsx",
+  ]) {
+    const source = read(file);
+    assert.equal(source.includes("pricingPageFaq"), false, file);
+    assert.equal(source.includes("sponsorPageFaq"), false, file);
+    assert.equal(source.includes("submitPageFaq"), false, file);
   }
 });

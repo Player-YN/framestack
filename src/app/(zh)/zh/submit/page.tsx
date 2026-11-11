@@ -1,9 +1,11 @@
+import { Faq1 } from "@/components/blocks/faq-1";
+import { Hero20 } from "@/components/blocks/hero-20";
 import { Crumbs } from "@/components/crumbs";
 import { SubmitForm } from "@/components/submit-form";
 import { hubs } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
-import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
-import { Hero20 } from "@/components/blocks/hero-20";
+import { submitPageFaq } from "@/lib/page-faq";
+import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "提交收录",
@@ -14,13 +16,17 @@ export const metadata = pageMetadata({
 });
 
 export default function SubmitPageZh() {
+  const faq = submitPageFaq("zh");
   return (
     <div className="mx-auto flex max-w-reading flex-col gap-8 px-gutter py-10">
       <JsonLd
-        data={breadcrumbSchema([
-          { name: "目录", path: "/zh" },
-          { name: "提交收录", path: "/zh/submit" },
-        ])}
+        data={[
+          breadcrumbSchema([
+            { name: "目录", path: "/zh" },
+            { name: "提交收录", path: "/zh/submit" },
+          ]),
+          faqSchema(faq),
+        ]}
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "提交收录" }]} />
       <Hero20
@@ -33,6 +39,7 @@ export default function SubmitPageZh() {
         locale="zh"
         categories={hubs.map(({ slug, titleZh, title }) => ({ slug, name: titleZh || title }))}
       />
+      <Faq1 id="faq" title="常见问题" items={faq} />
     </div>
   );
 }

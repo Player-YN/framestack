@@ -2,7 +2,7 @@
 
 import { track } from "@vercel/analytics";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { sponsorPlans, type SponsorPlanId } from "@/lib/plans";
 import { SPONSOR_INQUIRY_CLICK, SPONSOR_OFFER_VIEW, sponsorInquiryCta, sponsorInquiryTerms, sponsorOfferAnalytics } from "@/lib/sponsor-inquiry";
 import type { Locale } from "@/lib/types";
@@ -17,7 +17,7 @@ const groups = [
   { slot: "bundle", en: "Bundle", zh: "组合套餐", descEn: "Carousel + Trending #2 + Trending #3 for a month (saves $348 vs. separate).", descZh: "轮播 + Trending 第 2、3 位，一个月（比单买省 $348）。" },
 ] as const;
 
-export function SponsorView({ locale, success, stripeConfigured }: { locale: Locale; success?: boolean; stripeConfigured: boolean }) {
+export function SponsorView({ locale, success, stripeConfigured, faq }: { locale: Locale; success?: boolean; stripeConfigured: boolean; faq: ReactNode }) {
   const zh = locale === "zh";
   const terms = sponsorInquiryTerms[locale];
   const [pending, setPending] = useState<SponsorPlanId | null>(null);
@@ -157,6 +157,7 @@ export function SponsorView({ locale, success, stripeConfigured }: { locale: Loc
       <p className="text-sm text-muted-foreground">{zh ? "只想免费收录？" : "Just want a free listing?"}{" "}
         <Link href={zh ? "/zh/submit" : "/submit"} className="text-primary underline">{zh ? "提交收录" : "Submit a listing"}</Link>
       </p>
+      {faq}
     </div>
   );
 }

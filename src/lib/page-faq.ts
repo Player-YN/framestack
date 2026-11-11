@@ -1,8 +1,11 @@
 import { siteConfig } from "@/config/site";
+import { agentAccessInquiry } from "@/lib/agent-inquiry";
 import { cardAutonomyValue, cardControlValues, cardExportValues, cardFreeTierCopy, cardOpenSourceLabel, type CardFactTool } from "@/lib/card-facts";
 import { compareIndexSections, compareSlug, facets, getTool, hubs, tools, toolsInHub } from "@/lib/catalog";
 import { countFacet, type FacetKey } from "@/lib/filter-core";
 import { fl, ui, vl } from "@/lib/labels";
+import { plans, sponsorPlans } from "@/lib/plans";
+import { sponsorInquiryCta, sponsorInquiryTerms } from "@/lib/sponsor-inquiry";
 import type { Locale, Tool } from "@/lib/types";
 
 export type { CardFactTool };
@@ -430,7 +433,7 @@ export function alternativesIndexPageFaq(locale: Locale): FaqItem[] {
   ];
 }
 
-/** Facts already rendered on / and /zh. Not used on submit, sponsor, about, pricing, or newsletter. */
+/** Facts already rendered on / and /zh. Pricing, sponsor, and submit have their own FAQs. Not used on about or newsletter. */
 export function homePageFaq(locale: Locale): FaqItem[] {
   const zh = locale === "zh";
   const listed = tools.length;
@@ -551,5 +554,230 @@ export function compareIndexPageFaq(locale: Locale): FaqItem[] {
         ? `每一行是两个工具名，中间是 vs。${example}详情页仍使用英文路径。`
         : `Each row shows the two tool names with vs between them. ${example}`,
     },
+  ];
+}
+
+function usd(cents: number) {
+  return `$${cents / 100}`;
+}
+
+/** Facts already rendered on /pricing and /zh/pricing. Checkout copy follows whether test checkout is configured. */
+export function pricingPageFaq(locale: Locale, stripeConfigured = false): FaqItem[] {
+  const zh = locale === "zh";
+  const access = zh ? "Agent MCP/API 访问" : "Agent MCP/API access";
+  const [monthly, annual, lifetime] = plans;
+  const plansAnswer = zh
+    ? [
+        `${monthly.nameZh} ${usd(monthly.amount)}/月。按月订阅，灵活开始。${access}`,
+        `${annual.nameZh} ${usd(annual.amount)}/年。10 倍月费，覆盖全年。${access}`,
+        `${lifetime.nameZh} ${usd(lifetime.amount)} 一次性。默认方案。约 20 倍月费，终身访问。${access}`,
+      ].join("。") + "。"
+    : [
+        `${monthly.name} ${usd(monthly.amount)}/month. Start with a monthly subscription. ${access}`,
+        `${annual.name} ${usd(annual.amount)}/year. 10× monthly pricing for a full year. ${access}`,
+        `${lifetime.name} ${usd(lifetime.amount)} once. Default plan. About 20× monthly pricing, for lifetime access. ${access}`,
+      ].join(". ") + ".";
+  const checkout = stripeConfigured
+    ? zh
+      ? "Stripe 测试模式 · 仅使用测试支付信息。"
+      : "Stripe Test Mode · Use test payment details only."
+    : zh
+      ? "结账尚未开放。发邮件咨询方案，此页不会扣款，也不会开通订阅。"
+      : "Checkout is not open. Request a plan by email. This page does not charge a card or start a subscription.";
+  const action = stripeConfigured
+    ? zh
+      ? `${plans.map((plan) => `选择${plan.nameZh}`).join("。")}。自动续订，可取消。一次支付，无需续订。`
+      : `${plans.map((plan) => `Choose ${plan.name}`).join(". ")}. Renews automatically. Cancel anytime. One payment. No renewal.`
+    : zh
+      ? `${agentAccessInquiry(monthly, "zh").label}。咨询不会扣款。`
+      : `${agentAccessInquiry(monthly, "en").label}. The request does not take payment.`;
+  return [
+    {
+      q: zh ? "本页的付费方案是做什么的？" : "What are the paid plans on this page for?",
+      a: zh
+        ? `为你的 Agent 选择方案。目录浏览永久免费。付费方案用于 Agent MCP/API 访问，与工具收录和赞助广告位分开。`
+        : "Choose a plan for your agent. The directory is free to browse. Paid plans are for Agent MCP/API access, separate from vendor listings and sponsor placements.",
+    },
+    {
+      q: zh ? "本页的结账开放了吗？" : "Is checkout open on this page?",
+      a: checkout,
+    },
+    {
+      q: zh ? "本页列出哪些方案和价格？" : "Which plans and prices does this page list?",
+      a: plansAnswer,
+    },
+    {
+      q: stripeConfigured
+        ? zh
+          ? "本页的支付按钮怎么说？"
+          : "What do the payment buttons on this page say?"
+        : zh
+          ? "怎样咨询方案，咨询会扣款吗？"
+          : "How do you request a plan, and does the request take payment?",
+      a: action,
+    },
+    {
+      q: zh ? "免费试用怎么说？" : "What does the free trial section say?",
+      a: zh
+        ? "免费试用：每月 100 次调用。无需信用卡。试用密钥发放功能将稍后开放；目前此处仅说明试用额度。"
+        : "Free trial: 100 calls per month. No card required. Trial key issuance is coming later; this describes the trial allowance.",
+    },
+    {
+      q: zh ? "免费收录和首页广告位的链接是什么？" : "Where does this page link for a free listing or a homepage sponsor slot?",
+      a: zh
+        ? "提交收录供人工审核同样免费。提交收录。想推广你的工具？赞助首页广告位。"
+        : "Submitting a listing for review is also free. Submit a listing. Want to promote your tool? Sponsor a homepage slot.",
+    },
+  ];
+}
+
+const sponsorSlotCopy = [
+  { slot: "carousel", en: "Homepage carousel", zh: "首页轮播", descEn: "One card in the homepage Featured row (max 1 of 4 cards).", descZh: "首页「精选」行中的一张卡片（4 张中最多 1 张）。" },
+  { slot: "trending-2", en: "Trending #2", zh: "Trending 第 2 位", descEn: "Fixed #2 position in the homepage Trending list. #1 is never for sale.", descZh: "首页 Trending 固定第 2 位。第 1 位永不出售。" },
+  { slot: "trending-3", en: "Trending #3", zh: "Trending 第 3 位", descEn: "Fixed #3 position in the homepage Trending list.", descZh: "首页 Trending 固定第 3 位。" },
+  { slot: "bundle", en: "Bundle", zh: "组合套餐", descEn: "Carousel + Trending #2 + Trending #3 for a month (saves $348 vs. separate).", descZh: "轮播 + Trending 第 2、3 位，一个月（比单买省 $348）。" },
+] as const;
+
+function sponsorSlotsAnswer(locale: Locale) {
+  const zh = locale === "zh";
+  return sponsorSlotCopy
+    .map((group) => {
+      const prices = sponsorPlans
+        .filter((plan) => plan.slot === group.slot)
+        .map((plan) => `${usd(plan.amount)}${plan.interval === "week" ? (zh ? "/周" : "/week") : zh ? "/月" : "/month"}`)
+        .join(zh ? "。" : ". ");
+      return zh ? `${group.zh}。${group.descZh}${prices}。` : `${group.en}. ${group.descEn} ${prices}.`;
+    })
+    .join(zh ? "" : " ");
+}
+
+function sponsorRulesAnswer(locale: Locale) {
+  const zh = locale === "zh";
+  const lines = [
+    zh ? "所有赞助位标注「Sponsored」，链接使用 rel=\"sponsored noopener\"。" : "Every paid slot is labeled “Sponsored”; links use rel=\"sponsored noopener\".",
+    zh ? "付费内容最多占首屏 30%；未售出的位置显示自然结果。" : "Paid entries take at most 30% of the first screen; unsold slots show organic results.",
+    zh ? "赞助不改变工具页、证据、自然排序或 MCP/API 输出。" : "Sponsorship never changes tool pages, evidence, organic ranking, or MCP/API output.",
+    ...sponsorInquiryTerms[locale],
+    zh ? "投放前人工审核素材，不符合目录主题的可退款。" : "Creative is reviewed before going live; off-topic placements are refunded.",
+  ];
+  return `${zh ? "规则" : "Rules"}. ${lines.join(" ")}`;
+}
+
+/** Facts already rendered on /sponsor and /zh/sponsor. Checkout copy follows whether test checkout is configured. */
+export function sponsorPageFaq(locale: Locale, stripeConfigured = false): FaqItem[] {
+  const zh = locale === "zh";
+  const inquiry = sponsorInquiryCta(sponsorPlans[0], locale).label;
+  const checkout = stripeConfigured
+    ? zh
+      ? "Stripe 测试模式 · 仅使用测试支付信息。"
+      : "Stripe Test Mode · Use test payment details only."
+    : zh
+      ? "结账尚未开放。发邮件咨询版位。咨询不保留位置、不收款，也不改变排名。"
+      : "Checkout is not open. Ask about a slot by email. An inquiry does not reserve the slot, take payment, or change ranking.";
+  const action = stripeConfigured
+    ? zh
+      ? `${inquiry}。按周购买。按月购买。自动续订，可随时取消。`
+      : `${inquiry}. Buy weekly. Buy monthly. Renews automatically. Cancel anytime.`
+    : zh
+      ? `${inquiry}。咨询不会扣款，也不保留版位。`
+      : `${inquiry}. An inquiry does not take payment or hold the slot.`;
+  return [
+    {
+      q: zh ? "本页怎么介绍赞助位？" : "What does this page say a sponsored slot does?",
+      a: zh
+        ? "赞助 FrameStack 首页广告位。把你的工具放在正在挑选 AI 视频剪辑与 Agent 工具的人面前。赞助位明确标注「Sponsored」，不影响自然排序、证据或 MCP/API 数据。"
+        : "Sponsor a FrameStack homepage slot. Put your tool in front of people choosing AI video editing and agent tools. Sponsored slots are clearly labeled “Sponsored” and never change organic ranking, evidence, or MCP/API data.",
+    },
+    {
+      q: stripeConfigured
+        ? zh
+          ? "本页怎么标注结账？"
+          : "What does this page say about checkout?"
+        : zh
+          ? "结账开放了吗，咨询会怎样？"
+          : "Is checkout open, and what does an inquiry do?",
+      a: checkout,
+    },
+    {
+      q: zh ? "本页显示哪些投放限制？" : "What placement limits does this page show?",
+      a: zh ? "≤30% 首屏付费占比上限。#1 热门第一永不出售。rel=sponsored 所有赞助链接。" : "≤30% Paid share of first screen. #1 Trending #1 never for sale. rel=sponsored On every sponsored link.",
+    },
+    {
+      q: zh ? "本页列出哪些版位和价格？" : "Which slots and prices does this page list?",
+      a: sponsorSlotsAnswer(locale),
+    },
+    {
+      q: stripeConfigured
+        ? zh
+          ? "购买按钮怎么说？"
+          : "What do the buy buttons on this page say?"
+        : zh
+          ? "咨询按钮怎么说，会扣款或保留版位吗？"
+          : "What does the inquiry button say, and does an inquiry take payment?",
+      a: action,
+    },
+    {
+      q: zh ? "规则列出什么？" : "What rules does this page list?",
+      a: sponsorRulesAnswer(locale),
+    },
+    {
+      q: zh ? "怎样改为免费收录？" : "How does this page offer a free listing instead?",
+      a: zh ? "只想免费收录？提交收录。" : "Just want a free listing? Submit a listing.",
+    },
+  ];
+}
+
+/** Facts already rendered on /submit and /zh/submit. No sponsor offer is added here. */
+export function submitPageFaq(locale: Locale): FaqItem[] {
+  const zh = locale === "zh";
+  const names = hubs.map((hub) => (zh ? hub.titleZh : hub.title)).join(zh ? "、" : ", ");
+  const hubsAnswer = zh ? `${hubs.length} 分类。选择分类。${names}。` : `${hubs.length} Hubs. Choose a hub. ${names}.`;
+  if (zh) {
+    return [
+      {
+        q: "本页怎么介绍提交收录？",
+        a: "免费收录。提交收录。免费提交 AI Agent 视频剪辑工具。每个属性都会对照官网证据核验后，才会标记为已核验。",
+      },
+      {
+        q: "收录费用是什么，属性如何核验？",
+        a: "收录费用 免费。核验方式 官网证据。勾选的属性将根据官网原文逐项审核，确认后才标记为已核验。",
+      },
+      {
+        q: "哪些字段是必填的？",
+        a: "必填：工具名称、官网、分类、联系邮箱和简介。",
+      },
+      {
+        q: "表单还显示哪些字段？",
+        a: "价格页链接。官方演示（YouTube/Vimeo 链接）。控制方式。导出格式。部署方式。计费方式。官网是否提供免费档？是。否。不确定。",
+      },
+      {
+        q: "简短介绍要求写什么？",
+        a: "简短介绍。说明 Agent 能执行的剪辑操作，并附上官网证据页面。",
+      },
+      { q: "可以选择哪些分类？", a: hubsAnswer },
+    ];
+  }
+  return [
+    {
+      q: "What does this page say about submitting a listing?",
+      a: "Free listing. Submit a listing. List an AI agent video editing tool for free. Every attribute is checked against your official pages before it appears as verified.",
+    },
+    {
+      q: "What is the listing fee, and when is an attribute verified?",
+      a: "Listing fee Free. Verified against Vendor pages. Every attribute you select is checked against official pages before it appears as verified.",
+    },
+    {
+      q: "Which fields are required?",
+      a: "Required: tool name, website, hub, contact email, and pitch.",
+    },
+    {
+      q: "Which other fields does the form show?",
+      a: "Pricing page URL. Official demo (YouTube/Vimeo URL). Control surface (how an agent or user drives it). Export formats. Hosting. Pricing model. Free tier on your pricing page? Yes. No. Not sure.",
+    },
+    {
+      q: "What does the short pitch ask for?",
+      a: "Short pitch. What the agent can do with it (cut, caption, reframe…), and the official page that says so.",
+    },
+    { q: "Which hubs can you choose?", a: hubsAnswer },
   ];
 }

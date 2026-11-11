@@ -1,6 +1,5 @@
-import { PricingView } from "@/components/views/pricing-view";
+import { PricingWithFaq } from "@/components/views/pricing-with-faq";
 import { pageMetadata } from "@/lib/metadata";
-import { testStripe } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 
@@ -9,5 +8,5 @@ export const metadata = pageMetadata({
   alt: { en: "/pricing", zh: "/zh/pricing" },
 });
 export default function PricingPage() {
-  return <PricingView locale="en" stripeConfigured={Boolean(testStripe())} />;
+  return <PricingWithFaq locale="en" />;
 }
