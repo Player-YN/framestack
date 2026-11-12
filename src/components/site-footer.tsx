@@ -104,8 +104,9 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://startupfa.me/badges/featured-badge-small.webp"
+                width={224}
+                height={36}
                 alt="FrameStack - Featured on Startup Fame"
-                loading="lazy" decoding="async" height={20} className="h-5 w-auto max-w-full"
               />
             </a>
             <a href="https://fazier.com" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
@@ -113,8 +114,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
+                width={120}
                 alt="Fazier badge"
-                loading="lazy" decoding="async" height={20} className="h-5 w-auto max-w-full"
               />
             </a>
             <a href="https://findly.tools/framestack?utm_source=framestack" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
@@ -122,8 +123,9 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://findly.tools/badges/findly-tools-badge-light.svg"
+                width={140}
+                height={40}
                 alt="Featured on Findly.tools"
-                loading="lazy" decoding="async" height={20} className="h-5 w-auto max-w-full"
               />
             </a>
             <a href="https://www.indietools.app/products/framestack" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
@@ -131,17 +133,19 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://www.indietools.app/badges/listed-on-indietools-light.png"
+                width={176}
+                height={56}
                 alt="Listed on IndieTools"
-                loading="lazy" decoding="async" height={20} className="h-5 w-auto max-w-full"
               />
             </a>
-            <a href="https://theaitoolsdir.com/product/framestack?ref=badge" target="_blank" rel="dofollow noopener noreferrer" className="w-fit shrink-0">
+            <a href="https://theaitoolsdir.com/product/framestack?ref=badge" rel="dofollow noopener noreferrer">
               {/* TheAIToolsDir free listing badge (required for free review). */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://theaitoolsdir.com/badge/framestack.svg"
                 alt="Featured on TheAIToolsDir"
-                loading="lazy" decoding="async" height={20} className="h-5 w-auto max-w-full"
+                width={182}
+                height={46}
               />
             </a>
             <a href="https://www.launchvault.dev" target="_blank" title="Feature On Launch Vault" className="w-fit shrink-0">
@@ -149,8 +153,10 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://www.launchvault.dev/images/badges/launch-valut-badge.svg"
+                width={195}
+                height={40}
                 alt="Feature On Launch Vault"
-                loading="lazy" decoding="async" height={20} className="h-5 w-auto max-w-full"
+                style={{ width: 195, height: "auto" }}
               />
             </a>
           </div>
