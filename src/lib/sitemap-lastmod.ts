@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { alternativesFor, comparePairs, getHub, getPair, getTool, tools, toolsInHub } from "@/lib/catalog";
+import { marketLastmodInputs } from "@/lib/markets";
 
 /**
  * How many alternatives /alternatives/[tool] renders. The sitemap dates that same set.
@@ -143,6 +144,12 @@ export function lastmodForPath(path: string): string | null {
     if (!getHub(hubSlug)) return null;
     return latestDay([copyDay("category"), ...verifiedDays(toolsInHub(hubSlug))]);
   }
+
+  // Market guides are dated from their own copy day and listing source-check
+  // days. They are not copyGroups: a later commit of these files must not
+  // restamp the English and Simplified Chinese directory.
+  const market = marketLastmodInputs(path);
+  if (market) return latestDay([market.copyDay, ...market.sourceDays]);
 
   return null;
 }

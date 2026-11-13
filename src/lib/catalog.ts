@@ -1,5 +1,6 @@
 import toolsJson from "@/data/tools.json" with { type: "json" };
 import { hubs } from "@/data/hubs";
+import { marketIndexablePaths } from "@/lib/markets";
 import type { ComparePair, Hub, Locale, Tool } from "@/lib/types";
 import { vl } from "@/lib/labels";
 import {
@@ -350,6 +351,9 @@ export function allSitePaths(): SitePath[] {
   }
   for (const pair of comparePairs) {
     out.push({ path: `/compare/${compareSlug(pair.a, pair.b)}`, priority: 0.6, changeFrequency: "weekly" });
+  }
+  for (const path of marketIndexablePaths()) {
+    out.push({ path, priority: 0.7, changeFrequency: "weekly" });
   }
   return out;
 }

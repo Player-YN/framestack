@@ -6,9 +6,11 @@ interface PageMetadataOptions {
   description: string;
   path: string;
   noIndex?: boolean;
-  /** Equivalent en and zh paths, for hreflang. */
+  /** Equivalent en and zh paths, for hreflang. Omit when the page has no equivalent. */
   alt?: { en: string; zh: string };
   locale?: "en" | "zh";
+  /** Overrides the Open Graph locale without adding hreflang. */
+  openGraphLocale?: string;
 }
 
 export function generateBaseMetadata(): Metadata {
@@ -70,6 +72,7 @@ export function pageMetadata({
   noIndex = false,
   alt,
   locale = "en",
+  openGraphLocale,
 }: PageMetadataOptions): Metadata {
   const url = `${siteConfig.url}${path}`;
   const languages = alt
@@ -88,7 +91,7 @@ export function pageMetadata({
       type: "website",
       url,
       siteName: siteConfig.name,
-      locale: locale === "zh" ? "zh_CN" : "en_US",
+      locale: openGraphLocale ?? (locale === "zh" ? "zh_CN" : "en_US"),
       title,
       description,
     },

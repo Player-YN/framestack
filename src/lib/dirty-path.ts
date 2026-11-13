@@ -23,6 +23,14 @@ const DIRTY_PREFIXES = [
   "/zh/category/",
   "/compare/",
   "/zh/compare/",
+  "/ja/tools/",
+  "/ja/compare/",
+  "/ko/tools/",
+  "/ko/compare/",
+  "/hi/tools/",
+  "/hi/compare/",
+  "/zh-Hant/tools/",
+  "/zh-Hant/compare/",
 ] as const
 
 const GLUE_CHARS = ["&", "=", "?", "#", "+", " ", ",", ":", "@"] as const

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { CopyrightYear } from "@/components/CopyrightYear";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { hubs } from "@/lib/catalog";
+import { marketGuideLinks } from "@/lib/market-guides";
 
 export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
   const zh = locale === "zh";
@@ -72,6 +73,27 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
             </div>
           </div>
         </div>
+
+        <nav aria-label={zh ? "地区说明" : "Regional guides"} className="mt-12 border-t border-border/60 pt-8">
+          <h2 className="mb-2 inline-flex rounded-md bg-surface-2 px-2 py-1 text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            {zh ? "地区说明" : "Regional guides"}
+          </h2>
+          <p className="mb-4 max-w-reading text-sm text-muted-foreground">
+            {zh
+              ? "不是本页译文。每个市场单独写，只放核对过的当地工具。"
+              : "Not translations of this page. Each market is written on its own, from tools checked for that place."}
+          </p>
+          <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
+            {marketGuideLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} hrefLang={link.hrefLang} className="text-base text-foreground/80 transition-colors duration-200 hover:text-primary">
+                  <span lang={link.hrefLang}>{link.native}</span>
+                  <span className="text-muted-foreground"> · {zh ? link.zh : link.en}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div aria-hidden className="mt-14 select-none sm:mt-16">
           <svg viewBox="0 0 720 120" className="h-auto w-full" focusable="false">

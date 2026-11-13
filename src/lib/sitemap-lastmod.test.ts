@@ -5,7 +5,13 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { siteConfig } from "../config/site.ts";
 import { allSitePaths, alternativesFor, getPair, getTool, tools } from "./catalog.ts";
+import { marketHomeMetadata } from "./market-meta.ts";
+import { MARKET_COPY_DAY, marketIndexablePaths, marketLastmodInputs } from "./markets.ts";
 import { ALTERNATIVES_ON_PAGE, copyGroups, lastmodForPath, latestDay } from "./sitemap-lastmod.ts";
+
+function isMarketPath(path: string): boolean {
+  return path === "/ja" || path.startsWith("/ja/") || path === "/ko" || path.startsWith("/ko/") || path === "/hi" || path.startsWith("/hi/") || path === "/zh-Hant" || path.startsWith("/zh-Hant/");
+}
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -77,8 +83,12 @@ test("legal lastmod matches the date printed on the page", () => {
 
 test("every sitemap path has its own content day and the set is not one stamp", () => {
   const paths = allSitePaths().map((entry) => entry.path);
-  assert.equal(paths.length, 430);
-  assert.equal(new Set(paths).size, 430);
+  const existing = paths.filter((path) => !isMarketPath(path));
+  const market = paths.filter(isMarketPath);
+  assert.equal(existing.length, 430);
+  assert.equal(new Set(existing).size, 430);
+  assert.deepEqual(market, marketIndexablePaths());
+  assert.equal(new Set(paths).size, paths.length);
   const days = paths.map((path) => {
     const day = lastmodForPath(path);
     assert.ok(day, path);
@@ -95,6 +105,27 @@ test("every sitemap path has its own content day and the set is not one stamp", 
     assert.equal(day, latestDay(["2026-11-10", tool.verified_at]));
     assert.notEqual(day, today);
   }
+});
+
+test("market lastmod is the later of the copy day and the listing source-check day", () => {
+  assert.equal(MARKET_COPY_DAY, "2026-11-07");
+  const today = new Date().toISOString().slice(0, 10);
+  for (const path of marketIndexablePaths()) {
+    const inputs = marketLastmodInputs(path);
+    assert.ok(inputs, path);
+    assert.ok(inputs.sourceDays.length > 0, path);
+    const day = lastmodForPath(path);
+    assert.equal(day, latestDay([inputs.copyDay, ...inputs.sourceDays]));
+    assert.equal(day, MARKET_COPY_DAY, path);
+    assert.ok(day <= today, path);
+  }
+  assert.equal(lastmodForPath("/ja/tools/not-a-tool"), null);
+  assert.equal(lastmodForPath("/hi/compare/vrew-vs-video-brain"), null);
+  assert.equal(lastmodForPath("/zh"), lastmodForPath("/"));
+  const home = marketHomeMetadata("ja");
+  assert.equal(home.alternates?.languages, undefined);
+  assert.equal(home.openGraph?.locale, "ja_JP");
+  assert.equal(home.alternates?.canonical, "https://framestack.tools/ja");
 });
 
 test("page copy dates are not newer than today and not older than their source commits", () => {

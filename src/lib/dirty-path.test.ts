@@ -176,6 +176,15 @@ test("clean paths and unknown tools are not rewritten", () => {
   assert.equal(dirtyPathRedirect("/tools/%66inal-cut-pro"), null);
 });
 
+test("market tool and compare paths strip the same glued suffix", () => {
+  assert.equal(dirtyPathRedirect("/ja/tools/vrew&ct=ga"), "/ja/tools/vrew");
+  assert.equal(dirtyPathRedirect("/ko/compare/vrew-vs-gom-mix%3Futm=1"), "/ko/compare/vrew-vs-gom-mix");
+  assert.equal(dirtyPathRedirect("/zh-Hant/tools/fomofly&ct=ga"), "/zh-Hant/tools/fomofly");
+  assert.equal(dirtyPathRedirect("/hi/tools/buttercut%23frag"), "/hi/tools/buttercut");
+  assert.equal(dirtyPathRedirect("/ja"), null);
+  assert.equal(dirtyPathRedirect("/zh-Hant"), null);
+});
+
 test("uppercase encodings and an unknown slug still strip only the glued suffix", () => {
   assert.equal(
     dirtyPathRedirect("/tools/final-cut-pro%26CT%3DGA"),
