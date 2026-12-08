@@ -6,7 +6,9 @@ import { Faq1 } from "@/components/blocks/faq-1";
 import { Features5 } from "@/components/blocks/features-5";
 import { Hero18 } from "@/components/blocks/hero-18";
 import { Showcase8, type TrendItem } from "@/components/blocks/showcase-8";
+import { EnterpriseAdvisoryCard, MethodologySummary } from "@/components/editorial-methodology-band";
 import { ToolCard } from "@/components/tool-card";
+import { WorkflowTracks } from "@/components/workflow-tracks";
 import { siteConfig } from "@/config/site";
 import { facets, getHub, hostOf, hubs, summaryFor, thumbUrl, toCompact, tools, toolsInHub, clampWords } from "@/lib/catalog";
 import { vl } from "@/lib/labels";
@@ -152,6 +154,8 @@ export function HomeView({ locale }: { locale: Locale }) {
       />
 
       <div className="mx-auto flex w-full min-w-0 max-w-content flex-col gap-20 px-4 pb-6 [&>*]:min-w-0">
+        <WorkflowTracks locale={locale} />
+
         <FeaturedRow locale={locale} />
 
         <Showcase8
@@ -233,6 +237,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           </figure>
         </section>
 
+        <MethodologySummary locale={locale} />
+
         <Cta14
           eyebrow={zh ? "收录你的工具" : "List your tool"}
           title={zh ? "免费提交，按官网证据审核。" : "Submit for free. We check it against your own pages."}
@@ -263,6 +269,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           secondary={{ href: `${p}/contact`, label: zh ? "联系我们" : "Contact" }}
           terminal={zh ? "#1 永不出售 · rel=sponsored · 不影响排名" : "#1 is never for sale · rel=sponsored · no ranking change"}
         />
+
+        <EnterpriseAdvisoryCard locale={locale} />
 
         <Faq1 id="faq" title={zh ? "常见问题" : "FAQ"} items={faq} />
       </div>

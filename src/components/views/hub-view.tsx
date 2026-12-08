@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CheckCircle2, FileSearch, Layers } from "lucide-react";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { Crumbs } from "@/components/crumbs";
 import { DirectoryBrowser } from "@/components/directory-browser";
@@ -62,6 +63,42 @@ export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
         ]}
       />
 
+      <section aria-label={zh ? "选型核验清单" : "Evaluation checklist"} className="grid gap-3 md:grid-cols-3">
+        <div className="panel flex items-start gap-3 rounded-2xl p-4">
+          <FileSearch className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+          <div className="space-y-1 text-sm">
+            <p className="font-semibold text-foreground">{zh ? "1. 先看控制方式 ✓" : "1. Check control surface ✓"}</p>
+            <p className="text-muted-foreground">
+              {zh
+                ? "确认是 MCP、API、CLI 还是对话界面，悬停 ✓ 标签可直读厂商官网原文。"
+                : "Confirm MCP, API, CLI, or chat control first. Hover any ✓ badge to read the vendor-page quote."}
+            </p>
+          </div>
+        </div>
+        <div className="panel flex items-start gap-3 rounded-2xl p-4">
+          <Layers className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+          <div className="space-y-1 text-sm">
+            <p className="font-semibold text-foreground">{zh ? "2. 确认导出与交接" : "2. Verify export handoff"}</p>
+            <p className="text-muted-foreground">
+              {zh
+                ? "需要进 Premiere / 达芬奇精修的团队，请重点看 XML / FCPXML / EDL 核验标记。"
+                : "If editors finish cuts in Premiere or Resolve, check verified XML, FCPXML, or EDL timeline exports."}
+            </p>
+          </div>
+        </div>
+        <div className="panel flex items-start gap-3 rounded-2xl p-4">
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden />
+          <div className="space-y-1 text-sm">
+            <p className="font-semibold text-foreground">{zh ? "3. 核对免费档与官网" : "3. Confirm free tier & docs"}</p>
+            <p className="text-muted-foreground">
+              {zh
+                ? "未标注处代表官网未明示，点击任意工具名可查看完整证据片段与官方价格页。"
+                : "Blanks mean the vendor page did not state it publicly. Open any tool for full receipts and pricing links."}
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="flex scroll-mt-20 flex-col gap-4">
         <SectionHeader id="compare" title={zh ? "对比表" : "Comparison table"} desc={zh ? "✓ 表示该值在厂商官网上有原文证据（电脑悬停查看；手机长按查看）。" : "✓ = quoted on the vendor's own page (hover on desktop, long-press on mobile)."} />
         <div className="overflow-x-auto rounded-3xl border border-border/70 bg-card">
@@ -111,6 +148,27 @@ export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
         description={zh ? `关于「${title}」，每个回答都以厂商官网为准。` : `About ${title.toLowerCase()}. Every answer is grounded in vendor pages.`}
         items={faq}
       />
+
+      <section className="panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 text-sm">
+        <div className="max-w-xl space-y-1">
+          <p className="font-heading text-base font-semibold text-foreground">
+            {zh ? `你的产品属于「${title}」吗？` : `Building a tool in ${title}?`}
+          </p>
+          <p className="text-muted-foreground">
+            {zh
+              ? "免费提交官网与文档以获得逐项核验收录，或了解明确标注 Sponsored 的首页赞助版位。"
+              : "Submit your official site for free evidence-backed verification, or inquire about clearly labeled homepage sponsor slots."}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`${p}/submit`} className="btn-secondary rounded-full px-4 py-2 text-sm">
+            {zh ? "免费提交收录" : "Submit for free"}
+          </Link>
+          <Link href={`${p}/sponsor`} className="btn-primary rounded-full px-4 py-2 text-sm">
+            {zh ? "查看赞助位" : "See sponsor slots"}
+          </Link>
+        </div>
+      </section>
 
       <section className="flex scroll-mt-20 flex-col gap-4">
         <SectionHeader title={zh ? "其他分类" : "Other hubs"} />

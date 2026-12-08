@@ -1,17 +1,23 @@
 # FrameStack
 
-> Directory of AI agent video editing tools. Canonical site: https://framestack.tools
+> Authoritative directory of AI agent video editing tools: MCP servers, editing APIs, programmatic video frameworks, and studio NLE plugins. Canonical site: https://framestack.tools
 > Operated by ExGrowth LLC (https://exgrowth.tech), a Wyoming Limited Liability Company, USA. Principal Office: 447 Broadway, 2nd Floor 3595, New York, NY 10013, United States.
 
-FrameStack lists tools where an AI edits video: by chat, through an API, MCP server, SDK, or CLI, or automatically (rough cut, captions, B-roll, reframe). A listing describes a tool and the attributes matched to a snippet on that vendor's own page. A listing is not the product and not the vendor. Unconfirmed fields stay blank. How those checks work is on the about page.
+FrameStack lists 102 tools across 11 workflow hubs, backed by 430 verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored homepage cards carry rel="sponsored noopener").
 
-The site is English. Chinese pages exist under /zh where this file links them. There is no other locale prefix.
+The primary catalog is English and Simplified Chinese (/zh). Separate regional market guides exist at /ja, /ko, /hi, and /zh-Hant.
+
+## Workflow architecture tracks
+
+- [MCP Agent Pipeline](https://framestack.tools/tools?control=mcp): Tools exposing verified Model Context Protocol servers for Claude Code, Codex, Cursor, Premiere Pro, DaVinci Resolve, FFmpeg, and cloud editors.
+- [Programmatic API & Code](https://framestack.tools/tools?control=api): Cloud rendering APIs, embeddable SDKs, and React/HTML/Python video frameworks.
+- [Studio & NLE Hybrid](https://framestack.tools/category/nle-plugins): Chat editors, Premiere/Resolve/FCP plugins, silence cutters, and XML/FCPXML round-trip workflows.
 
 ## Browse
 
-- [Home](https://framestack.tools/): Directory home
-- [Chinese home](https://framestack.tools/zh): Chinese mirror of the home page
-- [Tools](https://framestack.tools/tools): Tool index. A tool page is /tools/{slug}
+- [Home](https://framestack.tools/): Directory home with workflow architecture selector
+- [Chinese home](https://framestack.tools/zh): Simplified Chinese mirror of the home page
+- [Tools](https://framestack.tools/tools): Full filterable tool index. A tool page is /tools/{slug}
 - [Tools (zh)](https://framestack.tools/zh/tools): Chinese tool index. A Chinese tool page is /zh/tools/{slug}
 - [Alternatives](https://framestack.tools/alternatives): Alternatives index. A tool's alternatives page is /alternatives/{slug}
 - [Alternatives (zh)](https://framestack.tools/zh/alternatives): Chinese alternatives index. Per-tool alternatives pages are English only
@@ -35,14 +41,14 @@ A category page is /category/{slug}. Each category also has a Chinese page at /z
 - [Prompt-to-video agents (B-roll + voice-over)](https://framestack.tools/category/prompt-to-video)
 - [Generative video editing (in-shot edits)](https://framestack.tools/category/generative-edit)
 
-## Submit and site
+## Methodology, partnerships & commercial inquiries
 
-- [Submit a listing](https://framestack.tools/submit): Free vendor listing application. Chinese: https://framestack.tools/zh/submit
-- [Sponsor](https://framestack.tools/sponsor): Homepage sponsor slots. Chinese: https://framestack.tools/zh/sponsor
-- [About](https://framestack.tools/about): What the directory covers and how attributes are checked. Chinese: https://framestack.tools/zh/about
-- [Pricing](https://framestack.tools/pricing): Agent MCP/API access. Chinese: https://framestack.tools/zh/pricing
-- [Badge](https://framestack.tools/badge): Listed-on-FrameStack badge. Chinese: https://framestack.tools/zh/badge
-- [Contact](https://framestack.tools/contact): contact@framestack.tools. Chinese: https://framestack.tools/zh/contact
-- [Newsletter](https://framestack.tools/newsletter): Email signup. Chinese: https://framestack.tools/zh/newsletter
+- [About & Benchmark Methodology](https://framestack.tools/about#methodology): Four-pillar audit rubric, verification status definitions, and commercial firewall. Chinese: https://framestack.tools/zh/about#methodology
+- [Submit a listing](https://framestack.tools/submit): Free vendor listing application and attribute corrections. Chinese: https://framestack.tools/zh/submit
+- [Sponsor](https://framestack.tools/sponsor): Capped homepage sponsor slots, category/newsletter inquiries, and editorial rules. Chinese: https://framestack.tools/zh/sponsor
+- [Pricing & Enterprise Advisory](https://framestack.tools/pricing): Structured Agent MCP/API catalog access and enterprise video pipeline advisory. Chinese: https://framestack.tools/zh/pricing
+- [Badge](https://framestack.tools/badge): Light and dark Listed-on-FrameStack SVG badges. Chinese: https://framestack.tools/zh/badge
+- [Contact](https://framestack.tools/contact): Structured inquiry desk (contact@framestack.tools). Chinese: https://framestack.tools/zh/contact
+- [Newsletter](https://framestack.tools/newsletter): FrameStack Dispatch pre-launch waitlist. Chinese: https://framestack.tools/zh/newsletter
 - [Privacy](https://framestack.tools/privacy): Chinese: https://framestack.tools/zh/privacy
 - [Terms](https://framestack.tools/terms): Chinese: https://framestack.tools/zh/terms

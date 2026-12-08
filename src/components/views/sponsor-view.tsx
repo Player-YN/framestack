@@ -1,10 +1,13 @@
 "use client";
 
 import { track } from "@vercel/analytics";
+import { ArrowRight, Layers, Mail, ShieldCheck, Sparkles, Target } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { CopyButton } from "@/components/copy-button";
+import { siteConfig } from "@/config/site";
 import { sponsorPlans, type SponsorPlanId } from "@/lib/plans";
-import { SPONSOR_INQUIRY_CLICK, SPONSOR_OFFER_VIEW, sponsorInquiryCta, sponsorInquiryTerms, sponsorOfferAnalytics } from "@/lib/sponsor-inquiry";
+import { SPONSOR_INQUIRY_CLICK, SPONSOR_INQUIRY_EMAIL, SPONSOR_OFFER_VIEW, sponsorInquiryCta, sponsorInquiryTerms, sponsorOfferAnalytics } from "@/lib/sponsor-inquiry";
 import type { Locale } from "@/lib/types";
 import { Hero20 } from "@/components/blocks/hero-20";
 
@@ -67,8 +70,31 @@ export function SponsorView({ locale, success, stripeConfigured, faq }: { locale
     return plan.interval === "week" ? zh ? "按周购买" : "Buy weekly" : zh ? "按月购买" : "Buy monthly";
   };
 
+  const customMailto = `mailto:${SPONSOR_INQUIRY_EMAIL}?${new URLSearchParams({
+    subject: zh
+      ? "FrameStack 定制合作咨询：分类赞助 / 简报赞助 / 认证资料更新"
+      : "FrameStack Custom Partnership Inquiry: Category / Newsletter / Verified Profile",
+    body: zh
+      ? [
+          "站点：FrameStack",
+          "合作类型（分类页赞助 / 简报赞助 / 季度组合 / 官网核验资料更新）：",
+          "产品名称与 URL：",
+          "目标上线周期：",
+          "",
+          "支付尚未开放。这是合作咨询，不是结账。",
+        ].join("\n")
+      : [
+          "Site: FrameStack",
+          "Partnership type (Category sponsorship / Newsletter / Multi-month bundle / Verified profile audit):",
+          "Product name & URL:",
+          "Target launch window:",
+          "",
+          "Payment is not open. This message is an inquiry, not a checkout.",
+        ].join("\n"),
+  }).toString()}`;
+
   return (
-    <div className="mx-auto flex max-w-content flex-col gap-8 px-4 py-10">
+    <div className="mx-auto flex max-w-content flex-col gap-10 px-4 py-10">
       <Hero20
         eyebrow={zh ? "赞助" : "Sponsor"}
         title={zh ? "赞助 FrameStack 首页广告位" : "Sponsor a FrameStack homepage slot"}
@@ -93,6 +119,44 @@ export function SponsorView({ locale, success, stripeConfigured, faq }: { locale
           { value: "rel=sponsored", label: zh ? "所有赞助链接" : "On every sponsored link" },
         ]}
       />
+
+      <section aria-labelledby="why-sponsor-title" className="grid gap-4 md:grid-cols-3">
+        <h2 id="why-sponsor-title" className="sr-only">{zh ? "为什么 AI 视频厂商赞助 FrameStack" : "Why AI video teams sponsor FrameStack"}</h2>
+        <div className="panel flex flex-col gap-2 rounded-2xl p-5">
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            <Target className="size-4" aria-hidden />
+            {zh ? "高意向技术选型者" : "Decision-stage technical buyers"}
+          </span>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {zh
+              ? "触达正在对比 MCP 服务器、视频渲染 API 与 Premiere/达芬奇工作流的工程负责人、AI Agent 开发者与工作室剪辑师。"
+              : "Reach engineering leads, AI agent builders, and post-production teams actively comparing MCP servers, cloud render APIs, and NLE plugins."}
+          </p>
+        </div>
+        <div className="panel flex flex-col gap-2 rounded-2xl p-5">
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            <Sparkles className="size-4" aria-hidden />
+            {zh ? "原生剪辑室卡片呈现" : "Native format, zero banner blindness"}
+          </span>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {zh
+              ? "赞助位与目录卡片采用一致的排版与清晰标签，直接展示产品名称、域名与一句核心定位，避免弹窗与廉价横幅广告。"
+              : "Placements render in the same high-contrast editorial card system as organic listings — clear product name, domain, and positioning with zero intrusive popups."}
+          </p>
+        </div>
+        <div className="panel flex flex-col gap-2 rounded-2xl p-5">
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-info-verified">
+            <ShieldCheck className="size-4" aria-hidden />
+            {zh ? "真实公信力溢价" : "Credibility halo from strict independence"}
+          </span>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {zh
+              ? "买家信任 FrameStack，正是因为自然排名、官网证据与 #1 位置绝不售卖。出现在克制且透明的赞助位里，本身就是品牌背书。"
+              : "Developers trust FrameStack because organic rankings, evidence quotes, and Trending #1 are never for sale. Appearing inside a disciplined, capped sponsor slot preserves brand equity."}
+          </p>
+        </div>
+      </section>
+
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {groups.map(g => {
           const options = sponsorPlans.filter(p => p.slot === g.slot);
@@ -144,7 +208,54 @@ export function SponsorView({ locale, success, stripeConfigured, faq }: { locale
           );
         })}
       </div>
-      <section className="panel flex flex-col gap-2 p-6 text-sm text-muted-foreground">
+      <section aria-labelledby="custom-sponsorship-title" className="panel grid gap-6 rounded-2xl p-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-center">
+        <div className="flex flex-col gap-2.5">
+          <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            <Layers className="size-4" aria-hidden />
+            {zh ? "定制合作与新品发布档期" : "Custom sponsorships & launch packages"}
+          </p>
+          <h2 id="custom-sponsorship-title" className="font-heading text-2xl font-semibold text-foreground">
+            {zh
+              ? "需要分类页定向曝光、简报赞助或新品发布加急核验？"
+              : "Launching a new MCP server, video API, or category campaign?"}
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {zh
+              ? "除首页轮播与 Trending 版位外，我们也开放分类页合作、FrameStack 简报赞助咨询，以及免费但完整的官网新功能核验更新（由 ExGrowth LLC 团队直接对接）。"
+              : "Beyond homepage Featured and Trending slots, reach out to discuss category hub sponsorships, FrameStack Dispatch newsletter placements, or multi-month launch calendars directly with ExGrowth LLC."}
+          </p>
+          <ul className="mt-1 grid gap-2 text-xs text-foreground/85 sm:grid-cols-2">
+            <li className="rounded-lg border border-border/60 bg-background/40 px-3 py-2">
+              {zh ? "• 需要素材：产品名、官网链接、英文/中文一句定位" : "• Required creative: product name, target URL, one-line technical pitch"}
+            </li>
+            <li className="rounded-lg border border-border/60 bg-background/40 px-3 py-2">
+              {zh ? "• 审核流程：人工确认与 AI 视频/Agent 目录主题相关" : "• Review process: manual fit check against AI video & agent relevance"}
+            </li>
+          </ul>
+        </div>
+        <div className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-background/50 p-5">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+            {zh ? "直接联系商务团队" : "Direct partnership desk"}
+          </p>
+          <p className="font-mono text-sm text-foreground">{siteConfig.operator.email}</p>
+          <a href={customMailto} className="btn-primary w-full rounded-full text-center text-sm">
+            <Mail className="size-4" aria-hidden />
+            {zh ? "发邮件讨论定制合作" : "Inquire about custom placement"}
+            <ArrowRight className="size-4" aria-hidden />
+          </a>
+          <CopyButton
+            text={siteConfig.operator.email}
+            label={zh ? "复制联系邮箱" : "Copy contact email"}
+            copiedLabel={zh ? "已复制邮箱" : "Email copied"}
+            className="w-full rounded-full"
+          />
+          <p className="text-xs text-muted-foreground">
+            {zh ? "咨询不会扣款，也不构成自动预订。" : "Inquiries are non-binding and never charge a card."}
+          </p>
+        </div>
+      </section>
+
+      <section className="panel flex flex-col gap-2 rounded-2xl p-6 text-sm text-muted-foreground">
         <h2 className="h3 text-lg text-foreground">{zh ? "规则" : "Rules"}</h2>
         <ul id="sponsor-inquiry-terms" className="list-disc space-y-1 pl-5">
           <li>{zh ? "所有赞助位标注「Sponsored」，链接使用 rel=\"sponsored noopener\"。" : "Every paid slot is labeled “Sponsored”; links use rel=\"sponsored noopener\"."}</li>

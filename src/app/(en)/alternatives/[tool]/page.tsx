@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
+import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
 import { ToolCard } from "@/components/tool-card";
-import { alternativesFor, compareSlug, getTool, relatedPairs, toCompact, tools } from "@/lib/catalog";
+import { alternativesFor, compareSlug, getTool, hasEvidence, hostOf, relatedPairs, summaryFor, toCompact, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { alternativesPageFaq } from "@/lib/page-faq";
 import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
@@ -50,8 +52,49 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
         ]}
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: tool.name, href: `/tools/${slug}` }, { name: "Alternatives" }]} />
-      <h1 className="font-heading text-4xl font-semibold">{tool.name} alternatives</h1>
-      <p className="max-w-2xl text-sm text-muted-foreground">Ranked by shared hub, then shared control surface. {alts.length} tools.</p>
+      <header className="flex max-w-3xl flex-col gap-2">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-primary">Verified alternatives</p>
+        <h1 className="font-heading text-4xl font-semibold sm:text-5xl">{tool.name} alternatives</h1>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">Ranked by shared hub, then shared control surface. {alts.length} tools.</p>
+      </header>
+
+      <section aria-label={`${tool.name} baseline profile`} className="panel flex flex-col justify-between gap-5 rounded-2xl p-6 lg:flex-row lg:items-center">
+        <div className="flex max-w-2xl flex-col gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Baseline tool</span>
+            <span className="font-mono text-xs text-muted-foreground">· {hostOf(tool.url)} · Verified {tool.verified_at}</span>
+          </div>
+          <p className="text-sm leading-relaxed text-foreground/90">{summaryFor(tool, "en")}</p>
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            {tool.controlSurface.length ? (
+              tool.controlSurface.map((v) => (
+                <AttrBadge key={v} value={v} locale="en" kind="control" evidence={hasEvidence(tool, "controlSurface", v)} />
+              ))
+            ) : (
+              <NotVerified locale="en" />
+            )}
+            {tool.freeTier === true ? (
+              <AttrBadge value="Free tier" raw locale="en" kind="price" evidence={hasEvidence(tool, "freeTier")} />
+            ) : null}
+          </div>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <a href={tool.url} target="_blank" rel="noopener" className="btn-primary rounded-full px-4 py-2 text-sm">
+            Visit {tool.name}
+            <ExternalLink className="size-3.5" aria-hidden />
+          </a>
+          {tool.pricingUrl ? (
+            <a href={tool.pricingUrl} target="_blank" rel="noopener" className="btn-secondary rounded-full px-4 py-2 text-sm">
+              Pricing ↗
+            </a>
+          ) : null}
+          <Link href={`/tools/${slug}`} className="inline-flex min-h-9 items-center gap-1 px-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            Full evidence profile
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        </div>
+      </section>
+
       <nav aria-label="Related pages" className="flex flex-col gap-3">
         <h2 className="h2">Related pages</h2>
         <div className="flex flex-wrap gap-2">
@@ -71,6 +114,20 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
           <ToolCard key={t.slug} tool={t} />
         ))}
       </div>
+      <section className="panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 text-sm">
+        <div className="max-w-xl space-y-1">
+          <p className="font-heading text-base font-semibold text-foreground">
+            Building a {tool.name} alternative for AI video workflows?
+          </p>
+          <p className="text-muted-foreground">
+            Submit your tool for free evidence-based verification or inquire about capped, clearly labeled homepage sponsor slots.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/submit" className="btn-secondary rounded-full px-4 py-2 text-sm">Submit a listing</Link>
+          <Link href="/sponsor" className="btn-primary rounded-full px-4 py-2 text-sm">See sponsor slots</Link>
+        </div>
+      </section>
       <Faq1 id="faq" title="FAQ" description="Answers repeat the alternatives, card values, and related links already listed on this page." items={faq} />
     </div>
   );

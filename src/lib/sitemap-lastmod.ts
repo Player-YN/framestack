@@ -30,16 +30,16 @@ export interface CopyGroup {
  * URLs; listings left on an older verified_at stay there.
  */
 export const copyGroups: CopyGroup[] = [
-  { id: "home", date: "2026-11-10", sources: ["src/components/views/home-view.tsx", "src/app/(en)/page.tsx", "src/app/(zh)/zh/page.tsx"] },
+  { id: "home", date: "2026-12-08", sources: ["src/components/views/home-view.tsx", "src/components/workflow-tracks.tsx", "src/components/editorial-methodology-band.tsx", "src/app/(en)/page.tsx", "src/app/(zh)/zh/page.tsx"] },
   { id: "tool", date: "2026-11-10", sources: ["src/components/views/tool-view.tsx"] },
   { id: "toolsIndex", date: "2026-11-10", sources: ["src/components/views/tools-index-view.tsx", "src/app/(en)/tools/page.tsx", "src/app/(zh)/zh/tools/page.tsx"] },
-  { id: "alternativesDetail", date: "2026-11-10", sources: ["src/app/(en)/alternatives/[tool]/page.tsx"] },
+  { id: "alternativesDetail", date: "2026-12-08", sources: ["src/app/(en)/alternatives/[tool]/page.tsx"] },
   { id: "alternativesIndex", date: "2026-12-08", sources: ["src/app/(en)/alternatives/page.tsx", "src/app/(zh)/zh/alternatives/page.tsx"] },
-  { id: "compareDetail", date: "2026-11-10", sources: ["src/app/(en)/compare/[pair]/page.tsx"] },
+  { id: "compareDetail", date: "2026-12-08", sources: ["src/app/(en)/compare/[pair]/page.tsx"] },
   { id: "compareIndex", date: "2026-12-08", sources: ["src/app/(en)/compare/page.tsx", "src/app/(zh)/zh/compare/page.tsx"] },
-  { id: "category", date: "2026-11-09", sources: ["src/components/views/hub-view.tsx", "src/data/hubs.ts", "src/app/(en)/category/[slug]/page.tsx", "src/app/(zh)/zh/category/[slug]/page.tsx"] },
-  { id: "pricing", date: "2026-11-11", sources: ["src/components/views/pricing-with-faq.tsx", "src/app/(en)/pricing/page.tsx", "src/app/(zh)/zh/pricing/page.tsx"] },
-  { id: "sponsor", date: "2026-11-11", sources: ["src/components/views/sponsor-with-faq.tsx", "src/app/(en)/sponsor/page.tsx", "src/app/(zh)/zh/sponsor/page.tsx"] },
+  { id: "category", date: "2026-12-08", sources: ["src/components/views/hub-view.tsx", "src/data/hubs.ts", "src/app/(en)/category/[slug]/page.tsx", "src/app/(zh)/zh/category/[slug]/page.tsx"] },
+  { id: "pricing", date: "2026-12-08", sources: ["src/components/views/pricing-view.tsx", "src/components/views/pricing-with-faq.tsx", "src/app/(en)/pricing/page.tsx", "src/app/(zh)/zh/pricing/page.tsx"] },
+  { id: "sponsor", date: "2026-12-08", sources: ["src/components/views/sponsor-view.tsx", "src/components/views/sponsor-with-faq.tsx", "src/app/(en)/sponsor/page.tsx", "src/app/(zh)/zh/sponsor/page.tsx"] },
   { id: "submit", date: "2026-11-11", sources: ["src/app/(en)/submit/page.tsx", "src/app/(zh)/zh/submit/page.tsx"] },
   { id: "about", date: "2026-12-08", sources: ["src/app/(en)/about/page.tsx", "src/app/(zh)/zh/about/page.tsx"] },
   { id: "contact", date: "2026-12-08", sources: ["src/app/(en)/contact/page.tsx", "src/app/(zh)/zh/contact/page.tsx"] },
