@@ -112,7 +112,7 @@ export function EnterpriseAdvisoryCard({ locale }: { locale: Locale }) {
         "Target stack (MCP / Cloud Render API / Premiere / Resolve / Custom):",
         "Timeline and key architecture questions:",
       ].join("\n");
-  const mailto = `mailto:${email}?${new URLSearchParams({ subject, body }).toString()}`;
+  const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (
     <section

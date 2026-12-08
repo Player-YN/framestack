@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 });
 
 function mailtoHref(email: string, subject: string, bodyLines: string[]) {
-  return `mailto:${email}?${new URLSearchParams({ subject, body: bodyLines.join("\n") }).toString()}`;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 }
 
 export default function ContactPageZh() {

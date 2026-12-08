@@ -70,11 +70,11 @@ export function SponsorView({ locale, success, stripeConfigured, faq }: { locale
     return plan.interval === "week" ? zh ? "按周购买" : "Buy weekly" : zh ? "按月购买" : "Buy monthly";
   };
 
-  const customMailto = `mailto:${SPONSOR_INQUIRY_EMAIL}?${new URLSearchParams({
-    subject: zh
-      ? "FrameStack 定制合作咨询：分类赞助 / 简报赞助 / 认证资料更新"
-      : "FrameStack Custom Partnership Inquiry: Category / Newsletter / Verified Profile",
-    body: zh
+  const customSubject = zh
+    ? "FrameStack 定制合作咨询：分类赞助 / 简报赞助 / 认证资料更新"
+    : "FrameStack Custom Partnership Inquiry: Category / Newsletter / Verified Profile";
+  const customBody = (
+    zh
       ? [
           "站点：FrameStack",
           "合作类型（分类页赞助 / 简报赞助 / 季度组合 / 官网核验资料更新）：",
@@ -82,7 +82,7 @@ export function SponsorView({ locale, success, stripeConfigured, faq }: { locale
           "目标上线周期：",
           "",
           "支付尚未开放。这是合作咨询，不是结账。",
-        ].join("\n")
+        ]
       : [
           "Site: FrameStack",
           "Partnership type (Category sponsorship / Newsletter / Multi-month bundle / Verified profile audit):",
@@ -90,8 +90,9 @@ export function SponsorView({ locale, success, stripeConfigured, faq }: { locale
           "Target launch window:",
           "",
           "Payment is not open. This message is an inquiry, not a checkout.",
-        ].join("\n"),
-  }).toString()}`;
+        ]
+  ).join("\n");
+  const customMailto = `mailto:${SPONSOR_INQUIRY_EMAIL}?subject=${encodeURIComponent(customSubject)}&body=${encodeURIComponent(customBody)}`;
 
   return (
     <div className="mx-auto flex max-w-content flex-col gap-10 px-4 py-10">

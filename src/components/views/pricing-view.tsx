@@ -53,11 +53,11 @@ export function PricingView({ locale, stripeConfigured, faq }: { locale: Locale;
     return zh ? `选择${plan.nameZh}` : `Choose ${plan.name}`;
   };
 
-  const advisoryMailto = `mailto:${siteConfig.operator.email}?${new URLSearchParams({
-    subject: zh
-      ? "FrameStack 企业视频流水线与 MCP 架构咨询"
-      : "FrameStack Enterprise Video Pipeline & MCP Advisory",
-    body: zh
+  const advisorySubject = zh
+    ? "FrameStack 企业视频流水线与 MCP 架构咨询"
+    : "FrameStack Enterprise Video Pipeline & MCP Advisory";
+  const advisoryBody = (
+    zh
       ? [
           "站点：FrameStack",
           "需求类型（企业视频 API 选型 / 自定义 MCP 架构 / 批量目录数据接入）：",
@@ -65,7 +65,7 @@ export function PricingView({ locale, stripeConfigured, faq }: { locale: Locale;
           "目标时间线与关键问题：",
           "",
           "支付尚未开放。这是咨询，不是结账。",
-        ].join("\n")
+        ]
       : [
           "Site: FrameStack",
           "Scope (Video API stack selection / Custom MCP server architecture / Enterprise catalog data):",
@@ -73,8 +73,9 @@ export function PricingView({ locale, stripeConfigured, faq }: { locale: Locale;
           "Timeline and technical requirements:",
           "",
           "Payment is not open. This message is an inquiry, not a checkout.",
-        ].join("\n"),
-  }).toString()}`;
+        ]
+  ).join("\n");
+  const advisoryMailto = `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(advisorySubject)}&body=${encodeURIComponent(advisoryBody)}`;
 
   return (
     <div className="mx-auto flex max-w-content flex-col gap-10 px-4 py-10">
