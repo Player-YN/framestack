@@ -1,14 +1,17 @@
 import { Crumbs } from "@/components/crumbs";
+import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "Terms",
-  description: "Terms for using the FrameStack directory. Prices are snapshots, not quotes.",
+  title: "Terms of Service",
+  description: "Terms of Service for using the FrameStack directory, operated by ExGrowth LLC. Prices are snapshots, not quotes.",
   path: "/terms",
+  alt: { en: "/terms", zh: "/zh/terms" },
 });
 
 export default function TermsPage() {
+  const { operator } = siteConfig;
   return (
     <article className="mx-auto flex max-w-reading flex-col gap-4 px-gutter py-10">
       <JsonLd
@@ -18,13 +21,21 @@ export default function TermsPage() {
         ])}
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Terms" }]} />
-      <h1 className="font-heading text-5xl">Terms</h1>
-      <p>Last updated 3 November 2026.</p>
+      <h1 className="font-heading text-5xl">Terms of Service</h1>
+      <p>Last updated 8 December 2026.</p>
       <p>
-        FrameStack is a reference directory. Names, star counts, licenses, and
-        prices are snapshots from public pages on the date shown on each listing.
+        FrameStack (framestack.tools) is a reference directory operated by{" "}
+        <strong>{operator.legalName}</strong> ({operator.jurisdiction}), with its principal office at{" "}
+        {operator.address.formatted} (
+        <a className="underline" href={operator.url} target="_blank" rel="noopener noreferrer">
+          exgrowth.tech
+        </a>
+        ). By accessing or using FrameStack, you agree to these Terms of Service.
+      </p>
+      <p>
+        Names, star counts, licenses, and prices are snapshots from public pages on the date shown on each listing.
         A vendor can change a rate the same day. Do not treat a figure here as a
-        quote, an invoice, or an offer from the vendor or from Runway.
+        quote, an invoice, or an offer from {operator.legalName}, the vendor, or Runway.
       </p>
       <p>
         Per-second rates that are filled in were read from Runway&apos;s developer
@@ -39,12 +50,24 @@ export default function TermsPage() {
         before you ship.
       </p>
       <p>
-        Vendor listings and human directory browsing are free. Agent MCP/API plans are a separate product: $29 monthly, $290 annually, or $599 for lifetime access. Checkout currently operates in Stripe Test Mode. Trial key issuance, API metering, and key delivery remain to be implemented.
+        Vendor listings and human directory browsing are free. Agent MCP/API plans are a separate product offered by {operator.legalName}: $29 monthly, $290 annually, or $599 for lifetime access. Checkout currently operates in Stripe Test Mode. Trial key issuance, API metering, and key delivery remain to be implemented.
       </p>
       <p>
-        The directory is provided as-is, without warranty of completeness. To
+        The directory is provided &quot;as-is&quot; and &quot;as-available&quot;, without warranty of completeness, accuracy, or fitness for a particular purpose. To
         correct a listing, use the submit page and include the public page that
         shows the right figure.
+      </p>
+      <h2 className="mt-2 font-heading text-2xl font-semibold">Governing Law</h2>
+      <p>
+        These Terms of Service and any dispute arising out of or related to FrameStack are governed by and construed in accordance with the laws of the {operator.governingLaw}, without regard to its conflict of law principles.
+      </p>
+      <h2 className="mt-2 font-heading text-2xl font-semibold">Operator Contact</h2>
+      <p>
+        Questions regarding these Terms may be directed to {operator.legalName} at{" "}
+        <a className="text-primary underline" href={`mailto:${operator.email}`}>
+          {operator.email}
+        </a>{" "}
+        or {operator.address.formatted}.
       </p>
     </article>
   );

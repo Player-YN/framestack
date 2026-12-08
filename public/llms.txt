@@ -1,6 +1,7 @@
 # FrameStack
 
 > Directory of AI agent video editing tools. Canonical site: https://framestack.tools
+> Operated by ExGrowth LLC (https://exgrowth.tech), a Wyoming Limited Liability Company, USA. Principal Office: 447 Broadway, 2nd Floor 3595, New York, NY 10013, United States.
 
 FrameStack lists tools where an AI edits video: by chat, through an API, MCP server, SDK, or CLI, or automatically (rough cut, captions, B-roll, reframe). A listing describes a tool and the attributes matched to a snippet on that vendor's own page. A listing is not the product and not the vendor. Unconfirmed fields stay blank. How those checks work is on the about page.
 

@@ -1,4 +1,5 @@
 import { Crumbs } from "@/components/crumbs";
+import { siteConfig } from "@/config/site";
 import { hubs, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
@@ -6,13 +7,14 @@ import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 export const metadata = pageMetadata({
   title: "关于与数据来源",
   description:
-    "FrameStack 如何核验 AI Agent 视频剪辑工具：每个操控面、导出格式、自主程度与免费档，都对应厂商官网上的证据片段。",
+    "由 ExGrowth LLC 运营的 FrameStack 如何核验 AI Agent 视频剪辑工具：每个操控面、导出格式、自主程度与免费档，都对应厂商官网上的证据片段。",
   path: "/zh/about",
   locale: "zh",
   alt: { en: "/about", zh: "/zh/about" },
 });
 
 export default function AboutPageZh() {
+  const { operator } = siteConfig;
   const evidence = tools.reduce((n, t) => n + Object.keys(t.evidence ?? {}).length, 0);
   return (
     <article className="mx-auto flex max-w-reading flex-col gap-6 px-gutter py-10">
@@ -52,6 +54,14 @@ export default function AboutPageZh() {
       <p>
         「未核验」表示我们在官网上找不到该值——不等于否定。许多定价页用
         JavaScript 渲染价格，因此 API 定价常为空。目录无赞助、无联盟推广。
+      </p>
+      <h2 className="font-heading text-3xl">运营主体</h2>
+      <p>
+        FrameStack 由{" "}
+        <a className="text-primary underline" href={operator.url} target="_blank" rel="noopener noreferrer">
+          {operator.legalName}
+        </a>
+        （美国怀俄明州有限责任公司，{operator.jurisdiction}）运营。主要办公地址：{operator.address.formatted}。
       </p>
       <h2 className="font-heading text-3xl">底层模板</h2>
       <p>

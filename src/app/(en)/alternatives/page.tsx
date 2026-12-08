@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
   description:
     "Find alternatives to every AI agent video editing tool on FrameStack — ranked by shared hub and control surface (MCP, API, CLI, plugin).",
   path: "/alternatives",
+  alt: { en: "/alternatives", zh: "/zh/alternatives" },
 });
 
 export default function AlternativesIndex() {

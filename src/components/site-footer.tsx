@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { CopyrightYear } from "@/components/CopyrightYear";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { siteConfig } from "@/config/site";
 import { hubs } from "@/lib/catalog";
 import { marketGuideLinks } from "@/lib/market-guides";
 
@@ -113,7 +114,16 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
 
         <div className="mt-6 flex min-w-0 flex-col gap-4 border-t border-border/60 pt-6">
           <p className="text-sm text-muted-foreground">
-            © <CopyrightYear /> FrameStack. Built on the MIT nextjs-directory-boilerplate.
+            © <CopyrightYear /> FrameStack — {zh ? "由 " : "Operated by "}
+            <a
+              href={siteConfig.operator.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-2 hover:text-foreground hover:underline"
+            >
+              {siteConfig.operator.legalName}
+            </a>
+            {zh ? " 运营。" : "."} Built on the MIT nextjs-directory-boilerplate.
           </p>
           <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
             <p className="w-full text-sm text-muted-foreground">{zh ? "也被这些目录收录" : "Also listed on"}</p>

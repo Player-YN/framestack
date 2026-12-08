@@ -17,16 +17,50 @@ export function JsonLd({ data }: { data: object | object[] }) {
 }
 
 export function organizationSchema() {
-  return { "@context": "https://schema.org", "@type": "Organization", name: siteConfig.name, description: siteConfig.description, url: siteConfig.url };
+  const { operator } = siteConfig;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${operator.url}/#organization`,
+    name: operator.name,
+    legalName: operator.legalName,
+    url: operator.url,
+    email: operator.email,
+    logo: `${siteConfig.url}/logo.svg`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: operator.address.streetAddress,
+      addressLocality: operator.address.addressLocality,
+      addressRegion: operator.address.addressRegion,
+      postalCode: operator.address.postalCode,
+      addressCountry: operator.address.addressCountry,
+    },
+    brand: {
+      "@type": "Brand",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteConfig.description,
+      logo: `${siteConfig.url}/logo.svg`,
+    },
+  };
 }
 
 export function websiteSchema() {
+  const { operator } = siteConfig;
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
+    publisher: {
+      "@type": "Organization",
+      "@id": `${operator.url}/#organization`,
+      name: operator.name,
+      legalName: operator.legalName,
+      url: operator.url,
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: { "@type": "EntryPoint", urlTemplate: `${siteConfig.url}/?q={search_term_string}` },

@@ -1,14 +1,17 @@
 import { Crumbs } from "@/components/crumbs";
+import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "Privacy",
-  description: "How FrameStack handles listing submissions, newsletter signups and Agent access test checkout.",
+  title: "Privacy Policy",
+  description: "How ExGrowth LLC (operator of FrameStack) handles listing submissions, newsletter signups, analytics, and Agent access test checkout.",
   path: "/privacy",
+  alt: { en: "/privacy", zh: "/zh/privacy" },
 });
 
 export default function PrivacyPage() {
+  const { operator } = siteConfig;
   return (
     <article className="mx-auto flex max-w-reading flex-col gap-4 px-4 py-10">
       <JsonLd
@@ -18,10 +21,16 @@ export default function PrivacyPage() {
         ])}
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Privacy" }]} />
-      <h1 className="font-heading text-4xl font-semibold">Privacy</h1>
-      <p>Last updated 4 November 2026.</p>
+      <h1 className="font-heading text-4xl font-semibold">Privacy Policy</h1>
+      <p>Last updated 8 December 2026.</p>
       <p>
-        FrameStack is a public directory at framestack.tools. You do not need an account to browse it, and vendor listings are free.
+        FrameStack (framestack.tools) is a public directory operated by{" "}
+        <strong>{operator.legalName}</strong> ({operator.jurisdiction}), with its principal office at{" "}
+        {operator.address.formatted} ({" "}
+        <a className="underline" href={operator.url} target="_blank" rel="noopener noreferrer">
+          exgrowth.tech
+        </a>
+        ). {operator.legalName} is the data controller for personal information collected through FrameStack. You do not need an account to browse the directory, and vendor listings are free.
       </p>
       <p>
         If you apply for a listing, we store the tool name, website, category, pitch, contact email, and the free listing submission. If you join the newsletter, we store that email. We use these records to review listings. Newsletter mail is not sending yet. We do not sell this information.
@@ -44,6 +53,15 @@ export default function PrivacyPage() {
       </p>
       <p>
         Tool pages link to vendor sites, GitHub, and other public sources. Those sites have their own policies. Affiliate flags in the catalog are off.
+      </p>
+      <h2 className="mt-2 font-heading text-2xl font-semibold">Contact &amp; Privacy Requests</h2>
+      <p>
+        To request access to, correction of, or deletion of your information, contact{" "}
+        {operator.legalName} at{" "}
+        <a className="text-primary underline" href={`mailto:${operator.email}`}>
+          {operator.email}
+        </a>{" "}
+        or by mail at {operator.legalName}, {operator.address.formatted}.
       </p>
     </article>
   );

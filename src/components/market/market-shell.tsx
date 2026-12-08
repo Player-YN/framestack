@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import { CopyrightYear } from "@/components/CopyrightYear";
 import { SiteAnalytics } from "@/components/site-analytics";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { siteConfig } from "@/config/site";
 import { fontBody, fontHeading, fontMono } from "@/lib/fonts";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { getMarket, marketComparePath, marketToolPath, markets, type MarketLocale } from "@/lib/markets";
@@ -101,6 +103,28 @@ export function MarketShell({ locale, children }: { locale: MarketLocale; childr
                 </ul>
               </nav>
               <p className="text-xs text-muted-foreground">{market.ui.checked}</p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border/60 pt-4 text-xs text-muted-foreground">
+                <span>
+                  © <CopyrightYear /> FrameStack — Operated by{" "}
+                  <a
+                    href={siteConfig.operator.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline-offset-2 hover:text-foreground hover:underline"
+                  >
+                    {siteConfig.operator.legalName}
+                  </a>
+                </span>
+                <Link href="/privacy" className="underline-offset-2 hover:text-foreground hover:underline">
+                  Privacy
+                </Link>
+                <Link href="/terms" className="underline-offset-2 hover:text-foreground hover:underline">
+                  Terms
+                </Link>
+                <Link href="/contact" className="underline-offset-2 hover:text-foreground hover:underline">
+                  Contact
+                </Link>
+              </div>
             </div>
           </footer>
         </ThemeProvider>

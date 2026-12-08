@@ -15,4 +15,20 @@ export const siteConfig = {
   locale: "en_US",
   verifiedOn: "2026-11-04",
   template: "Started from the MIT nextjs-directory-boilerplate (copyright 2024 huntsyea).",
+  operator: {
+    name: "ExGrowth LLC",
+    legalName: "ExGrowth LLC",
+    jurisdiction: "Wyoming Limited Liability Company, USA",
+    governingLaw: "State of Wyoming, United States",
+    url: "https://exgrowth.tech",
+    email: "contact@framestack.tools",
+    address: {
+      streetAddress: "447 Broadway, 2nd Floor 3595",
+      addressLocality: "New York",
+      addressRegion: "NY",
+      postalCode: "10013",
+      addressCountry: "US",
+      formatted: "447 Broadway, 2nd Floor 3595, New York, NY 10013, United States",
+    },
+  },
 };

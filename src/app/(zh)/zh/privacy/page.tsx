@@ -1,16 +1,18 @@
 import { Crumbs } from "@/components/crumbs";
+import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "隐私",
-  description: "FrameStack 如何处理收录申请、邮件订阅与 Agent 访问测试结账。",
+  title: "隐私政策",
+  description: "ExGrowth LLC（FrameStack 运营方）如何处理收录申请、邮件订阅、访问统计与 Agent 访问测试结账。",
   path: "/zh/privacy",
   locale: "zh",
   alt: { en: "/privacy", zh: "/zh/privacy" },
 });
 
 export default function PrivacyPageZh() {
+  const { operator } = siteConfig;
   return (
     <article className="mx-auto flex max-w-reading flex-col gap-4 px-gutter py-10">
       <JsonLd
@@ -20,10 +22,15 @@ export default function PrivacyPageZh() {
         ])}
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "隐私" }]} />
-      <h1 className="font-heading text-5xl">隐私</h1>
-      <p>最近更新：2026 年 11 月 4 日。</p>
+      <h1 className="font-heading text-5xl">隐私政策</h1>
+      <p>最近更新：2026 年 12 月 8 日。</p>
       <p>
-        FrameStack 是位于 framestack.tools 的公开目录。浏览无需账号，厂商收录免费。
+        FrameStack（framestack.tools）是由 <strong>{operator.legalName}</strong>（美国怀俄明州有限责任公司，{operator.jurisdiction}）运营的公开目录，主要办公地址为{" "}
+        {operator.address.formatted}（母公司网站：{" "}
+        <a className="underline" href={operator.url} target="_blank" rel="noopener noreferrer">
+          exgrowth.tech
+        </a>
+        ）。{operator.legalName} 为通过 FrameStack 收集的个人信息的数据控制方。浏览目录无需账号，厂商收录免费。
       </p>
       <p>
         若你申请收录，我们会保存工具名称、网站、分类、简介、联系邮箱以及免费收录提交内容。若你加入订阅，我们会保存该邮箱。这些记录用于审核收录。邮件订阅尚未开始发送。我们不会出售上述信息。
@@ -56,6 +63,14 @@ export default function PrivacyPageZh() {
       </p>
       <p>
         工具页会链到厂商站点、GitHub 及其他公开来源；这些站点各自有隐私政策。目录中的联盟标记均未开启。
+      </p>
+      <h2 className="mt-2 font-heading text-2xl font-semibold">联系与隐私请求</h2>
+      <p>
+        如需查询、更正或删除你的个人信息，请通过邮箱{" "}
+        <a className="text-primary underline" href={`mailto:${operator.email}`}>
+          {operator.email}
+        </a>{" "}
+        联系 {operator.legalName}，或致函 {operator.legalName}，{operator.address.formatted}。
       </p>
     </article>
   );

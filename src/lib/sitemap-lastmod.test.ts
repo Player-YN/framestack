@@ -64,21 +64,21 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   assert.equal(lastmodForPath("/submit"), "2026-11-11");
   assert.equal(lastmodForPath("/category/chat-editors"), "2026-11-09");
   assert.equal(lastmodForPath("/zh/category/chat-editors"), "2026-11-09");
-  assert.equal(lastmodForPath("/about"), "2026-11-07");
-  assert.equal(lastmodForPath("/contact"), "2026-11-09");
-  assert.equal(lastmodForPath("/newsletter"), "2026-11-07");
-  assert.equal(lastmodForPath("/badge"), "2026-11-07");
+  assert.equal(lastmodForPath("/about"), "2026-12-08");
+  assert.equal(lastmodForPath("/contact"), "2026-12-08");
+  assert.equal(lastmodForPath("/newsletter"), "2026-12-08");
+  assert.equal(lastmodForPath("/badge"), "2026-12-08");
 });
 
 test("legal lastmod matches the date printed on the page", () => {
-  assert.equal(lastmodForPath("/privacy"), "2026-11-04");
-  assert.equal(lastmodForPath("/zh/privacy"), "2026-11-04");
-  assert.equal(lastmodForPath("/terms"), "2026-11-03");
-  assert.equal(lastmodForPath("/zh/terms"), "2026-11-03");
-  assert.match(read("src/app/(en)/privacy/page.tsx"), /Last updated 4 November 2026/);
-  assert.match(read("src/app/(zh)/zh/privacy/page.tsx"), /2026 年 11 月 4 日/);
-  assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 3 November 2026/);
-  assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 11 月 3 日/);
+  assert.equal(lastmodForPath("/privacy"), "2026-12-08");
+  assert.equal(lastmodForPath("/zh/privacy"), "2026-12-08");
+  assert.equal(lastmodForPath("/terms"), "2026-12-08");
+  assert.equal(lastmodForPath("/zh/terms"), "2026-12-08");
+  assert.match(read("src/app/(en)/privacy/page.tsx"), /Last updated 8 December 2026/);
+  assert.match(read("src/app/(zh)/zh/privacy/page.tsx"), /2026 年 12 月 8 日/);
+  assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 8 December 2026/);
+  assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 12 月 8 日/);
 });
 
 test("every sitemap path has its own content day and the set is not one stamp", () => {
@@ -97,7 +97,7 @@ test("every sitemap path has its own content day and the set is not one stamp", 
   });
   const distinct = new Set(days);
   assert.ok(distinct.size > 1);
-  assert.equal(days.filter((day) => day === "2026-11-03").length, 2);
+  assert.equal(days.filter((day) => day === "2026-12-08").length, 16);
   const today = new Date().toISOString().slice(0, 10);
   for (const day of distinct) assert.ok(day <= today, `${day} is in the future`);
   for (const tool of tools) {

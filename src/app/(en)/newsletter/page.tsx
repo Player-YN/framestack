@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   title: "Newsletter",
   description: "Save an address for the FrameStack list. Mail is not sent yet.",
   path: "/newsletter",
+  alt: { en: "/newsletter", zh: "/zh/newsletter" },
 });
 
 export default function NewsletterPage() {
