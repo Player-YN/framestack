@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { joinNewsletter } from "@/app/actions/submissions";
+import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,20 +11,41 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<{ fallback?: boolean; mailto?: string } | null>(null);
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
+    const trimmed = email.trim();
     setPending(true);
-    const result = await joinNewsletter({ email });
+    const result = await joinNewsletter({ email: trimmed });
     setPending(false);
     if (!result.ok) {
       setError(result.error);
       return;
     }
     setEmail("");
-    setSaved(true);
+    if (result.stored === "mailto-fallback") {
+      const subject = "FrameStack Dispatch Waitlist Signup";
+      const body = `Please add my email to the FrameStack Dispatch waitlist:\n${trimmed}`;
+      setSaved({
+        fallback: true,
+        mailto: `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      });
+      return;
+    }
+    setSaved({ fallback: false });
+  }
+
+  if (saved?.fallback && saved.mailto) {
+    return (
+      <div className="flex flex-col gap-2 text-sm text-muted-foreground" role="status">
+        <p>Automated waitlist storage is offline — confirm via direct email so your address is recorded:</p>
+        <a href={saved.mailto} className="w-fit font-mono text-xs text-primary underline underline-offset-4">
+          Confirm via {siteConfig.operator.email} ↗
+        </a>
+      </div>
+    );
   }
 
   if (saved) {

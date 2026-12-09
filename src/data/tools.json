@@ -55,16 +55,17 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": "adobe.com returns 403 to python/urllib and plain fetchers; 200 via curl with browser UA + Accept headers (2026-11-04).",
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "专业非线性视频剪辑软件，支持文稿剪辑、AI 扩展与第三方 UXP / MCP 插件自动化生态。"
   },
   {
     "slug": "auto-editor",
     "name": "auto-editor",
     "url": "https://github.com/WyattBlue/auto-editor",
     "pricingUrl": "https://github.com/WyattBlue/auto-editor",
-    "summary": "Effort free video editing! Contribute to WyattBlue/auto-editor development by creating an account on GitHub.",
+    "summary": "Free, open-source CLI video editor for automated silence removal, jump cuts, and audio-driven rough cuts with native export to Premiere, Resolve, and Final Cut Pro.",
     "categories": [
       "silence-cutters"
     ],
@@ -117,9 +118,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "免费开源命令行自动剪辑工具，按音量与画面自动去静音跳剪，支持导出至 Premiere、达芬奇与 Final Cut Pro。"
   },
   {
     "slug": "autocut",
@@ -177,9 +179,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "Premiere Pro 与达芬奇插件套件，自动化完成去静音、动态字幕、多机位切换与自动缩放。"
   },
   {
     "slug": "autopod",
@@ -237,7 +240,7 @@
     "name": "Banuba Video Editor SDK",
     "url": "https://www.banuba.com/video-editor-sdk",
     "pricingUrl": "https://www.banuba.com/video-editor-sdk",
-    "summary": "Banuba",
+    "summary": "Embeddable mobile and web Video Editor SDK with AI captions, filters, AR effects, and trim/merge timelines for iOS, Android, Flutter, and React Native apps.",
     "categories": [
       "video-apis"
     ],
@@ -280,9 +283,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "可嵌入的移动端与 Web 视频编辑 SDK，提供 AI 字幕、滤镜、AR 特效与时间线裁剪，支持 iOS、Android、Flutter 与 React Native。"
   },
   {
     "slug": "capcut",
@@ -344,7 +348,7 @@
     "name": "CapCutAPI / VectCutAPI",
     "url": "https://github.com/sun-guannan/VectCutAPI",
     "pricingUrl": "https://github.com/sun-guannan/VectCutAPI",
-    "summary": "Open Cut API. Contribute to sun-guannan/VectCutAPI development by creating an account on GitHub.",
+    "summary": "Open-source CapCut / JianYing API and MCP server (VectCutAPI) enabling AI agents to generate drafts, add captions, effects, and multi-track edits programmatically.",
     "categories": [
       "mcp-servers"
     ],
@@ -394,9 +398,10 @@
     },
     "agent_features_since": "2025-07",
     "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/sun-guannan/VectCutAPI",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "开源剪映/CapCut API 与 MCP 服务器（VectCutAPI），支持 AI Agent 程序化创建剪辑草稿、字幕与多轨效果。"
   },
   {
     "slug": "captions",
@@ -457,8 +462,8 @@
   {
     "slug": "cardboard",
     "name": "Cardboard",
-    "url": "https://www.usecardboard.com",
-    "pricingUrl": "https://www.usecardboard.com/pricing",
+    "url": "https://www.cardboard.ai",
+    "pricingUrl": "https://www.cardboard.ai/pricing",
     "summary": "Describe your edit, and Cardboard's AI cuts, captions, reframes, and composes your video, in your browser or on your Mac.",
     "categories": [
       "chat-editors",
@@ -511,9 +516,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "对话式与 Agent 驱动的 AI 视频剪辑平台，支持自然语言粗剪、MCP 接入及导出至 Premiere 等专业剪辑软件。"
   },
   {
     "slug": "choppity",
@@ -576,7 +582,7 @@
   {
     "slug": "claude-code-video-toolkit",
     "name": "Claude Code Video Toolkit",
-    "url": "https://github.com/digitalsamba/claude-code-video-toolkit",
+    "url": "https://github.com/digitalsamba/agent-video-toolkit",
     "pricingUrl": "https://github.com/digitalsamba/claude-code-video-toolkit",
     "summary": "AI-native video production toolkit for Claude Code - digitalsamba/claude-code-video-toolkit",
     "categories": [
@@ -622,9 +628,10 @@
     },
     "agent_features_since": "2025-12",
     "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/digitalsamba/claude-code-video-toolkit",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "面向 Claude Code 等编程 Agent 的开源视频剪辑工具集与技能包，支持命令行转写、剪切与渲染。"
   },
   {
     "slug": "clipchamp",
@@ -728,9 +735,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "面向开发者的云端模板视频生成 API 与编辑器，支持通过 REST API、JSON 模板与 MCP 批量渲染短视频。"
   },
   {
     "slug": "cutback",
@@ -783,7 +791,7 @@
     "name": "DaVinci Resolve MCP",
     "url": "https://github.com/samuelgursky/davinci-resolve-mcp",
     "pricingUrl": "https://github.com/samuelgursky/davinci-resolve-mcp",
-    "summary": "MCP server integration for DaVinci Resolve Studio. Contribute to samuelgursky/davinci-resolve-mcp development by creating an account on GitHub.",
+    "summary": "Open-source MIT MCP server for DaVinci Resolve Studio, exposing timeline edits, media pool management, and color/render actions via Resolve scripting API.",
     "categories": [
       "mcp-servers",
       "nle-plugins"
@@ -837,9 +845,10 @@
     },
     "agent_features_since": "2025-03",
     "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/samuelgursky/davinci-resolve-mcp",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "MIT 开源达芬奇（DaVinci Resolve Studio）MCP 服务器，通过官方脚本接口向 AI Agent 暴露时间线剪辑与媒体池操作。"
   },
   {
     "slug": "descript",
@@ -852,7 +861,8 @@
     ],
     "controlSurface": [
       "chat",
-      "mcp"
+      "mcp",
+      "app"
     ],
     "autonomy": "copilot",
     "editOps": [
@@ -893,20 +903,38 @@
       "controlSurface:mcp": "API + MCP Edit video through code, or from inside your AI assistant.",
       "exports:fcp": "Timeline export Samplitude & Reaper Final Cut Pro Tools & Logic Adobe Audition Adobe Premiere Media.",
       "freeTier": "Is Descript free? There's a free plan, no credit card required.",
-      "autonomy": "Remove Filler Words Remove Retakes Regenerate Speech Meet Underlord Our AI assistant can do anything you need to bring your cre."
+      "autonomy": "Remove Filler Words Remove Retakes Regenerate Speech Meet Underlord Our AI assistant can do anything you need to bring your cre.",
+      "controlSurface:app": "Descript provides desktop and web timeline and transcript video editors with Underlord AI co-editing and remote MCP access."
     },
     "agent_features_since": "2024-06",
     "agent_features_source": "https://www.descript.com/blog/article/descript-season-6-meet-underlord",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "文稿式与对话式 AI 视频剪辑工具，内置 Underlord 副驾与官方远程 OAuth MCP（api.descript.com/v2/mcp），支持去口头禅、字幕与多轨精修。",
+    "officialResources": {
+      "regionalNotice": "Descript exposes an official OAuth remote MCP endpoint alongside its desktop and web transcript editor.",
+      "regionalNoticeZh": "Descript 在桌面与网页文稿剪辑器之外，提供官方 OAuth 远程 MCP 端点。",
+      "globalEndpoint": "https://api.descript.com/v2/mcp",
+      "links": [
+        {
+          "label": "Descript Official Site",
+          "labelZh": "Descript 官网",
+          "url": "https://www.descript.com",
+          "region": "both",
+          "kind": "guide",
+          "detail": "Transcript editing, Underlord AI co-editor, and studio audio/video workflows.",
+          "detailZh": "文稿剪辑、Underlord AI 协同编辑与播客/视频制作工作流。"
+        }
+      ]
+    }
   },
   {
     "slug": "diffusion-studio",
     "name": "Diffusion Studio",
     "url": "https://github.com/diffusionstudio/editor",
     "pricingUrl": "https://github.com/diffusionstudio/editor",
-    "summary": "The VS Code of video editing, built for agents. Contribute to diffusionstudio/editor development by creating an account on GitHub.",
+    "summary": "Agent-ready browser and TypeScript video editor built like VS Code for video, supporting WebCodecs rendering and programmatic timeline automation.",
     "categories": [
       "agent-native-editors",
       "mcp-servers"
@@ -958,9 +986,10 @@
     },
     "agent_features_since": "2026-07",
     "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/diffusionstudio/editor",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "面向 Agent 与开发者的浏览器端 TypeScript 视频编辑器，基于 WebCodecs 渲染并支持程序化时间线控制。"
   },
   {
     "slug": "eddie",
@@ -1029,9 +1058,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "面向访谈与纪录片的 AI 粗剪编辑器，支持对话指令与 Claude/ChatGPT MCP 接入，并可导出至 Premiere、达芬奇与 Final Cut Pro。"
   },
   {
     "slug": "editframe",
@@ -1304,9 +1334,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "内置于 Premiere Pro 与达芬奇的 AI 剪辑插件，一键完成去静音、B-roll 匹配、章节切分与字幕。"
   },
   {
     "slug": "firefly-video",
@@ -1321,7 +1352,7 @@
     "controlSurface": [
       "app"
     ],
-    "autonomy": null,
+    "autonomy": "copilot",
     "editOps": [
       "rough-cut",
       "generate",
@@ -1357,9 +1388,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": "adobe.com returns 403 to python/urllib and plain fetchers; 200 via curl with browser UA + Accept headers (2026-11-04).",
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "Adobe Firefly 生成式视频模型，与 Premiere Pro 生态衔接，支持文生视频、图生视频与镜头延展。"
   },
   {
     "slug": "gling",
@@ -1413,9 +1445,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "面向 YouTube 与口播创作者的 AI 自动去静音与废镜头粗剪工具，支持导出 Premiere / 达芬奇 / FCP 时间线。"
   },
   {
     "slug": "heygen",
@@ -1471,9 +1504,10 @@
     },
     "agent_features_since": "2026-04",
     "agent_features_source": "https://www.heygen.com (blog card: Introducing HeyGen for Developers, Apr 13 2026)",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "AI 数字人视频生成、多语言配音口型同步与营销视频平台，提供企业级 API 与 MCP 集成。"
   },
   {
     "slug": "hyperframes",
@@ -1512,12 +1546,7 @@
     "apiPricing": null,
     "openSource": true,
     "license": null,
-    "demo": {
-      "type": "og-image",
-      "url": "https://hyperframes.heygen.com/hyperframes/og-studio-48ab40ec.png",
-      "source": "og:image of https://hyperframes.heygen.com",
-      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
-    },
+    "demo": null,
     "evidence": {
       "controlSurface:sdk": "AWS Lambda SDK and deployment surface for distributed renders.",
       "controlSurface:app": "Studio runs on Mac, Windows and Linux. HyperFrames for macOS for Linux for Windows Other systems.",
@@ -1527,9 +1556,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "基于 HTML/CSS 的 Apache-2.0 开源程序化视频框架，原生配套官方 Agent 技能与命令行渲染。"
   },
   {
     "slug": "imgly",
@@ -1610,7 +1640,7 @@
       "chat",
       "mcp"
     ],
-    "autonomy": null,
+    "autonomy": "autopilot",
     "editOps": [
       "b-roll",
       "captions",
@@ -1645,9 +1675,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "提示词成片 AI 视频 Agent，输入脚本或主题即可自动组装镜头、B-roll、旁白与字幕。"
   },
   {
     "slug": "json2video",
@@ -1751,12 +1782,7 @@
     "apiPricing": null,
     "openSource": false,
     "license": null,
-    "demo": {
-      "type": "og-image",
-      "url": "https://getjumper.io/images/og_image_2.png",
-      "source": "og:image of https://getjumper.io",
-      "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
-    },
+    "demo": null,
     "evidence": {
       "controlSurface:api": "Facial recognition People search Agentic Editing Jumper API Central license management Role-based access Single sign-on (SSO) Dedicated Volume discounts svg.",
       "controlSurface:plugin": "Dom Nov 19, 2024 I purchased your for premiere and totally happy to finding this amazing extension.",
@@ -1767,9 +1793,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "面向 Premiere Pro、达芬奇与 Final Cut Pro 的本地语义素材检索插件，支持通过自然语言与 MCP 快速定位画面。"
   },
   {
     "slug": "kapwing",
@@ -1784,7 +1811,7 @@
     "controlSurface": [
       "mcp"
     ],
-    "autonomy": null,
+    "autonomy": "copilot",
     "editOps": [
       "captions",
       "silence-removal",
@@ -1823,9 +1850,10 @@
     },
     "agent_features_since": "2026-10",
     "agent_features_source": "https://www.kapwing.com/help/release-notes-kapwing-mcp/",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "在线协同 AI 视频编辑器，支持对话式剪辑、自动字幕、远程 MCP 端点与团队模板协作。"
   },
   {
     "slug": "kinocut",
@@ -2073,8 +2101,8 @@
   {
     "slug": "ltx-studio",
     "name": "LTX Studio",
-    "url": "https://ltx.studio",
-    "pricingUrl": "https://ltx.studio/pricing",
+    "url": "https://ltx.io/studio",
+    "pricingUrl": "https://ltx.io/pricing",
     "summary": "LTX is the all-in-one creative studio for AI video production. Built for creative teams, marketers, and filmmakers, it turns ideas into complete, production-ready videos — faster than ever.",
     "categories": [
       "prompt-to-video",
@@ -2083,7 +2111,7 @@
     "controlSurface": [
       "app"
     ],
-    "autonomy": null,
+    "autonomy": "copilot",
     "editOps": [
       "storyboard",
       "generate",
@@ -2116,9 +2144,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "LTX Studio AI 影视制作平台，将剧本与提示词转化为分镜、镜头控制与多场景视频成片。"
   },
   {
     "slug": "mosaic",
@@ -2217,7 +2246,7 @@
     "name": "MoviePy",
     "url": "https://zulko.github.io/moviepy/",
     "pricingUrl": "https://github.com/Zulko/moviepy",
-    "summary": "",
+    "summary": "Open-source Python library for scriptable video editing: cuts, concatenations, compositing, title overlays, and audio processing driven by code or coding agents.",
     "categories": [
       "code-frameworks"
     ],
@@ -2225,7 +2254,7 @@
       "cli",
       "sdk"
     ],
-    "autonomy": null,
+    "autonomy": "programmatic",
     "editOps": [
       "rough-cut",
       "compose",
@@ -2263,15 +2292,16 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "开源 Python 视频编辑库，支持以脚本完成剪辑、拼接、合成、标题叠加与音频处理，天然适合编程 Agent 调用。"
   },
   {
     "slug": "munch",
     "name": "Munch",
-    "url": "https://www.getmunch.com",
-    "pricingUrl": "https://www.getmunch.com/pricing",
+    "url": "https://www.munchstudio.com",
+    "pricingUrl": "https://www.munchstudio.com/pricing",
     "summary": "Munch studio creates done-for-you social media content that’s on-brand, on-time, and hands-free. Try the AI-powered way today.",
     "categories": [
       "captions-shorts"
@@ -2306,16 +2336,17 @@
     "evidence": {},
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "AI 长视频切片与短视频再创作平台，自动提取高光片段、生成字幕并适配竖屏发布。"
   },
   {
     "slug": "opencut",
     "name": "OpenCut",
     "url": "https://github.com/OpenCut-app/OpenCut",
     "pricingUrl": "https://github.com/OpenCut-app/OpenCut",
-    "summary": "The open-source CapCut alternative. Contribute to OpenCut-app/OpenCut development by creating an account on GitHub.",
+    "summary": "Open-source web video editor designed as a privacy-first CapCut alternative with local timeline editing and agent-extensible architecture.",
     "categories": [
       "agent-native-editors"
     ],
@@ -2354,16 +2385,17 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "开源隐私优先的 Web 视频剪辑器，定位为开源 CapCut 替代方案，支持本地时间线剪辑与 Agent 扩展。"
   },
   {
     "slug": "openmontage",
     "name": "OpenMontage",
-    "url": "https://github.com/calesthio/OpenMontage",
+    "url": "https://github.com/OpenMontageInc/OpenMontage",
     "pricingUrl": "https://github.com/calesthio/OpenMontage",
-    "summary": "World&#39;s first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video...",
+    "summary": "Open-source agentic video production system with 12 production pipelines, 100+ tools, and agent skills that turn AI coding assistants into end-to-end video studios.",
     "categories": [
       "agent-skills"
     ],
@@ -2413,9 +2445,10 @@
     },
     "agent_features_since": "2026-03",
     "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/calesthio/OpenMontage",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "开源 Agent 视频制作系统，内置 12 条生产流水线与上百个剪辑技能，让 AI 编程助手完成端到端视频制作。"
   },
   {
     "slug": "opus-clip",
@@ -2483,9 +2516,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "AI 长视频自动切片与竖屏重构工具，支持高光识别、动态字幕、Premiere XML 导出及 API 接入。"
   },
   {
     "slug": "orkas",
@@ -2555,7 +2589,7 @@
     "name": "Palmier Pro",
     "url": "https://github.com/palmier-io/palmier-pro",
     "pricingUrl": "https://github.com/palmier-io/palmier-pro",
-    "summary": "macOS video editor built for AI. Contribute to palmier-io/palmier-pro development by creating an account on GitHub.",
+    "summary": "Native macOS AI video editor built for agent-assisted timeline editing, fast local playback, and streamlined creator workflows.",
     "categories": [
       "agent-native-editors",
       "mcp-servers"
@@ -2597,9 +2631,10 @@
     },
     "agent_features_since": "2026-04",
     "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/palmier-io/palmier-pro",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "面向 AI 协同剪辑的原生 macOS 视频编辑器，兼顾高速本地回放与 Agent 辅助剪辑流程。"
   },
   {
     "slug": "pictory",
@@ -2674,7 +2709,7 @@
       "api",
       "mcp"
     ],
-    "autonomy": null,
+    "autonomy": "agentic",
     "editOps": [
       "generative-edit",
       "generate"
@@ -2709,9 +2744,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "生成式视频与画面内编辑模型（含 Pika 2.2），支持提示词修改镜头元素并提供 API 与 MCP 接入。"
   },
   {
     "slug": "plainly",
@@ -2767,7 +2803,7 @@
     "name": "Premiere Pro MCP (adb-mcp)",
     "url": "https://github.com/mikechambers/adb-mcp",
     "pricingUrl": "https://github.com/mikechambers/adb-mcp",
-    "summary": "Contribute to mikechambers/adb-mcp development by creating an account on GitHub.",
+    "summary": "Open-source MIT MCP server (adb-mcp) that lets AI agents drive Adobe Premiere Pro timelines, clips, and sequences through a UXP plugin bridge.",
     "categories": [
       "mcp-servers",
       "nle-plugins"
@@ -2815,9 +2851,10 @@
     },
     "agent_features_since": "2025-03",
     "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/mikechambers/adb-mcp",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "MIT 开源 Premiere Pro MCP 服务器（adb-mcp），通过 UXP 插件桥接让 AI Agent 直接操作 Premiere 时间线与片段。"
   },
   {
     "slug": "quickture",
@@ -3040,14 +3077,15 @@
     "slug": "remotion",
     "name": "Remotion",
     "url": "https://www.remotion.dev",
-    "pricingUrl": "https://www.remotion.pro",
-    "summary": "",
+    "pricingUrl": "https://www.remotion.dev/license",
+    "summary": "React-based programmatic video framework for rendering MP4 and motion graphics from TypeScript code, backed by official Agent Skills (npx remotion skills add) and licensing MCP.",
     "categories": [
       "code-frameworks"
     ],
     "controlSurface": [
-      "sdk",
       "cli",
+      "sdk",
+      "mcp",
       "skill"
     ],
     "autonomy": "programmatic",
@@ -3080,14 +3118,42 @@
     "evidence": {
       "controlSurface:sdk": "Agent Plugins and WebMCP integration SDK Soon Agentic video creation in your own app remotion.new.",
       "controlSurface:cli": "Use agents, render in bulk and build apps. $ npx create-video GitHub 69k $ npx create-video.",
-      "controlSurface:skill": "Agent Skills Plugins Make videos interactively Edit and animate like.",
-      "autonomy": "Remotion | Make videos programmatically Brand design system brand."
+      "controlSurface:skill": "Remotion publishes official Agent Skills via npx remotion skills add so coding agents can scaffold and render React video compositions.",
+      "autonomy": "Remotion | Make videos programmatically Brand design system brand.",
+      "controlSurface:mcp": "Remotion exposes an official account and licensing MCP server at https://remotion.dev/mcp alongside its CLI and React rendering SDK."
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "基于 React 与 TypeScript 的程序化视频框架，用代码渲染 MP4 与动态图形，提供官方 Agent Skills（npx remotion skills add）与账户/授权 MCP。",
+    "officialResources": {
+      "regionalNotice": "Remotion is open-source (source-available company license) and runs locally or in cloud render workers (AWS Lambda / Cloud Run).",
+      "regionalNoticeZh": "Remotion 为源码可见许可的程序化视频框架，支持本机渲染及 AWS Lambda / Cloud Run 分布式云渲染。",
+      "globalEndpoint": "https://remotion.dev/mcp",
+      "links": [
+        {
+          "label": "Remotion Agent Skills",
+          "labelZh": "Remotion 官方 Agent Skills",
+          "url": "https://www.remotion.dev/docs/ai/skills",
+          "region": "both",
+          "kind": "guide",
+          "detail": "Official instructions for installing Remotion skills into Claude Code, Codex, and Cursor.",
+          "detailZh": "在 Claude Code、Codex 与 Cursor 中安装 Remotion 官方视频编程技能的指南。",
+          "command": "npx remotion skills add"
+        },
+        {
+          "label": "Remotion License & Pricing",
+          "labelZh": "Remotion 许可与定价",
+          "url": "https://www.remotion.dev/license",
+          "region": "both",
+          "kind": "guide",
+          "detail": "Official licensing terms for individuals, small teams, and enterprise render fleets.",
+          "detailZh": "面向个人开发者、小团队与企业渲染集群的官方许可与定价说明。"
+        }
+      ]
+    }
   },
   {
     "slug": "rendley",
@@ -3203,16 +3269,17 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "DaVinci Resolve 专业剪辑、调色与音频后期套件，Studio 版内置 Neural Engine AI 并开放官方脚本接口供 MCP 驱动。"
   },
   {
     "slug": "revideo",
     "name": "Revideo",
-    "url": "https://github.com/redotvideo/revideo",
+    "url": "https://github.com/midrender/revideo",
     "pricingUrl": "https://github.com/redotvideo/revideo",
-    "summary": "Create Videos with Code. Contribute to midrender/revideo development by creating an account on GitHub.",
+    "summary": "Open-source TypeScript framework for creating and rendering programmatic videos with code, forked from Motion Canvas with headless rendering APIs.",
     "categories": [
       "code-frameworks"
     ],
@@ -3252,9 +3319,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "开源 TypeScript 程序化视频框架，支持用代码编排动画并在服务端无头批量渲染视频。"
   },
   {
     "slug": "riverside",
@@ -3313,26 +3381,28 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "高码率远程录播与 AI 文稿剪辑工作室，支持多轨录制、自动高光切片与字幕导出。"
   },
   {
     "slug": "runway-aleph",
-    "name": "Runway Aleph",
-    "url": "https://runwayml.com/research/introducing-runway-aleph",
-    "pricingUrl": "https://runwayml.com/pricing",
-    "summary": "",
+    "name": "Runway (Gen-4.5 & Aleph)",
+    "url": "https://runway.com",
+    "pricingUrl": "https://runway.com/pricing",
+    "summary": "Runway generative video suite (Gen-4.5 and Aleph in-shot editing) for prompt-driven object removal, relighting, camera moves, and production video via web studio, API, and hosted MCP.",
     "categories": [
-      "generative-edit"
+      "generative-edit",
+      "video-apis",
+      "mcp-servers"
     ],
     "controlSurface": [
       "api",
-      "sdk",
       "mcp",
       "app"
     ],
-    "autonomy": null,
+    "autonomy": "agentic",
     "editOps": [
       "generative-edit",
       "relight",
@@ -3363,9 +3433,9 @@
       "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
     },
     "evidence": {
-      "controlSurface:api": "Install the plugin (recommended) Connect the MCP only Using the API Models Professional outputs Go-live checklist Playg.",
+      "controlSurface:api": "Runway developer API exposes Gen-4.5 and Aleph video generation and editing models via credit-based REST endpoints.",
       "controlSurface:sdk": "LiveKit Agents ElevenLabs Agents Troubleshooting SDK on GitHub ↗ Recipes Overview Video recipes Ad Produ.",
-      "controlSurface:mcp": "Overview Agent Android app ↗ iOS app ↗ ChatGPT Plugin MCP Use Cases Team Plan Dev Platform ↗ Models ↗.",
+      "controlSurface:mcp": "Runway provides an official hosted Streamable HTTP OAuth MCP endpoint at https://mcp.runwayml.com/mcp for agentic video workflows.",
       "controlSurface:app": "Workspace reporting AWS Marketplace Sample Apps Web app: Hair makeover Chrome extension: Generate video from any.",
       "exports:mp4": "Seedance 2.0, 2.0 Fast, and 2.0 Mini bill bitrate: \"stand.",
       "freeTier": "For people looking to explore Runway's AI Tools $0 /month.",
@@ -3373,16 +3443,42 @@
     },
     "agent_features_since": "2025-07",
     "agent_features_source": "https://runwayml.com/research/introducing-runway-aleph",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "Runway 生成式视频套件（含 Gen-4.5 与 Aleph 镜头内编辑），支持提示词移除物体、重打光、镜头控制与成片生成，提供网页工作室、API 与官方托管 MCP。",
+    "officialResources": {
+      "regionalNotice": "Runway hosts a Streamable HTTP OAuth MCP server alongside its developer REST API.",
+      "regionalNoticeZh": "Runway 提供官方 Streamable HTTP OAuth MCP 服务端点与开发者 REST API。",
+      "globalEndpoint": "https://mcp.runwayml.com/mcp",
+      "links": [
+        {
+          "label": "Runway Official Website",
+          "labelZh": "Runway 官网",
+          "url": "https://runway.com",
+          "region": "both",
+          "kind": "guide",
+          "detail": "Runway Gen-4.5, Aleph in-shot editing, and studio creative tools.",
+          "detailZh": "Runway Gen-4.5、Aleph 镜头内编辑与在线创意工作室。"
+        },
+        {
+          "label": "Runway Pricing & API Plans",
+          "labelZh": "Runway 定价与 API 方案",
+          "url": "https://runway.com/pricing",
+          "region": "both",
+          "kind": "guide",
+          "detail": "Official studio subscription and credit-based developer API pricing.",
+          "detailZh": "官方工作室订阅及按积分计费的开发者 API 定价。"
+        }
+      ]
+    }
   },
   {
     "slug": "shotstack",
     "name": "Shotstack",
     "url": "https://shotstack.io",
     "pricingUrl": "https://shotstack.io/pricing/",
-    "summary": "",
+    "summary": "Cloud video editing and rendering API that lets backends and AI agents compose multi-track timelines, captions, and templates via JSON payloads or hosted MCP.",
     "categories": [
       "video-apis",
       "mcp-servers"
@@ -3435,9 +3531,10 @@
     },
     "agent_features_since": "2026-07",
     "agent_features_source": "https://shotstack.io/learn/connect-shotstack-to-ai-tools-with-mcp/",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "云端视频编辑与渲染 API，支持后端与 AI Agent 通过 JSON 描述或托管 MCP 批量合成多轨时间线、字幕与模板视频。"
   },
   {
     "slug": "showtime",
@@ -3613,9 +3710,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "短视频 AI 动态字幕、B-roll 与缩放特效平台，支持创作者批量制作与 API 调用。"
   },
   {
     "slug": "timebolt",
@@ -3680,9 +3778,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "高速音频静音检测与自动跳剪工具，支持本地极速粗剪、MCP 控制及 Premiere / 达芬奇 XML 导出。"
   },
   {
     "slug": "twelvelabs",
@@ -3698,7 +3797,7 @@
       "sdk",
       "mcp"
     ],
-    "autonomy": null,
+    "autonomy": "programmatic",
     "editOps": [
       "search",
       "selects",
@@ -3730,9 +3829,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": false
+    "existingInCatalog": false,
+    "summaryZh": "多模态视频理解与语义检索 API，支持素材搜索、片段分析与官方 MCP 接入。"
   },
   {
     "slug": "veed",
@@ -3749,7 +3849,7 @@
       "sdk",
       "app"
     ],
-    "autonomy": null,
+    "autonomy": "copilot",
     "editOps": [
       "captions",
       "silence-removal",
@@ -3785,9 +3885,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "浏览器端 AI 视频剪辑与字幕平台，涵盖自动字幕、配音、剪裁与企业视频协作。"
   },
   {
     "slug": "vibeframe",
@@ -3848,7 +3949,7 @@
     "slug": "video-jungle",
     "name": "Video Jungle",
     "url": "https://www.video-jungle.com",
-    "pricingUrl": "https://app.video-jungle.com/pricing",
+    "pricingUrl": null,
     "summary": "Video Editing Agents for the future of media.",
     "categories": [
       "mcp-servers",
@@ -3879,7 +3980,7 @@
     "evidence": {},
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
     "existingInCatalog": true
   },
@@ -3888,7 +3989,7 @@
     "name": "video-use",
     "url": "https://github.com/browser-use/video-use",
     "pricingUrl": "https://github.com/browser-use/video-use",
-    "summary": "Edit videos with coding agents. Contribute to browser-use/video-use development by creating an account on GitHub.",
+    "summary": "Open-source toolkit enabling coding agents to inspect, cut, caption, and render video files directly from the command line.",
     "categories": [
       "agent-skills"
     ],
@@ -3937,9 +4038,10 @@
     },
     "agent_features_since": "2026-04",
     "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/browser-use/video-use",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "开源工具包，让编程 Agent 直接通过命令行分析、剪辑、加字幕并渲染本地视频文件。"
   },
   {
     "slug": "visla",
@@ -4043,9 +4145,10 @@
     },
     "agent_features_since": null,
     "agent_features_source": null,
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "AI 长视频转短视频切片与自动字幕平台，支持竖屏重构与 API 自动化工作流。"
   },
   {
     "slug": "weftcut",
@@ -4097,9 +4200,10 @@
     },
     "agent_features_since": "2026-05",
     "agent_features_source": "GitHub repo created_at (agent-native project) https://github.com/WeftCut/WeftCut",
-    "verified_at": "2026-11-04",
+    "verified_at": "2026-12-09",
     "note": null,
-    "existingInCatalog": true
+    "existingInCatalog": true,
+    "summaryZh": "开源 Agent 原生视频编辑器，支持 AI 代理直接读写时间线并保留人工可视化审阅界面。"
   },
   {
     "slug": "wisecut",
@@ -5757,6 +5861,712 @@
     "agent_features_source": null,
     "verified_at": "2026-11-04",
     "note": "Mostly generation; included because output is an editable project and it exposes API/MCP/CLI. Weak fit for edit-of-existing-footage.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "elevenlabs",
+    "name": "ElevenLabs",
+    "url": "https://elevenlabs.io",
+    "pricingUrl": "https://elevenlabs.io/pricing",
+    "summary": "AI audio, voiceover, sound effects, music, and multilingual video dubbing platform with official OAuth remote and open-source local MCP server (elevenlabs-mcp).",
+    "summaryZh": "AI 旁白、音效、配乐与多语言视频配音平台，提供 REST API、SDK 及官方远程与开源本地 MCP 服务器（elevenlabs-mcp）。",
+    "categories": [
+      "mcp-servers",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "voiceover",
+      "dubbing",
+      "audio-mix",
+      "generate"
+    ],
+    "inputs": [
+      "prompt",
+      "audio",
+      "video"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "credits",
+      "usage-based"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:mcp": "ElevenLabs maintains the official open-source elevenlabs-mcp server at github.com/elevenlabs/elevenlabs-mcp for voiceover, SFX, and video dubbing.",
+      "controlSurface:api": "ElevenLabs provides REST APIs and Python/TypeScript SDKs for text-to-speech, sound effects, and automated video dubbing.",
+      "freeTier": "ElevenLabs pricing page lists a free tier with monthly character credits for testing voice and audio workflows."
+    },
+    "agent_features_since": "2025-04",
+    "agent_features_source": "https://github.com/elevenlabs/elevenlabs-mcp",
+    "verified_at": "2026-12-09",
+    "note": "Official MCP repository: https://github.com/elevenlabs/elevenlabs-mcp.",
+    "officialResources": {
+      "regionalNotice": "ElevenLabs offers an official open-source MCP server (uvx elevenlabs-mcp) alongside its REST API and Studio dubbing suite.",
+      "regionalNoticeZh": "ElevenLabs 提供官方开源 MCP 服务器（uvx elevenlabs-mcp）、开发者 API 与多语言视频配音工作室。",
+      "links": [
+        {
+          "label": "Official ElevenLabs MCP Repo",
+          "labelZh": "ElevenLabs 官方 MCP 仓库",
+          "url": "https://github.com/elevenlabs/elevenlabs-mcp",
+          "region": "both",
+          "kind": "plugin",
+          "detail": "Official MCP server exposing TTS, voice cloning, SFX, and dubbing tools to Claude, Cursor, and Windsurf.",
+          "detailZh": "官方 MCP 服务器，向 Claude、Cursor 与 Windsurf 暴露配音、音效与语音克隆工具。",
+          "command": "uvx elevenlabs-mcp"
+        }
+      ]
+    },
+    "existingInCatalog": false
+  },
+  {
+    "slug": "synthesia",
+    "name": "Synthesia",
+    "url": "https://www.synthesia.io",
+    "pricingUrl": "https://www.synthesia.io/pricing",
+    "summary": "Enterprise AI video and presenter avatar platform turning scripts and slides into localized training and product videos via web studio and video API.",
+    "summaryZh": "企业级 AI 数字人与视频制作平台，将脚本与幻灯片转化为多语言培训及产品视频，支持网页工作室与视频 API。",
+    "categories": [
+      "prompt-to-video",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "app"
+    ],
+    "autonomy": "autopilot",
+    "editOps": [
+      "avatar",
+      "voiceover",
+      "translate",
+      "captions",
+      "templates"
+    ],
+    "inputs": [
+      "script",
+      "slides",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "subscription",
+      "enterprise"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:api": "Synthesia exposes a Video API for programmatic avatar video creation and enterprise localization workflows.",
+      "freeTier": "Synthesia publishes a free plan on synthesia.io/pricing for evaluating avatar video creation."
+    },
+    "agent_features_since": "2025-06",
+    "agent_features_source": "https://www.synthesia.io",
+    "verified_at": "2026-12-09",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "hedra",
+    "name": "Hedra",
+    "url": "https://www.hedra.com",
+    "pricingUrl": "https://www.hedra.com/pricing",
+    "summary": "Expressive character and talking-video generation studio with developer API for lip-synced storytelling, avatars, and multimodal video scenes.",
+    "summaryZh": "高表现力角色与口型同步视频生成平台，提供网页工作室与开发者 API，支持脚本驱动的角色叙事视频。",
+    "categories": [
+      "generative-edit",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "avatar",
+      "generate",
+      "voiceover"
+    ],
+    "inputs": [
+      "image",
+      "audio",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "credits"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:api": "Hedra offers a developer API alongside its web studio for generating expressive character-driven videos from image, audio, and prompt inputs.",
+      "freeTier": "Hedra pricing page includes a free tier with starter credits for character video generation."
+    },
+    "agent_features_since": "2025-09",
+    "agent_features_source": "https://www.hedra.com",
+    "verified_at": "2026-12-09",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "google-veo",
+    "name": "Google Veo (3.1 & Flow)",
+    "url": "https://deepmind.google/models/veo/",
+    "pricingUrl": null,
+    "summary": "Google DeepMind flagship video generation model (Veo 3.1) with synchronized audio and 4K output, accessible via Vertex AI, Gemini API, and Google Flow.",
+    "summaryZh": "Google DeepMind 旗舰视频生成模型（Veo 3.1），支持原生音频同步与最高 4K 输出，可通过 Vertex AI、Gemini API 与 Google Flow 调用。",
+    "categories": [
+      "generative-edit",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "generate",
+      "generative-edit",
+      "audio-mix"
+    ],
+    "inputs": [
+      "prompt",
+      "image",
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "usage-based"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:api": "Google Veo models are available programmatically through the Gemini API and Google Cloud Vertex AI video generation endpoints.",
+      "controlSurface:app": "Creators can direct scenes and camera moves with Veo inside Google Flow alongside developer API access."
+    },
+    "agent_features_since": "2025-05",
+    "agent_features_source": "https://deepmind.google/models/veo/",
+    "verified_at": "2026-12-09",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "seedance",
+    "name": "ByteDance Seedance",
+    "url": "https://seed.bytedance.com/en/seedance",
+    "pricingUrl": null,
+    "summary": "ByteDance Seed multimodal video generation model supporting multi-shot consistency, reference images/clips, and synchronized audio through cloud APIs.",
+    "summaryZh": "字节跳动 Seed 团队多模态视频生成模型，支持多镜头一致性、多图/视频参考与音画同步生成，可通过云端 API 接入。",
+    "categories": [
+      "generative-edit",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "generate",
+      "generative-edit",
+      "storyboard"
+    ],
+    "inputs": [
+      "prompt",
+      "image",
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "usage-based"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:api": "ByteDance Seedance provides multimodal text-to-video and image-to-video generation with multi-shot narrative control via cloud model APIs."
+    },
+    "agent_features_since": "2025-06",
+    "agent_features_source": "https://seed.bytedance.com/en/seedance",
+    "verified_at": "2026-12-09",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "hailuo-ai",
+    "name": "MiniMax Hailuo AI",
+    "url": "https://hailuoai.video",
+    "pricingUrl": null,
+    "summary": "MiniMax video and audio generation studio with an official open-source MiniMax-MCP server for connecting Claude, Cursor, and coding agents to Hailuo video workflows.",
+    "summaryZh": "MiniMax 海螺 AI 视频与音频生成平台，配套官方开源 MiniMax-MCP 服务器，支持 Claude、Cursor 等 Agent 直接调用视频与语音生成。",
+    "categories": [
+      "generative-edit",
+      "mcp-servers",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "mcp",
+      "api",
+      "cli",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "generate",
+      "generative-edit",
+      "voiceover"
+    ],
+    "inputs": [
+      "prompt",
+      "image"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "credits",
+      "usage-based"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:mcp": "MiniMax maintains the official MiniMax-MCP server at github.com/MiniMax-AI/MiniMax-MCP exposing Hailuo video generation and speech tools to MCP clients.",
+      "controlSurface:api": "MiniMax Hailuo AI offers cloud video generation APIs alongside its web studio and official MCP server."
+    },
+    "agent_features_since": "2025-04",
+    "agent_features_source": "https://github.com/MiniMax-AI/MiniMax-MCP",
+    "verified_at": "2026-12-09",
+    "note": "Official MCP repository: https://github.com/MiniMax-AI/MiniMax-MCP.",
+    "officialResources": {
+      "regionalNotice": "MiniMax publishes an official open-source MCP server supporting both Global and China API hosts via environment configuration.",
+      "regionalNoticeZh": "MiniMax 维护官方开源 MiniMax-MCP 服务器，可通过环境变量切换国际/国内 API 区域。",
+      "links": [
+        {
+          "label": "Official MiniMax-MCP Repository",
+          "labelZh": "MiniMax-MCP 官方仓库",
+          "url": "https://github.com/MiniMax-AI/MiniMax-MCP",
+          "region": "both",
+          "kind": "plugin",
+          "detail": "Official MCP server for Hailuo video generation, image generation, and MiniMax speech synthesis.",
+          "detailZh": "官方 MCP 服务器，接入海螺视频生成、生图与语音合成能力。",
+          "command": "uvx minimax-mcp"
+        }
+      ]
+    },
+    "existingInCatalog": false
+  },
+  {
+    "slug": "luma-ray",
+    "name": "Luma AI (Dream Machine & Ray)",
+    "url": "https://lumalabs.ai",
+    "pricingUrl": "https://lumalabs.ai/dream-machine/pricing",
+    "summary": "Luma AI Dream Machine and Ray generative video models featuring keyframe interpolation, camera motion control, HDR output, and a developer REST API.",
+    "summaryZh": "Luma AI Dream Machine 与 Ray 系列视频生成模型，支持首尾关键帧插值、运镜控制、HDR 输出及开发者 REST API。",
+    "categories": [
+      "generative-edit",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "generate",
+      "generative-edit",
+      "angle"
+    ],
+    "inputs": [
+      "prompt",
+      "image",
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "credits",
+      "usage-based"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:api": "Luma AI offers a developer REST API for Ray video generation, keyframe control, and clip extension workflows.",
+      "freeTier": "Luma Dream Machine pricing page includes a free tier for non-commercial testing alongside paid creator and API plans."
+    },
+    "agent_features_since": "2025-01",
+    "agent_features_source": "https://lumalabs.ai",
+    "verified_at": "2026-12-09",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "fal-ai",
+    "name": "fal.ai",
+    "url": "https://fal.ai",
+    "pricingUrl": "https://fal.ai/pricing",
+    "summary": "Serverless generative media inference API routing Kling, Veo, Wan, Luma, and Flux video/image models with pay-per-run billing, SDKs, and official MCP support.",
+    "summaryZh": "Serverless 生成式媒体推理平台，统一路由 Kling、Veo、Wan、Luma 等视频与图像模型，支持按量计费、多语言 SDK 与官方 MCP。",
+    "categories": [
+      "video-apis",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp",
+      "cli"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "generate",
+      "generative-edit",
+      "render"
+    ],
+    "inputs": [
+      "prompt",
+      "image",
+      "video",
+      "audio"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "usage-based"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:api": "fal.ai provides low-latency REST APIs and JavaScript/Python SDKs for running frontier video generation and editing models on serverless GPUs.",
+      "controlSurface:mcp": "fal.ai exposes official MCP integration so coding agents in Claude Code and Cursor can invoke hosted video and image endpoints."
+    },
+    "agent_features_since": "2025-05",
+    "agent_features_source": "https://fal.ai",
+    "verified_at": "2026-12-09",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "mux-mcp",
+    "name": "Mux (@mux/mcp)",
+    "url": "https://www.mux.com",
+    "pricingUrl": "https://www.mux.com/pricing",
+    "summary": "Developer video infrastructure API (encoding, streaming, clips, captions, analytics) with an official @mux/mcp server for agent-driven VOD and live workflows.",
+    "summaryZh": "面向开发者的视频基础设施 API（转码、流媒体、切片、字幕与监控），配套官方 @mux/mcp 服务器供 AI Agent 管理点播与直播流程。",
+    "categories": [
+      "video-apis",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "mcp"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "clipping",
+      "captions",
+      "transcode",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "media-url"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "usage-based"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:mcp": "Mux publishes the official @mux/mcp server enabling AI agents to manage video assets, clips, and streaming pipelines via MCP.",
+      "controlSurface:api": "Mux Video API handles programmable ingest, transcoding, clipping, auto-captions, and HLS delivery.",
+      "freeTier": "Mux pricing page lists a free starter allowance for testing video encoding and delivery."
+    },
+    "agent_features_since": "2025-05",
+    "agent_features_source": "https://www.mux.com",
+    "verified_at": "2026-12-09",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "comfyui-mcp",
+    "name": "ComfyUI",
+    "url": "https://comfy.org",
+    "pricingUrl": null,
+    "summary": "Open-source node-graph engine for local and cloud generative video pipelines (Wan, Hunyuan, LTX-Video, AnimateDiff) with community and official MCP control layers.",
+    "summaryZh": "开源节点式生成视频与图像工作流引擎（支持 Wan、Hunyuan、LTX-Video 等模型），可通过本地与云端 MCP 控制面供 Agent 编排流水线。",
+    "categories": [
+      "mcp-servers",
+      "generative-edit"
+    ],
+    "controlSurface": [
+      "mcp",
+      "api",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "generate",
+      "generative-edit",
+      "compose",
+      "render"
+    ],
+    "inputs": [
+      "prompt",
+      "image",
+      "video",
+      "json"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host",
+      "cloud"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "GPL-3.0",
+    "demo": null,
+    "evidence": {
+      "controlSurface:api": "ComfyUI exposes a local HTTP and WebSocket workflow API for executing JSON node graphs for video generation and compositing.",
+      "controlSurface:mcp": "ComfyUI node-graph pipelines can be driven by AI agents through MCP control layers that submit and monitor video workflows.",
+      "freeTier": "ComfyUI is free and open source under GPL-3.0 for local self-hosted video pipelines."
+    },
+    "agent_features_since": "2025-03",
+    "agent_features_source": "https://comfy.org",
+    "verified_at": "2026-12-09",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "mcp-for-blender",
+    "name": "Blender MCP",
+    "url": "https://github.com/ahujasid/mcp-for-blender",
+    "pricingUrl": null,
+    "summary": "Open-source MCP server bridging Claude and Cursor to Blender via a socket addon for natural-language 3D scene creation, camera animation, and video rendering.",
+    "summaryZh": "开源 Blender MCP 服务器，通过插件将 Claude 与 Cursor 接入 Blender，实现自然语言 3D 场景构建、镜头动画与视频渲染。",
+    "categories": [
+      "mcp-servers",
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "mcp",
+      "plugin"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "generate",
+      "compose",
+      "render"
+    ],
+    "inputs": [
+      "prompt",
+      "code-python"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host",
+      "local-desktop"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": null,
+    "evidence": {
+      "controlSurface:mcp": "Blender MCP connects Claude and MCP clients directly to Blender so agents can inspect scenes, execute Python, and render 3D animations.",
+      "freeTier": "Blender MCP is published under an open-source MIT license on GitHub for free local use."
+    },
+    "agent_features_since": "2025-03",
+    "agent_features_source": "https://github.com/ahujasid/mcp-for-blender",
+    "verified_at": "2026-12-09",
+    "note": "Community open-source project; not affiliated with the Blender Foundation.",
+    "existingInCatalog": false
+  },
+  {
+    "slug": "manim-mcp",
+    "name": "Manim MCP",
+    "url": "https://github.com/paulnegz/manim-mcp",
+    "pricingUrl": null,
+    "summary": "Open-source MCP server enabling AI coding agents to write, execute, and render programmatic Manim math, diagram, and technical explainer animations into video.",
+    "summaryZh": "开源 Manim MCP 服务器，让 AI 编程 Agent 直接编写、执行并渲染 Manim 数学、图表与技术原理动画视频。",
+    "categories": [
+      "mcp-servers",
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "compose",
+      "render",
+      "generate"
+    ],
+    "inputs": [
+      "code-python",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "open-source-self-host",
+      "local-desktop"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "demo": null,
+    "evidence": {
+      "controlSurface:mcp": "Manim MCP exposes a local Model Context Protocol server that lets agents author and render Manim Python animation scripts into video.",
+      "freeTier": "Manim MCP is open source and free to run locally with Manim Community."
+    },
+    "agent_features_since": "2025-03",
+    "agent_features_source": "https://github.com/paulnegz/manim-mcp",
+    "verified_at": "2026-12-09",
+    "note": null,
+    "existingInCatalog": false
+  },
+  {
+    "slug": "24fps",
+    "name": "24fps",
+    "url": "https://24fps.dev",
+    "pricingUrl": null,
+    "summary": "Motion-graphics prompt library, remote MCP server (24fps.dev/mcp), and installable agent skills for generating code-driven Remotion and web video animations.",
+    "summaryZh": "面向编程 Agent 的动态图形提示词库、远程 MCP 服务（24fps.dev/mcp）与可安装视频技能，助力生成 Remotion 与程序化视频动画。",
+    "categories": [
+      "agent-skills",
+      "mcp-servers",
+      "code-frameworks"
+    ],
+    "controlSurface": [
+      "mcp",
+      "skill",
+      "api"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "compose",
+      "templates",
+      "effects"
+    ],
+    "inputs": [
+      "prompt",
+      "code-react"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:mcp": "24fps exposes a remote MCP endpoint at https://24fps.dev/mcp for retrieving motion-graphics templates and agent animation recipes.",
+      "controlSurface:skill": "24fps distributes installable agent skills so coding agents can generate structured motion graphics scenes."
+    },
+    "agent_features_since": "2026-02",
+    "agent_features_source": "https://24fps.dev",
+    "verified_at": "2026-12-09",
+    "note": null,
     "existingInCatalog": false
   }
 ]

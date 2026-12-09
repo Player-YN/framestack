@@ -197,7 +197,7 @@ export default function AboutPage() {
           <h2 className="font-heading text-2xl font-semibold text-foreground">Open-source foundation</h2>
           <p>
             The application started from the MIT-licensed{" "}
-            <a className="text-primary underline" href="https://github.com/rohanpatriot/nextjs-directory-boilerplate">
+            <a className="text-primary underline" href="https://github.com/rohanpatriot/nextjs-directory-boilerplate" target="_blank" rel="noopener noreferrer">
               nextjs-directory-boilerplate
             </a>{" "}
             (copyright 2024 huntsyea): Next.js, TypeScript, Tailwind CSS, and shadcn/ui.

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { HotlinkImage } from "@/components/hotlink-image";
+import { outboundLink } from "@/lib/affiliates";
 import { cardAutonomyValue, cardControlValues, cardExportValues, cardFreeTierCopy, cardOpenSourceLabel } from "@/lib/card-facts";
 import type { CompactTool } from "@/lib/filter-core";
 import type { Locale } from "@/lib/types";
@@ -21,12 +22,13 @@ export function ToolThumb({ tool, eager = false }: { tool: Pick<CompactTool, "th
           width={320}
           height={160}
           eager={eager}
-          className="absolute inset-0 size-full object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="absolute inset-0 size-full object-cover opacity-85 brightness-95 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           fallback={<div className="grid size-full place-items-center font-heading text-3xl font-semibold text-muted-foreground/40">{tool.name.slice(0, 2)}</div>}
         />
       ) : (
         <div className="grid size-full place-items-center font-heading text-3xl font-semibold text-muted-foreground/40">{tool.name.slice(0, 2)}</div>
       )}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-t from-card/65 via-transparent to-card/20" />
       {tool.youtube ? (
         <span className="absolute bottom-2 right-2 rounded-full bg-black/70 px-2 py-0.5 font-mono text-xs text-white">▶ demo</span>
       ) : null}
@@ -42,6 +44,7 @@ export function ToolCard({ tool, locale = "en", className, eagerThumb = false }:
   const exportsShown = cardExportValues(tool, locale);
   const freeTier = cardFreeTierCopy(locale, tool.freeTier);
   const openSource = cardOpenSourceLabel(tool);
+  const out = outboundLink(tool, "site", "card");
   return (
     <article
       className={cn(
@@ -87,11 +90,11 @@ export function ToolCard({ tool, locale = "en", className, eagerThumb = false }:
         <span className="flex items-center gap-3">
           {openSource ? <span className="text-info-verified">{openSource}</span> : null}
           <a
-            href={tool.url}
+            href={out.href}
             target="_blank"
-            rel="noopener"
+            rel={out.rel}
             aria-label={zh ? `${tool.name} 官网（新标签页）` : `${tool.name} official site (opens in a new tab)`}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
           >
             <ArrowUpRight className="size-4" aria-hidden />
           </a>

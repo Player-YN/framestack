@@ -1,11 +1,17 @@
 import { SponsorWithFaq } from "@/components/views/sponsor-with-faq";
 import { pageMetadata } from "@/lib/metadata";
 
+export const revalidate = 3600;
+
 export const metadata = pageMetadata({
-  title: "Sponsor a homepage slot", description: "Homepage carousel $59/week or $179/month; Trending #2 $99/week or $299/month; Trending #3 $69/week or $199/month; bundle $329/month.", path: "/sponsor", locale: "en",
+  title: "Sponsor & Verified Express",
+  description:
+    "Fixed 30-day native sponsor slots ($249–$799, Founding-3 launch pricing $179–$599, one-time, no auto-renew) and $149 Verified Express 48h official setup on FrameStack.",
+  path: "/sponsor",
+  locale: "en",
   alt: { en: "/sponsor", zh: "/zh/sponsor" },
 });
-export default async function SponsorPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const params = await searchParams;
-  return <SponsorWithFaq locale="en" success={params.checkout === "success"} />;
+
+export default function SponsorPage() {
+  return <SponsorWithFaq locale="en" />;
 }

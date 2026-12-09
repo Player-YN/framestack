@@ -75,6 +75,11 @@ export function generateBaseMetadata(): Metadata {
   };
 }
 
+function canonicalFor(path: string): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return normalized === "/" ? `${siteConfig.url}/` : `${siteConfig.url}${normalized}`;
+}
+
 export function pageMetadata({
   title,
   description,
@@ -84,12 +89,12 @@ export function pageMetadata({
   locale = "en",
   openGraphLocale,
 }: PageMetadataOptions): Metadata {
-  const url = `${siteConfig.url}${path}`;
+  const url = canonicalFor(path);
   const languages = alt
     ? {
-        en: `${siteConfig.url}${alt.en}`,
-        "zh-CN": `${siteConfig.url}${alt.zh}`,
-        "x-default": `${siteConfig.url}${alt.en}`,
+        en: canonicalFor(alt.en),
+        "zh-CN": canonicalFor(alt.zh),
+        "x-default": canonicalFor(alt.en),
       }
     : undefined;
   return {
@@ -97,7 +102,7 @@ export function pageMetadata({
     description,
     alternates: { canonical: url, languages },
     robots: noIndex
-      ? { index: false, follow: false }
+      ? { index: false, follow: true }
       : {
           index: true,
           follow: true,
@@ -116,20 +121,11 @@ export function pageMetadata({
       locale: openGraphLocale ?? (locale === "zh" ? "zh_CN" : "en_US"),
       title,
       description,
-      images: [
-        {
-          url: "/og-default.png",
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-default.png"],
     },
   };
 }

@@ -1,0 +1,39 @@
+name: Weekly Catalog Freshness Audit
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate catalog schema
+        run: node scripts/check-catalog.mjs
+
+      - name: Run live URL and freshness audit
+        id: freshness
+        continue-on-error: true
+        run: |
+          node --experimental-strip-types --import ./scripts/register-alias.mjs scripts/audit-freshness.mjs --max-age-days=60 > freshness-report.txt
+          cat freshness-report.txt
+
+      - name: Upload freshness digest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-freshness-report
+          path: freshness-report.txt
+          retention-days: 30

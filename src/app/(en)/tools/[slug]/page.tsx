@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { ToolOfficialResources } from "@/components/tool-official-resources";
 import { ToolView } from "@/components/views/tool-view";
 import { clampWords, enSummary, getTool, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,10 +25,5 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const tool = getTool(slug);
   if (!tool) notFound();
-  return (
-    <>
-      <ToolView tool={tool} locale="en" />
-      <ToolOfficialResources tool={tool} locale="en" />
-    </>
-  );
+  return <ToolView tool={tool} locale="en" />;
 }

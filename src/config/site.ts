@@ -13,7 +13,7 @@ export const siteConfig = {
     "AI Agent 视频剪辑工具目录：对话式剪辑、Premiere/达芬奇 MCP、剪辑 API、自动粗剪与字幕。每项属性均有官网证据，未确认的字段留空。",
   url: publicSiteUrl(),
   locale: "en_US",
-  verifiedOn: "2026-11-04",
+  verifiedOn: "2026-12-09",
   template: "Started from the MIT nextjs-directory-boilerplate (copyright 2024 huntsyea).",
   operator: {
     name: "ExGrowth LLC",

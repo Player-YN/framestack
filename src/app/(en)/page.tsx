@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
 
 export const metadata = pageMetadata({
-  title: "AI agent video editing tools — MCP, APIs, chat editors",
+  title: "FrameStack — AI Agent Video Editing Tools (MCP, APIs & Chat Editors)",
   description: siteConfig.description,
   path: "/",
   alt: { en: "/", zh: "/zh" },

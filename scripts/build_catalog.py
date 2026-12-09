@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
-"""Build src/data/tools.json from figures checked on 2026-11-03.
+"""ARCHIVED / GUARDED LEGACY SCRIPT — DO NOT RUN.
 
-Prices are only the ones read off Runway's developer pricing page
-(1 credit = $0.01). Star counts are from the GitHub API unless marked
-24fps.dev, which published counts it attributes to the GitHub API.
+This legacy script wrote an obsolete pre-v2 schema (`website`, `stars`, `lastVerified`)
+and would overwrite the verified v2 `src/data/tools.json` catalog.
+Use `npm run catalog` (`node scripts/check-catalog.mjs`) to validate the catalog
+and `node scripts/audit-freshness.mjs` to check live URLs and freshness.
 """
 
 from __future__ import annotations
+
+import sys
+
+if __name__ == "__main__":
+    sys.stderr.write(
+        "ERROR: scripts/build_catalog.py is archived and disabled to protect src/data/tools.json.\n"
+        "Run `npm run catalog` (`node scripts/check-catalog.mjs`) or `node scripts/audit-freshness.mjs` instead.\n"
+    )
+    sys.exit(1)
 
 import json
 from pathlib import Path

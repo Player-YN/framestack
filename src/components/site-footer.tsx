@@ -25,12 +25,13 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
     {
       title: "FrameStack",
       links: [
-        { href: zh ? "/zh/pricing" : "/pricing", label: zh ? "Agent 方案" : "Agent pricing" },
-        { href: zh ? "/zh/sponsor" : "/sponsor", label: zh ? "赞助广告位" : "Sponsor a slot" },
+        { href: zh ? "/zh/pricing" : "/pricing", label: zh ? "Pro 数据集与 MCP" : "Pro Dataset & MCP" },
+        { href: zh ? "/zh/sponsor" : "/sponsor", label: zh ? "赞助与加急核验" : "Sponsor & Express" },
         { href: zh ? "/zh/compare" : "/compare", label: zh ? "工具对比" : "Comparisons" },
         { href: zh ? "/zh/alternatives" : "/alternatives", label: zh ? "替代方案" : "Alternatives" },
-        { href: zh ? "/zh/about" : "/about", label: zh ? "关于与数据来源" : "About and sources" },
+        { href: zh ? "/zh/about" : "/about", label: zh ? "关于与评测方法" : "About & methodology" },
         { href: zh ? "/zh/submit" : "/submit", label: zh ? "提交收录" : "Submit a listing" },
+        { href: zh ? "/zh/badge" : "/badge", label: zh ? "收录徽章" : "Verified badge" },
         { href: zh ? "/zh/newsletter" : "/newsletter", label: zh ? "订阅" : "Newsletter" },
         { href: zh ? "/zh/contact" : "/contact", label: zh ? "联系" : "Contact" },
         { href: zh ? "/zh/privacy" : "/privacy", label: zh ? "隐私" : "Privacy" },
@@ -112,7 +113,12 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
           </svg>
         </div>
 
-        <div className="mt-6 flex min-w-0 flex-col gap-4 border-t border-border/60 pt-6">
+        <div className="mt-6 flex min-w-0 flex-col gap-3 border-t border-border/60 pt-6">
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {zh
+              ? "部分工具外链可能为合作推广链接。赞助广告位与推广链接绝不影响自然排序、属性或官网核验结果。"
+              : "Some outbound tool links may be partner/affiliate links. Sponsorships and partner links never affect organic rankings, attributes, or verification."}
+          </p>
           <p className="text-sm text-muted-foreground">
             © <CopyrightYear /> FrameStack — {zh ? "由 " : "Operated by "}
             <a
@@ -123,75 +129,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
             >
               {siteConfig.operator.legalName}
             </a>
-            {zh ? " 运营。" : "."} Built on the MIT nextjs-directory-boilerplate.
+            {zh ? " 运营。" : "."}
           </p>
-          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-            <p className="w-full text-sm text-muted-foreground">{zh ? "也被这些目录收录" : "Also listed on"}</p>
-            <a href="https://aitop10.tools/" target="_blank" className="text-sm text-muted-foreground">AiTop10 Tools</a>
-            <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground underline-offset-2 hover:underline">
-              Twelve Tools
-            </a>
-            <a href="https://startupfa.me/s/framestack?utm_source=framestack.tools" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
-              {/* Startup Fame free Verified listing badge (homepage requirement). */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://startupfa.me/badges/featured-badge-small.webp"
-                width={224}
-                height={36}
-                alt="FrameStack - Featured on Startup Fame"
-              />
-            </a>
-            <a href="https://fazier.com" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
-              {/* Preserve Fazier's official external SVG embed. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
-                width={120}
-                alt="Fazier badge"
-              />
-            </a>
-            <a href="https://findly.tools/framestack?utm_source=framestack" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
-              {/* Findly.tools free listing badge (required to publish). */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://findly.tools/badges/findly-tools-badge-light.svg"
-                width={140}
-                height={40}
-                alt="Featured on Findly.tools"
-              />
-            </a>
-            <a href="https://www.indietools.app/products/framestack" target="_blank" rel="noopener noreferrer" className="w-fit shrink-0">
-              {/* IndieTools free listing badge (required for Free review). */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://www.indietools.app/badges/listed-on-indietools-light.png"
-                width={176}
-                height={56}
-                alt="Listed on IndieTools"
-              />
-            </a>
-            <a href="https://theaitoolsdir.com/product/framestack?ref=badge" rel="dofollow noopener noreferrer">
-              {/* TheAIToolsDir free listing badge (required for free review). */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://theaitoolsdir.com/badge/framestack.svg"
-                alt="Featured on TheAIToolsDir"
-                width={182}
-                height={46}
-              />
-            </a>
-            <a href="https://www.launchvault.dev" target="_blank" title="Feature On Launch Vault" className="w-fit shrink-0">
-              {/* Launch Vault free-submit feature badge (dofollow; keep valut spelling in SVG URL). */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://www.launchvault.dev/images/badges/launch-valut-badge.svg"
-                width={195}
-                height={40}
-                alt="Feature On Launch Vault"
-                style={{ width: 195, height: "auto" }}
-              />
-            </a>
-          </div>
         </div>
       </div>
     </footer>

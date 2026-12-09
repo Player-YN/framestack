@@ -127,14 +127,14 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
             onClick={openSearch}
             onPointerEnter={preloadSearch}
             onFocus={preloadSearch}
+            aria-label={zh ? "搜索工具（⌘K）" : "Search tools (⌘K)"}
             className={cn(
-              "hidden h-11 min-w-[12rem] items-center gap-2 rounded-full border border-border/70 bg-surface-1 px-4 text-base text-foreground/85 transition-colors duration-150 hover:border-primary lg:flex",
+              "group hidden h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 text-sm text-muted-foreground transition-colors duration-150 hover:border-primary/50 hover:bg-white/[0.06] hover:text-foreground lg:inline-flex",
               focusRing,
             )}
           >
-            <Search className="size-5 shrink-0 text-primary" aria-hidden />
-            <span>{zh ? "搜索工具" : "Search tools"}</span>
-            <kbd className="ml-auto rounded-md border border-border/70 px-1.5 py-0.5 font-mono text-sm text-primary">⌘K</kbd>
+            <Search className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
+            <kbd className="font-mono text-[11px] text-muted-foreground/85">⌘K</kbd>
           </button>
           <div className="hidden sm:block">
             <LangSwitch />
@@ -142,7 +142,7 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
           <Link
             href={submit.href}
             className={cn(
-              "hidden min-h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-base font-semibold text-primary-foreground transition-[filter] hover:brightness-110 md:inline-flex",
+              "hidden h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-[filter] hover:brightness-110 md:inline-flex",
               focusRing,
             )}
           >
@@ -155,9 +155,9 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
             onPointerEnter={preloadSearch}
             onFocus={preloadSearch}
             aria-label={zh ? "搜索工具" : "Search tools"}
-            className={cn("grid size-11 place-items-center rounded-full border border-border/70 text-foreground lg:hidden", focusRing)}
+            className={cn("grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-foreground transition-colors hover:border-primary/50 lg:hidden", focusRing)}
           >
-            <Search className="size-5" aria-hidden />
+            <Search className="size-4" aria-hidden />
           </button>
           <button
             type="button"
@@ -167,9 +167,9 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
             aria-expanded={menuOpen}
             aria-haspopup="dialog"
             aria-label={zh ? "打开菜单" : "Open menu"}
-            className={cn("grid size-11 place-items-center rounded-full border border-border/70 text-foreground xl:hidden", focusRing)}
+            className={cn("grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-foreground transition-colors hover:border-primary/50 xl:hidden", focusRing)}
           >
-            <Menu className="size-5" aria-hidden />
+            <Menu className="size-4" aria-hidden />
           </button>
           {menuOn ? (
             <MobileNav open={menuOpen} onOpenChange={setMenuOpen} locale={locale} links={links} current={current} submit={submit} />

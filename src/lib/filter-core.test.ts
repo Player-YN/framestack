@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   canonicalizeFacetSearchParams,
   canonicalToolsHref,
+  filterList,
   parseFilterParams,
   redirectHomeFilters,
   type FacetDef,
@@ -115,4 +116,34 @@ test("canonicalizeFacetSearchParams rewrites mixed case and drops Agent", () => 
   assert.equal(params.get("control"), "mcp");
   assert.equal(params.get("autonomy"), "agentic");
   assert.equal(canonicalizeFacetSearchParams(params, sample), false);
+});
+
+test("filterList matches multi-token whitespace queries across fields", () => {
+  const items = [
+    {
+      controlSurface: ["mcp"],
+      autonomy: "agentic",
+      editOps: ["rough-cut"],
+      exports: ["xml-premiere"],
+      hosting: ["local"],
+      pricingModel: ["free-oss"],
+      freeTier: true,
+      openSource: true,
+      search: "premiere pro mcp adobe premiere bridge mcp xml-premiere free-oss",
+    },
+    {
+      controlSurface: ["api"],
+      autonomy: "programmatic",
+      editOps: ["render"],
+      exports: ["mp4"],
+      hosting: ["cloud"],
+      pricingModel: ["freemium"],
+      freeTier: true,
+      openSource: false,
+      search: "shotstack cloud video api render mp4 free freemium",
+    },
+  ];
+  assert.equal(filterList(items, { q: "Premiere MCP" }, sample).length, 1);
+  assert.equal(filterList(items, { q: "free API" }, sample).length, 1);
+  assert.equal(filterList(items, { q: "Premiere API" }, sample).length, 0);
 });

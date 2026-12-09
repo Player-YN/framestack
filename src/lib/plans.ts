@@ -1,24 +1,105 @@
+/**
+ * Personal-Stripe-ready one-time SKUs (zero auto-renew dispute risk, instant or 48h delivery).
+ * Optional `paymentLinkEnv` lets live Stripe Payment Links activate with a single Vercel env var.
+ */
 export const plans = [
-  { id: "monthly", name: "Monthly", nameZh: "月付", amount: 2900, mode: "subscription", interval: "month", env: "STRIPE_PRICE_MONTHLY" },
-  { id: "annual", name: "Annual", nameZh: "年付", amount: 29000, mode: "subscription", interval: "year", env: "STRIPE_PRICE_ANNUAL" },
-  { id: "lifetime", name: "Lifetime", nameZh: "终身", amount: 59900, mode: "payment", interval: null, env: "STRIPE_PRICE_LIFETIME" },
+  {
+    id: "dataset-pro",
+    name: "Pro Dataset & Local MCP",
+    nameZh: "Pro 数据集与本地 MCP",
+    amount: 4900,
+    mode: "payment",
+    interval: null,
+    env: "STRIPE_PRICE_DATASET_PRO",
+    paymentLinkEnv: "NEXT_PUBLIC_STRIPE_LINK_DATASET_PRO",
+  },
+  {
+    id: "dataset-annual",
+    name: "Team Annual Drops",
+    nameZh: "团队年度更新包",
+    amount: 12900,
+    mode: "payment",
+    interval: null,
+    env: "STRIPE_PRICE_DATASET_ANNUAL",
+    paymentLinkEnv: "NEXT_PUBLIC_STRIPE_LINK_DATASET_ANNUAL",
+  },
 ] as const;
+
 export type PlanId = (typeof plans)[number]["id"];
 export function getPlan(id: unknown) {
-  return plans.find(plan => plan.id === id);
+  return plans.find((plan) => plan.id === id);
 }
 
-/* Sponsor placements (vendor-facing). Kept separate from agent plans so they never grant API entitlements. */
-export const sponsorPlans = [
-  { id: "sponsor-carousel-week", slot: "carousel", name: "Homepage carousel · weekly", nameZh: "首页轮播 · 周租", amount: 5900, mode: "subscription", interval: "week", env: "STRIPE_PRICE_SPONSOR_CAROUSEL_WEEK" },
-  { id: "sponsor-carousel-month", slot: "carousel", name: "Homepage carousel · monthly", nameZh: "首页轮播 · 月租", amount: 17900, mode: "subscription", interval: "month", env: "STRIPE_PRICE_SPONSOR_CAROUSEL_MONTH" },
-  { id: "sponsor-trending2-week", slot: "trending-2", name: "Trending #2 · weekly", nameZh: "Trending 第 2 位 · 周租", amount: 9900, mode: "subscription", interval: "week", env: "STRIPE_PRICE_SPONSOR_TRENDING2_WEEK" },
-  { id: "sponsor-trending2-month", slot: "trending-2", name: "Trending #2 · monthly", nameZh: "Trending 第 2 位 · 月租", amount: 29900, mode: "subscription", interval: "month", env: "STRIPE_PRICE_SPONSOR_TRENDING2_MONTH" },
-  { id: "sponsor-trending3-week", slot: "trending-3", name: "Trending #3 · weekly", nameZh: "Trending 第 3 位 · 周租", amount: 6900, mode: "subscription", interval: "week", env: "STRIPE_PRICE_SPONSOR_TRENDING3_WEEK" },
-  { id: "sponsor-trending3-month", slot: "trending-3", name: "Trending #3 · monthly", nameZh: "Trending 第 3 位 · 月租", amount: 19900, mode: "subscription", interval: "month", env: "STRIPE_PRICE_SPONSOR_TRENDING3_MONTH" },
-  { id: "sponsor-bundle-month", slot: "bundle", name: "Bundle: carousel + Trending #2 + #3 · monthly", nameZh: "套餐：轮播 + Trending 第 2、3 位 · 月租", amount: 32900, mode: "subscription", interval: "month", env: "STRIPE_PRICE_SPONSOR_BUNDLE_MONTH" },
+/** Expedited vendor verification & official setup profile (editorial firewall enforced). */
+export const verificationPlans = [
+  {
+    id: "verified-express",
+    name: "Verified Express Setup",
+    nameZh: "48 小时加急核验与官方配置",
+    amount: 14900,
+    mode: "payment",
+    interval: null,
+    env: "STRIPE_PRICE_VERIFIED_EXPRESS",
+    paymentLinkEnv: "NEXT_PUBLIC_STRIPE_LINK_VERIFIED_EXPRESS",
+  },
+  {
+    id: "verified-annual",
+    name: "Verified Maintenance Pass",
+    nameZh: "年度核验维护通行证",
+    amount: 29900,
+    mode: "payment",
+    interval: null,
+    env: "STRIPE_PRICE_VERIFIED_ANNUAL",
+    paymentLinkEnv: "NEXT_PUBLIC_STRIPE_LINK_VERIFIED_ANNUAL",
+  },
 ] as const;
+
+export type VerificationPlanId = (typeof verificationPlans)[number]["id"];
+export function getVerificationPlan(id: unknown) {
+  return verificationPlans.find((plan) => plan.id === id);
+}
+
+/** Fixed 30-day one-time native sponsor passes (no auto-renew; Founding-3 launch pricing). */
+export const sponsorPlans = [
+  {
+    id: "sponsor-category-30d",
+    slot: "category",
+    name: "Category Hub Spotlight · 30 days",
+    nameZh: "分类页精选位 · 30 天",
+    amount: 24900,
+    foundingAmount: 17900,
+    mode: "payment",
+    interval: "30-day" as const,
+    env: "STRIPE_PRICE_SPONSOR_CATEGORY_30D",
+    paymentLinkEnv: "NEXT_PUBLIC_STRIPE_LINK_SPONSOR_CATEGORY",
+  },
+  {
+    id: "sponsor-homepage-30d",
+    slot: "homepage",
+    name: "Homepage Featured Slot · 30 days",
+    nameZh: "首页精选/热门第 2 位 · 30 天",
+    amount: 49900,
+    foundingAmount: 34900,
+    mode: "payment",
+    interval: "30-day" as const,
+    env: "STRIPE_PRICE_SPONSOR_HOMEPAGE_30D",
+    paymentLinkEnv: "NEXT_PUBLIC_STRIPE_LINK_SPONSOR_HOMEPAGE",
+  },
+  {
+    id: "sponsor-takeover-30d",
+    slot: "takeover",
+    name: "Launch Takeover Bundle · 30 days",
+    nameZh: "新品发布全站组合 · 30 天",
+    amount: 79900,
+    foundingAmount: 59900,
+    mode: "payment",
+    interval: "30-day" as const,
+    env: "STRIPE_PRICE_SPONSOR_TAKEOVER_30D",
+    paymentLinkEnv: "NEXT_PUBLIC_STRIPE_LINK_SPONSOR_TAKEOVER",
+  },
+] as const;
+
 export type SponsorPlanId = (typeof sponsorPlans)[number]["id"];
 export function getSponsorPlan(id: unknown) {
-  return sponsorPlans.find(plan => plan.id === id);
+  return sponsorPlans.find((plan) => plan.id === id);
 }

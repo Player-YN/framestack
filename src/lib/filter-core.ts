@@ -40,6 +40,8 @@ export interface CompactTool extends Filterable {
   youtube: boolean;
   /** Values that carry an official-page snippet, as "field:value" or "field". */
   ev: string[];
+  verifiedAt?: string;
+  verifiedCount?: number;
 }
 
 export const FACET_KEYS: FacetKey[] = ["control", "autonomy", "ops", "export", "hosting", "pricing", "free", "oss"];
@@ -155,11 +157,18 @@ function matchesFacet(tool: Filterable, facet: FacetDef, selected: string[]): bo
 }
 
 export function filterList<T extends Filterable>(list: T[], state: FilterState, facets: FacetDef[], skip?: FacetKey): T[] {
-  const q = state.q?.toLowerCase();
+  const tokens = (state.q ?? "")
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
   return list.filter((tool) => {
-    if (q) {
-      const hay = tool.search ?? `${tool.name} ${tool.summary ?? ""} ${tool.slug} ${tool.editOps.join(" ")}`;
-      if (!hay.toLowerCase().includes(q)) return false;
+    if (tokens.length) {
+      const hay = (
+        tool.search ??
+        `${tool.name} ${tool.summary ?? ""} ${tool.slug} ${tool.controlSurface.join(" ")} ${tool.editOps.join(" ")} ${tool.exports.join(" ")} ${tool.hosting.join(" ")} ${tool.pricingModel.join(" ")} ${tool.freeTier === true ? "free free tier" : ""} ${tool.openSource ? "open source oss" : ""}`
+      ).toLowerCase();
+      if (!tokens.every((token) => hay.includes(token))) return false;
     }
     for (const facet of facets) {
       if (facet.key === skip) continue;

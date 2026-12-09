@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Faq1 } from "@/components/blocks/faq-1";
+import { ComparePicker } from "@/components/compare-picker";
 import { Crumbs } from "@/components/crumbs";
 import { JobEntry } from "@/components/job-entry";
-import { compareIndexEntries, compareIndexSections, compareSlug, getTool } from "@/lib/catalog";
+import { compareIndexEntries, compareIndexSections, compareSlug, getTool, toCompact, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { compareIndexPageFaq } from "@/lib/page-faq";
 import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
@@ -45,6 +46,7 @@ export default function CompareIndex() {
         title="Compare inside a job"
         desc="Open a hub for its comparison table, or pick a pair below. Pairs are grouped by the first tool’s hub."
       />
+      <ComparePicker tools={tools.map((t) => toCompact(t, "en"))} locale="en" />
       {sections.map(({ hub, pairs }) => (
         <section key={hub.slug} className="flex min-w-0 flex-col gap-3">
           <h2 className="font-heading text-xl font-semibold">

@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       // Faceted/filter combinations are client views of the same static pages; keep crawlers on
       // canonical URLs. Plain category, tool, compare and alternatives paths stay crawlable.
-      disallow: FACET_PARAMS.flatMap((k) => [`/*?${k}=`, `/*&${k}=`]),
+      disallow: ["/go/", "/api/", ...FACET_PARAMS.flatMap((k) => [`/*?${k}=`, `/*&${k}=`])],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,

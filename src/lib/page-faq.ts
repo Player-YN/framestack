@@ -4,7 +4,7 @@ import { cardAutonomyValue, cardControlValues, cardExportValues, cardFreeTierCop
 import { compareIndexSections, compareSlug, facets, getTool, hubs, tools, toolsInHub } from "@/lib/catalog";
 import { countFacet, type FacetKey } from "@/lib/filter-core";
 import { fl, ui, vl } from "@/lib/labels";
-import { plans, sponsorPlans } from "@/lib/plans";
+import { plans, sponsorPlans, verificationPlans } from "@/lib/plans";
 import { sponsorInquiryCta, sponsorInquiryTerms } from "@/lib/sponsor-inquiry";
 import type { Locale, Tool } from "@/lib/types";
 
@@ -561,94 +561,112 @@ function usd(cents: number) {
   return `$${cents / 100}`;
 }
 
-/** Facts already rendered on /pricing and /zh/pricing. Checkout copy follows whether test checkout is configured. */
+/** Facts already rendered on /pricing and /zh/pricing. Checkout copy follows whether live Stripe Payment Links are configured. */
 export function pricingPageFaq(locale: Locale, stripeConfigured = false): FaqItem[] {
   const zh = locale === "zh";
-  const access = zh ? "Agent MCP/API 访问" : "Agent MCP/API access";
-  const [monthly, annual, lifetime] = plans;
+  const [pro, annual] = plans;
   const plansAnswer = zh
     ? [
-        `${monthly.nameZh} ${usd(monthly.amount)}/月。按月订阅，灵活开始。${access}`,
-        `${annual.nameZh} ${usd(annual.amount)}/年。10 倍月费，覆盖全年。${access}`,
-        `${lifetime.nameZh} ${usd(lifetime.amount)} 一次性。默认方案。约 20 倍月费，终身访问。${access}`,
-      ].join("。") + "。"
+        `目录浏览 $0 永久免费。`,
+        `${pro.nameZh} ${usd(pro.amount)} 一次性。完整标准化 tools.json 与 tools.csv，含本地 framestack-mcp (stdio) 包，无 API 限流、无订阅扣费。`,
+        `${annual.nameZh} ${usd(annual.amount)}/年（一次性）。包含当前完整 Pro 数据集与本地 MCP 包，加未来 4 次季度核验快照与变更 Diff 日志，不自动续费。`,
+      ].join("")
     : [
-        `${monthly.name} ${usd(monthly.amount)}/month. Start with a monthly subscription. ${access}`,
-        `${annual.name} ${usd(annual.amount)}/year. 10× monthly pricing for a full year. ${access}`,
-        `${lifetime.name} ${usd(lifetime.amount)} once. Default plan. About 20× monthly pricing, for lifetime access. ${access}`,
-      ].join(". ") + ".";
+        `Directory $0 always free.`,
+        `${pro.name} ${usd(pro.amount)} one-time. Normalized tools.json & tools.csv plus ready-to-run local framestack-mcp stdio pack, zero rate limits, zero recurring billing.`,
+        `${annual.name} ${usd(annual.amount)}/year once. Includes current Pro Dataset & local framestack-mcp pack plus 4 quarterly verified catalog drops, never auto-renews.`,
+      ].join(" ");
   const checkout = stripeConfigured
     ? zh
-      ? "Stripe 测试模式 · 仅使用测试支付信息。"
-      : "Stripe Test Mode · Use test payment details only."
+      ? "支持 Stripe 一次性安全结账并附带 PDF 收据；7 天内如数据与文档 Schema 不符可全额退款。"
+      : "One-time Stripe checkout with automatic PDF invoice; 7-day refund if files don't match the documented schema."
     : zh
-      ? "结账尚未开放。发邮件咨询方案，此页不会扣款，也不会开通订阅。"
-      : "Checkout is not open. Request a plan by email. This page does not charge a card or start a subscription.";
+      ? "当前通过邮件发单交付（一次性买断，不自动续费）；7 天内如数据与文档 Schema 不符可全额退款。"
+      : "Direct email fulfillment while live Stripe Payment Links are wired (one-time purchase, zero auto-renew); 7-day schema-match refund guarantee.";
   const action = stripeConfigured
     ? zh
-      ? `${plans.map((plan) => `选择${plan.nameZh}`).join("。")}。自动续订，可取消。一次支付，无需续订。`
-      : `${plans.map((plan) => `Choose ${plan.name}`).join(". ")}. Renews automatically. Cancel anytime. One payment. No renewal.`
+      ? `立即购买 — ${usd(pro.amount)}。购买年度通行证 — ${usd(annual.amount)}。一次性买断，无自动续费；7 天 Schema 不符退款保障。`
+      : `Get instant access — ${usd(pro.amount)}. Buy annual pass — ${usd(annual.amount)}. One-time purchase, no renewal; 7-day schema-match refund.`
     : zh
-      ? `${agentAccessInquiry(monthly, "zh").label}。咨询不会扣款。`
-      : `${agentAccessInquiry(monthly, "en").label}. The request does not take payment.`;
+      ? `${agentAccessInquiry(pro, "zh").label} — ${usd(pro.amount)}。${agentAccessInquiry(annual, "zh").label} — ${usd(annual.amount)}。一次性买断，无自动续费；7 天 Schema 不符退款保障。`
+      : `${agentAccessInquiry(pro, "en").label} — ${usd(pro.amount)}. ${agentAccessInquiry(annual, "en").label} — ${usd(annual.amount)}. One-time purchase, no renewal; 7-day schema-match refund.`;
   return [
     {
-      q: zh ? "本页的付费方案是做什么的？" : "What are the paid plans on this page for?",
+      q: zh ? "本页的付费方案是做什么的？" : "What are the paid packs on this page for?",
       a: zh
-        ? `为你的 Agent 选择方案。目录浏览永久免费。付费方案用于 Agent MCP/API 访问，与工具收录和赞助广告位分开。`
-        : "Choose a plan for your agent. The directory is free to browse. Paid plans are for Agent MCP/API access, separate from vendor listings and sponsor placements.",
+        ? "Pro 目录数据集与本地 MCP 包。目录浏览永久免费。需要离线分析、内部选型表或让 Claude Code / Cursor 无 API 限流直查全部核验数据的团队，可直接获取结构化数据集与本地 framestack-mcp 包。"
+        : "Pro Catalog Dataset & Local MCP Pack. Human directory browsing is always free. Teams building agent workflows or internal vendor evaluations can get the clean verified dataset (JSON/CSV) and local framestack-mcp stdio pack as a simple one-time purchase.",
     },
     {
-      q: zh ? "本页的结账开放了吗？" : "Is checkout open on this page?",
+      q: zh ? "支付方式与退款保障是什么？" : "How do checkout and refunds work on this page?",
       a: checkout,
     },
     {
-      q: zh ? "本页列出哪些方案和价格？" : "Which plans and prices does this page list?",
+      q: zh ? "本页列出哪些方案和价格？" : "Which packs and prices does this page list?",
       a: plansAnswer,
     },
     {
-      q: stripeConfigured
-        ? zh
-          ? "本页的支付按钮怎么说？"
-          : "What do the payment buttons on this page say?"
-        : zh
-          ? "怎样咨询方案，咨询会扣款吗？"
-          : "How do you request a plan, and does the request take payment?",
+      q: zh ? "购买或获取按钮怎么说，会自动续费吗？" : "What do the purchase buttons say, and do packs auto-renew?",
       a: action,
     },
     {
-      q: zh ? "免费试用怎么说？" : "What does the free trial section say?",
+      q: zh ? "托管计量 API 与实时 Webhook 开放了吗？" : "Is the hosted metered API & live webhooks open yet?",
       a: zh
-        ? "免费试用：每月 100 次调用。无需信用卡。试用密钥发放功能将稍后开放；目前此处仅说明试用额度。"
-        : "Free trial: 100 calls per month. No card required. Trial key issuance is coming later; this describes the trial allowance.",
+        ? "托管计量 API 与实时 Webhook 仍在开发中，我们不会对未上线功能预收费用。欢迎登记候补名单。"
+        : "Hosted API metering and live webhooks are not billed until live. Join the early-access waitlist to be notified at launch.",
     },
     {
-      q: zh ? "免费收录和首页广告位的链接是什么？" : "Where does this page link for a free listing or a homepage sponsor slot?",
+      q: zh ? "免费收录、加急核验和赞助广告位的链接是什么？" : "Where does this page link for free listings, Verified Express, or sponsor slots?",
       a: zh
-        ? "提交收录供人工审核同样免费。提交收录。想推广你的工具？赞助首页广告位。"
-        : "Submitting a listing for review is also free. Submit a listing. Want to promote your tool? Sponsor a homepage slot.",
+        ? "提交收录供人工审核始终免费。提交收录。想推广你的工具或申请 48 小时加急核验？查看赞助与加急方案。"
+        : "Submitting a listing for review is always free. Submit a listing. Want to promote your tool or book Verified Express? View sponsor & express slots.",
     },
   ];
 }
 
 const sponsorSlotCopy = [
-  { slot: "carousel", en: "Homepage carousel", zh: "首页轮播", descEn: "One card in the homepage Featured row (max 1 of 4 cards).", descZh: "首页「精选」行中的一张卡片（4 张中最多 1 张）。" },
-  { slot: "trending-2", en: "Trending #2", zh: "Trending 第 2 位", descEn: "Fixed #2 position in the homepage Trending list. #1 is never for sale.", descZh: "首页 Trending 固定第 2 位。第 1 位永不出售。" },
-  { slot: "trending-3", en: "Trending #3", zh: "Trending 第 3 位", descEn: "Fixed #3 position in the homepage Trending list.", descZh: "首页 Trending 固定第 3 位。" },
-  { slot: "bundle", en: "Bundle", zh: "组合套餐", descEn: "Carousel + Trending #2 + Trending #3 for a month (saves $348 vs. separate).", descZh: "轮播 + Trending 第 2、3 位，一个月（比单买省 $348）。" },
+  {
+    slot: "category",
+    en: "Category Hub Spotlight",
+    zh: "分类页精选位",
+    descEn: "1 clearly labeled Sponsored card inside one workflow hub (e.g. MCP servers, Video APIs, Captions, Chat editors) for 30 days.",
+    descZh: "在指定工作流分类页（如 MCP、视频 API、字幕切片或对话剪辑）展示 1 张明确标注 Sponsored 的卡片，固定 30 天。",
+  },
+  {
+    slot: "homepage",
+    en: "Homepage Featured Slot",
+    zh: "首页精选 / 热门第 2 位",
+    descEn: "Featured row card (1 of 4) OR fixed Trending #2 position on `/` and `/zh` for 30 days. Trending #1 is never for sale.",
+    descZh: "在 `/` 与 `/zh` 首页精选行（4 张中最多 1 张）或 Trending 固定第 2 位展示 30 天。热门 #1 永不出售。",
+  },
+  {
+    slot: "takeover",
+    en: "Launch Takeover Bundle",
+    zh: "新品发布全站组合",
+    descEn: "Homepage Featured + 1 Category Hub Spotlight + Verified Express 48h official setup module for a major launch month.",
+    descZh: "首页精选位 + 1 个核心分类页精选位 + 48 小时加急官方配置档案（含 MCP/CLI 卡片），适合重大版本发布月。",
+  },
 ] as const;
 
 function sponsorSlotsAnswer(locale: Locale) {
   const zh = locale === "zh";
   return sponsorSlotCopy
     .map((group) => {
-      const prices = sponsorPlans
-        .filter((plan) => plan.slot === group.slot)
-        .map((plan) => `${usd(plan.amount)}${plan.interval === "week" ? (zh ? "/周" : "/week") : zh ? "/月" : "/month"}`)
-        .join(zh ? "。" : ". ");
-      return zh ? `${group.zh}。${group.descZh}${prices}。` : `${group.en}. ${group.descEn} ${prices}.`;
+      const plan = sponsorPlans.find((entry) => entry.slot === group.slot)!;
+      const price = zh
+        ? `创始三席特惠 ${usd(plan.foundingAmount)}（标准价 ${usd(plan.amount)}）/ 30 天（一次性）`
+        : `Founding-3 rate ${usd(plan.foundingAmount)} (standard ${usd(plan.amount)}) / 30 days once`;
+      return zh ? `${group.zh}。${group.descZh}${price}。` : `${group.en}. ${group.descEn} ${price}.`;
     })
     .join(zh ? "" : " ");
+}
+
+function sponsorExpressAnswer(locale: Locale) {
+  const zh = locale === "zh";
+  const [express, annual] = verificationPlans;
+  return zh
+    ? `${express.nameZh} ${usd(express.amount)} 一次性：48 个工作小时内完成官方页面逐项核验、双语简介与可复制 MCP/CLI 配置卡片上线；超时全额退款。${annual.nameZh} ${usd(annual.amount)}/年（一次性）：包含首次 48 小时加急官方配置 + 未来 4 次季度文档/定价/MCP 变动复核更新（单次年付，不自动续费）。仅加速审核与排版，绝不售卖核验勾号或自然排名。`
+    : `${express.name} ${usd(express.amount)} one-time: 48-business-hour official-page audit, bilingual EN+ZH summary, and copyable Official Setup & Resources card; 100% refund if SLA is missed. ${annual.name} ${usd(annual.amount)}/yr once: Initial 48h Verified Express setup plus 4 quarterly doc, pricing, and MCP re-verifications (one-time annual pass, no auto-renew). Expedited formatting & review only — never buys checkmarks or rankings.`;
 }
 
 function sponsorRulesAnswer(locale: Locale) {
@@ -658,66 +676,55 @@ function sponsorRulesAnswer(locale: Locale) {
     zh ? "付费内容最多占首屏 30%；未售出的位置显示自然结果。" : "Paid entries take at most 30% of the first screen; unsold slots show organic results.",
     zh ? "赞助不改变工具页、证据、自然排序或 MCP/API 输出。" : "Sponsorship never changes tool pages, evidence, organic ranking, or MCP/API output.",
     ...sponsorInquiryTerms[locale],
-    zh ? "投放前人工审核素材，不符合目录主题的可退款。" : "Creative is reviewed before going live; off-topic placements are refunded.",
+    zh ? "投放前人工审核素材，不符合目录主题的可全额退款。" : "Creative is reviewed before going live; off-topic placements receive a 100% refund.",
   ];
-  return `${zh ? "规则" : "Rules"}. ${lines.join(" ")}`;
+  return `${zh ? "规则与退款保障" : "Rules & refund policy"}. ${lines.join(" ")}`;
 }
 
-/** Facts already rendered on /sponsor and /zh/sponsor. Checkout copy follows whether test checkout is configured. */
+/** Facts already rendered on /sponsor and /zh/sponsor. Checkout copy follows whether live Stripe Payment Links are configured. */
 export function sponsorPageFaq(locale: Locale, stripeConfigured = false): FaqItem[] {
   const zh = locale === "zh";
   const inquiry = sponsorInquiryCta(sponsorPlans[0], locale).label;
-  const checkout = stripeConfigured
-    ? zh
-      ? "Stripe 测试模式 · 仅使用测试支付信息。"
-      : "Stripe Test Mode · Use test payment details only."
-    : zh
-      ? "结账尚未开放。发邮件咨询版位。咨询不保留位置、不收款，也不改变排名。"
-      : "Checkout is not open. Ask about a slot by email. An inquiry does not reserve the slot, take payment, or change ranking.";
   const action = stripeConfigured
     ? zh
-      ? `${inquiry}。按周购买。按月购买。自动续订，可随时取消。`
-      : `${inquiry}. Buy weekly. Buy monthly. Renews automatically. Cancel anytime.`
+      ? `在线预订 30 天。一次性 30 天付费，不自动续费；上线前审核素材。`
+      : `Book 30 days. One-time 30-day pass, no auto-renew; creative reviewed before launch.`
     : zh
-      ? `${inquiry}。咨询不会扣款，也不保留版位。`
+      ? `${inquiry}。咨询不会扣款，也不自动锁定档期。`
       : `${inquiry}. An inquiry does not take payment or hold the slot.`;
   return [
     {
       q: zh ? "本页怎么介绍赞助位？" : "What does this page say a sponsored slot does?",
       a: zh
-        ? "赞助 FrameStack 首页广告位。把你的工具放在正在挑选 AI 视频剪辑与 Agent 工具的人面前。赞助位明确标注「Sponsored」，不影响自然排序、证据或 MCP/API 数据。"
-        : "Sponsor a FrameStack homepage slot. Put your tool in front of people choosing AI video editing and agent tools. Sponsored slots are clearly labeled “Sponsored” and never change organic ranking, evidence, or MCP/API data.",
-    },
-    {
-      q: stripeConfigured
-        ? zh
-          ? "本页怎么标注结账？"
-          : "What does this page say about checkout?"
-        : zh
-          ? "结账开放了吗，咨询会怎样？"
-          : "Is checkout open, and what does an inquiry do?",
-      a: checkout,
+        ? "赞助 FrameStack 广告位或预约加急核验。把你的 AI 视频工具、MCP 服务器或渲染 API 放在正在做技术选型的开发者与创作者面前。所有赞助位明确标注「Sponsored」，绝不影响自然排序、官网证据或 MCP/API 数据。"
+        : "Sponsor a FrameStack slot or book Verified Express. Put your AI video editor, MCP server, or rendering API in front of engineers and creators actively comparing stacks. Every paid slot is labeled “Sponsored” and never alters organic ranking, evidence quotes, or MCP/API output.",
     },
     {
       q: zh ? "本页显示哪些投放限制？" : "What placement limits does this page show?",
-      a: zh ? "≤30% 首屏付费占比上限。#1 热门第一永不出售。rel=sponsored 所有赞助链接。" : "≤30% Paid share of first screen. #1 Trending #1 never for sale. rel=sponsored On every sponsored link.",
+      a: zh
+        ? "≤30% 首屏付费占比上限。#1 热门第一永不出售。30d 固定档期无自动续费。rel=sponsored 所有赞助链接。"
+        : "≤30% Paid share of first screen. #1 Trending #1 never for sale. 30d Fixed term, no auto-renew. rel=sponsored On every sponsored link.",
     },
     {
-      q: zh ? "本页列出哪些版位和价格？" : "Which slots and prices does this page list?",
+      q: zh ? "本页列出哪些 30 天赞助版位和价格？" : "Which 30-day sponsor slots and prices does this page list?",
       a: sponsorSlotsAnswer(locale),
+    },
+    {
+      q: zh ? "Verified Express 48 小时加急核验包含什么？" : "What does Verified Express 48-hour expedited audit include?",
+      a: sponsorExpressAnswer(locale),
     },
     {
       q: stripeConfigured
         ? zh
-          ? "购买按钮怎么说？"
-          : "What do the buy buttons on this page say?"
+          ? "在线预订按钮怎么说，会自动续费吗？"
+          : "What do the booking buttons say, and do passes auto-renew?"
         : zh
-          ? "咨询按钮怎么说，会扣款或保留版位吗？"
+          ? "预约咨询按钮怎么说，会扣款或自动锁档吗？"
           : "What does the inquiry button say, and does an inquiry take payment?",
       a: action,
     },
     {
-      q: zh ? "规则列出什么？" : "What rules does this page list?",
+      q: zh ? "规则与退款保障列出什么？" : "What rules and refund terms does this page list?",
       a: sponsorRulesAnswer(locale),
     },
     {

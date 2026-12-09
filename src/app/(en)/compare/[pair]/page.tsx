@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { AttrBadge, fieldKind, NotVerified } from "@/components/attr-badge";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
-import { comparePairs, compareSlug, getPair, hasEvidence, hostOf, summaryFor } from "@/lib/catalog";
+import { outboundLink } from "@/lib/affiliates";
+import { comparePairs, compareSlug, getPair, hasEvidence, hostOf, isCuratedPair, summaryFor } from "@/lib/catalog";
 import { fl, vl } from "@/lib/labels";
 import { pageMetadata } from "@/lib/metadata";
 import { compareAttributeFields, comparePageFaq, compareValueList, freeTierCellText, openSourceCellText, type CompareAttributeField } from "@/lib/page-faq";
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
     title: `${found.a.name} vs ${found.b.name}: agent editing compared`,
     description: `${found.a.name} vs ${found.b.name} side by side: control surface (MCP, API, CLI), autonomy, export formats, hosting and free tier, each backed by the vendor's own page.`,
     path: `/compare/${pair}`,
+    noIndex: !isCuratedPair(pair),
   });
 }
 
@@ -118,6 +120,8 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
       <section aria-label="Direct vendor comparison cards" className="grid gap-4 md:grid-cols-2">
         {[a, b].map((t) => {
           const evCount = Object.keys(t.evidence ?? {}).length;
+          const siteOut = outboundLink(t, "site", "compare_card");
+          const pricingOut = t.pricingUrl ? outboundLink(t, "pricing", "compare_card") : null;
           return (
             <div key={t.slug} className="panel flex flex-col justify-between gap-4 rounded-2xl p-6">
               <div className="flex flex-col gap-2.5">
@@ -132,20 +136,25 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
                 </h2>
                 <p className="text-sm leading-relaxed text-foreground/85">{summaryFor(t, "en")}</p>
               </div>
-              <div className="flex flex-wrap items-center gap-2 border-t border-border/50 pt-4">
-                <a href={t.url} target="_blank" rel="noopener" className="btn-primary rounded-full px-4 py-2 text-sm">
-                  Visit {t.name}
-                  <ExternalLink className="size-3.5" aria-hidden />
-                </a>
-                {t.pricingUrl ? (
-                  <a href={t.pricingUrl} target="_blank" rel="noopener" className="btn-secondary rounded-full px-4 py-2 text-sm">
-                    Pricing ↗
+              <div className="flex flex-col gap-2 border-t border-border/50 pt-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <a href={siteOut.href} target="_blank" rel={siteOut.rel} className="btn-primary rounded-full px-4 py-2 text-sm">
+                    Visit {t.name}
+                    <ExternalLink className="size-3.5" aria-hidden />
                   </a>
+                  {pricingOut ? (
+                    <a href={pricingOut.href} target="_blank" rel={pricingOut.rel} className="btn-secondary rounded-full px-4 py-2 text-sm">
+                      Pricing ↗
+                    </a>
+                  ) : null}
+                  <Link href={`/tools/${t.slug}`} className="inline-flex min-h-9 items-center gap-1 px-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+                    Full evidence profile
+                    <ArrowRight className="size-3.5" aria-hidden />
+                  </Link>
+                </div>
+                {siteOut.isAffiliate ? (
+                  <p className="font-mono text-[11px] text-muted-foreground">Partner link · Rankings &amp; evidence stay independent.</p>
                 ) : null}
-                <Link href={`/tools/${t.slug}`} className="inline-flex min-h-9 items-center gap-1 px-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
-                  Full evidence profile
-                  <ArrowRight className="size-3.5" aria-hidden />
-                </Link>
               </div>
             </div>
           );
@@ -166,16 +175,7 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
         </ul>
       </section>
 
-      <nav aria-label="Related pages" className="flex flex-col gap-3">
-        <h2 className="h2">Related pages</h2>
-        <div className="flex flex-wrap gap-2">
-          <Link href={`/tools/${a.slug}`} className="btn-secondary">{a.name}</Link>
-          <Link href={`/tools/${b.slug}`} className="btn-secondary">{b.name}</Link>
-          <Link href={`/alternatives/${a.slug}`} className="btn-secondary">{a.name} alternatives</Link>
-          <Link href={`/alternatives/${b.slug}`} className="btn-secondary">{b.name} alternatives</Link>
-        </div>
-      </nav>
-      <div className="panel overflow-x-auto">
+      <div className="panel overflow-x-auto rounded-2xl">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-card">
             <tr>
@@ -208,9 +208,35 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
               ))}
             </tr>
           </tbody>
+          <tfoot>
+            <tr className="border-t border-border bg-surface-2/40">
+              <th scope="row" className="p-3 font-mono text-[11px] font-normal uppercase text-muted-foreground">Try it</th>
+              {[a, b].map((t) => {
+                const out = outboundLink(t, "site", "compare_table");
+                return (
+                  <td key={t.slug} className="p-3">
+                    <a href={out.href} target="_blank" rel={out.rel} className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-px">
+                      Try {t.name}
+                      <ExternalLink className="size-3" aria-hidden />
+                    </a>
+                  </td>
+                );
+              })}
+            </tr>
+          </tfoot>
         </table>
       </div>
       <p className="text-xs text-muted-foreground">✓ = quoted on the vendor&apos;s official page (hover or long-press for the snippet). Edit ops, hosting and pricing model come from an official-page scan and are not yet checked field by field.</p>
+
+      <nav aria-label="Related pages" className="flex flex-col gap-3">
+        <h2 className="h2">Related pages</h2>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/tools/${a.slug}`} className="btn-secondary rounded-full text-sm">{a.name}</Link>
+          <Link href={`/tools/${b.slug}`} className="btn-secondary rounded-full text-sm">{b.name}</Link>
+          <Link href={`/alternatives/${a.slug}`} className="btn-secondary rounded-full text-sm">{a.name} alternatives</Link>
+          <Link href={`/alternatives/${b.slug}`} className="btn-secondary rounded-full text-sm">{b.name} alternatives</Link>
+        </div>
+      </nav>
 
       <section className="panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 text-sm">
         <div className="max-w-xl space-y-1">

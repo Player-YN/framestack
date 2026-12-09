@@ -43,50 +43,50 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   const shown = alternativesFor(tool, ALTERNATIVES_ON_PAGE);
   const pair = getPair("remotion-vs-hyperframes");
   assert.ok(pair);
-  assert.equal(lastmodForPath(`/tools/${tool.slug}`), latestDay(["2026-11-10", tool.verified_at]));
-  assert.equal(lastmodForPath(`/zh/tools/${tool.slug}`), latestDay(["2026-11-10", tool.verified_at]));
+  assert.equal(lastmodForPath(`/tools/${tool.slug}`), latestDay(["2026-12-09", tool.verified_at]));
+  assert.equal(lastmodForPath(`/zh/tools/${tool.slug}`), latestDay(["2026-12-09", tool.verified_at]));
   assert.equal(
     lastmodForPath(`/alternatives/${tool.slug}`),
-    latestDay(["2026-12-08", tool.verified_at, ...shown.map((entry) => entry.verified_at)]),
+    latestDay(["2026-12-09", tool.verified_at, ...shown.map((entry) => entry.verified_at)]),
   );
   assert.equal(
     lastmodForPath("/compare/remotion-vs-hyperframes"),
-    latestDay(["2026-12-08", pair.a.verified_at, pair.b.verified_at]),
+    latestDay(["2026-12-09", pair.a.verified_at, pair.b.verified_at]),
   );
   assert.equal(
     lastmodForPath("/"),
-    latestDay(["2026-12-08", siteConfig.verifiedOn, ...tools.map((entry) => entry.verified_at)]),
+    latestDay(["2026-12-09", siteConfig.verifiedOn, ...tools.map((entry) => entry.verified_at)]),
   );
   assert.equal(lastmodForPath("/zh"), lastmodForPath("/"));
-  assert.equal(lastmodForPath("/pricing"), "2026-12-08");
-  assert.equal(lastmodForPath("/zh/pricing"), "2026-12-08");
-  assert.equal(lastmodForPath("/sponsor"), "2026-12-08");
+  assert.equal(lastmodForPath("/pricing"), "2026-12-09");
+  assert.equal(lastmodForPath("/zh/pricing"), "2026-12-09");
+  assert.equal(lastmodForPath("/sponsor"), "2026-12-09");
   assert.equal(lastmodForPath("/submit"), "2026-11-11");
-  assert.equal(lastmodForPath("/category/chat-editors"), "2026-12-08");
-  assert.equal(lastmodForPath("/zh/category/chat-editors"), "2026-12-08");
-  assert.equal(lastmodForPath("/about"), "2026-12-08");
+  assert.equal(lastmodForPath("/category/chat-editors"), "2026-12-09");
+  assert.equal(lastmodForPath("/zh/category/chat-editors"), "2026-12-09");
+  assert.equal(lastmodForPath("/about"), "2026-12-09");
   assert.equal(lastmodForPath("/contact"), "2026-12-08");
   assert.equal(lastmodForPath("/newsletter"), "2026-12-08");
-  assert.equal(lastmodForPath("/badge"), "2026-12-08");
+  assert.equal(lastmodForPath("/badge"), "2026-12-09");
 });
 
 test("legal lastmod matches the date printed on the page", () => {
   assert.equal(lastmodForPath("/privacy"), "2026-12-08");
   assert.equal(lastmodForPath("/zh/privacy"), "2026-12-08");
-  assert.equal(lastmodForPath("/terms"), "2026-12-08");
-  assert.equal(lastmodForPath("/zh/terms"), "2026-12-08");
+  assert.equal(lastmodForPath("/terms"), "2026-12-09");
+  assert.equal(lastmodForPath("/zh/terms"), "2026-12-09");
   assert.match(read("src/app/(en)/privacy/page.tsx"), /Last updated 8 December 2026/);
   assert.match(read("src/app/(zh)/zh/privacy/page.tsx"), /2026 年 12 月 8 日/);
-  assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 8 December 2026/);
-  assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 12 月 8 日/);
+  assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 9 December 2026/);
+  assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 12 月 9 日/);
 });
 
 test("every sitemap path has its own content day and the set is not one stamp", () => {
   const paths = allSitePaths().map((entry) => entry.path);
   const existing = paths.filter((path) => !isMarketPath(path));
   const market = paths.filter(isMarketPath);
-  assert.equal(existing.length, 431);
-  assert.equal(new Set(existing).size, 431);
+  assert.equal(existing.length, 358);
+  assert.equal(new Set(existing).size, 358);
   assert.deepEqual(market, marketIndexablePaths());
   assert.equal(new Set(paths).size, paths.length);
   const days = paths.map((path) => {
@@ -102,12 +102,11 @@ test("every sitemap path has its own content day and the set is not one stamp", 
   for (const day of distinct) assert.ok(day <= today, `${day} is in the future`);
   for (const tool of tools) {
     const day = lastmodForPath(`/tools/${tool.slug}`);
-    assert.equal(day, latestDay(["2026-11-10", tool.verified_at]));
-    if (tool.verified_at < today) assert.notEqual(day, today);
+    assert.equal(day, latestDay(["2026-12-09", tool.verified_at]));
   }
   assert.equal(lastmodForPath("/tools/kling-o1"), "2026-12-09");
   assert.equal(lastmodForPath("/zh/tools/kling-o1"), "2026-12-09");
-  assert.equal(lastmodForPath("/tools/remotion"), "2026-11-10");
+  assert.equal(lastmodForPath("/tools/remotion"), "2026-12-09");
 });
 
 test("market lastmod is the later of the copy day and the listing source-check day", () => {

@@ -4,7 +4,7 @@ import { getMarket, getMarketTool, marketComparePath, marketToolPath, type Marke
 export function marketHomeMetadata(locale: MarketLocale) {
   const market = getMarket(locale);
   return pageMetadata({
-    title: market.metaTitle,
+    title: `${market.metaTitle} · FrameStack`,
     description: market.metaDescription,
     path: market.path,
     openGraphLocale: market.ogLocale,

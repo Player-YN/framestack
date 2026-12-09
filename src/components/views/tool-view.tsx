@@ -5,7 +5,9 @@ import { SectionHeader } from "@/components/section-header";
 import { Crumbs } from "@/components/crumbs";
 import { DemoMedia } from "@/components/demo-media";
 import { ToolCard } from "@/components/tool-card";
+import { ToolOfficialResources } from "@/components/tool-official-resources";
 import { Hero20 } from "@/components/blocks/hero-20";
+import { outboundLink } from "@/lib/affiliates";
 import { alternativesFor, compareSlug, getHub, getTool, hasEvidence, hostOf, relatedPairs, summaryFor, toCompact } from "@/lib/catalog";
 import { fl, vl } from "@/lib/labels";
 import { attributeEvidence, toolAttributeGroups, toolFreeTierValue, toolOpenSourceText, toolPageFaq } from "@/lib/page-faq";
@@ -30,6 +32,8 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
   });
   const cards = alternativesFor(tool).slice(0, 3).map((entry) => toCompact(entry, locale));
   const faq = toolPageFaq({ tool, locale, evidence: hasEvidence, hubLabels: hubsShown.map((h) => h.label), compareLabels, cards });
+  const siteOut = outboundLink(tool, "site", "tool_hero");
+  const pricingOut = tool.pricingUrl ? outboundLink(tool, "pricing", "tool_hero") : null;
   return (
     <article className="mx-auto flex max-w-content flex-col gap-12 px-4 py-8">
       <JsonLd
@@ -66,16 +70,31 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
           </div>
         }
         actions={
-          <>
-            <a href={tool.url} target="_blank" rel="noopener" className="btn-primary rounded-full">
-              {zh ? "官网" : "Official site"} ↗
-            </a>
-            {tool.pricingUrl ? (
-              <a href={tool.pricingUrl} target="_blank" rel="noopener" className="btn-secondary rounded-full">
-                {zh ? "价格页" : "Pricing page"} ↗
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-wrap gap-3">
+              <a href={siteOut.href} target="_blank" rel={siteOut.rel} className="btn-primary rounded-full">
+                {zh ? "官网" : "Official site"} ↗
               </a>
-            ) : null}
-          </>
+              {pricingOut ? (
+                <a href={pricingOut.href} target="_blank" rel={pricingOut.rel} className="btn-secondary rounded-full">
+                  {zh ? "价格页" : "Pricing page"} ↗
+                </a>
+              ) : null}
+            </div>
+            <p className="font-mono text-[11px] text-muted-foreground">
+              {siteOut.isAffiliate ? (
+                zh ? (
+                  <>含合作推广链接 · 排序与官网核验保持独立（<Link href="/zh/about#methodology" className="underline">评测说明</Link>）</>
+                ) : (
+                  <>Partner link · Rankings &amp; evidence stay independent (<Link href="/about#methodology" className="underline">methodology</Link>)</>
+                )
+              ) : zh ? (
+                <>独立编辑档案 · 核验于 {tool.verified_at} · 无付费排名</>
+              ) : (
+                <>Independent editorial profile · Verified {tool.verified_at} · No paid rankings</>
+              )}
+            </p>
+          </div>
         }
         aside={
           tool.demo ? (
@@ -103,6 +122,8 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
           { label: fl("verified_at", locale), value: <span className="font-mono text-base">{tool.verified_at}</span> },
         ]}
       />
+
+      <ToolOfficialResources tool={tool} locale={locale} />
 
       <section className="flex flex-col gap-4">
         <SectionHeader
@@ -166,6 +187,30 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
             : "Evidence snippets are quoted from the vendor's homepage, pricing page, docs or official README. Values not found on an official page are left blank."}
           {tool.note ? ` ${tool.note}` : ""}
         </p>
+
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/70 bg-surface-1/75 px-5 py-4 text-sm">
+          <div className="space-y-0.5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
+              {zh ? `代表 ${tool.name} 团队？` : `Represent ${tool.name}?`}
+            </p>
+            <p className="text-muted-foreground">
+              {zh
+                ? "保持 MCP 端点、API 定价与官方演示为最新核验状态。"
+                : "Keep your MCP endpoints, API pricing, and official setup guides verified."}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <Link href={`${p}/submit`} className="rounded-full border border-border bg-surface-2 px-3.5 py-2 text-foreground transition-colors hover:border-primary/70">
+              {zh ? "免费提交更正" : "Suggest free fix"}
+            </Link>
+            <Link href={`${p}/badge?tool=${encodeURIComponent(tool.slug)}`} className="rounded-full border border-border bg-surface-2 px-3.5 py-2 text-foreground transition-colors hover:border-primary/70">
+              {zh ? "获取核验徽章" : "Embed badge"}
+            </Link>
+            <Link href={`${p}/sponsor#express`} className="rounded-full bg-primary px-3.5 py-2 font-semibold text-primary-foreground transition-transform hover:-translate-y-px">
+              {zh ? "加急官方配置 ($149)" : "Verified Express ($149)"}
+            </Link>
+          </div>
+        </div>
       </section>
 
       {pairs.length ? (
@@ -173,8 +218,14 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
           <SectionHeader title={zh ? "对比" : "Compare"} />
           <div className="flex flex-wrap gap-2">
             {pairs.map((pair, index) => (
-              <Link key={compareSlug(pair.a, pair.b)} href={`/compare/${compareSlug(pair.a, pair.b)}`} className="btn-secondary">
+              <Link
+                key={compareSlug(pair.a, pair.b)}
+                href={`/compare/${compareSlug(pair.a, pair.b)}`}
+                hrefLang={zh ? "en" : undefined}
+                className="btn-secondary rounded-full text-sm"
+              >
                 {compareLabels[index]}
+                {zh ? <span className="ml-1 font-mono text-[10px] text-muted-foreground">EN</span> : null}
               </Link>
             ))}
           </div>
@@ -185,8 +236,8 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
         <section className="flex flex-col gap-3">
           <div className="flex items-end justify-between">
             <SectionHeader title={zh ? `${tool.name} 的替代品` : `Alternatives to ${tool.name}`} />
-            <Link href={`/alternatives/${tool.slug}`} className="font-mono text-xs text-primary">
-              {zh ? "全部" : "All alternatives"}
+            <Link href={`/alternatives/${tool.slug}`} hrefLang={zh ? "en" : undefined} className="font-mono text-xs text-primary">
+              {zh ? "全部 (EN)" : "All alternatives"}
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">

@@ -31,16 +31,20 @@ export type InboxRecord =
 
 export type InboxSave = {
   id: string;
-  stored: "file" | "webhook" | "file+webhook";
+  stored: "file" | "webhook" | "file+webhook" | "mailto-fallback";
 };
 
 function inboxFile(): string {
   if (process.env.SUBMISSIONS_FILE) return process.env.SUBMISSIONS_FILE;
-  if (process.env.VERCEL) return "/tmp/framestack-submissions.jsonl";
   return path.join(process.cwd(), "data", "inbox", "submissions.jsonl");
 }
 
+function isEphemeralServerless(): boolean {
+  return Boolean(process.env.VERCEL && !process.env.SUBMISSIONS_FILE);
+}
+
 async function writeRecord(record: InboxRecord): Promise<boolean> {
+  if (isEphemeralServerless()) return false;
   const file = inboxFile();
   try {
     await mkdir(path.dirname(file), { recursive: true });
@@ -73,7 +77,6 @@ async function postWebhook(record: InboxRecord): Promise<boolean> {
 }
 
 export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
-  const wroteFile = await writeRecord(record);
   let wroteWebhook = false;
   if (process.env.SUBMISSIONS_WEBHOOK_URL) {
     try {
@@ -86,7 +89,19 @@ export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
       });
     }
   }
-  if (!wroteFile && !wroteWebhook) throw new Error("Could not store the submission.");
+  const wroteFile = await writeRecord(record);
+
+  if (!wroteFile && !wroteWebhook) {
+    // On Vercel without SUBMISSIONS_WEBHOOK_URL, do NOT pretend durable persistence
+    // into ephemeral /tmp. Return a transparent mailto-fallback state so the UI
+    // gives the submitter a prefilled email + copyable payload directly.
+    console.warn("[framestack] durable inbox unconfigured; returning mailto-fallback", {
+      id: record.id,
+      kind: record.kind,
+    });
+    return { id: record.id, stored: "mailto-fallback" };
+  }
+
   const stored = wroteFile && wroteWebhook ? "file+webhook" : wroteWebhook ? "webhook" : "file";
   console.info("[framestack] submission stored", {
     id: record.id,

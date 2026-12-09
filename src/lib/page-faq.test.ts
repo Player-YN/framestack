@@ -11,7 +11,7 @@ import { alternativesFor, compareIndexEntries, compareIndexSections, comparePair
 import { countFacet } from "./filter-core.ts";
 import { fl, ui, vl } from "./labels.ts";
 import { agentAccessInquiry } from "./agent-inquiry.ts";
-import { plans, sponsorPlans } from "./plans.ts";
+import { plans, sponsorPlans, verificationPlans } from "./plans.ts";
 import { alternativesIndexPageFaq, alternativesPageFaq, compareIndexPageFaq, comparePageFaq, faqPageLd, formatToolCardFacts, homePageFaq, pricingPageFaq, sponsorPageFaq, submitPageFaq, toolAttributeGroups, toolPageFaq, toolsIndexPageFaq, type CardFactTool, type FaqItem, type ToolPageCard } from "./page-faq.ts";
 import { sponsorInquiryCta, sponsorInquiryTerms } from "./sponsor-inquiry.ts";
 import type { Locale, Tool } from "./types.ts";
@@ -412,7 +412,7 @@ test("tool FAQs stay on catalog cells for every tool, including empty and noted 
       else assert.equal(faq.some((item) => item.q.includes("note") || item.q.includes("说明")), false);
     }
   }
-  assert.equal(tools.length, 102);
+  assert.equal(tools.length, 115);
   assert.equal(answer(pageFacts(noted, "en").faq, `What note does this page show for ${noted.name}?`), noted.note);
 });
 
@@ -731,7 +731,7 @@ test("alternatives and compare index FAQs repeat only the facts already shown on
   assert.deepEqual(shared.rest, legacy.rest);
   const listedPairs = legacy.sections.reduce((count, section) => count + section.pairs.length, 0) + legacy.rest.length;
   assert.equal(listedPairs, comparePairs.length);
-  assert.equal(tools.length, 102);
+  assert.equal(tools.length, 115);
 
   for (const locale of ["en", "zh"] as const) {
     const alternatives = alternativesIndexPageFaq(locale);
@@ -1005,10 +1005,6 @@ test("homepages show a FAQ that repeats visible copy and emits FAQPage JSON-LD",
   }
 });
 
-function money(cents: number) {
-  return `$${cents / 100}`;
-}
-
 function assertPhrase(source: string, phrase: string) {
   assert.equal(source.includes(phrase), true, phrase);
 }
@@ -1020,56 +1016,20 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   const submitEnPage = read("app/(en)/submit/page.tsx");
   const submitZhPage = read("app/(zh)/zh/submit/page.tsx");
   const form = read("components/submit-form.tsx");
-  const monthly = plans.find((plan) => plan.id === "monthly");
-  const annual = plans.find((plan) => plan.id === "annual");
-  const lifetime = plans.find((plan) => plan.id === "lifetime");
-  assert.ok(monthly && annual && lifetime);
+  const pro = plans.find((plan) => plan.id === "dataset-pro");
+  const annual = plans.find((plan) => plan.id === "dataset-annual");
+  assert.ok(pro && annual);
+  assert.deepEqual([pro.amount, annual.amount], [4900, 12900]);
   assert.deepEqual(
-    [monthly.amount, annual.amount, lifetime.amount],
-    [2900, 29000, 59900],
-  );
-  assert.deepEqual(
-    ["sponsor-carousel-week", "sponsor-carousel-month", "sponsor-trending2-week", "sponsor-trending2-month", "sponsor-trending3-week", "sponsor-trending3-month", "sponsor-bundle-month"].map(
-      (id) => sponsorPlans.find((plan) => plan.id === id)?.amount,
+    ["sponsor-category-30d", "sponsor-homepage-30d", "sponsor-takeover-30d"].map(
+      (id) => sponsorPlans.find((plan) => plan.id === id)?.foundingAmount,
     ),
-    [5900, 17900, 9900, 29900, 6900, 19900, 32900],
+    [17900, 34900, 59900],
   );
-
-  const pricingPlansEn = `Monthly ${money(monthly.amount)}/month. Start with a monthly subscription. Agent MCP/API access. Annual ${money(annual.amount)}/year. 10× monthly pricing for a full year. Agent MCP/API access. Lifetime ${money(lifetime.amount)} once. Default plan. About 20× monthly pricing, for lifetime access. Agent MCP/API access.`;
-  const pricingPlansZh = `月付 ${money(monthly.amount)}/月。按月订阅，灵活开始。Agent MCP/API 访问。年付 ${money(annual.amount)}/年。10 倍月费，覆盖全年。Agent MCP/API 访问。终身 ${money(lifetime.amount)} 一次性。默认方案。约 20 倍月费，终身访问。Agent MCP/API 访问。`;
-  const slotOrder = ["carousel", "trending-2", "trending-3", "bundle"] as const;
-  const slotNames = {
-    en: ["Homepage carousel", "Trending #2", "Trending #3", "Bundle"],
-    zh: ["首页轮播", "Trending 第 2 位", "Trending 第 3 位", "组合套餐"],
-  };
-  const slotDesc = {
-    en: [
-      "One card in the homepage Featured row (max 1 of 4 cards).",
-      "Fixed #2 position in the homepage Trending list. #1 is never for sale.",
-      "Fixed #3 position in the homepage Trending list.",
-      "Carousel + Trending #2 + Trending #3 for a month (saves $348 vs. separate).",
-    ],
-    zh: [
-      "首页「精选」行中的一张卡片（4 张中最多 1 张）。",
-      "首页 Trending 固定第 2 位。第 1 位永不出售。",
-      "首页 Trending 固定第 3 位。",
-      "轮播 + Trending 第 2、3 位，一个月（比单买省 $348）。",
-    ],
-  };
-  function slotsAnswer(locale: "en" | "zh") {
-    const zh = locale === "zh";
-    return slotOrder
-      .map((slot, index) => {
-        const prices = sponsorPlans
-          .filter((plan) => plan.slot === slot)
-          .map((plan) => `${money(plan.amount)}${plan.interval === "week" ? (zh ? "/周" : "/week") : zh ? "/月" : "/month"}`)
-          .join(zh ? "。" : ". ");
-        const name = slotNames[locale][index];
-        const desc = slotDesc[locale][index];
-        return zh ? `${name}。${desc}${prices}。` : `${name}. ${desc} ${prices}.`;
-      })
-      .join(zh ? "" : " ");
-  }
+  assert.deepEqual(
+    ["verified-express", "verified-annual"].map((id) => verificationPlans.find((plan) => plan.id === id)?.amount),
+    [14900, 29900],
+  );
 
   for (const locale of ["en", "zh"] as const) {
     const pricing = pricingPageFaq(locale);
@@ -1078,9 +1038,6 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
     assert.equal(pricing.length, 6);
     assert.equal(sponsor.length, 7);
     assert.equal(submit.length, 6);
-    assert.ok(pricing.length >= 5 && pricing.length <= 8);
-    assert.ok(sponsor.length >= 5 && sponsor.length <= 8);
-    assert.ok(submit.length >= 5 && submit.length <= 8);
     await assertSameFaqText(pricing);
     await assertSameFaqText(sponsor);
     await assertSameFaqText(submit);
@@ -1089,8 +1046,6 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
       assert.equal(han.test(item.a), locale === "zh", item.a);
       assert.equal(item.a.includes("/api/checkout"), false, item.a);
     }
-    assert.equal(pricing.find((item) => item.a.includes(locale === "zh" ? "结账尚未开放" : "Checkout is not open"))?.a.includes("Stripe"), false);
-    assert.equal(sponsor.find((item) => item.a.includes(locale === "zh" ? "结账尚未开放" : "Checkout is not open"))?.a.includes("Stripe"), false);
   }
 
   const pricingEn = pricingPageFaq("en");
@@ -1105,99 +1060,68 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
     return found.a;
   };
 
-  assert.equal(
-    answer(pricingEn, "Which plans and prices does this page list?"),
-    pricingPlansEn,
-  );
-  assert.equal(answer(pricingZh, "本页列出哪些方案和价格？"), pricingPlansZh);
-  assert.match(pricingPlansEn, /\$29\/month/);
-  assert.match(pricingPlansEn, /\$290\/year/);
-  assert.match(pricingPlansEn, /\$599 once/);
-  assert.match(pricingPlansZh, /\$29\/月/);
-  assert.match(pricingPlansZh, /\$290\/年/);
-  assert.match(pricingPlansZh, /\$599 一次性/);
+  assert.match(answer(pricingEn, "Which packs and prices does this page list?"), /\$0 always free/);
+  assert.match(answer(pricingEn, "Which packs and prices does this page list?"), /\$49 one-time/);
+  assert.match(answer(pricingEn, "Which packs and prices does this page list?"), /\$129\/year once/);
+  assert.match(answer(pricingZh, "本页列出哪些方案和价格？"), /\$0 永久免费/);
+  assert.match(answer(pricingZh, "本页列出哪些方案和价格？"), /\$49 一次性/);
+  assert.match(answer(pricingZh, "本页列出哪些方案和价格？"), /\$129\/年（一次性）/);
 
   for (const phrase of [
-    "Choose a plan for your agent",
-    "The directory is free to browse. Paid plans are for Agent MCP/API access, separate from vendor listings and sponsor placements.",
-    "Checkout is not open. Request a plan by email. This page does not charge a card or start a subscription.",
-    "Start with a monthly subscription.",
-    "10× monthly pricing for a full year.",
-    "Default plan",
-    "About 20× monthly pricing, for lifetime access.",
-    "Agent MCP/API access",
-    "The request does not take payment.",
-    "Free trial: 100 calls per month",
-    "No card required. Trial key issuance is coming later; this describes the trial allowance.",
-    "Submitting a listing for review is also free.",
+    "Pro Catalog Dataset & Local MCP Pack",
+    "Human directory browsing is always free.",
+    "Direct email fulfillment while live Stripe Payment Links are wired (one-time purchase, zero auto-renew); 7-day schema-match refund guarantee.",
+    "Hosted API metering and live webhooks are not billed until live. Join the early-access waitlist to be notified at launch.",
+    "Submitting a listing for review is always free.",
     "Submit a listing",
-    "Want to promote your tool?",
-    "Sponsor a homepage slot",
-    "为你的 Agent 选择方案",
-    "目录浏览永久免费。付费方案用于 Agent MCP/API 访问，与工具收录和赞助广告位分开。",
-    "结账尚未开放。发邮件咨询方案，此页不会扣款，也不会开通订阅。",
-    "按月订阅，灵活开始。",
-    "10 倍月费，覆盖全年。",
-    "默认方案",
-    "约 20 倍月费，终身访问。",
-    "咨询不会扣款。",
-    "免费试用：每月 100 次调用",
-    "无需信用卡。试用密钥发放功能将稍后开放；目前此处仅说明试用额度。",
-    "提交收录供人工审核同样免费。",
-    "想推广你的工具？",
-    "赞助首页广告位",
+    "Want to promote your tool or book Verified Express?",
+    "View sponsor & express slots",
+    "Pro 目录数据集与本地 MCP 包",
+    "目录浏览永久免费。",
+    "当前通过邮件发单交付（一次性买断，不自动续费）；7 天内如数据与文档 Schema 不符可全额退款。",
+    "托管计量 API 与实时 Webhook 仍在开发中，我们不会对未上线功能预收费用。欢迎登记候补名单。",
+    "提交收录供人工审核始终免费。",
+    "想推广你的工具或申请 48 小时加急核验？",
+    "查看赞助与加急方案",
   ]) {
     assertPhrase(pricingView, phrase);
     assert.equal([...pricingEn, ...pricingZh].some((item) => item.a.includes(phrase)), true, phrase);
   }
-  assert.equal(answer(pricingEn, "How do you request a plan, and does the request take payment?"), `${agentAccessInquiry(monthly, "en").label}. The request does not take payment.`);
-  assert.equal(answer(pricingZh, "怎样咨询方案，咨询会扣款吗？"), `${agentAccessInquiry(monthly, "zh").label}。咨询不会扣款。`);
-  assert.equal(agentAccessInquiry(monthly, "en").label, "Request this plan");
-  assert.equal(agentAccessInquiry(monthly, "zh").label, "咨询此方案");
+  assert.equal(agentAccessInquiry(pro, "en").label, "Request this pack");
+  assert.equal(agentAccessInquiry(pro, "zh").label, "咨询获取此版本");
 
   const pricingOpen = pricingPageFaq("en", true).map((item) => item.a).join(" ");
-  assert.match(pricingOpen, /Stripe Test Mode · Use test payment details only\./);
-  assert.match(pricingOpen, /Choose Monthly\. Choose Annual\. Choose Lifetime\./);
-  assert.match(pricingOpen, /Renews automatically\. Cancel anytime\. One payment\. No renewal\./);
-  assert.equal(pricingOpen.includes("Checkout is not open"), false);
-  assertPhrase(pricingView, "Stripe Test Mode · Use test payment details only.");
-  assertPhrase(pricingView, "Renews automatically. Cancel anytime.");
-  assertPhrase(pricingView, "One payment. No renewal.");
+  assert.match(pricingOpen, /One-time Stripe checkout with automatic PDF invoice/);
+  assert.match(pricingOpen, /Get instant access — \$49\. Buy annual pass — \$129\./);
+  assertPhrase(pricingView, "Get instant access — $49");
+  assertPhrase(pricingView, "Buy annual pass — $129");
 
-  assert.equal(answer(sponsorEn, "Which slots and prices does this page list?"), slotsAnswer("en"));
-  assert.equal(answer(sponsorZh, "本页列出哪些版位和价格？"), slotsAnswer("zh"));
-  for (const phrase of ["$59/week", "$179/month", "$99/week", "$299/month", "$69/week", "$199/month", "$329/month"]) {
-    assert.match(slotsAnswer("en"), new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  for (const phrase of ["$179", "$249", "$349", "$499", "$599", "$799"]) {
+    assert.equal(answer(sponsorEn, "Which 30-day sponsor slots and prices does this page list?").includes(phrase), true, phrase);
+    assert.equal(answer(sponsorZh, "本页列出哪些 30 天赞助版位和价格？").includes(phrase), true, phrase);
   }
-  for (const phrase of ["$59/周", "$179/月", "$99/周", "$299/月", "$69/周", "$199/月", "$329/月"]) {
-    assert.equal(slotsAnswer("zh").includes(phrase), true, phrase);
-  }
+  assert.match(answer(sponsorEn, "What does Verified Express 48-hour expedited audit include?"), /\$149 one-time/);
+  assert.match(answer(sponsorEn, "What does Verified Express 48-hour expedited audit include?"), /\$299\/yr once/);
   for (const phrase of [
-    "Sponsor a FrameStack homepage slot",
-    "Put your tool in front of people choosing AI video editing and agent tools. Sponsored slots are clearly labeled “Sponsored” and never change organic ranking, evidence, or MCP/API data.",
-    "Checkout is not open. Ask about a slot by email. An inquiry does not reserve the slot, take payment, or change ranking.",
+    "Sponsor a FrameStack slot or book Verified Express",
     "≤30%",
     "Paid share of first screen",
     "Trending #1 never for sale",
     "rel=sponsored",
     "On every sponsored link",
-    ...slotDesc.en,
     "An inquiry does not take payment or hold the slot.",
     "Paid entries take at most 30% of the first screen; unsold slots show organic results.",
     "Sponsorship never changes tool pages, evidence, organic ranking, or MCP/API output.",
-    "Creative is reviewed before going live; off-topic placements are refunded.",
+    "Creative is reviewed before going live; off-topic placements receive a 100% refund.",
     "Just want a free listing?",
-    "赞助 FrameStack 首页广告位",
-    "把你的工具放在正在挑选 AI 视频剪辑与 Agent 工具的人面前。赞助位明确标注「Sponsored」，不影响自然排序、证据或 MCP/API 数据。",
-    "结账尚未开放。发邮件咨询版位。咨询不保留位置、不收款，也不改变排名。",
+    "赞助 FrameStack 广告位或预约加急核验",
     "首屏付费占比上限",
     "热门第一永不出售",
     "所有赞助链接",
-    ...slotDesc.zh,
-    "咨询不会扣款，也不保留版位。",
+    "咨询不会扣款，也不自动锁定档期。",
     "付费内容最多占首屏 30%；未售出的位置显示自然结果。",
     "赞助不改变工具页、证据、自然排序或 MCP/API 输出。",
-    "投放前人工审核素材，不符合目录主题的可退款。",
+    "投放前人工审核素材，不符合目录主题的可全额退款。",
     "只想免费收录？",
   ]) {
     assertPhrase(sponsorView, phrase);
@@ -1208,19 +1132,12 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   for (const line of sponsorInquiryTerms.zh) assert.equal(sponsorZh.some((item) => item.a.includes(line)), true, line);
   assertPhrase(sponsorView, "links use rel=\\\"sponsored noopener\\\".");
   assertPhrase(sponsorView, "链接使用 rel=\\\"sponsored noopener\\\"。");
-  assert.match(answer(sponsorEn, "What rules does this page list?"), /links use rel="sponsored noopener"\./);
-  assert.match(answer(sponsorZh, "规则列出什么？"), /链接使用 rel="sponsored noopener"。/);
-  assert.match(answer(sponsorEn, "What does the inquiry button say, and does an inquiry take payment?"), new RegExp(`^${sponsorInquiryCta(sponsorPlans[0], "en").label}\\. An inquiry does not take payment or hold the slot\\.$`));
+  assert.match(answer(sponsorEn, "What rules and refund terms does this page list?"), /links use rel="sponsored noopener"\./);
+  assert.match(answer(sponsorZh, "规则与退款保障列出什么？"), /链接使用 rel="sponsored noopener"。/);
   assert.equal(sponsorInquiryCta(sponsorPlans[0], "en").label, "Inquire about this slot");
-  assert.equal(sponsorInquiryCta(sponsorPlans[0], "zh").label, "了解赞助（暂未开放支付）");
-  assert.match(answer(sponsorEn, "What rules does this page list?"), /This inquiry does not guarantee traffic or ranking\./);
-  assert.match(answer(sponsorZh, "规则列出什么？"), /此咨询不保证流量或排名。/);
+  assert.equal(sponsorInquiryCta(sponsorPlans[0], "zh").label, "预约此档期 / 发邮件咨询");
   const sponsorOpen = sponsorPageFaq("en", true).map((item) => item.a).join(" ");
-  assert.match(sponsorOpen, /Stripe Test Mode · Use test payment details only\./);
-  assert.match(sponsorOpen, /Buy weekly\. Buy monthly\. Renews automatically\. Cancel anytime\./);
-  assert.equal(sponsorOpen.includes("Checkout is not open"), false);
-  assertPhrase(sponsorView, "Buy weekly");
-  assertPhrase(sponsorView, "Buy monthly");
+  assert.match(sponsorOpen, /Book 30 days\. One-time 30-day pass, no auto-renew/);
 
   const submitPages = `${submitEnPage}\n${submitZhPage}\n${form}`;
   for (const phrase of [
@@ -1286,8 +1203,8 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   assert.match(sponsorWrap, /faqSchema\(faq\)/);
   assert.match(sponsorWrap, /<Faq1 id="faq" title=\{zh \? "常见问题" : "FAQ"\} items=\{faq\} \/>/);
   assert.match(sponsorView, /\{faq\}/);
-  assert.match(read("app/(en)/sponsor/page.tsx"), /<SponsorWithFaq locale="en" success=\{params\.checkout === "success"\} \/>/);
-  assert.match(read("app/(zh)/zh/sponsor/page.tsx"), /<SponsorWithFaq locale="zh" success=\{params\.checkout === "success"\} \/>/);
+  assert.match(read("app/(en)/sponsor/page.tsx"), /<SponsorWithFaq locale="en" \/>/);
+  assert.match(read("app/(zh)/zh/sponsor/page.tsx"), /<SponsorWithFaq locale="zh" \/>/);
   assert.match(submitEnPage, /submitPageFaq\("en"\)/);
   assert.match(submitEnPage, /faqSchema\(faq\)/);
   assert.match(submitEnPage, /<Faq1 id="faq" title="FAQ" items=\{faq\} \/>/);

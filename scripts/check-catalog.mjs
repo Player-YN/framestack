@@ -43,17 +43,22 @@ for (const p of catalog.comparePairs) {
   const key = [p.a, p.b].sort().join(':');
   assert(!pairs.has(key), `Duplicate comparison ${key}`);
   pairs.add(key);
-  assert(paths.has(`/compare/${catalog.compareSlug(p.a, p.b)}`));
+  const slug = catalog.compareSlug(p.a, p.b);
+  assert.equal(paths.has(`/compare/${slug}`), catalog.isCuratedPair(slug), `sitemap curated mismatch for ${slug}`);
 }
 let hidden = 0, readable = 0;
 for (const tool of tools) {
   for (const hub of tool.categories) assert(catalog.getHub(hub), `${tool.slug}: invalid hub ${hub}`);
   for (const key of ['action', 'httpStatus', 'verifiedPages']) assert(!(key in tool));
+  assert(tool.summary && tool.summary.trim().length >= 25, `${tool.slug}: summary must be >= 25 chars`);
+  assert(!/&#\d+;|&amp;|Contribute to .+ development by creating an account on GitHub/i.test(tool.summary), `${tool.slug}: dirty summary`);
+  assert.match(tool.verified_at, /^\d{4}-\d{2}-\d{2}$/, `${tool.slug}: invalid verified_at`);
 }
 for (const slug of imported) {
   const tool = catalog.getTool(slug);
   assert(tool, `Missing imported tool ${slug}`);
-  for (const path of [`/tools/${slug}`, `/zh/tools/${slug}`, `/alternatives/${slug}`]) assert(paths.has(path));
+  for (const path of [`/tools/${slug}`, `/alternatives/${slug}`]) assert(paths.has(path));
+  assert.equal(paths.has(`/zh/tools/${slug}`), Boolean(tool.summaryZh && tool.summaryZh.trim()), `zh sitemap mismatch for ${slug}`);
   for (const hub of tool.categories) assert(catalog.toolsInHub(hub).some(t => t.slug === slug));
   assert(catalog.relatedPairs(tool).length, `${slug} has no comparison`);
   assert(catalog.alternativesFor(tool).length, `${slug} has no alternatives`);

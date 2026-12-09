@@ -22,7 +22,7 @@ export default function TermsPage() {
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Terms" }]} />
       <h1 className="font-heading text-5xl">Terms of Service</h1>
-      <p>Last updated 8 December 2026.</p>
+      <p>Last updated 9 December 2026.</p>
       <p>
         FrameStack (framestack.tools) is a reference directory operated by{" "}
         <strong>{operator.legalName}</strong> ({operator.jurisdiction}), with its principal office at{" "}
@@ -50,7 +50,29 @@ export default function TermsPage() {
         before you ship.
       </p>
       <p>
-        Vendor listings and human directory browsing are free. Agent MCP/API plans are a separate product offered by {operator.legalName}: $29 monthly, $290 annually, or $599 for lifetime access. Checkout currently operates in Stripe Test Mode. Trial key issuance, API metering, and key delivery remain to be implemented.
+        Vendor submissions and human directory browsing are free. Separate commercial products offered by {operator.legalName} include one-time Pro Catalog Dataset &amp; Local MCP downloads ($49 one-time or $129 annual pass without auto-renewal), Verified Express expedited review and setup formatting ($149 one-time or $299 annual maintenance pass without auto-renewal), and fixed 30-day native sponsor placements ($179–$799 one-time, never auto-renewing). Some outbound links to software vendors may include affiliate tracking links, which are disclosed and never influence organic rankings or verified attributes.
+      </p>
+      <h2 className="mt-2 font-heading text-2xl font-semibold">Billing, Refunds &amp; Cancellations</h2>
+      <p>
+        All paid products are one-time purchases with no automatic renewal. Payments are processed by Stripe and include a downloadable receipt.
+      </p>
+      <ul className="list-disc space-y-1.5 pl-5">
+        <li>
+          <strong>Sponsor placements:</strong> 100% refund if submitted creative is rejected before launch; pro-rated refund for any calendar days a paid placement is not displayed.
+        </li>
+        <li>
+          <strong>Verified Express:</strong> 100% refund if our editorial team does not complete the expedited review within 48 business hours of receiving your official documentation URLs. Verified Express expedites review and official setup formatting only — attributes still require public official-page evidence and rankings are never sold.
+        </li>
+        <li>
+          <strong>Pro Dataset &amp; Local MCP:</strong> 7-day full refund if the delivered JSON/CSV/MCP files do not match the documented schema shown on the pricing page.
+        </li>
+      </ul>
+      <p>
+        To request a refund or invoice adjustment, email{" "}
+        <a className="text-primary underline" href={`mailto:${operator.email}`}>
+          {operator.email}
+        </a>{" "}
+        with your Stripe receipt number.
       </p>
       <p>
         The directory is provided &quot;as-is&quot; and &quot;as-available&quot;, without warranty of completeness, accuracy, or fitness for a particular purpose. To

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Faq1 } from "@/components/blocks/faq-1";
+import { ComparePicker } from "@/components/compare-picker";
 import { Crumbs } from "@/components/crumbs";
 import { JobEntry } from "@/components/job-entry";
-import { compareIndexSections, comparePairs, compareSlug, getTool } from "@/lib/catalog";
+import { compareIndexSections, comparePairs, compareSlug, getTool, toCompact, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { compareIndexPageFaq } from "@/lib/page-faq";
 import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
@@ -50,6 +51,7 @@ export default function ZhCompareIndex() {
         title="在分类里对比"
         desc="打开分类查看完整对比表，或在下面选择一对工具。工具对按第一个工具所属分类分组。"
       />
+      <ComparePicker tools={tools.map((t) => toCompact(t, "zh"))} locale="zh" />
       {sections.map(({ hub, pairs }) => (
         <section key={hub.slug} className="flex min-w-0 flex-col gap-3">
           <h2 className="font-heading text-xl font-semibold">

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { applyForListing } from "@/app/actions/submissions";
+import { CopyButton } from "@/components/copy-button";
+import { siteConfig } from "@/config/site";
 import facetValues from "@/data/facet-values.json";
 import type { Locale } from "@/lib/types";
 import { vl } from "@/lib/labels";
@@ -23,14 +25,13 @@ export function SubmitForm({
   const zh = locale === "zh";
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<{ fallback?: boolean; mailto?: string; summaryText?: string } | null>(null);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
     const form = new FormData(event.currentTarget);
-    setPending(true);
-    const result = await applyForListing({
+    const payload = {
       name: String(form.get("name") ?? ""),
       website: String(form.get("website") ?? ""),
       category: String(form.get("category") ?? ""),
@@ -44,13 +45,57 @@ export function SubmitForm({
       pitch: String(form.get("pitch") ?? ""),
       email: String(form.get("email") ?? ""),
       tier: "free",
-    });
+    };
+    setPending(true);
+    const result = await applyForListing(payload);
     setPending(false);
     if (!result.ok) {
       setError(result.error);
       return;
     }
-    setDone(true);
+    if (result.stored === "mailto-fallback") {
+      const lines = [
+        `Tool: ${payload.name}`,
+        `Website: ${payload.website}`,
+        `Hub: ${payload.category}`,
+        payload.pricingUrl ? `Pricing URL: ${payload.pricingUrl}` : null,
+        payload.demoUrl ? `Demo URL: ${payload.demoUrl}` : null,
+        payload.controlSurface.length ? `Control surface: ${payload.controlSurface.join(", ")}` : null,
+        payload.exports.length ? `Exports: ${payload.exports.join(", ")}` : null,
+        payload.hosting.length ? `Hosting: ${payload.hosting.join(", ")}` : null,
+        payload.pricingModel ? `Pricing model: ${payload.pricingModel}` : null,
+        `Free tier: ${payload.freeTier}`,
+        `Contact email: ${payload.email}`,
+        "",
+        `Pitch: ${payload.pitch}`,
+      ].filter((line): line is string => line !== null);
+      const body = lines.join("\n");
+      const subject = zh ? `FrameStack 工具收录提交：${payload.name}` : `FrameStack listing submission: ${payload.name}`;
+      const mailto = `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setDone({ fallback: true, mailto, summaryText: body });
+      return;
+    }
+    setDone({ fallback: false });
+  }
+
+  if (done?.fallback && done.mailto && done.summaryText) {
+    return (
+      <div className="flex flex-col gap-4 rounded-2xl border border-primary/50 bg-card p-6" role="status">
+        <h2 className="font-heading text-2xl">{zh ? "表单已校验 — 请点击下方直发邮件完成提交" : "Submission formatted — send via email to complete"}</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {zh
+            ? `自动收件 Webhook 暂未开启；为确保你的收录申请不会丢失，请点击按钮直发至 ${siteConfig.operator.email}，或一键复制下方结构化内容发送给我们。`
+            : `Automated webhook storage is currently offline on this environment. To guarantee your listing is never dropped, click below to send the prefilled email to ${siteConfig.operator.email} or copy the structured brief.`}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <a href={done.mailto} className="btn-primary rounded-full px-5 text-sm">
+            {zh ? `打开邮件发送至 ${siteConfig.operator.email}` : `Send via email (${siteConfig.operator.email})`}
+          </a>
+          <CopyButton text={done.summaryText} label={zh ? "复制申请内容" : "Copy submission"} copiedLabel={zh ? "已复制" : "Copied"} className="rounded-full" />
+        </div>
+        <pre className="overflow-x-auto rounded-xl border border-border/60 bg-background/60 p-4 font-mono text-xs text-foreground/85">{done.summaryText}</pre>
+      </div>
+    );
   }
 
   if (done) {

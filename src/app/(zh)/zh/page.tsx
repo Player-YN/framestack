@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "AI Agent 视频剪辑工具目录 — MCP、API、对话式剪辑",
+  title: "FrameStack — AI Agent 视频剪辑工具目录（MCP、API、对话式剪辑）",
   description: siteConfig.descriptionZh,
   path: "/zh",
   alt: { en: "/", zh: "/zh" },

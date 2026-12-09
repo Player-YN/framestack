@@ -8,28 +8,19 @@ function youtubeId(url: string): string | null {
   return m ? m[1] : null;
 }
 
-
-function zhSource(source: string): string {
-  return source
-    .replace(/^embedded on official site\s*/i, "官网内嵌 ")
-    .replace(/^og:image of\s*/i, "官网 og:image：")
-    .replace(/\(official Open Graph image\)/i, "（官方 Open Graph 图）")
-    .replace(/^official site$/i, "官网")
-    .replace(/hotlinked from /i, "热链自 ");
-}
-function zhLicense(license: string): string {
-  return license
-    .replace(/YouTube standard license; embed only/i, "YouTube 标准许可；仅嵌入，不转存")
-    .replace(/Hotlinked from Kapwing CDN; not rehosted/i, "热链自 Kapwing CDN；不转存")
-    .replace(/vendor-owned; use as linked preview\/fair-use attribution, do not rehost without permission/i, "厂商所有；仅作外链预览，未经许可不转存")
-    .replace(/not rehosted/i, "不转存");
+function hostLabel(url: string, fallback: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return fallback.replace(/^og:image of\s*/i, "").replace(/^https?:\/\//i, "").split("/")[0] || "vendor site";
+  }
 }
 
 function markReady(img: HTMLImageElement | null, setReady: (ready: boolean) => void) {
   if (img?.complete && img.naturalWidth > 0) setReady(true);
 }
 
-/** Click-to-load YouTube (no iframe until clicked) or a hotlinked official image with credit. Never rehosted. */
+/** Click-to-load YouTube (no iframe until clicked) or a hotlinked official image preview. Never rehosted. */
 export function DemoMedia({ demo, name, locale }: { demo: Demo; name: string; locale: Locale }) {
   const [play, setPlay] = useState(false);
   const [ready, setReady] = useState(false);
@@ -37,9 +28,11 @@ export function DemoMedia({ demo, name, locale }: { demo: Demo; name: string; lo
   const zh = locale === "zh";
   const id = demo.type === "youtube" ? youtubeId(demo.url) : null;
   const initials = name.replace(/[^A-Za-z0-9\u4e00-\u9fff]/g, "").slice(0, 2) || name.slice(0, 2);
+  const host = id ? "youtube.com" : hostLabel(demo.source.replace(/^og:image of\s*/i, ""), demo.url);
+
   return (
     <figure className="flex flex-col gap-2">
-      <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface-2">
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border/70 bg-surface-2">
         {!ready && !play ? (
           <div
             aria-hidden
@@ -59,54 +52,64 @@ export function DemoMedia({ demo, name, locale }: { demo: Demo; name: string; lo
               onLoad={() => setReady(true)}
             />
           ) : (
-            <button type="button" onClick={() => setPlay(true)} className="group absolute inset-0 z-10" aria-label={zh ? `播放 ${name} 演示` : `Play ${name} demo`}>
+            <button
+              type="button"
+              onClick={() => setPlay(true)}
+              className="group absolute inset-0 z-10"
+              aria-label={zh ? `播放 ${name} 演示` : `Play ${name} demo`}
+            >
               {failed ? null : (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                ref={(node) => markReady(node, setReady)}
-                src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-                alt={`${name} demo video thumbnail`}
-                className="size-full object-cover"
-                width={480}
-                height={360}
-                loading="eager"
-                decoding="async"
-                onLoad={() => setReady(true)}
-                onError={() => setFailed(true)}
-              />
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  ref={(node) => markReady(node, setReady)}
+                  src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+                  alt={`${name} demo video thumbnail`}
+                  className="size-full object-cover"
+                  width={480}
+                  height={360}
+                  loading="eager"
+                  decoding="async"
+                  onLoad={() => setReady(true)}
+                  onError={() => setFailed(true)}
+                />
               )}
-              <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary bg-background/80 text-2xl text-primary transition-transform group-hover:scale-105">▶</span>
+              <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary bg-background/80 text-2xl text-primary transition-transform group-hover:scale-105">
+                ▶
+              </span>
             </button>
           )
-        ) : (
-          failed ? null : (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            ref={(node) => markReady(node, setReady)}
-            src={demo.url}
-            alt={`${name} official preview image`}
-            className="relative z-10 size-full object-contain"
-            width={1280}
-            height={720}
-            loading="eager"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onLoad={() => setReady(true)}
-            onError={() => {
-              setReady(false);
-              setFailed(true);
-            }}
-          />
-          )
+        ) : failed ? null : (
+          <div className="relative z-10 flex size-full items-center justify-center bg-[#181410] p-4 sm:p-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              ref={(node) => markReady(node, setReady)}
+              src={demo.url}
+              alt={`${name} official preview`}
+              className="max-h-full max-w-full rounded-lg object-contain"
+              width={1280}
+              height={720}
+              loading="eager"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onLoad={() => setReady(true)}
+              onError={() => {
+                setReady(false);
+                setFailed(true);
+              }}
+            />
+          </div>
         )}
       </div>
-      <figcaption className="font-mono text-sm text-muted-foreground">
-        {zh ? "来源：" : "Source: "}
-        <a href={demo.url} rel="noopener nofollow" target="_blank" className="underline hover:text-foreground">
-          {zh ? zhSource(demo.source) : demo.source}
+      <figcaption className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
+        <span>{zh ? "官方预览" : "Official preview"}</span>
+        <a
+          href={demo.url}
+          rel="noopener nofollow"
+          target="_blank"
+          className="truncate underline-offset-4 hover:text-foreground hover:underline"
+        >
+          {host} ↗
         </a>
-        {" · "}
-        {zh ? zhLicense(demo.license) : demo.license}
       </figcaption>
     </figure>
   );

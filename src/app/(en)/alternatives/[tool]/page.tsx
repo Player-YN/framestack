@@ -5,6 +5,7 @@ import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
 import { ToolCard } from "@/components/tool-card";
+import { outboundLink } from "@/lib/affiliates";
 import { alternativesFor, compareSlug, getTool, hasEvidence, hostOf, relatedPairs, summaryFor, toCompact, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { alternativesPageFaq } from "@/lib/page-faq";
@@ -42,6 +43,8 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
     }),
   ];
   const faq = alternativesPageFaq({ name: tool.name, alternatives: cards, relatedLabels });
+  const siteOut = outboundLink(tool, "site", "alt_baseline");
+  const pricingOut = tool.pricingUrl ? outboundLink(tool, "pricing", "alt_baseline") : null;
   return (
     <div className="mx-auto flex max-w-content flex-col gap-6 px-4 py-8">
       <JsonLd
@@ -78,42 +81,48 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
             ) : null}
           </div>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <a href={tool.url} target="_blank" rel="noopener" className="btn-primary rounded-full px-4 py-2 text-sm">
-            Visit {tool.name}
-            <ExternalLink className="size-3.5" aria-hidden />
-          </a>
-          {tool.pricingUrl ? (
-            <a href={tool.pricingUrl} target="_blank" rel="noopener" className="btn-secondary rounded-full px-4 py-2 text-sm">
-              Pricing ↗
+        <div className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
+          <div className="flex flex-wrap items-center gap-2">
+            <a href={siteOut.href} target="_blank" rel={siteOut.rel} className="btn-primary rounded-full px-4 py-2 text-sm">
+              Visit {tool.name}
+              <ExternalLink className="size-3.5" aria-hidden />
             </a>
+            {pricingOut ? (
+              <a href={pricingOut.href} target="_blank" rel={pricingOut.rel} className="btn-secondary rounded-full px-4 py-2 text-sm">
+                Pricing ↗
+              </a>
+            ) : null}
+            <Link href={`/tools/${slug}`} className="inline-flex min-h-9 items-center gap-1 px-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+              Full evidence profile
+              <ArrowRight className="size-3.5" aria-hidden />
+            </Link>
+          </div>
+          {siteOut.isAffiliate ? (
+            <p className="font-mono text-[11px] text-muted-foreground">Partner link · Rankings &amp; evidence stay independent.</p>
           ) : null}
-          <Link href={`/tools/${slug}`} className="inline-flex min-h-9 items-center gap-1 px-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
-            Full evidence profile
-            <ArrowRight className="size-3.5" aria-hidden />
-          </Link>
         </div>
       </section>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {cards.map((t) => (
+          <ToolCard key={t.slug} tool={t} />
+        ))}
+      </div>
 
       <nav aria-label="Related pages" className="flex flex-col gap-3">
         <h2 className="h2">Related pages</h2>
         <div className="flex flex-wrap gap-2">
-          <Link href={`/tools/${slug}`} className="btn-secondary">{tool.name}</Link>
+          <Link href={`/tools/${slug}`} className="btn-secondary rounded-full text-sm">{tool.name}</Link>
           {pairs.map((pair) => {
             const other = getTool(pair.a === slug ? pair.b : pair.a);
             return (
-              <Link key={compareSlug(pair.a, pair.b)} href={`/compare/${compareSlug(pair.a, pair.b)}`} className="btn-secondary">
+              <Link key={compareSlug(pair.a, pair.b)} href={`/compare/${compareSlug(pair.a, pair.b)}`} className="btn-secondary rounded-full text-sm">
                 {tool.name} vs {other?.name}
               </Link>
             );
           })}
         </div>
       </nav>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {cards.map((t) => (
-          <ToolCard key={t.slug} tool={t} />
-        ))}
-      </div>
       <section className="panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 text-sm">
         <div className="max-w-xl space-y-1">
           <p className="font-heading text-base font-semibold text-foreground">

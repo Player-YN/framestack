@@ -147,10 +147,28 @@ export function toCompact(tool: Tool, locale: Locale): CompactTool {
   if (hasEvidence(tool, "autonomy")) ev.push("autonomy");
   if (hasEvidence(tool, "freeTier")) ev.push("freeTier");
   const thumb = thumbUrl(tool);
+  const searchHay = [
+    tool.name,
+    tool.slug,
+    tool.summary,
+    tool.summaryZh ?? "",
+    hostOf(tool.url),
+    ...tool.categories,
+    ...tool.controlSurface,
+    ...tool.editOps,
+    ...tool.exports,
+    ...tool.hosting,
+    ...tool.pricingModel,
+    tool.freeTier === true ? "free free tier" : "",
+    tool.openSource ? `open source oss ${tool.license ?? ""}` : "",
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .slice(0, 700);
   return {
     slug: tool.slug,
     name: tool.name,
-    search: `${tool.name} ${tool.slug} ${tool.summary} ${tool.editOps.join(" ")}`.slice(0, 400),
+    search: searchHay,
     controlSurface: tool.controlSurface,
     autonomy: tool.autonomy,
     editOps: tool.editOps,
@@ -166,6 +184,8 @@ export function toCompact(tool: Tool, locale: Locale): CompactTool {
     thumb,
     youtube: tool.demo?.type === "youtube",
     ev,
+    verifiedAt: tool.verified_at,
+    verifiedCount: score(tool),
   };
 }
 
@@ -229,7 +249,22 @@ const pairSeeds: ComparePair[] = [
   { a: "submagic", b: "captions" },
   { a: "runway-aleph", b: "kling-o1" },
   { a: "auto-editor", b: "recut" },
+  { a: "google-veo", b: "kling-o1" },
+  { a: "runway-aleph", b: "google-veo" },
+  { a: "hailuo-ai", b: "kling-o1" },
+  { a: "elevenlabs", b: "heygen" },
+  { a: "synthesia", b: "heygen" },
+  { a: "fal-ai", b: "shotstack" },
+  { a: "comfyui-mcp", b: "fal-ai" },
+  { a: "mcp-for-blender", b: "manim-mcp" },
 ];
+
+export const curatedComparePairs: ComparePair[] = pairSeeds.filter((p) => bySlug.has(p.a) && bySlug.has(p.b));
+const curatedPairSlugSet = new Set(curatedComparePairs.map((p) => compareSlug(p.a, p.b)));
+
+export function isCuratedPair(slug: string): boolean {
+  return curatedPairSlugSet.has(slug);
+}
 
 // Keep curated comparisons, then give unpaired tools their closest catalog match.
 // This also covers future imports without maintaining another list of slugs.
@@ -347,10 +382,12 @@ export function allSitePaths(): SitePath[] {
   }
   for (const tool of tools) {
     out.push({ path: `/tools/${tool.slug}`, priority: 0.8, changeFrequency: "weekly" });
-    out.push({ path: `/zh/tools/${tool.slug}`, priority: 0.6, changeFrequency: "weekly" });
+    if (tool.summaryZh?.trim()) {
+      out.push({ path: `/zh/tools/${tool.slug}`, priority: 0.6, changeFrequency: "weekly" });
+    }
     out.push({ path: `/alternatives/${tool.slug}`, priority: 0.5, changeFrequency: "weekly" });
   }
-  for (const pair of comparePairs) {
+  for (const pair of curatedComparePairs) {
     out.push({ path: `/compare/${compareSlug(pair.a, pair.b)}`, priority: 0.6, changeFrequency: "weekly" });
   }
   for (const path of marketIndexablePaths()) {

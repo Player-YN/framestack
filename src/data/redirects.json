@@ -1,15 +1,5 @@
 [
   {
-    "source": "/tools/24fps",
-    "destination": "/category/code-frameworks",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/24fps",
-    "destination": "/category/code-frameworks",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/24fps-skills",
     "destination": "/category/agent-skills",
     "statusCode": 301
@@ -300,16 +290,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/elevenlabs",
-    "destination": "/",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/elevenlabs",
-    "destination": "/",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/elevenlabs-mcp",
     "destination": "/category/agent-skills",
     "statusCode": 301
@@ -517,16 +497,6 @@
   {
     "source": "/alternatives/happyhorse-1",
     "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/hedra",
-    "destination": "/category/generative-edit",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/hedra",
-    "destination": "/category/generative-edit",
     "statusCode": 301
   },
   {
@@ -770,16 +740,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/luma-ray",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/luma-ray",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/manim",
     "destination": "/category/code-frameworks",
     "statusCode": 301
@@ -787,16 +747,6 @@
   {
     "source": "/alternatives/manim",
     "destination": "/category/code-frameworks",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/manim-mcp",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/manim-mcp",
-    "destination": "/category/agent-skills",
     "statusCode": 301
   },
   {
@@ -1296,16 +1246,6 @@
   },
   {
     "source": "/alternatives/sync-labs",
-    "destination": "/category/generative-edit",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/synthesia",
-    "destination": "/category/generative-edit",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/synthesia",
     "destination": "/category/generative-edit",
     "statusCode": 301
   },

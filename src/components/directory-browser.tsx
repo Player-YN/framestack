@@ -61,6 +61,7 @@ const selectedClass: Record<InfoKind, string> = {
 };
 
 type View = "grid" | "table";
+type SortMode = "evidence" | "recent" | "name";
 type Nav = (href: string) => void;
 
 interface Props {
@@ -197,8 +198,19 @@ function ToolTable({ rows, locale }: { rows: CompactTool[]; locale: Locale }) {
                   </td>
                   <td className="px-4 py-4">{t.autonomy ? <AttrBadge value={t.autonomy} locale={locale} kind="autonomy" verified={ev.has("autonomy")} /> : <NotVerified locale={locale} />}</td>
                   <td className="px-4 py-4">
-                    <div className="flex max-w-56 flex-wrap gap-1">
-                      {t.exports.length ? t.exports.slice(0, 5).map((v) => <AttrBadge key={v} value={v} locale={locale} kind="export" verified={ev.has(`exports:${v}`)} />) : <NotVerified locale={locale} />}
+                    <div className="flex max-w-60 flex-wrap gap-1 [&_.chip]:whitespace-nowrap">
+                      {t.exports.length ? (
+                        <>
+                          {t.exports.slice(0, 3).map((v) => (
+                            <AttrBadge key={v} value={v} locale={locale} kind="export" verified={ev.has(`exports:${v}`)} />
+                          ))}
+                          {t.exports.length > 3 ? (
+                            <span className="chip chip-cat whitespace-nowrap">+{t.exports.length - 3}</span>
+                          ) : null}
+                        </>
+                      ) : (
+                        <NotVerified locale={locale} />
+                      )}
                     </div>
                   </td>
                   <td className="px-4 py-4"><Status on={t.freeTier === true} label={t.freeTier === true ? (zh ? "有" : "Yes") : zh ? "未核验" : "Not verified"} /></td>
@@ -231,7 +243,17 @@ function DirectoryView({
   onQuery,
 }: Props & { pageSize: number; state: FilterState; view: View; page: number; nav?: Nav; onQuery?: (q: string) => void }) {
   const zh = locale === "zh";
-  const results = useMemo(() => filterList(items, state, facets), [items, state, facets]);
+  const [sort, setSort] = useState<SortMode>("evidence");
+  const filtered = useMemo(() => filterList(items, state, facets), [items, state, facets]);
+  const results = useMemo(() => {
+    if (sort === "recent") {
+      return [...filtered].sort((a, b) => (b.verifiedAt ?? "").localeCompare(a.verifiedAt ?? "") || (b.verifiedCount ?? 0) - (a.verifiedCount ?? 0) || a.name.localeCompare(b.name));
+    }
+    if (sort === "name") {
+      return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return filtered;
+  }, [filtered, sort]);
   const active = countActive(state, facets);
   const facetOnly = active - (state.q ? 1 : 0);
   const shown = results.slice(0, page * pageSize);
@@ -318,6 +340,18 @@ function DirectoryView({
                 {zh ? "清除筛选" : "Clear filters"}
               </NavLink>
             ) : null}
+            <label className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+              <span className="sr-only">{zh ? "排序方式" : "Sort by"}</span>
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as SortMode)}
+                className="h-10 rounded-full border border-border/70 bg-surface-1 px-3.5 font-mono text-xs text-foreground focus:border-primary focus:outline-hidden"
+              >
+                <option value="evidence">{zh ? "排序：证据优先" : "Sort: Evidence"}</option>
+                <option value="recent">{zh ? "排序：最近核验" : "Sort: Recently verified"}</option>
+                <option value="name">{zh ? "排序：名称 A–Z" : "Sort: Name A–Z"}</option>
+              </select>
+            </label>
             <div role="group" aria-label={zh ? "视图" : "View"} className="inline-flex rounded-full border border-border/70 bg-surface-1 p-1">
               {(["grid", "table"] as const).map((v) => (
                 <NavLink

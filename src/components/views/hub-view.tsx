@@ -7,7 +7,7 @@ import { Faq1 } from "@/components/blocks/faq-1";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { HubNav } from "@/components/hub-nav";
 import { SectionHeader } from "@/components/section-header";
-import { facets, hasEvidence, toCompact, toolsInHub } from "@/lib/catalog";
+import { compareSlug, curatedComparePairs, facets, getTool, hasEvidence, toCompact, toolsInHub } from "@/lib/catalog";
 import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 import type { Hub, Locale } from "@/lib/types";
 
@@ -26,6 +26,10 @@ export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
     : `Short answer: Of the ${list.length} tools in this hub, ${top.join(", ")} have the most evidence-backed attributes. ${mcp} expose an MCP server, ${api} an API, ${nle} export a timeline to a pro NLE, and ${free} confirm a free tier on their pricing page.`;
   const faq = hub.faq.map((f) => ({ q: zh ? f.qZh : f.q, a: zh ? f.aZh : f.a }));
   const path = `${p}/category/${hub.slug}`;
+  const hubSlugs = new Set(list.map((t) => t.slug));
+  const hubComparisons = curatedComparePairs
+    .filter((pair) => hubSlugs.has(pair.a) || hubSlugs.has(pair.b))
+    .slice(0, 6);
   return (
     <div className="mx-auto flex min-w-0 max-w-content flex-col gap-12 px-4 py-8">
       <JsonLd
@@ -141,6 +145,33 @@ export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
         <SectionHeader id="filter" title={zh ? "筛选本分类" : "Filter this hub"} />
         <DirectoryBrowser items={list.map((t) => toCompact(t, locale))} facets={facets} basePath={path} locale={locale} />
       </section>
+
+      {hubComparisons.length ? (
+        <section className="flex flex-col gap-3">
+          <SectionHeader
+            title={zh ? "本分类热门对比" : "Popular comparisons in this hub"}
+            desc={zh ? "并排对照官网核验字段（详情页为英文）。" : "Side-by-side verified attribute comparisons for top tools in this category."}
+          />
+          <div className="flex flex-wrap gap-2">
+            {hubComparisons.map((pair) => {
+              const ta = getTool(pair.a);
+              const tb = getTool(pair.b);
+              if (!ta || !tb) return null;
+              return (
+                <Link
+                  key={compareSlug(pair.a, pair.b)}
+                  href={`/compare/${compareSlug(pair.a, pair.b)}`}
+                  hrefLang={zh ? "en" : undefined}
+                  className="btn-secondary rounded-full text-sm"
+                >
+                  {ta.name} vs {tb.name}
+                  {zh ? <span className="ml-1 font-mono text-[10px] text-muted-foreground">EN</span> : null}
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <Faq1
         id="faq"

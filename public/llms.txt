@@ -3,7 +3,7 @@
 > Authoritative directory of AI agent video editing tools: MCP servers, editing APIs, programmatic video frameworks, and studio NLE plugins. Canonical site: https://framestack.tools
 > Operated by ExGrowth LLC (https://exgrowth.tech), a Wyoming Limited Liability Company, USA. Principal Office: 447 Broadway, 2nd Floor 3595, New York, NY 10013, United States.
 
-FrameStack lists 102 tools across 11 workflow hubs, backed by 435 verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored homepage cards carry rel="sponsored noopener").
+FrameStack lists 115 tools across 11 workflow hubs, backed by 465 verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored homepage cards carry rel="sponsored noopener").
 
 The primary catalog is English and Simplified Chinese (/zh). Separate regional market guides exist at /ja, /ko, /hi, and /zh-Hant.
 
@@ -45,9 +45,9 @@ A category page is /category/{slug}. Each category also has a Chinese page at /z
 
 - [About & Benchmark Methodology](https://framestack.tools/about#methodology): Four-pillar audit rubric, verification status definitions, and commercial firewall. Chinese: https://framestack.tools/zh/about#methodology
 - [Submit a listing](https://framestack.tools/submit): Free vendor listing application and attribute corrections. Chinese: https://framestack.tools/zh/submit
-- [Sponsor](https://framestack.tools/sponsor): Capped homepage sponsor slots, category/newsletter inquiries, and editorial rules. Chinese: https://framestack.tools/zh/sponsor
-- [Pricing & Enterprise Advisory](https://framestack.tools/pricing): Structured Agent MCP/API catalog access and enterprise video pipeline advisory. Chinese: https://framestack.tools/zh/pricing
-- [Badge](https://framestack.tools/badge): Light and dark Listed-on-FrameStack SVG badges. Chinese: https://framestack.tools/zh/badge
+- [Sponsor & Verified Express](https://framestack.tools/sponsor): Fixed 30-day one-time native sponsor slots, Verified Express 48-hour expedited audits, and editorial firewall rules. Chinese: https://framestack.tools/zh/sponsor
+- [Pro Dataset, Local MCP & Advisory](https://framestack.tools/pricing): One-time normalized JSON/CSV dataset & local framestack-mcp stdio pack, Hosted API waitlist, and enterprise video pipeline advisory. Chinese: https://framestack.tools/zh/pricing
+- [Badge](https://framestack.tools/badge): Light and dark Listed-on-FrameStack SVG badges with ?tool={slug} deep-linking. Chinese: https://framestack.tools/zh/badge
 - [Contact](https://framestack.tools/contact): Structured inquiry desk (contact@framestack.tools). Chinese: https://framestack.tools/zh/contact
 - [Newsletter](https://framestack.tools/newsletter): FrameStack Dispatch pre-launch waitlist. Chinese: https://framestack.tools/zh/newsletter
 - [Privacy](https://framestack.tools/privacy): Chinese: https://framestack.tools/zh/privacy

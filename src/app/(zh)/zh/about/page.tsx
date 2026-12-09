@@ -198,7 +198,7 @@ export default function AboutPageZh() {
           <h2 className="font-heading text-2xl font-semibold text-foreground">底层开源模板</h2>
           <p>
             本站基于 MIT 许可的{" "}
-            <a className="text-primary underline" href="https://github.com/rohanpatriot/nextjs-directory-boilerplate">
+            <a className="text-primary underline" href="https://github.com/rohanpatriot/nextjs-directory-boilerplate" target="_blank" rel="noopener noreferrer">
               nextjs-directory-boilerplate
             </a>{" "}
             （copyright 2024 huntsyea）起步：Next.js、TypeScript、Tailwind CSS 与 shadcn/ui。

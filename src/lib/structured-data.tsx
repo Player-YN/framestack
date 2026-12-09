@@ -38,10 +38,13 @@ export function organizationSchema() {
     brand: {
       "@type": "Brand",
       name: siteConfig.name,
+      alternateName: ["FrameStack Tools", "framestack.tools"],
       url: siteConfig.url,
       description: siteConfig.description,
       logo: `${siteConfig.url}/logo.svg`,
     },
+    disambiguatingDescription:
+      "ExGrowth LLC operates FrameStack (framestack.tools), an evidence-backed directory of AI agent video editing tools, MCP servers, editing APIs, and NLE plugins.",
   };
 }
 
@@ -52,8 +55,11 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": `${siteConfig.url}/#website`,
     name: siteConfig.name,
-    url: siteConfig.url,
+    alternateName: ["FrameStack Tools", "framestack.tools"],
+    url: `${siteConfig.url}/`,
     description: siteConfig.description,
+    disambiguatingDescription:
+      "Independent evidence-backed directory of AI agent video editing tools, MCP servers, editing APIs, and NLE plugins (not associated with framestack.co).",
     publisher: {
       "@type": "Organization",
       "@id": `${operator.url}/#organization`,
@@ -63,7 +69,7 @@ export function websiteSchema() {
     },
     potentialAction: {
       "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${siteConfig.url}/?q={search_term_string}` },
+      target: { "@type": "EntryPoint", urlTemplate: `${siteConfig.url}/tools?q={search_term_string}` },
       "query-input": "required name=search_term_string",
     },
   };

@@ -23,7 +23,7 @@ export default function TermsPageZh() {
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "条款" }]} />
       <h1 className="font-heading text-5xl">服务条款</h1>
-      <p>最近更新：2026 年 12 月 8 日。</p>
+      <p>最近更新：2026 年 12 月 9 日。</p>
       <p>
         FrameStack（framestack.tools）是由 <strong>{operator.legalName}</strong>（美国怀俄明州有限责任公司，{operator.jurisdiction}）运营的参考性目录，主要办公地址为{" "}
         {operator.address.formatted}（母公司网站：{" "}
@@ -45,8 +45,29 @@ export default function TermsPageZh() {
         FrameStack 的摘要。在上线前请核对上游许可证。
       </p>
       <p>
-        厂商收录与人工浏览目录免费。Agent MCP/API 方案为 {operator.legalName} 提供的独立产品：月付 $29、年付 $290，或终身 $599。结账目前运行在
-        Stripe 测试模式。试用密钥签发、API 计量与密钥下发尚待实现。
+        厂商收录与人工浏览目录免费。{operator.legalName} 提供的独立商业产品包括：Pro 目录数据集与本地 MCP 包（一次性 $49 或不自动续费的年度更新包 $129）、Verified Express 48 小时加急审核与官方配置排版（一次性 $149 或年度维护通行证 $299），以及固定 30 天原生赞助位（一次性 $179–$799，绝不自动续费）。部分指向软件厂商的外链可能包含已明确披露的联盟追踪参数，但绝不影响自然排序或官网核验属性。
+      </p>
+      <h2 className="mt-2 font-heading text-2xl font-semibold">账单、退款与取消政策</h2>
+      <p>
+        所有付费产品均为一次性购买，不自动续费。付款由 Stripe 处理并提供可下载收据。
+      </p>
+      <ul className="list-disc space-y-1.5 pl-5">
+        <li>
+          <strong>赞助广告位：</strong>若提交素材在上线前审核未通过，全额退款；若投放期间有未展示的日历天数，按天比例退款。
+        </li>
+        <li>
+          <strong>Verified Express 加急核验：</strong>若收到官方文档链接后未能在 48 个工作小时内完成审核与排版，全额退款。加急服务仅加速人工核验与官方配置模块排版，所有属性仍须以公开官网证据为准，自然排名永不出售。
+        </li>
+        <li>
+          <strong>Pro 数据集与本地 MCP 包：</strong>若交付的 JSON/CSV/MCP 文件与定价页公开的 Schema 不一致，7 天内全额退款。
+        </li>
+      </ul>
+      <p>
+        如需退款或发票协助，请附 Stripe 收据号致信{" "}
+        <a className="text-primary underline" href={`mailto:${operator.email}`}>
+          {operator.email}
+        </a>
+        。
       </p>
       <p>
         目录按「现状」提供，不保证完整、准确或适用于特定目的。若需更正收录，请使用提交页，并附上显示正确数值的公开页面。

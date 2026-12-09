@@ -86,11 +86,23 @@ function FeaturedRow({ locale }: { locale: Locale }) {
                 target="_blank"
                 rel="sponsored noopener"
                 data-sponsored="true"
-                className="flex h-full flex-col gap-3 rounded-2xl border border-primary/50 bg-card p-5 transition-colors hover:border-primary"
+                className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-primary/50 bg-card p-5 shadow-[0_12px_32px_-20px_hsl(40_79%_35%)] transition-colors hover:border-primary"
               >
-                <span className="w-fit rounded-full border border-primary/60 px-2.5 py-0.5 text-sm font-semibold text-primary">{zh ? "赞助" : "Sponsored"}</span>
-                <span className="font-heading text-lg font-semibold">{entry.sponsor.name}</span>
-                <span className="line-clamp-3 text-base text-muted-foreground">{zh ? entry.sponsor.taglineZh || entry.sponsor.tagline : entry.sponsor.tagline}</span>
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="w-fit rounded-full border border-primary/60 bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+                      {zh ? "赞助" : "Sponsored"}
+                    </span>
+                    <span className="truncate font-mono text-xs text-muted-foreground">{hostOf(entry.sponsor.url)}</span>
+                  </div>
+                  <span className="font-heading text-lg font-semibold text-foreground">{entry.sponsor.name}</span>
+                  <span className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                    {zh ? entry.sponsor.taglineZh || entry.sponsor.tagline : entry.sponsor.tagline}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 border-t border-border/60 pt-3 font-mono text-xs font-semibold text-primary">
+                  {zh ? `访问 ${entry.sponsor.name} ↗` : `Visit ${entry.sponsor.name} ↗`}
+                </span>
               </a>
             </li>
           ) : (
@@ -135,7 +147,11 @@ export function HomeView({ locale }: { locale: Locale }) {
         badge={zh ? `核验日期 ${siteConfig.verifiedOn} · 收录 ${tools.length} 个工具` : `Verified ${siteConfig.verifiedOn} · ${tools.length} tools`}
         title={
           zh ? (
-            <>AI Agent 视频剪辑工具目录，<span className="text-primary">每项都有官网证据。</span></>
+            <>
+              <span className="inline-block">AI Agent 视频剪辑工具目录，</span>
+              <br className="hidden sm:inline" />
+              <span className="text-primary">每项都有官网证据。</span>
+            </>
           ) : (
             <>A directory of AI agent video editing tools, <span className="text-primary">with receipts.</span></>
           )

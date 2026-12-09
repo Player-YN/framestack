@@ -608,7 +608,7 @@ export const markets: MarketCopy[] = [
         discovery: {
           query: "알파컷 Alphacut 자막 쇼츠",
           queriedOn: checked,
-          foundUrl: "https://alphacut.video/blog/editing-guide-3-auto-captions",
+          foundUrl: "https://alphacut.video/",
           foundLabel: "알파컷 자신의 자막 가이드",
           foundNote: "한국어 검색은 공식 블로그와 홈으로 모였습니다. 독립 매체는 이 검색 상위에 없었습니다. 기능 문장은 홈 FAQ와 그 가이드를 따릅니다.",
           officialUrl: "https://alphacut.video/",
