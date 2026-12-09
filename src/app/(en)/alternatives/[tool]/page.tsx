@@ -98,7 +98,15 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
             </Link>
           </div>
           {siteOut.isAffiliate ? (
-            <p className="font-mono text-[11px] text-muted-foreground">Partner link · Rankings &amp; evidence stay independent.</p>
+            <p className="font-mono text-[11px] text-muted-foreground">
+              Partner link · Rankings &amp; evidence stay independent.
+              {siteOut.promoCode ? (
+                <>
+                  {" "}· Partner code:{" "}
+                  <code className="select-all font-semibold text-primary">{siteOut.promoCode}</code>
+                </>
+              ) : null}
+            </p>
           ) : null}
         </div>
       </section>

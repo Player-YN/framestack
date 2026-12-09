@@ -4,6 +4,7 @@ export interface AffiliateEntry {
   url: string;
   pricingUrl?: string;
   network: string;
+  promoCode?: string;
   active: boolean;
 }
 
@@ -34,6 +35,7 @@ export interface OutboundTarget {
   href: string;
   rel: string;
   isAffiliate: boolean;
+  promoCode?: string;
 }
 
 /**
@@ -54,6 +56,7 @@ export function outboundLink(
       href: `/go/${encodeURIComponent(tool.slug)}?${params.toString()}`,
       rel: "sponsored noopener",
       isAffiliate: true,
+      promoCode: active.promoCode?.trim() || undefined,
     };
   }
   const direct = target === "pricing" && tool.pricingUrl ? tool.pricingUrl : tool.url;

@@ -153,7 +153,15 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
                   </Link>
                 </div>
                 {siteOut.isAffiliate ? (
-                  <p className="font-mono text-[11px] text-muted-foreground">Partner link · Rankings &amp; evidence stay independent.</p>
+                  <p className="font-mono text-[11px] text-muted-foreground">
+                    Partner link · Rankings &amp; evidence stay independent.
+                    {siteOut.promoCode ? (
+                      <>
+                        {" "}· Partner code:{" "}
+                        <code className="select-all font-semibold text-primary">{siteOut.promoCode}</code>
+                      </>
+                    ) : null}
+                  </p>
                 ) : null}
               </div>
             </div>

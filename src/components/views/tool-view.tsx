@@ -80,6 +80,12 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
                   {zh ? "价格页" : "Pricing page"} ↗
                 </a>
               ) : null}
+              {siteOut.promoCode ? (
+                <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-3 font-mono text-xs text-primary">
+                  {zh ? "专属折扣码" : "Partner code"}:{" "}
+                  <code className="select-all font-semibold tracking-wider text-foreground">{siteOut.promoCode}</code>
+                </span>
+              ) : null}
             </div>
             <p className="font-mono text-[11px] text-muted-foreground">
               {siteOut.isAffiliate ? (

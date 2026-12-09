@@ -28,3 +28,19 @@ test("resolveGoDestination appends clean framestack UTM parameters without open 
   assert.equal(url.searchParams.get("utm_source"), "framestack");
   assert.equal(url.searchParams.get("utm_medium"), "directory");
 });
+
+test("active affiliate tools route via /go/[slug] with rel=sponsored and preserve partner destination", () => {
+  const klap = getTool("klap");
+  assert.ok(klap);
+  assert.ok(getActiveAffiliate("klap"));
+
+  const site = outboundLink(klap, "site", "tool-hero");
+  assert.equal(site.isAffiliate, true);
+  assert.equal(site.href, "/go/klap?src=tool-hero");
+  assert.equal(site.rel, "sponsored noopener");
+  assert.equal(site.promoCode, "GROWTHFRAMESTACK");
+
+  const resolved = resolveGoDestination(klap, "site");
+  assert.equal(resolved.isAffiliate, true);
+  assert.equal(resolved.destination, "https://klap.app/?via=yiteng");
+});

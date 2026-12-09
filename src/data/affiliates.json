@@ -1,7 +1,7 @@
 {
   "submagic": { "url": "", "pricingUrl": "", "network": "firstpromoter", "active": false },
   "quso": { "url": "", "pricingUrl": "", "network": "direct", "active": false },
-  "klap": { "url": "", "pricingUrl": "", "network": "rewardful", "active": false },
+  "klap": { "url": "https://klap.app/?via=yiteng", "pricingUrl": "https://klap.app/pricing?via=yiteng", "network": "rewardful", "promoCode": "GROWTHFRAMESTACK", "active": true },
   "kapwing": { "url": "", "pricingUrl": "", "network": "direct", "active": false },
   "heygen": { "url": "", "pricingUrl": "", "network": "rewardful", "active": false },
   "pictory": { "url": "", "pricingUrl": "", "network": "firstpromoter", "active": false },
