@@ -3,7 +3,7 @@
 > Authoritative directory of AI agent video editing tools: MCP servers, editing APIs, programmatic video frameworks, and studio NLE plugins. Canonical site: https://framestack.tools
 > Operated by ExGrowth LLC (https://exgrowth.tech), a Wyoming Limited Liability Company, USA. Principal Office: 447 Broadway, 2nd Floor 3595, New York, NY 10013, United States.
 
-FrameStack lists 102 tools across 11 workflow hubs, backed by 430 verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored homepage cards carry rel="sponsored noopener").
+FrameStack lists 102 tools across 11 workflow hubs, backed by 435 verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored homepage cards carry rel="sponsored noopener").
 
 The primary catalog is English and Simplified Chinese (/zh). Separate regional market guides exist at /ja, /ko, /hi, and /zh-Hant.
 

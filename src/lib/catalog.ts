@@ -183,6 +183,7 @@ export function thumbUrl(tool: Tool): string | null {
 /* ---------- zh summary (templated from glossary, not machine translation) ---------- */
 
 export function zhSummary(tool: Tool): string {
+  if (tool.summaryZh?.trim()) return tool.summaryZh.trim();
   const hub = getHub(tool.categories[0]);
   const parts = [`${tool.name} 属于「${hub?.titleZh ?? "Agent 剪辑"}」。`];
   if (tool.controlSurface.length) parts.push(`控制方式：${tool.controlSurface.map((v) => vl(v, "zh")).join("、")}。`);

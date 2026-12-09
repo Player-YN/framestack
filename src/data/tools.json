@@ -1945,26 +1945,34 @@
   },
   {
     "slug": "kling-o1",
-    "name": "Kling (O1 video editing)",
-    "url": "https://klingai.com",
-    "pricingUrl": "https://klingai.com/global/dev/pricing",
-    "summary": "Create high-quality AI videos and images with Kling AI. Turn text, images, and references into multimodal creative content in one studio.",
+    "name": "Kling AI",
+    "url": "https://kling.ai",
+    "pricingUrl": "https://kling.ai/dev/pricing",
+    "summary": "Kling AI (O1, Kling 4.0, Image 4.0, Audio 1.0) powers image, video, audio, and Element workflows via official MCP servers, CLI packages, and Claude/Cursor plugins across Global and China.",
+    "summaryZh": "可灵 AI（含 O1、Kling 4.0、Image 4.0 与 Audio 1.0）支持图片、视频、音频及主体复用，提供官方远程 MCP、CLI 工具包与 Claude/Cursor 插件；国际区与中国区账号及 OAuth 独立。",
     "categories": [
-      "generative-edit"
+      "generative-edit",
+      "mcp-servers",
+      "agent-skills"
     ],
     "controlSurface": [
       "mcp",
-      "cli"
+      "cli",
+      "skill",
+      "app"
     ],
-    "autonomy": null,
+    "autonomy": "agentic",
     "editOps": [
       "generative-edit",
-      "generate"
+      "generate",
+      "audio-mix",
+      "storyboard"
     ],
     "inputs": [
       "video",
       "prompt",
-      "image"
+      "image",
+      "audio"
     ],
     "exports": [],
     "hosting": [
@@ -1983,11 +1991,83 @@
       "source": "og:image of https://klingai.com",
       "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
     },
-    "evidence": {},
+    "evidence": {
+      "controlSurface:mcp": "The plugin supplies https://kling.ai/mcp/plugin in its bundled MCP config and Cursor handles OAuth; China accounts connect to https://klingai.com/mcp/plugin.",
+      "controlSurface:cli": "Official npm packages @klingai/cli-global and @klingai/cli-cn ship the Kling AI CLI for image/video generation, reusable Elements, and motion control as a thin MCP client.",
+      "controlSurface:skill": "Official Claude and Cursor plugins bundle the /kling-ai core Skill plus dedicated image, video, and audio generation Skills with live model discovery and credit checks.",
+      "controlSurface:app": "Create and edit images, generate videos, reuse Elements, and check Kling tasks and credits via the Kling AI studio on kling.ai (Global) or klingai.com (China).",
+      "autonomy": "Creative requests first discover complete tool declarations and the remote workflow catalog, check credit balance before submission, and track generation tasks via MCP."
+    },
     "agent_features_since": "2025-12",
     "agent_features_source": "https://kling.ai/release-note/release-notes/vaxrndo66h",
-    "verified_at": "2026-11-04",
-    "note": null,
+    "verified_at": "2026-12-09",
+    "note": "Global (kling.ai, MCP https://kling.ai/mcp/plugin) and China (klingai.com, MCP https://klingai.com/mcp/plugin) use separate account regions, OAuth endpoints, credits, and tasks. Official repos: github.com/klingai-tech/claude-plugin (Global), claude-plugin-cn (China), cursor-plugin (main=Global, cn=China); npm packages: npmjs.com/org/klingai (@klingai/cli-global, @klingai/cli-cn, @klingai/plugin-global, @klingai/plugin-cn).",
+    "officialResources": {
+      "regionalNotice": "Kling AI Global (kling.ai) and China (klingai.com) operate as separate account regions with distinct OAuth endpoints, credits, Elements, and task histories. Install the region-matched plugin or CLI package for your account.",
+      "regionalNoticeZh": "可灵 AI 国际区（kling.ai）与中国区（klingai.com）为相互独立的账号区域，OAuth 端点、灵感值/积分、主体（Elements）与任务记录互不互通。请根据账号所属区域选择对应的指南、插件与 CLI 包。",
+      "globalEndpoint": "https://kling.ai/mcp/plugin",
+      "chinaEndpoint": "https://klingai.com/mcp/plugin",
+      "links": [
+        {
+          "label": "Global MCP & CLI Setup Guide",
+          "labelZh": "国际区 MCP & CLI 官方指南",
+          "url": "https://kling.ai/app/mcp/guide",
+          "region": "global",
+          "kind": "guide",
+          "detail": "Official Global region documentation for remote OAuth MCP setup, CLI usage, and supported agent clients on kling.ai.",
+          "detailZh": "面向 kling.ai 国际区账号的官方远程 OAuth MCP 接入文档、CLI 用法与 Agent 客户端配置说明。"
+        },
+        {
+          "label": "China MCP & CLI Setup Guide",
+          "labelZh": "中国区 MCP & CLI 官方指南",
+          "url": "https://klingai.com/app/mcp/guide",
+          "region": "china",
+          "kind": "guide",
+          "detail": "Official China region documentation for remote OAuth MCP setup, CLI usage, and supported clients on klingai.com.",
+          "detailZh": "面向 klingai.com 中国区账号的官方远程 OAuth MCP 接入文档、CLI 用法与客户端配置说明。"
+        },
+        {
+          "label": "Claude Plugin (Global)",
+          "labelZh": "Claude 插件（国际区）",
+          "url": "https://github.com/klingai-tech/claude-plugin",
+          "region": "global",
+          "kind": "plugin",
+          "detail": "Official Global Claude web/desktop & Claude Code marketplace plugin (also supports Qwen Code, Copilot CLI/VS Code, Antigravity CLI, and Kiro) using Global OAuth.",
+          "detailZh": "官方国际区 Claude 网页/桌面端与 Claude Code 市场插件（兼支持 Qwen Code、Copilot CLI/VS Code、Antigravity CLI 与 Kiro），走国际区 OAuth。",
+          "command": "claude plugin marketplace add klingai-tech/claude-plugin"
+        },
+        {
+          "label": "Claude Plugin (China)",
+          "labelZh": "Claude 插件（中国区）",
+          "url": "https://github.com/klingai-tech/claude-plugin-cn",
+          "region": "china",
+          "kind": "plugin",
+          "detail": "Official China Claude web/desktop & Claude Code marketplace plugin (also supports Qwen Code and Gemini CLI) connecting to https://klingai.com/mcp/plugin.",
+          "detailZh": "官方中国区 Claude 网页/桌面端与 Claude Code 市场插件（兼支持 Qwen Code 与 Gemini CLI），连接 https://klingai.com/mcp/plugin。",
+          "command": "claude plugin marketplace add klingai-tech/claude-plugin-cn"
+        },
+        {
+          "label": "Cursor Plugin (Global & China)",
+          "labelZh": "Cursor 插件（国际区 & 中国区）",
+          "url": "https://github.com/klingai-tech/cursor-plugin",
+          "region": "both",
+          "kind": "plugin",
+          "detail": "Official MIT-licensed Cursor plugin with /kling-ai core, image, video, and audio Skills. Use the main branch for Global (kling.ai) or the cn branch for China (klingai.com).",
+          "detailZh": "官方 MIT 许可 Cursor 插件，内置 /kling-ai 核心及图片/视频/音频 Skills。国际区使用 main 分支，中国区使用 cn 分支。",
+          "command": "git clone --branch main --single-branch https://github.com/klingai-tech/cursor-plugin.git"
+        },
+        {
+          "label": "Official npm Org (@klingai)",
+          "labelZh": "官方 npm 组织（@klingai）",
+          "url": "https://www.npmjs.com/org/klingai",
+          "region": "both",
+          "kind": "package",
+          "detail": "Official CLI and plugin packages: @klingai/cli-global, @klingai/cli-cn (thin MCP client CLIs), @klingai/plugin-global, and @klingai/plugin-cn.",
+          "detailZh": "官方 CLI 与插件包：@klingai/cli-global、@klingai/cli-cn（薄 MCP 客户端 CLI）、@klingai/plugin-global 与 @klingai/plugin-cn。",
+          "command": "npm i -g @klingai/cli-global"
+        }
+      ]
+    },
     "existingInCatalog": false
   },
   {

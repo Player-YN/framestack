@@ -7,12 +7,32 @@ export interface Demo {
   license: string;
 }
 
+export interface OfficialResourceLink {
+  label: string;
+  labelZh: string;
+  url: string;
+  region: "global" | "china" | "both";
+  kind: "guide" | "plugin" | "package";
+  detail: string;
+  detailZh: string;
+  command?: string;
+}
+
+export interface OfficialResources {
+  regionalNotice: string;
+  regionalNoticeZh: string;
+  globalEndpoint?: string;
+  chinaEndpoint?: string;
+  links: OfficialResourceLink[];
+}
+
 export interface Tool {
   slug: string;
   name: string;
   url: string;
   pricingUrl: string | null;
   summary: string;
+  summaryZh?: string | null;
   categories: string[];
   controlSurface: string[];
   autonomy: string | null;
@@ -31,6 +51,7 @@ export interface Tool {
   agent_features_source: string | null;
   verified_at: string;
   note?: string | null;
+  officialResources?: OfficialResources | null;
   existingInCatalog?: boolean;
 }
 

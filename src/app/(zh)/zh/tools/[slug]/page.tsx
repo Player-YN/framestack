@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ToolOfficialResources } from "@/components/tool-official-resources";
 import { ToolView } from "@/components/views/tool-view";
 import { clampWords, getTool, tools, zhSummary } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,5 +27,10 @@ export default async function ZhToolPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const tool = getTool(slug);
   if (!tool) notFound();
-  return <ToolView tool={tool} locale="zh" />;
+  return (
+    <>
+      <ToolView tool={tool} locale="zh" />
+      <ToolOfficialResources tool={tool} locale="zh" />
+    </>
+  );
 }
