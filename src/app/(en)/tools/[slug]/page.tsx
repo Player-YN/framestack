@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: clampWords(enSummary(tool), 180) + " Attributes checked against official pages.",
     path: `/tools/${slug}`,
     alt: { en: `/tools/${slug}`, zh: `/zh/tools/${slug}` },
+    useRouteOgImage: true,
   });
 }
 

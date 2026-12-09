@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   description: siteConfig.description,
   path: "/",
   alt: { en: "/", zh: "/zh" },
+  useRouteOgImage: true,
 });
 
 export default function HomePage() {

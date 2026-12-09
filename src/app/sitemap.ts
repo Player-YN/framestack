@@ -7,9 +7,9 @@ export const dynamic = "force-static";
 export const revalidate = 86400;
 
 function absoluteUrl(path: string): string {
-  const base = siteConfig.url || "https://framestack.tools";
+  const base = (siteConfig.url || "https://framestack.tools").replace(/\/+$/, "");
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  return new URL(normalized, `${base}/`).toString();
+  return normalized === "/" ? base : new URL(normalized, `${base}/`).toString();
 }
 
 /** Parse a content day. The clock is not consulted. */
