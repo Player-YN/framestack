@@ -43,4 +43,17 @@ test("active affiliate tools route via /go/[slug] with rel=sponsored and preserv
   const resolved = resolveGoDestination(klap, "site");
   assert.equal(resolved.isAffiliate, true);
   assert.equal(resolved.destination, "https://klap.app/?via=yiteng");
+
+  const vizard = getTool("vizard");
+  assert.ok(vizard);
+  assert.ok(getActiveAffiliate("vizard"));
+
+  const vizardOut = outboundLink(vizard, "site", "tool-hero");
+  assert.equal(vizardOut.isAffiliate, true);
+  assert.equal(vizardOut.href, "/go/vizard?src=tool-hero");
+  assert.equal(vizardOut.rel, "sponsored noopener");
+
+  const vizardPricing = resolveGoDestination(vizard, "pricing");
+  assert.equal(vizardPricing.isAffiliate, true);
+  assert.equal(vizardPricing.destination, "https://vizard.ai/pricing?via=framestack");
 });

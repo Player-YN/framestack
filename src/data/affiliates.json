@@ -6,7 +6,7 @@
   "heygen": { "url": "", "pricingUrl": "", "network": "rewardful", "active": false },
   "pictory": { "url": "", "pricingUrl": "", "network": "firstpromoter", "active": false },
   "opus-clip": { "url": "", "pricingUrl": "", "network": "rewardful", "active": false },
-  "vizard": { "url": "", "pricingUrl": "", "network": "firstpromoter", "active": false },
+  "vizard": { "url": "https://vizard.ai/?via=framestack", "pricingUrl": "https://vizard.ai/pricing?via=framestack", "network": "rewardful", "active": true },
   "munch": { "url": "", "pricingUrl": "", "network": "rewardful", "active": false },
   "invideo": { "url": "", "pricingUrl": "", "network": "impact", "active": false },
   "gling": { "url": "", "pricingUrl": "", "network": "rewardful", "active": false },
