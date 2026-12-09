@@ -1,5 +1,5 @@
 {
-  "submagic": { "url": "", "pricingUrl": "", "network": "firstpromoter", "active": false },
+  "submagic": { "url": "https://submagic.co/?via=framestack", "pricingUrl": "https://www.submagic.co/pricing?via=framestack", "network": "firstpromoter", "active": true },
   "quso": { "url": "", "pricingUrl": "", "network": "direct", "active": false },
   "klap": { "url": "https://klap.app/?via=yiteng", "pricingUrl": "https://klap.app/pricing?via=yiteng", "network": "rewardful", "promoCode": "GROWTHFRAMESTACK", "active": true },
   "kapwing": { "url": "", "pricingUrl": "", "network": "direct", "active": false },

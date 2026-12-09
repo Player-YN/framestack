@@ -56,4 +56,17 @@ test("active affiliate tools route via /go/[slug] with rel=sponsored and preserv
   const vizardPricing = resolveGoDestination(vizard, "pricing");
   assert.equal(vizardPricing.isAffiliate, true);
   assert.equal(vizardPricing.destination, "https://vizard.ai/pricing?via=framestack");
+
+  const submagic = getTool("submagic");
+  assert.ok(submagic);
+  assert.ok(getActiveAffiliate("submagic"));
+
+  const submagicOut = outboundLink(submagic, "site", "tool-hero");
+  assert.equal(submagicOut.isAffiliate, true);
+  assert.equal(submagicOut.href, "/go/submagic?src=tool-hero");
+  assert.equal(submagicOut.rel, "sponsored noopener");
+
+  const submagicPricing = resolveGoDestination(submagic, "pricing");
+  assert.equal(submagicPricing.isAffiliate, true);
+  assert.equal(submagicPricing.destination, "https://www.submagic.co/pricing?via=framestack");
 });
