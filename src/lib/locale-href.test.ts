@@ -22,7 +22,7 @@ test("tool and category pages keep their suffix", () => {
 });
 
 test("a page with no query still switches to the bare locale path", () => {
-  const hrefs = localeSwitchHrefs("/pricing");
-  assert.equal(hrefs.enHref, "/pricing");
-  assert.equal(hrefs.zhHref, "/zh/pricing");
+  const hrefs = localeSwitchHrefs("/sponsor");
+  assert.equal(hrefs.enHref, "/sponsor");
+  assert.equal(hrefs.zhHref, "/zh/sponsor");
 });

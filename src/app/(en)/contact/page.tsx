@@ -10,7 +10,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 export const metadata = pageMetadata({
   title: "Contact, sponsorships & enterprise advisory",
   description:
-    "Reach FrameStack and its operator ExGrowth LLC for listing corrections, vendor sponsorships, Agent MCP/API access, or enterprise video pipeline advisory.",
+    "Reach FrameStack and its operator ExGrowth LLC for listing corrections, vendor sponsorships, Verified Express setup, or enterprise video pipeline advisory.",
   path: "/contact",
   alt: { en: "/contact", zh: "/zh/contact" },
 });
@@ -60,21 +60,21 @@ export default function ContactPage() {
     },
     {
       icon: Code2,
-      title: "Agent MCP / API data access",
+      title: "Verified Express & official setup (48h)",
       description:
-        "Structured, evidence-grounded directory feeds for coding agents, procurement bots, and internal tooling evaluations.",
+        "Expedited 48-business-hour documentation review, MCP/CLI evidence verification, and official vendor setup formatting. Organic rankings are never sold.",
       primary: {
-        href: "/pricing",
-        label: "Review Agent plans",
+        href: "/sponsor#express",
+        label: "View Verified Express",
         internal: true,
       },
       secondary: {
-        href: mailtoHref(operator.email, "FrameStack Agent MCP/API Inquiry", [
+        href: mailtoHref(operator.email, "FrameStack Verified Express Inquiry", [
           "Site: FrameStack",
-          "Plan of interest (Monthly / Annual / Lifetime / Custom):",
-          "Expected query volume & use case:",
+          "Product name & URL:",
+          "Official docs / pricing / MCP / CLI URLs to verify:",
         ]),
-        label: "Request access by email",
+        label: "Ask before booking",
       },
     },
     {
@@ -111,7 +111,7 @@ export default function ContactPage() {
         description={
           <div className="flex flex-col gap-4">
             <p>
-              Choose the right channel below for vendor sponsorships, evidence corrections, Agent MCP/API access, or enterprise video pipeline advisory. Every message goes directly to the FrameStack team at{" "}
+              Choose the right channel below for vendor sponsorships, evidence corrections, Verified Express setup, or enterprise video pipeline advisory. Every message goes directly to the FrameStack team at{" "}
               <a className="text-primary underline" href={`mailto:${operator.email}`}>
                 {operator.email}
               </a>

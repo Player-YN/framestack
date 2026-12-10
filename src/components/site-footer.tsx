@@ -25,7 +25,6 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
     {
       title: "FrameStack",
       links: [
-        { href: zh ? "/zh/pricing" : "/pricing", label: zh ? "Pro 数据集与 MCP" : "Pro Dataset & MCP" },
         { href: zh ? "/zh/sponsor" : "/sponsor", label: zh ? "赞助与加急核验" : "Sponsor & Express" },
         { href: zh ? "/zh/compare" : "/compare", label: zh ? "工具对比" : "Comparisons" },
         { href: zh ? "/zh/alternatives" : "/alternatives", label: zh ? "替代方案" : "Alternatives" },

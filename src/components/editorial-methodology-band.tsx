@@ -122,7 +122,7 @@ export function EnterpriseAdvisoryCard({ locale }: { locale: Locale }) {
       <div className="flex max-w-2xl flex-col gap-2.5">
         <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-primary">
           <Briefcase className="size-3.5" aria-hidden />
-          {zh ? "企业咨询与 Agent 数据接入" : "Enterprise pipeline advisory & agent data"}
+          {zh ? "赞助合作与企业咨询" : "Sponsorships & enterprise pipeline advisory"}
         </p>
         <h2 id="enterprise-advisory-title" className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {zh
@@ -131,8 +131,8 @@ export function EnterpriseAdvisoryCard({ locale }: { locale: Locale }) {
         </h2>
         <p className="text-base leading-relaxed text-muted-foreground">
           {zh
-            ? "ExGrowth LLC 提供面向工程团队的视频工具栈选型评审、MCP 集成架构咨询，以及面向 AI Agent 的结构化目录数据接入。"
-            : "ExGrowth LLC advises engineering and media teams on video API stack selection, custom Premiere/Resolve/FFmpeg MCP architectures, and structured agent-ready catalog feeds."}
+            ? "ExGrowth LLC 提供面向工程团队的视频工具栈选型评审、MCP 集成架构咨询，以及透明的 FrameStack 官网赞助与 48 小时加急核验服务。"
+            : "ExGrowth LLC advises engineering and media teams on video API stack selection, custom Premiere/Resolve/FFmpeg MCP architectures, and transparent FrameStack sponsorships."}
         </p>
       </div>
       <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row lg:flex-col">
@@ -141,8 +141,8 @@ export function EnterpriseAdvisoryCard({ locale }: { locale: Locale }) {
           <ArrowRight className="size-4" aria-hidden />
         </a>
         <div className="flex items-center justify-center gap-2">
-          <Link href={`${p}/pricing`} className="btn-secondary rounded-full px-5 text-sm">
-            {zh ? "查看 Agent MCP/API 方案" : "Agent MCP/API plans"}
+          <Link href={`${p}/sponsor`} className="btn-secondary rounded-full px-5 text-sm">
+            {zh ? "赞助与加急核验" : "Sponsor & Express"}
           </Link>
           <CopyButton
             text={email}

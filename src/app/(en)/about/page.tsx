@@ -144,7 +144,7 @@ export default function AboutPage() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            FrameStack is sustained through transparent commercial slots (<Link href="/sponsor">homepage sponsorships</Link>), <Link href="/pricing">Agent MCP/API data access plans</Link>, and enterprise video pipeline advisory. Our editorial firewall is absolute:
+            FrameStack is sustained through transparent <Link href="/sponsor">homepage sponsorships, Verified Express reviews</Link>, and enterprise video pipeline advisory. Our editorial firewall is absolute:
           </p>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
             <li>Submitting a tool to the directory is free and reviewed against official pages in queue order.</li>

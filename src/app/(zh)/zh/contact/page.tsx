@@ -9,7 +9,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "联系、赞助合作与企业咨询",
-  description: "就工具收录与更正、厂商赞助广告位、Agent MCP/API 接入或企业视频流水线架构咨询联系 FrameStack 及其运营方 ExGrowth LLC。",
+  description: "就工具收录与更正、厂商赞助广告位、48 小时加急核验或企业视频流水线架构咨询联系 FrameStack 及其运营方 ExGrowth LLC。",
   path: "/zh/contact",
   locale: "zh",
   alt: { en: "/contact", zh: "/zh/contact" },
@@ -58,20 +58,20 @@ export default function ContactPageZh() {
     },
     {
       icon: Code2,
-      title: "Agent MCP / API 数据接入",
-      description: "为编程 Agent、自动化采购工具与内部研发系统提供带原文引文的结构化目录接口。",
+      title: "48 小时加急核验与官方配置（Verified Express）",
+      description: "由编辑团队在 48 个工作小时内优先完成官方文档、MCP/CLI 与定价页证据核验与配置排版。自然排名与勾号绝不出售。",
       primary: {
-        href: "/zh/pricing",
-        label: "查看 Agent 方案",
+        href: "/zh/sponsor#express",
+        label: "查看加急核验",
         internal: true,
       },
       secondary: {
-        href: mailtoHref(operator.email, "FrameStack Agent MCP/API 接入咨询", [
+        href: mailtoHref(operator.email, "FrameStack 加急核验咨询", [
           "站点：FrameStack",
-          "意向方案（月付 / 年付 / 终身 / 企业定制）：",
-          "调用规模与使用场景：",
+          "产品名称与官网 URL：",
+          "待核验官方文档 / 定价页 / MCP / CLI 链接：",
         ]),
-        label: "发邮件申请接入",
+        label: "发邮件咨询详情",
       },
     },
     {

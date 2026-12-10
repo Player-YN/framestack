@@ -351,8 +351,6 @@ export function allSitePaths(): SitePath[] {
   const out: SitePath[] = [
     { path: "/", priority: 1, changeFrequency: "daily" },
     { path: "/zh", priority: 0.9, changeFrequency: "daily" },
-    { path: "/pricing", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/zh/pricing", priority: 0.7, changeFrequency: "monthly" },
     { path: "/sponsor", priority: 0.6, changeFrequency: "monthly" },
     { path: "/zh/sponsor", priority: 0.6, changeFrequency: "monthly" },
     { path: "/compare", priority: 0.6, changeFrequency: "weekly" },

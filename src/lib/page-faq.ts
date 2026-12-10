@@ -362,7 +362,7 @@ export function toolsIndexPageFaq(locale: Locale): FaqItem[] {
     },
     {
       q: zh ? "页头显示哪些链接？" : "Which header links does this page show?",
-      a: zh ? "工具、分类、对比、Agent 方案、赞助、提交收录。" : "Tools, Hubs, Compare, Agent pricing, Sponsor, Submit a listing.",
+      a: zh ? "工具、分类、对比、赞助、提交收录。" : "Tools, Hubs, Compare, Sponsor, Submit a listing.",
     },
   ];
 }

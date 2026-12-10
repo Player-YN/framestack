@@ -55,17 +55,17 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   );
   assert.equal(
     lastmodForPath("/"),
-    latestDay(["2026-12-09", siteConfig.verifiedOn, ...tools.map((entry) => entry.verified_at)]),
+    latestDay(["2026-12-10", siteConfig.verifiedOn, ...tools.map((entry) => entry.verified_at)]),
   );
   assert.equal(lastmodForPath("/zh"), lastmodForPath("/"));
-  assert.equal(lastmodForPath("/pricing"), "2026-12-09");
-  assert.equal(lastmodForPath("/zh/pricing"), "2026-12-09");
+  assert.equal(lastmodForPath("/pricing"), null);
+  assert.equal(lastmodForPath("/zh/pricing"), null);
   assert.equal(lastmodForPath("/sponsor"), "2026-12-09");
   assert.equal(lastmodForPath("/submit"), "2026-11-11");
   assert.equal(lastmodForPath("/category/chat-editors"), "2026-12-09");
   assert.equal(lastmodForPath("/zh/category/chat-editors"), "2026-12-09");
-  assert.equal(lastmodForPath("/about"), "2026-12-09");
-  assert.equal(lastmodForPath("/contact"), "2026-12-08");
+  assert.equal(lastmodForPath("/about"), "2026-12-10");
+  assert.equal(lastmodForPath("/contact"), "2026-12-10");
   assert.equal(lastmodForPath("/newsletter"), "2026-12-08");
   assert.equal(lastmodForPath("/badge"), "2026-12-09");
 });
@@ -73,20 +73,20 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
 test("legal lastmod matches the date printed on the page", () => {
   assert.equal(lastmodForPath("/privacy"), "2026-12-09");
   assert.equal(lastmodForPath("/zh/privacy"), "2026-12-09");
-  assert.equal(lastmodForPath("/terms"), "2026-12-09");
-  assert.equal(lastmodForPath("/zh/terms"), "2026-12-09");
+  assert.equal(lastmodForPath("/terms"), "2026-12-10");
+  assert.equal(lastmodForPath("/zh/terms"), "2026-12-10");
   assert.match(read("src/app/(en)/privacy/page.tsx"), /Last updated 9 December 2026/);
   assert.match(read("src/app/(zh)/zh/privacy/page.tsx"), /2026 年 12 月 9 日/);
-  assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 9 December 2026/);
-  assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 12 月 9 日/);
+  assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 10 December 2026/);
+  assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 12 月 10 日/);
 });
 
 test("every sitemap path has its own content day and the set is not one stamp", () => {
   const paths = allSitePaths().map((entry) => entry.path);
   const existing = paths.filter((path) => !isMarketPath(path));
   const market = paths.filter(isMarketPath);
-  assert.equal(existing.length, 358);
-  assert.equal(new Set(existing).size, 358);
+  assert.equal(existing.length, 356);
+  assert.equal(new Set(existing).size, 356);
   assert.deepEqual(market, marketIndexablePaths());
   assert.equal(new Set(paths).size, paths.length);
   const days = paths.map((path) => {

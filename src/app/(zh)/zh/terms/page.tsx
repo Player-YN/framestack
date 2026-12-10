@@ -23,7 +23,7 @@ export default function TermsPageZh() {
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "条款" }]} />
       <h1 className="font-heading text-5xl">服务条款</h1>
-      <p>最近更新：2026 年 12 月 9 日。</p>
+      <p>最近更新：2026 年 12 月 10 日。</p>
       <p>
         FrameStack（framestack.tools）是由 <strong>{operator.legalName}</strong>（美国怀俄明州有限责任公司，{operator.jurisdiction}）运营的参考性目录，主要办公地址为{" "}
         {operator.address.formatted}（母公司网站：{" "}
@@ -45,7 +45,7 @@ export default function TermsPageZh() {
         FrameStack 的摘要。在上线前请核对上游许可证。
       </p>
       <p>
-        厂商收录与人工浏览目录免费。{operator.legalName} 提供的独立商业产品包括：Pro 目录数据集与本地 MCP 包（一次性 $49 或不自动续费的年度更新包 $129）、Verified Express 48 小时加急审核与官方配置排版（一次性 $149 或年度维护通行证 $299），以及固定 30 天原生赞助位（一次性 $179–$799，绝不自动续费）。部分指向软件厂商的外链可能包含已明确披露的联盟追踪参数，但绝不影响自然排序或官网核验属性。
+        厂商收录与人工浏览目录免费。{operator.legalName} 提供的独立商业产品包括：Verified Express 48 小时加急审核与官方配置排版（一次性 $149 或不自动续费的年度维护通行证 $299），以及固定 30 天原生赞助位（一次性 $179–$799，绝不自动续费）。部分指向软件厂商的外链可能包含已明确披露的联盟追踪参数，但绝不影响自然排序或官网核验属性。
       </p>
       <h2 className="mt-2 font-heading text-2xl font-semibold">账单、退款与取消政策</h2>
       <p>
@@ -58,9 +58,6 @@ export default function TermsPageZh() {
         <li>
           <strong>Verified Express 加急核验：</strong>若收到官方文档链接后未能在 48 个工作小时内完成审核与排版，全额退款。加急服务仅加速人工核验与官方配置模块排版，所有属性仍须以公开官网证据为准，自然排名永不出售。
         </li>
-        <li>
-          <strong>Pro 数据集与本地 MCP 包：</strong>若交付的 JSON/CSV/MCP 文件与定价页公开的 Schema 不一致，7 天内全额退款。
-        </li>
       </ul>
       <p>
         如需退款或发票协助，请附 Stripe 收据号致信{" "}
@@ -72,11 +69,11 @@ export default function TermsPageZh() {
       <h2 className="mt-2 font-heading text-2xl font-semibold">售前与售后保障政策</h2>
       <ul className="list-disc space-y-1.5 pl-5">
         <li>
-          <strong>售前核验与咨询：</strong>下单前可直接审阅 <code>/zh/pricing</code> 公开 JSON 字段示例、<code>/zh/sponsor</code> 实时档期与 <code>/zh/about</code> 核验标准。发送至{" "}
+          <strong>售前核验与咨询：</strong>下单前可直接审阅 <code>/zh/sponsor</code> 实时档期、版位规则与 <code>/zh/about</code> 核验标准。发送至{" "}
           <a className="text-primary underline" href={`mailto:${operator.email}`}>{operator.email}</a> 的售前技术或排期咨询将在 24 个工作小时内回复。
         </li>
         <li>
-          <strong>售后交付与响应时效：</strong>付款完成后即触发 Stripe 官方收据与 <code>{operator.email}</code> 自动确认回信。Pro 数据集与本地 MCP 订单 15 分钟内邮件交付（人工兜底 24 小时内）；Verified Express 48 个工作小时内完成核验上线；赞助位将在上线前先与买家确认素材及排期。
+          <strong>售后交付与响应时效：</strong>付款完成后即触发 Stripe 官方收据与 <code>{operator.email}</code> 自动确认回信。Verified Express 48 个工作小时内完成核验上线；赞助位将在上线前先与买家确认素材及排期。
         </li>
         <li>
           <strong>无自动续费与退款受理：</strong>全部产品均为一次性付款、零自动续费。符合退款条件时，请附 Stripe 收据号致信 <code>{operator.email}</code>，我们将在 3 个工作日内原路退回至原支付方式。

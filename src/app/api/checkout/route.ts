@@ -1,4 +1,4 @@
-import { getPlan, getSponsorPlan, getVerificationPlan } from "@/lib/plans";
+import { getSponsorPlan, getVerificationPlan } from "@/lib/plans";
 import { checkoutOrigin, getStripe } from "@/lib/stripe";
 
 export const runtime = "nodejs";
@@ -12,15 +12,11 @@ export async function POST(request: Request) {
   }
   const sponsor = getSponsorPlan(input?.plan);
   const verification = getVerificationPlan(input?.plan);
-  const plan = getPlan(input?.plan) ?? sponsor ?? verification;
-  if (!plan) return Response.json({ error: "Choose a valid plan.", code: "INVALID_PLAN" }, { status: 400 });
+  const plan = sponsor ?? verification;
+  if (!plan) return Response.json({ error: "Choose a valid sponsor or verification plan.", code: "INVALID_PLAN" }, { status: 400 });
 
-  const product = sponsor
-    ? "framestack-sponsor-slot"
-    : verification
-      ? "framestack-verified-express"
-      : "framestack-pro-dataset";
-  const returnPath = sponsor || verification ? "/sponsor" : "/pricing";
+  const product = sponsor ? "framestack-sponsor-slot" : "framestack-verified-express";
+  const returnPath = "/sponsor";
 
   const stripe = getStripe();
   const priceId = process.env[plan.env];

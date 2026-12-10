@@ -18,13 +18,19 @@ const nextConfig: NextConfig = {
       { source: "/zh-hant", destination: "/zh-Hant", statusCode: 301 as const },
       { source: "/zh-hant/:path*", destination: "/zh-Hant/:path*", statusCode: 301 as const },
     ];
+    const retiredPricing = [
+      { source: "/pricing", destination: "/sponsor", statusCode: 301 as const },
+      { source: "/pricing/:path*", destination: "/sponsor", statusCode: 301 as const },
+      { source: "/zh/pricing", destination: "/zh/sponsor", statusCode: 301 as const },
+      { source: "/zh/pricing/:path*", destination: "/zh/sponsor", statusCode: 301 as const },
+    ];
     return (redirectList as Array<{ source: string; destination: string; statusCode: 301 }>)
       .map((r) => ({
         source: r.source,
         destination: r.destination,
         statusCode: r.statusCode,
       }))
-      .concat(zhTools, caseFixes);
+      .concat(zhTools, caseFixes, retiredPricing);
   },
 };
 

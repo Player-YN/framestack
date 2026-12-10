@@ -22,7 +22,7 @@ export default function TermsPage() {
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Terms" }]} />
       <h1 className="font-heading text-5xl">Terms of Service</h1>
-      <p>Last updated 9 December 2026.</p>
+      <p>Last updated 10 December 2026.</p>
       <p>
         FrameStack (framestack.tools) is a reference directory operated by{" "}
         <strong>{operator.legalName}</strong> ({operator.jurisdiction}), with its principal office at{" "}
@@ -50,7 +50,7 @@ export default function TermsPage() {
         before you ship.
       </p>
       <p>
-        Vendor submissions and human directory browsing are free. Separate commercial products offered by {operator.legalName} include one-time Pro Catalog Dataset &amp; Local MCP downloads ($49 one-time or $129 annual pass without auto-renewal), Verified Express expedited review and setup formatting ($149 one-time or $299 annual maintenance pass without auto-renewal), and fixed 30-day native sponsor placements ($179–$799 one-time, never auto-renewing). Some outbound links to software vendors may include affiliate tracking links, which are disclosed and never influence organic rankings or verified attributes.
+        Vendor submissions and human directory browsing are free. Separate commercial products offered by {operator.legalName} include Verified Express expedited review and official setup formatting ($149 one-time or $299 annual maintenance pass without auto-renewal), and fixed 30-day native sponsor placements ($179–$799 one-time, never auto-renewing). Some outbound links to software vendors may include affiliate tracking links, which are disclosed and never influence organic rankings or verified attributes.
       </p>
       <h2 className="mt-2 font-heading text-2xl font-semibold">Billing, Refunds &amp; Cancellations</h2>
       <p>
@@ -63,9 +63,6 @@ export default function TermsPage() {
         <li>
           <strong>Verified Express:</strong> 100% refund if our editorial team does not complete the expedited review within 48 business hours of receiving your official documentation URLs. Verified Express expedites review and official setup formatting only — attributes still require public official-page evidence and rankings are never sold.
         </li>
-        <li>
-          <strong>Pro Dataset &amp; Local MCP:</strong> 7-day full refund if the delivered JSON/CSV/MCP files do not match the documented schema shown on the pricing page.
-        </li>
       </ul>
       <p>
         To request a refund or invoice adjustment, email{" "}
@@ -77,11 +74,11 @@ export default function TermsPage() {
       <h2 className="mt-2 font-heading text-2xl font-semibold">Pre-Sales &amp; After-Sales Support Policy</h2>
       <ul className="list-disc space-y-1.5 pl-5">
         <li>
-          <strong>Pre-Sales Verification:</strong> Before purchasing, buyers may inspect the live JSON schema preview on <code>/pricing</code>, real slot availability on <code>/sponsor</code>, and public methodology on <code>/about</code>. Pre-sales technical or scheduling inquiries sent to{" "}
+          <strong>Pre-Sales Verification:</strong> Before purchasing, buyers may inspect real slot availability and placement previews on <code>/sponsor</code> and our public verification rubric on <code>/about</code>. Pre-sales technical or scheduling inquiries sent to{" "}
           <a className="text-primary underline" href={`mailto:${operator.email}`}>{operator.email}</a> are answered within 24 business hours.
         </li>
         <li>
-          <strong>After-Sales Fulfillment &amp; SLA:</strong> Automated Stripe receipts and confirmation emails from <code>{operator.email}</code> dispatch upon payment completion. Pro Dataset &amp; Local MCP packages deliver within 15 minutes (manual backup within 24 hours); Verified Express reviews finish within 48 business hours; Sponsor placements are scheduled and confirmed with the buyer prior to publication.
+          <strong>After-Sales Fulfillment &amp; SLA:</strong> Automated Stripe receipts and confirmation emails from <code>{operator.email}</code> dispatch upon payment completion. Verified Express reviews finish within 48 business hours; Sponsor placements are scheduled and confirmed with the buyer prior to publication.
         </li>
         <li>
           <strong>Disputes &amp; Refund Processing:</strong> Every purchase is strictly one-time with zero automatic renewals. Eligible refund requests emailed to <code>{operator.email}</code> with a Stripe receipt ID are reviewed and issued back to the original payment method within 3 business days.

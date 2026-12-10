@@ -5,8 +5,6 @@ const zhStaticPaths = new Set([
   "/compare",
   "/contact",
   "/newsletter",
-  "/pricing",
-  "/pricing/success",
   "/privacy",
   "/sponsor",
   "/submit",
