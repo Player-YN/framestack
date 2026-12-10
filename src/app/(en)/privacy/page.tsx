@@ -5,7 +5,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How ExGrowth LLC (operator of FrameStack) handles listing submissions, newsletter signups, analytics, and Agent access test checkout.",
+  description: "How ExGrowth LLC (operator of FrameStack) handles listing submissions, newsletter signups, Stripe checkout & Resend order emails, analytics, and affiliate disclosures.",
   path: "/privacy",
   alt: { en: "/privacy", zh: "/zh/privacy" },
 });
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Privacy" }]} />
       <h1 className="font-heading text-4xl font-semibold">Privacy Policy</h1>
-      <p>Last updated 8 December 2026.</p>
+      <p>Last updated 9 December 2026.</p>
       <p>
         FrameStack (framestack.tools) is a public directory operated by{" "}
         <strong>{operator.legalName}</strong> ({operator.jurisdiction}), with its principal office at{" "}
@@ -36,7 +36,12 @@ export default function PrivacyPage() {
         If you apply for a listing, we store the tool name, website, category, pitch, contact email, and the free listing submission. If you join the newsletter, we store that email. We use these records to review listings. Newsletter mail is not sending yet. We do not sell this information.
       </p>
       <p>
-        Agent access checkout uses Stripe Test Mode. Stripe handles test payment details. The demo entitlement record stores your checkout session, customer and subscription identifiers, email, and selected plan. API key delivery and transactional email are not implemented.
+        Paid checkouts (Pro Catalog Dataset &amp; Local MCP, Verified Express, and Native Sponsor slots) are processed by{" "}
+        <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> under PCI-DSS standards. {operator.legalName} never receives or stores raw card numbers; we receive order confirmation metadata (order session ID, billing email, payment status, and selected plan) via Stripe webhooks solely to fulfill your order, issue receipts, and handle support or refunds.
+      </p>
+      <p>
+        Order confirmation and fulfillment emails are dispatched from <code>{operator.email}</code> via{" "}
+        <a className="underline" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a>. We use your billing email strictly for transactional delivery, SLA coordination, and support replies — never for unsolicited marketing.
       </p>
       <p>
         The host that serves this site may keep standard request logs, such as IP address, browser, and the page requested. A theme preference, if stored, stays in your browser.
@@ -52,7 +57,7 @@ export default function PrivacyPage() {
         <a className="underline" href="https://vercel.com/docs/analytics/privacy-policy">Vercel&apos;s Web Analytics privacy notes</a>.
       </p>
       <p>
-        Tool pages link to vendor sites, GitHub, and other public sources. Those sites have their own policies. Affiliate flags in the catalog are off.
+        Tool pages link to vendor sites, GitHub, and other public sources. Those sites have their own policies. Selected software vendors carry disclosed affiliate partner links (<code>rel=&quot;sponsored noopener&quot;</code> via <code>/go/[slug]</code>), which may use vendor referral cookies/parameters and never affect organic rankings or verified catalog attributes.
       </p>
       <h2 className="mt-2 font-heading text-2xl font-semibold">Contact &amp; Privacy Requests</h2>
       <p>

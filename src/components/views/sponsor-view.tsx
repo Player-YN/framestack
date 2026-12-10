@@ -3,7 +3,7 @@
 import { track } from "@vercel/analytics";
 import { ArrowRight, Check, Layers, Mail, ShieldCheck, Sparkles, Target, Zap } from "lucide-react";
 import Link from "next/link";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { siteConfig } from "@/config/site";
@@ -66,8 +66,15 @@ export function SponsorView({
   const zh = locale === "zh";
   const prefix = zh ? "/zh" : "";
   const terms = sponsorInquiryTerms[locale];
+  const isSandboxLinks = Object.values(paymentLinks).some((u) => Boolean(u && /buy\.stripe\.com\/test_/i.test(u)));
+  const [checkoutSuccess, setCheckoutSuccess] = useState<{ sessionId?: string; testMode: boolean } | null>(null);
 
   useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("checkout") === "success") {
+      const sid = sp.get("session_id") || undefined;
+      setCheckoutSuccess({ sessionId: sid, testMode: Boolean(sid?.startsWith("cs_test_")) });
+    }
     const id = window.setTimeout(() => {
       for (const plan of sponsorPlans) {
         if (viewedOffers.has(plan.id)) continue;
@@ -129,6 +136,42 @@ export function SponsorView({
 
   return (
     <div className="mx-auto flex max-w-content flex-col gap-10 px-4 py-10">
+      {checkoutSuccess ? (
+        <div role="status" className="rounded-2xl border border-info-verified/45 bg-info-verified/10 px-5 py-4 text-sm">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-info-verified">
+            {checkoutSuccess.testMode
+              ? zh
+                ? "Stripe 沙盒测试订单已确认"
+                : "Stripe Sandbox test order confirmed"
+              : zh
+                ? "赞助与加急订单已确认"
+                : "Sponsor & Verified Express order confirmed"}
+          </p>
+          <p className="mt-1 text-foreground/90">
+            {zh
+              ? "Webhook 已触发并发送订单确认回执至结账邮箱。我们将在 48 个工作小时内与你确认排期或官方文档核验细节。"
+              : "Confirmation email has been dispatched to your checkout email. Our editorial team will coordinate slot scheduling or official-doc verification within 48 business hours."}
+          </p>
+          {checkoutSuccess.sessionId ? (
+            <p className="mt-1 font-mono text-xs text-muted-foreground">Session ID: {checkoutSuccess.sessionId}</p>
+          ) : null}
+        </div>
+      ) : null}
+      {isSandboxLinks ? (
+        <div
+          role="status"
+          className="rounded-2xl border border-amber-500/45 bg-amber-500/10 px-5 py-3.5 text-sm text-foreground"
+        >
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-amber-400">
+            {zh ? "Stripe 沙盒测试模式 · 不产生真实扣费" : "Stripe Sandbox Test Mode · No real charge"}
+          </p>
+          <p className="mt-1 text-muted-foreground">
+            {zh
+              ? "当前全站 5 档赞助与加急核验按钮均连向 Stripe 沙盒环境，可用测试卡 4242 4242 4242 4242 测试完整结账与回信链路。"
+              : "All Sponsor & Verified Express checkout links currently run in Stripe Sandbox. Test checkout & email confirmation with card 4242 4242 4242 4242 (zero real charge)."}
+          </p>
+        </div>
+      ) : null}
       <Hero20
         eyebrow={zh ? "厂商合作 · 固定 30 天一次性买断，不自动续费" : "Vendor partnerships · Fixed 30-day passes, no auto-renew"}
         title={zh ? "赞助 FrameStack 广告位或预约加急核验" : "Sponsor a FrameStack slot or book Verified Express"}

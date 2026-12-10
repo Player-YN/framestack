@@ -45,7 +45,7 @@ export const copyGroups: CopyGroup[] = [
   { id: "contact", date: "2026-12-08", sources: ["src/app/(en)/contact/page.tsx", "src/app/(zh)/zh/contact/page.tsx"] },
   { id: "newsletter", date: "2026-12-08", sources: ["src/app/(en)/newsletter/page.tsx", "src/app/(zh)/zh/newsletter/page.tsx"] },
   { id: "badge", date: "2026-12-09", sources: ["src/app/(en)/badge/page.tsx", "src/app/(zh)/zh/badge/page.tsx", "src/components/badge-builder.tsx"] },
-  { id: "privacy", date: "2026-12-08", sources: [] },
+  { id: "privacy", date: "2026-12-09", sources: [] },
   { id: "terms", date: "2026-12-09", sources: [] },
 ];
 

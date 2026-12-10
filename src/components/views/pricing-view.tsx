@@ -77,9 +77,25 @@ export function PricingView({
   const annualLink = paymentLinks[annualPlan.id];
   const proInquiry = agentAccessInquiry(proPlan, locale);
   const annualInquiry = agentAccessInquiry(annualPlan, locale);
+  const isSandboxLinks = Object.values(paymentLinks).some((u) => Boolean(u && /buy\.stripe\.com\/test_/i.test(u)));
 
   return (
     <div className="mx-auto flex max-w-content flex-col gap-10 px-4 py-10">
+      {isSandboxLinks ? (
+        <div
+          role="status"
+          className="rounded-2xl border border-amber-500/45 bg-amber-500/10 px-5 py-3.5 text-sm text-foreground"
+        >
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-amber-400">
+            {zh ? "Stripe 沙盒测试模式 · 不产生真实扣费" : "Stripe Sandbox Test Mode · No real charge"}
+          </p>
+          <p className="mt-1 text-muted-foreground">
+            {zh
+              ? "当前结账按钮直连 Stripe 沙盒环境，可用测试卡 4242 4242 4242 4242（任意未来有效期与任意 3 位 CVC）测试完整支付、Webhook 回调与确认回信。切换正式 Stripe 链接后本提示自动隐藏。"
+              : "Checkout buttons currently target Stripe Sandbox. Test end-to-end payment, webhook callbacks, and Resend email receipts using card 4242 4242 4242 4242 (any future expiry & CVC). This banner hides automatically on live links."}
+          </p>
+        </div>
+      ) : null}
       <Hero20
         eyebrow={zh ? "开发者数据与本地 MCP · 一次性买断，不自动续费" : "Developer Dataset & Local MCP · One-time purchase, no auto-renew"}
         title={zh ? "Pro 目录数据集与本地 MCP 包" : "Pro Catalog Dataset & Local MCP Pack"}

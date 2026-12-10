@@ -74,6 +74,19 @@ export default function TermsPage() {
         </a>{" "}
         with your Stripe receipt number.
       </p>
+      <h2 className="mt-2 font-heading text-2xl font-semibold">Pre-Sales &amp; After-Sales Support Policy</h2>
+      <ul className="list-disc space-y-1.5 pl-5">
+        <li>
+          <strong>Pre-Sales Verification:</strong> Before purchasing, buyers may inspect the live JSON schema preview on <code>/pricing</code>, real slot availability on <code>/sponsor</code>, and public methodology on <code>/about</code>. Pre-sales technical or scheduling inquiries sent to{" "}
+          <a className="text-primary underline" href={`mailto:${operator.email}`}>{operator.email}</a> are answered within 24 business hours.
+        </li>
+        <li>
+          <strong>After-Sales Fulfillment &amp; SLA:</strong> Automated Stripe receipts and confirmation emails from <code>{operator.email}</code> dispatch upon payment completion. Pro Dataset &amp; Local MCP packages deliver within 15 minutes (manual backup within 24 hours); Verified Express reviews finish within 48 business hours; Sponsor placements are scheduled and confirmed with the buyer prior to publication.
+        </li>
+        <li>
+          <strong>Disputes &amp; Refund Processing:</strong> Every purchase is strictly one-time with zero automatic renewals. Eligible refund requests emailed to <code>{operator.email}</code> with a Stripe receipt ID are reviewed and issued back to the original payment method within 3 business days.
+        </li>
+      </ul>
       <p>
         The directory is provided &quot;as-is&quot; and &quot;as-available&quot;, without warranty of completeness, accuracy, or fitness for a particular purpose. To
         correct a listing, use the submit page and include the public page that

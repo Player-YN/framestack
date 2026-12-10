@@ -5,7 +5,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "隐私政策",
-  description: "ExGrowth LLC（FrameStack 运营方）如何处理收录申请、邮件订阅、访问统计与 Agent 访问测试结账。",
+  description: "ExGrowth LLC（FrameStack 运营方）如何处理收录申请、Stripe 支付与 Resend 订单回信、访问统计与联盟外链披露。",
   path: "/zh/privacy",
   locale: "zh",
   alt: { en: "/privacy", zh: "/zh/privacy" },
@@ -23,7 +23,7 @@ export default function PrivacyPageZh() {
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "隐私" }]} />
       <h1 className="font-heading text-5xl">隐私政策</h1>
-      <p>最近更新：2026 年 12 月 8 日。</p>
+      <p>最近更新：2026 年 12 月 9 日。</p>
       <p>
         FrameStack（framestack.tools）是由 <strong>{operator.legalName}</strong>（美国怀俄明州有限责任公司，{operator.jurisdiction}）运营的公开目录，主要办公地址为{" "}
         {operator.address.formatted}（母公司网站：{" "}
@@ -36,8 +36,12 @@ export default function PrivacyPageZh() {
         若你申请收录，我们会保存工具名称、网站、分类、简介、联系邮箱以及免费收录提交内容。若你加入订阅，我们会保存该邮箱。这些记录用于审核收录。邮件订阅尚未开始发送。我们不会出售上述信息。
       </p>
       <p>
-        Agent 访问结账使用 Stripe 测试模式。支付详情由 Stripe 处理。演示权限记录会保存结账会话、客户与订阅标识、邮箱以及所选方案。API
-        密钥下发与事务邮件尚未实现。
+        付费服务（Pro 目录数据集与本地 MCP、Verified Express 加急核验、原生赞助位）的支付由{" "}
+        <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> 按 PCI-DSS 合规标准处理。{operator.legalName} 不会接收或存储原始银行卡号，仅通过 Stripe Webhook 接收订单确认元数据（结账会话 ID、付款邮箱、支付状态及所购方案）用于交付、开具发票与售后服务。
+      </p>
+      <p>
+        订单确认与交付回信通过{" "}
+        <a className="underline" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> 由 <code>{operator.email}</code> 发信。你的账单邮箱仅用于订单交付、排期沟通与售后响应，绝不用于未经请求的营销群发。
       </p>
       <p>
         托管本站的服务商可能保留标准请求日志，例如 IP、浏览器与所请求页面。主题偏好若有存储，仅保存在你的浏览器本地。
@@ -62,7 +66,7 @@ export default function PrivacyPageZh() {
         。
       </p>
       <p>
-        工具页会链到厂商站点、GitHub 及其他公开来源；这些站点各自有隐私政策。目录中的联盟标记均未开启。
+        工具页会链到厂商站点、GitHub 及其他公开来源；这些站点各自有隐私政策。部分合作厂商的外链使用已明确披露的联盟追踪参数（经由 <code>/go/[slug]</code> 并标记 <code>rel=&quot;sponsored noopener&quot;</code>），合作方可能使用返佣来源 Cookie，但绝不影响自然排序或官网核验结果。
       </p>
       <h2 className="mt-2 font-heading text-2xl font-semibold">联系与隐私请求</h2>
       <p>

@@ -71,12 +71,12 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
 });
 
 test("legal lastmod matches the date printed on the page", () => {
-  assert.equal(lastmodForPath("/privacy"), "2026-12-08");
-  assert.equal(lastmodForPath("/zh/privacy"), "2026-12-08");
+  assert.equal(lastmodForPath("/privacy"), "2026-12-09");
+  assert.equal(lastmodForPath("/zh/privacy"), "2026-12-09");
   assert.equal(lastmodForPath("/terms"), "2026-12-09");
   assert.equal(lastmodForPath("/zh/terms"), "2026-12-09");
-  assert.match(read("src/app/(en)/privacy/page.tsx"), /Last updated 8 December 2026/);
-  assert.match(read("src/app/(zh)/zh/privacy/page.tsx"), /2026 年 12 月 8 日/);
+  assert.match(read("src/app/(en)/privacy/page.tsx"), /Last updated 9 December 2026/);
+  assert.match(read("src/app/(zh)/zh/privacy/page.tsx"), /2026 年 12 月 9 日/);
   assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 9 December 2026/);
   assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 12 月 9 日/);
 });

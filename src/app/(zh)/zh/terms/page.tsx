@@ -69,6 +69,19 @@ export default function TermsPageZh() {
         </a>
         。
       </p>
+      <h2 className="mt-2 font-heading text-2xl font-semibold">售前与售后保障政策</h2>
+      <ul className="list-disc space-y-1.5 pl-5">
+        <li>
+          <strong>售前核验与咨询：</strong>下单前可直接审阅 <code>/zh/pricing</code> 公开 JSON 字段示例、<code>/zh/sponsor</code> 实时档期与 <code>/zh/about</code> 核验标准。发送至{" "}
+          <a className="text-primary underline" href={`mailto:${operator.email}`}>{operator.email}</a> 的售前技术或排期咨询将在 24 个工作小时内回复。
+        </li>
+        <li>
+          <strong>售后交付与响应时效：</strong>付款完成后即触发 Stripe 官方收据与 <code>{operator.email}</code> 自动确认回信。Pro 数据集与本地 MCP 订单 15 分钟内邮件交付（人工兜底 24 小时内）；Verified Express 48 个工作小时内完成核验上线；赞助位将在上线前先与买家确认素材及排期。
+        </li>
+        <li>
+          <strong>无自动续费与退款受理：</strong>全部产品均为一次性付款、零自动续费。符合退款条件时，请附 Stripe 收据号致信 <code>{operator.email}</code>，我们将在 3 个工作日内原路退回至原支付方式。
+        </li>
+      </ul>
       <p>
         目录按「现状」提供，不保证完整、准确或适用于特定目的。若需更正收录，请使用提交页，并附上显示正确数值的公开页面。
       </p>
