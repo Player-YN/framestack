@@ -38,12 +38,31 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
         { href: zh ? "/zh/terms" : "/terms", label: zh ? "条款" : "Terms" },
       ],
     },
+        {
+      title: zh ? "热门对比与工具" : "Popular & Guides",
+      links: [
+        { href: zh ? "/zh/compare/opus-clip-vs-vizard" : "/compare/opus-clip-vs-vizard", label: "Opus Clip vs Vizard" },
+        { href: zh ? "/zh/compare/submagic-vs-captions" : "/compare/submagic-vs-captions", label: "Submagic vs Captions" },
+        { href: zh ? "/zh/compare/klap-vs-opus-clip" : "/compare/klap-vs-opus-clip", label: "Klap vs Opus Clip" },
+        { href: zh ? "/zh/alternatives/vizard" : "/alternatives/vizard", label: zh ? "Vizard 替代方案" : "Vizard alternatives" },
+        { href: zh ? "/zh/alternatives/klap" : "/alternatives/klap", label: zh ? "Klap 替代方案" : "Klap alternatives" },
+        { href: zh ? "/zh/tools/klap" : "/tools/klap", label: "Klap" },
+        { href: zh ? "/zh/tools/vizard" : "/tools/vizard", label: "Vizard" },
+        { href: zh ? "/zh/tools/submagic" : "/tools/submagic", label: "Submagic" },
+      ],
+    },
+  ];
+  const networkLinks = [
+    { href: "https://exgrowth.tech", label: "ExGrowth LLC" },
+    { href: "https://outboundmcp.com", label: zh ? "OutboundMCP (销售与 CRM MCP)" : "OutboundMCP (Sales & CRM MCP)" },
+    { href: "https://linkdesk.tools", label: zh ? "LinkDesk (产品发布外链导航)" : "LinkDesk (Launch Directories)" },
+    { href: "https://timezonelines.com", label: zh ? "TimeZoneLines (美国时区地图)" : "TimeZoneLines (US Time Zones)" },
   ];
   return (
     <footer className="mt-16 min-w-0 max-w-full overflow-hidden border-t border-border/60 px-4 pb-10 pt-16">
       <div className="mx-auto w-full max-w-content">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
             {columns.map((column) => (
               <nav key={column.title} aria-label={column.title} className="min-w-0">
                 <h2 className="mb-5 inline-flex rounded-md bg-surface-2 px-2 py-1 text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
@@ -112,6 +131,26 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
             </text>
           </svg>
         </div>
+
+        <nav aria-label={zh ? "ExGrowth 旗下产品矩阵" : "ExGrowth Network"} className="mt-10 border-t border-border/60 pt-6">
+          <h2 className="mb-3 inline-flex rounded-md bg-surface-2 px-2 py-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            {zh ? "ExGrowth 旗下站点" : "ExGrowth Network"}
+          </h2>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground/80">
+            {networkLinks.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="transition-colors duration-200 hover:text-primary"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="mt-6 flex min-w-0 flex-col gap-3 border-t border-border/60 pt-6">
           <p className="text-xs leading-relaxed text-muted-foreground">
