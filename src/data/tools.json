@@ -6568,5 +6568,66 @@
     "verified_at": "2026-12-09",
     "note": null,
     "existingInCatalog": false
+  },
+  {
+    "slug": "silencecut-caption",
+    "name": "SilenceCut Caption",
+    "url": "https://trickapples.gumroad.com/l/silencecut-caption",
+    "pricingUrl": "https://trickapples.gumroad.com/l/silencecut-caption",
+    "summary": "Windows 11 desktop tool by miyabix for offline silence cutting and Whisper.cpp auto-captioning, exporting editable FCP7 XML and CMX3600 EDL timelines plus re-timed SRT subtitles for Premiere Pro and DaVinci Resolve.",
+    "categories": [
+      "silence-cutters"
+    ],
+    "controlSurface": [
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "silence-removal",
+      "captions",
+      "transcription"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "xml-premiere",
+      "edl",
+      "xml",
+      "premiere",
+      "resolve"
+    ],
+    "hosting": [
+      "desktop",
+      "local-desktop"
+    ],
+    "pricingModel": [
+      "one-time"
+    ],
+    "freeTier": false,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=_iAwBrfiVgA",
+      "source": "linked in official product description on https://trickapples.gumroad.com/l/silencecut-caption",
+      "license": "YouTube standard license; embed only"
+    },
+    "evidence": {
+      "controlSurface:app": "A one-time purchase for Windows 11 — no subscription.",
+      "exports:xml-premiere": "Timeline export for your editor — export the result as FCP7 XML or CMX3600 EDL for Premiere Pro and DaVinci Resolve",
+      "exports:edl": "Timeline export for your editor — export the result as FCP7 XML or CMX3600 EDL for Premiere Pro and DaVinci Resolve",
+      "exports:xml": "Timeline export for your editor — export the result as FCP7 XML or CMX3600 EDL for Premiere Pro and DaVinci Resolve",
+      "exports:premiere": "Timeline export for your editor — export the result as FCP7 XML or CMX3600 EDL for Premiere Pro and DaVinci Resolve",
+      "exports:resolve": "Timeline export for your editor — export the result as FCP7 XML or CMX3600 EDL for Premiere Pro and DaVinci Resolve",
+      "autonomy": "Automatically detects the silent gaps in your videos, lets you review and adjust the cuts, and exports an editable timeline for Premiere Pro or DaVinci Resolve. It also generates subtitles (SRT) that are re-timed to the cut timeline."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-12-10",
+    "note": "Windows 11 offline desktop app using Whisper.cpp for local speech recognition (one-time model setup required). Free trial available; $79 launch price ($119 regular), one-time purchase with commercial use allowed.",
+    "existingInCatalog": false,
+    "summaryZh": "miyabix 开发的 Windows 11 本地桌面工具，通过离线 Whisper.cpp 自动检测静音与生成字幕，支持导出 Premiere Pro 与达芬奇可编辑 FCP7 XML / CMX3600 EDL 时间线及同步 SRT 字幕，一次性买断无订阅。"
   }
 ]
