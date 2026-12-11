@@ -51,7 +51,7 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   );
   assert.equal(
     lastmodForPath("/compare/remotion-vs-hyperframes"),
-    latestDay(["2026-12-09", pair.a.verified_at, pair.b.verified_at]),
+    latestDay(["2026-12-11", pair.a.verified_at, pair.b.verified_at]),
   );
   assert.equal(
     lastmodForPath("/"),
@@ -85,8 +85,8 @@ test("every sitemap path has its own content day and the set is not one stamp", 
   const paths = allSitePaths().map((entry) => entry.path);
   const existing = paths.filter((path) => !isMarketPath(path));
   const market = paths.filter(isMarketPath);
-  assert.equal(existing.length, 362);
-  assert.equal(new Set(existing).size, 362);
+  assert.equal(existing.length, 598);
+  assert.equal(new Set(existing).size, 598);
   assert.deepEqual(market, marketIndexablePaths());
   assert.equal(new Set(paths).size, paths.length);
   const days = paths.map((path) => {

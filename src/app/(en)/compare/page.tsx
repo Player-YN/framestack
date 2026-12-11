@@ -1,9 +1,20 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { ComparePicker } from "@/components/compare-picker";
 import { Crumbs } from "@/components/crumbs";
 import { JobEntry } from "@/components/job-entry";
-import { compareIndexEntries, compareIndexSections, compareSlug, getTool, toCompact, tools } from "@/lib/catalog";
+import {
+  compareIndexEntries,
+  compareIndexSections,
+  comparePairs,
+  compareSlug,
+  getTool,
+  isIndexedPair,
+  score,
+  toCompact,
+  tools,
+} from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { compareIndexPageFaq } from "@/lib/page-faq";
 import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
@@ -46,34 +57,70 @@ export default function CompareIndex() {
         title="Compare inside a job"
         desc="Open a hub for its comparison table, or pick a pair below. Pairs are grouped by the first tool’s hub."
       />
-      <ComparePicker tools={tools.map((t) => toCompact(t, "en"))} locale="en" />
+      <ComparePicker
+        tools={tools.map((t) => toCompact(t, "en"))}
+        locale="en"
+        pairSlugs={comparePairs.map((p) => compareSlug(p.a, p.b))}
+      />
       {sections.map(({ hub, pairs }) => (
         <section key={hub.slug} className="flex min-w-0 flex-col gap-3">
-          <h2 className="font-heading text-xl font-semibold">
-            <Link href={`/category/${hub.slug}`} className="hover:text-primary">{hub.title}</Link>
-          </h2>
-          <ul className="flex flex-col gap-2">
-            {pairs.map((pair) => (
-              <li key={compareSlug(pair.a, pair.b)}>
-                <Link href={`/compare/${compareSlug(pair.a, pair.b)}`} className="block rounded-md border border-border bg-card px-4 py-3 hover:border-primary">
-                  {getTool(pair.a)?.name} vs {getTool(pair.b)?.name}
-                </Link>
-              </li>
-            ))}
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="font-heading text-xl font-semibold">
+              <Link href={`/category/${hub.slug}`} className="hover:text-primary">{hub.title}</Link>
+            </h2>
+            <span className="font-mono text-xs text-muted-foreground">{pairs.length} pairs</span>
+          </div>
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {pairs.map((pair) => {
+              const ta = getTool(pair.a);
+              const tb = getTool(pair.b);
+              const receipts = (ta ? score(ta) : 0) + (tb ? score(tb) : 0);
+              return (
+                <li key={compareSlug(pair.a, pair.b)}>
+                  <Link
+                    href={`/compare/${compareSlug(pair.a, pair.b)}`}
+                    className="panel flex h-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm transition-colors hover:border-primary/70"
+                  >
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-heading font-semibold text-foreground">
+                        {ta?.name} vs {tb?.name}
+                      </span>
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        {receipts} receipts{isIndexedPair(compareSlug(pair.a, pair.b)) ? "" : " · preview"}
+                      </span>
+                    </div>
+                    <ArrowRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}
       {rest.length ? (
         <section className="flex flex-col gap-3">
-          <h2 className="font-heading text-xl font-semibold">Other pairs</h2>
-          <ul className="flex flex-col gap-2">
-            {rest.map((pair) => (
-              <li key={compareSlug(pair.a, pair.b)}>
-                <Link href={`/compare/${compareSlug(pair.a, pair.b)}`} className="block rounded-md border border-border bg-card px-4 py-3 hover:border-primary">
-                  {getTool(pair.a)?.name} vs {getTool(pair.b)?.name}
-                </Link>
-              </li>
-            ))}
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="font-heading text-xl font-semibold">Other pairs</h2>
+            <span className="font-mono text-xs text-muted-foreground">{rest.length} pairs</span>
+          </div>
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {rest.map((pair) => {
+              const ta = getTool(pair.a);
+              const tb = getTool(pair.b);
+              return (
+                <li key={compareSlug(pair.a, pair.b)}>
+                  <Link
+                    href={`/compare/${compareSlug(pair.a, pair.b)}`}
+                    className="panel flex h-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm transition-colors hover:border-primary/70"
+                  >
+                    <span className="font-heading font-semibold text-foreground">
+                      {ta?.name} vs {tb?.name}
+                    </span>
+                    <ArrowRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}

@@ -1,5 +1,6 @@
 import toolsJson from "@/data/tools.json" with { type: "json" };
 import { hubs } from "@/data/hubs";
+import { isAffiliateTool } from "@/lib/affiliates";
 import { marketIndexablePaths } from "@/lib/markets";
 import type { ComparePair, Hub, Locale, Tool } from "@/lib/types";
 import { vl } from "@/lib/labels";
@@ -100,7 +101,7 @@ function valuesOf(field: keyof Tool, limit?: number): string[] {
     const list = Array.isArray(raw) ? raw : raw ? [raw as string] : [];
     for (const value of list) counts.set(String(value), (counts.get(String(value)) ?? 0) + 1);
   }
-  const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([v]) => v);
+  const sorted = [...counts.entries()].toSorted((a, b) => b[1] - a[1]).map(([v]) => v);
   return limit ? sorted.slice(0, limit) : sorted;
 }
 
@@ -266,10 +267,137 @@ export function isCuratedPair(slug: string): boolean {
   return curatedPairSlugSet.has(slug);
 }
 
-// Keep curated comparisons, then give unpaired tools their closest catalog match.
-// This also covers future imports without maintaining another list of slugs.
+const PRIORITY_COMPARE_SLUGS = new Set([
+  "kling-o1",
+  "klap",
+  "vizard",
+  "submagic",
+  "opus-clip",
+  "kapwing",
+  "captions",
+  "remotion",
+  "hyperframes",
+  "motion-canvas",
+  "descript",
+  "riverside",
+  "eddie",
+  "runway-aleph",
+  "google-veo",
+  "hailuo-ai",
+  "heygen",
+  "synthesia",
+  "shotstack",
+  "creatomate",
+  "davinci-resolve-mcp",
+  "premiere-mcp",
+  "ffmpeg-mcp",
+  "auto-editor",
+  "gling",
+  "timebolt",
+]);
+
+const NLE_EXPORT_FORMATS = new Set(["xml-premiere", "fcpxml", "edl", "xml", "premiere", "resolve", "fcp", "avid"]);
+
+function pairKey(a: string, b: string): string {
+  return [a, b].toSorted().join(":");
+}
+
+function comparePriorityRank(tool: Tool): number {
+  let rank = score(tool) * 3;
+  if (PRIORITY_COMPARE_SLUGS.has(tool.slug)) rank += 80;
+  if (isAffiliateTool(tool.slug)) rank += 30;
+  if (tool.controlSurface.includes("mcp")) rank += 10;
+  if (tool.controlSurface.includes("api")) rank += 8;
+  if (tool.exports.some((e) => NLE_EXPORT_FORMATS.has(e))) rank += 8;
+  return rank;
+}
+
+const TARGET_INDEXED_PAIRS = 260;
+
+/**
+ * Deterministic high-intent same-hub comparison pairs (target 240–280).
+ * Keeps all 24 curated pairSeeds intact, deduplicates a-vs-b / b-vs-a,
+ * and pairs tools sharing >= 1 hub with score(a) >= 2 && score(b) >= 2.
+ */
+export const indexedComparePairs: ComparePair[] = (() => {
+  const seen = new Set<string>();
+  const result: ComparePair[] = [];
+  const appearances = new Map<string, number>();
+  const hubCounts = new Map<string, number>();
+
+  const record = (a: string, b: string) => {
+    const key = pairKey(a, b);
+    if (seen.has(key)) return;
+    seen.add(key);
+    result.push({ a, b });
+    appearances.set(a, (appearances.get(a) ?? 0) + 1);
+    appearances.set(b, (appearances.get(b) ?? 0) + 1);
+    const primaryHub = bySlug.get(a)?.categories[0];
+    if (primaryHub) hubCounts.set(primaryHub, (hubCounts.get(primaryHub) ?? 0) + 1);
+  };
+
+  for (const p of curatedComparePairs) {
+    record(p.a, p.b);
+  }
+
+  const eligible = tools.filter((t) => score(t) >= 2);
+  const candidates: Array<{ a: string; b: string; key: string; baseScore: number; primaryHub: string }> = [];
+
+  for (let i = 0; i < eligible.length; i++) {
+    for (let j = i + 1; j < eligible.length; j++) {
+      const t1 = eligible[i];
+      const t2 = eligible[j];
+      const key = pairKey(t1.slug, t2.slug);
+      if (seen.has(key)) continue;
+      const sharedHubs = t1.categories.filter((c) => t2.categories.includes(c)).length;
+      if (sharedHubs === 0) continue;
+      const sharedCtrl = t1.controlSurface.filter((c) => t2.controlSurface.includes(c)).length;
+      const r1 = comparePriorityRank(t1);
+      const r2 = comparePriorityRank(t2);
+      const [a, b] = r1 > r2 || (r1 === r2 && t1.slug.localeCompare(t2.slug) < 0) ? [t1, t2] : [t2, t1];
+      const baseScore = r1 + r2 + sharedHubs * 20 + sharedCtrl * 5;
+      candidates.push({
+        a: a.slug,
+        b: b.slug,
+        key,
+        baseScore,
+        primaryHub: a.categories[0] ?? "",
+      });
+    }
+  }
+
+  const remaining = candidates.toSorted((x, y) => y.baseScore - x.baseScore || x.key.localeCompare(y.key));
+
+  while (result.length < TARGET_INDEXED_PAIRS && remaining.length > 0) {
+    let bestIdx = 0;
+    let bestEff = -Infinity;
+    for (let i = 0; i < remaining.length; i++) {
+      const c = remaining[i];
+      const penalty = ((appearances.get(c.a) ?? 0) + (appearances.get(c.b) ?? 0)) * 18;
+      const hubBoost = (hubCounts.get(c.primaryHub) ?? 0) < 10 ? 35 : 0;
+      const eff = c.baseScore - penalty + hubBoost;
+      if (eff > bestEff || (eff === bestEff && c.key.localeCompare(remaining[bestIdx].key) < 0)) {
+        bestEff = eff;
+        bestIdx = i;
+      }
+    }
+    const [chosen] = remaining.splice(bestIdx, 1);
+    record(chosen.a, chosen.b);
+  }
+
+  return result;
+})();
+
+const indexedPairSlugSet = new Set(indexedComparePairs.map((p) => compareSlug(p.a, p.b)));
+
+export function isIndexedPair(slug: string): boolean {
+  return indexedPairSlugSet.has(slug);
+}
+
+// Keep all indexed comparisons, then give any remaining unpaired tools (e.g. score < 2)
+// their closest catalog match (rendered with noindex until enriched).
 export const comparePairs: ComparePair[] = (() => {
-  const pairs = pairSeeds.filter((p) => bySlug.has(p.a) && bySlug.has(p.b));
+  const pairs = [...indexedComparePairs];
   const paired = new Set(pairs.flatMap((p) => [p.a, p.b]));
   for (const tool of tools.toSorted((a, b) => a.slug.localeCompare(b.slug))) {
     if (paired.has(tool.slug)) continue;
@@ -324,6 +452,56 @@ export function relatedPairs(tool: Tool): ComparePair[] {
   return comparePairs.filter((p) => p.a === tool.slug || p.b === tool.slug);
 }
 
+/** Up to `limit` related indexed comparisons for a given pair (a vs b). */
+export function relatedComparePairs(a: Tool, b: Tool, limit = 8): ComparePair[] {
+  const currentKey = pairKey(a.slug, b.slug);
+  const aHubs = new Set(a.categories);
+  const bHubs = new Set(b.categories);
+  const pool = indexedComparePairs.filter((p) => pairKey(p.a, p.b) !== currentKey);
+
+  const aPairs: ComparePair[] = [];
+  const bPairs: ComparePair[] = [];
+  const hubPairs: ComparePair[] = [];
+
+  for (const p of pool) {
+    if (p.a === a.slug || p.b === a.slug) {
+      aPairs.push(p);
+    } else if (p.a === b.slug || p.b === b.slug) {
+      bPairs.push(p);
+    } else {
+      const ta = bySlug.get(p.a);
+      const tb = bySlug.get(p.b);
+      if (
+        ta?.categories.some((c) => aHubs.has(c) || bHubs.has(c)) ||
+        tb?.categories.some((c) => aHubs.has(c) || bHubs.has(c))
+      ) {
+        hubPairs.push(p);
+      }
+    }
+  }
+
+  const out: ComparePair[] = [];
+  const used = new Set<string>();
+  const pushPair = (p: ComparePair) => {
+    const slug = compareSlug(p.a, p.b);
+    if (used.has(slug) || out.length >= limit) return;
+    used.add(slug);
+    out.push(p);
+  };
+
+  // Interleave pairs involving A and B first for balanced internal linking
+  const maxAB = Math.max(aPairs.length, bPairs.length);
+  for (let i = 0; i < maxAB && out.length < limit; i++) {
+    if (i < aPairs.length) pushPair(aPairs[i]);
+    if (i < bPairs.length) pushPair(bPairs[i]);
+  }
+  for (const p of hubPairs) {
+    if (out.length >= limit) break;
+    pushPair(p);
+  }
+  return out;
+}
+
 export function alternativesFor(tool: Tool, limit = 6): Tool[] {
   return tools
     .filter((other) => other.slug !== tool.slug)
@@ -334,7 +512,7 @@ export function alternativesFor(tool: Tool, limit = 6): Tool[] {
         other.controlSurface.filter((c) => tool.controlSurface.includes(c)).length,
     }))
     .filter((x) => x.shared >= 3)
-    .sort((a, b) => b.shared - a.shared || score(b.other) - score(a.other))
+    .toSorted((a, b) => b.shared - a.shared || score(b.other) - score(a.other))
     .slice(0, limit)
     .map((x) => x.other);
 }
@@ -385,7 +563,7 @@ export function allSitePaths(): SitePath[] {
     }
     out.push({ path: `/alternatives/${tool.slug}`, priority: 0.5, changeFrequency: "weekly" });
   }
-  for (const pair of curatedComparePairs) {
+  for (const pair of indexedComparePairs) {
     out.push({ path: `/compare/${compareSlug(pair.a, pair.b)}`, priority: 0.6, changeFrequency: "weekly" });
   }
   for (const path of marketIndexablePaths()) {

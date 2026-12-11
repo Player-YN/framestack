@@ -1,14 +1,36 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Scale } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink, FileCheck2, GitCompareArrows, Scale } from "lucide-react";
 import { notFound } from "next/navigation";
 import { AttrBadge, fieldKind, NotVerified } from "@/components/attr-badge";
 import { Faq1 } from "@/components/blocks/faq-1";
+import { CompareCopyTable } from "@/components/compare-copy-table";
 import { Crumbs } from "@/components/crumbs";
 import { outboundLink } from "@/lib/affiliates";
-import { comparePairs, compareSlug, getPair, hasEvidence, hostOf, isCuratedPair, summaryFor } from "@/lib/catalog";
+import {
+  cleanEvidenceSnippet,
+  comparePairs,
+  compareSlug,
+  getHub,
+  getPair,
+  getTool,
+  hasEvidence,
+  hostOf,
+  isIndexedPair,
+  relatedComparePairs,
+  score,
+  summaryFor,
+} from "@/lib/catalog";
 import { fl, vl } from "@/lib/labels";
 import { pageMetadata } from "@/lib/metadata";
-import { compareAttributeFields, comparePageFaq, compareValueList, freeTierCellText, openSourceCellText, type CompareAttributeField } from "@/lib/page-faq";
+import {
+  compareAttributeFields,
+  comparePageFaq,
+  compareValueList,
+  formatCompareList,
+  freeTierCellText,
+  openSourceCellText,
+  type CompareAttributeField,
+} from "@/lib/page-faq";
 import { breadcrumbSchema, faqSchema, JsonLd } from "@/lib/structured-data";
 import type { Tool } from "@/lib/types";
 
@@ -26,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
     title: `${found.a.name} vs ${found.b.name}: agent editing compared`,
     description: `${found.a.name} vs ${found.b.name} side by side: control surface (MCP, API, CLI), autonomy, export formats, hosting and free tier, each backed by the vendor's own page.`,
     path: `/compare/${pair}`,
-    noIndex: !isCuratedPair(pair),
+    noIndex: !isIndexedPair(pair),
   });
 }
 
@@ -93,6 +115,110 @@ function buildVerifiedHighlights(a: Tool, b: Tool): string[] {
   return notes;
 }
 
+const NLE_EXPORTS = new Set(["xml-premiere", "fcpxml", "edl", "xml", "premiere", "resolve", "fcp", "avid"]);
+
+function buildChooseReasons(primary: Tool, other: Tool): string[] {
+  const reasons: string[] = [];
+
+  if (primary.controlSurface.includes("mcp") && !other.controlSurface.includes("mcp")) {
+    reasons.push("You want native MCP server control for Claude Code, Cursor, or Codex.");
+  }
+  const primaryApi = primary.controlSurface.includes("api") || primary.controlSurface.includes("sdk");
+  const otherApi = other.controlSurface.includes("api") || other.controlSurface.includes("sdk");
+  if (primaryApi && !otherApi) {
+    reasons.push("You need programmatic API or SDK access inside backend pipelines.");
+  }
+  const primaryCli = primary.controlSurface.includes("cli") || primary.controlSurface.includes("skill");
+  const otherCli = other.controlSurface.includes("cli") || other.controlSurface.includes("skill");
+  if (primaryCli && !otherCli) {
+    reasons.push("You prefer CLI commands or agent skills in local terminal workflows.");
+  }
+
+  const primaryNle = primary.exports.filter((e) => NLE_EXPORTS.has(e));
+  const otherNle = new Set(other.exports.filter((e) => NLE_EXPORTS.has(e)));
+  const uniqueNle = primaryNle.filter((e) => !otherNle.has(e));
+  if (uniqueNle.length > 0 && (otherNle.size === 0 || primaryNle.length > otherNle.size)) {
+    reasons.push(`You hand off timelines to desktop NLEs (${uniqueNle.slice(0, 3).map((e) => vl(e, "en")).join(", ")}).`);
+  }
+
+  if (primary.openSource && !other.openSource) {
+    reasons.push(`You require open-source code (${primary.license ?? "public repo"}) you can inspect or self-host.`);
+  }
+  if (primary.freeTier === true && other.freeTier !== true) {
+    reasons.push("You want a vendor-confirmed free tier before committing budget.");
+  }
+  if (primary.autonomy && primary.autonomy !== other.autonomy) {
+    reasons.push(
+      `You want a ${vl(primary.autonomy, "en").toLowerCase()} model${other.autonomy ? ` rather than ${vl(other.autonomy, "en").toLowerCase()}` : ""}.`,
+    );
+  }
+  if (score(primary) > score(other) && reasons.length < 4) {
+    reasons.push(`You want deeper public documentation coverage (${score(primary)} verified vendor receipts vs ${score(other)}).`);
+  }
+  if (reasons.length < 2) {
+    const exclusiveOps = primary.editOps.filter((op) => !other.editOps.includes(op));
+    if (exclusiveOps.length > 0) {
+      reasons.push(`You specifically need ${exclusiveOps.slice(0, 3).map((op) => vl(op, "en").toLowerCase()).join(", ")}.`);
+    }
+  }
+  if (reasons.length === 0) {
+    const hubTitle = getHub(primary.categories[0])?.title ?? "agent video editing";
+    reasons.push(`You are building inside ${hubTitle.toLowerCase()} workflows.`);
+  }
+  return reasons.slice(0, 4);
+}
+
+function diffCapability(a: Tool, b: Tool, field: "controlSurface" | "editOps" | "exports") {
+  const aList = a[field];
+  const bList = b[field];
+  const aSet = new Set(aList);
+  const bSet = new Set(bList);
+  return {
+    onlyA: aList.filter((v) => !bSet.has(v)),
+    shared: aList.filter((v) => bSet.has(v)),
+    onlyB: bList.filter((v) => !aSet.has(v)),
+  };
+}
+
+function formatEvidenceKey(key: string): string {
+  const [field, value] = key.split(":");
+  const fieldLabel = fl(field, "en");
+  return value ? `${fieldLabel} · ${vl(value, "en")}` : fieldLabel;
+}
+
+function extractVerifiedQuotes(tool: Tool, limit = 5): Array<{ key: string; label: string; quote: string }> {
+  const quotes: Array<{ key: string; label: string; quote: string }> = [];
+  for (const [key, raw] of Object.entries(tool.evidence ?? {})) {
+    const cleaned = cleanEvidenceSnippet(raw);
+    if (!cleaned) continue;
+    quotes.push({ key, label: formatEvidenceKey(key), quote: cleaned });
+    if (quotes.length >= limit) break;
+  }
+  return quotes;
+}
+
+function buildMarkdownTable(a: Tool, b: Tool, pair: string): string {
+  const row = (label: string, valA: string, valB: string) =>
+    `| ${label} | ${valA.replace(/\|/g, "\\|")} | ${valB.replace(/\|/g, "\\|")} |`;
+  const lines = [
+    `| Attribute | ${a.name} | ${b.name} |`,
+    "| --- | --- | --- |",
+    ...compareAttributeFields.map((field) =>
+      row(
+        fl(field, "en"),
+        formatCompareList(compareValueList(a, field, hasEvidence)),
+        formatCompareList(compareValueList(b, field, hasEvidence)),
+      ),
+    ),
+    row("Free tier", freeTierCellText(a.freeTier), freeTierCellText(b.freeTier)),
+    row("Open source", openSourceCellText(a), openSourceCellText(b)),
+    row("Vendor receipts", `${score(a)}`, `${score(b)}`),
+    "",
+    `Source: [FrameStack Verified Comparison](https://framestack.tools/compare/${pair})`,
+  ];
+  return lines.join("\n");
+}
+
 export default async function ComparePage({ params }: { params: Promise<{ pair: string }> }) {
   const { pair } = await params;
   const found = getPair(pair);
@@ -100,6 +226,17 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
   const { a, b } = found;
   const faq = comparePageFaq(a, b, hasEvidence);
   const highlights = buildVerifiedHighlights(a, b);
+  const chooseA = buildChooseReasons(a, b);
+  const chooseB = buildChooseReasons(b, a);
+  const diffs = (["controlSurface", "exports", "editOps"] as const).map((field) => ({
+    field,
+    label: fl(field, "en"),
+    ...diffCapability(a, b, field),
+  }));
+  const quotesA = extractVerifiedQuotes(a, 5);
+  const quotesB = extractVerifiedQuotes(b, 5);
+  const markdownTable = buildMarkdownTable(a, b, pair);
+  const relatedComparisons = relatedComparePairs(a, b, 8);
   return (
     <div className="mx-auto flex max-w-content flex-col gap-8 px-4 py-8">
       <JsonLd
@@ -169,6 +306,30 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
         })}
       </section>
 
+      <section aria-labelledby="verdict-cards-title" className="flex flex-col gap-3">
+        <h2 id="verdict-cards-title" className="h2">Quick decision guide</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          {[
+            { tool: a, reasons: chooseA },
+            { tool: b, reasons: chooseB },
+          ].map(({ tool, reasons }) => (
+            <div key={tool.slug} className="panel flex flex-col gap-3 rounded-2xl p-5 sm:p-6">
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                Choose <Link href={`/tools/${tool.slug}`} className="text-primary hover:underline">{tool.name}</Link> if…
+              </h3>
+              <ul className="space-y-2 text-sm leading-relaxed text-foreground/90">
+                {reasons.map((reason) => (
+                  <li key={reason} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden />
+                    <span>{reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section aria-labelledby="key-differences-title" className="rounded-2xl border border-primary/35 bg-surface-1 p-5 sm:p-6">
         <div className="flex items-center gap-2 text-primary">
           <Scale className="size-4" aria-hidden />
@@ -183,7 +344,12 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
         </ul>
       </section>
 
-      <div className="panel overflow-x-auto rounded-2xl">
+      <section aria-labelledby="comparison-table-title" className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="comparison-table-title" className="h2">Side-by-side matrix</h2>
+          <CompareCopyTable markdown={markdownTable} aName={a.name} bName={b.name} />
+        </div>
+        <div className="panel overflow-x-auto rounded-2xl">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-card">
             <tr>
@@ -234,7 +400,137 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
           </tfoot>
         </table>
       </div>
+      </section>
       <p className="text-xs text-muted-foreground">✓ = quoted on the vendor&apos;s official page (hover or long-press for the snippet). Edit ops, hosting and pricing model come from an official-page scan and are not yet checked field by field.</p>
+
+      <section aria-labelledby="capability-diff-title" className="flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <GitCompareArrows className="size-4 text-primary" aria-hidden />
+          <h2 id="capability-diff-title" className="h2">Shared vs exclusive capabilities</h2>
+        </div>
+        <div className="grid gap-4">
+          {diffs.map((d) => (
+            <div key={d.field} className="panel grid gap-4 rounded-2xl p-5 md:grid-cols-3">
+              <div className="flex flex-col gap-2">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                  Only {a.name} · {d.label}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {d.onlyA.length ? (
+                    d.onlyA.map((v) => (
+                      <span key={v} className="rounded-full border border-primary/35 bg-primary/10 px-2.5 py-0.5 font-mono text-xs text-foreground">
+                        {vl(v, "en")}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="font-mono text-xs text-muted-foreground">None</span>
+                  )}
+                </div>
+              </div>
+              <div className="flex flex-col gap-2 md:border-x md:border-border/50 md:px-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-info-verified">
+                  Shared by both · {d.label}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {d.shared.length ? (
+                    d.shared.map((v) => (
+                      <span key={v} className="rounded-full border border-info-verified/35 bg-info-verified/10 px-2.5 py-0.5 font-mono text-xs text-foreground">
+                        {vl(v, "en")}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="font-mono text-xs text-muted-foreground">No overlap</span>
+                  )}
+                </div>
+              </div>
+              <div className="flex flex-col gap-2">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                  Only {b.name} · {d.label}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {d.onlyB.length ? (
+                    d.onlyB.map((v) => (
+                      <span key={v} className="rounded-full border border-primary/35 bg-primary/10 px-2.5 py-0.5 font-mono text-xs text-foreground">
+                        {vl(v, "en")}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="font-mono text-xs text-muted-foreground">None</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="vendor-evidence-title" className="flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <FileCheck2 className="size-4 text-info-verified" aria-hidden />
+          <h2 id="vendor-evidence-title" className="h2">Verbatim vendor evidence quotes</h2>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {[
+            { tool: a, quotes: quotesA },
+            { tool: b, quotes: quotesB },
+          ].map(({ tool, quotes }) => (
+            <div key={tool.slug} className="panel flex flex-col gap-3 rounded-2xl p-5">
+              <div className="flex items-center justify-between gap-2 border-b border-border/50 pb-3">
+                <h3 className="font-heading text-lg font-semibold text-foreground">{tool.name}</h3>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  {hostOf(tool.url)} · {tool.verified_at}
+                </span>
+              </div>
+              {quotes.length ? (
+                <ul className="space-y-3">
+                  {quotes.map((q) => (
+                    <li key={q.key} className="rounded-xl border border-border/60 bg-surface-2/60 p-3">
+                      <p className="mb-1 font-mono text-[11px] uppercase tracking-wider text-info-verified">{q.label}</p>
+                      <blockquote className="text-xs leading-relaxed text-foreground/90">
+                        &ldquo;{q.quote}&rdquo;
+                      </blockquote>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  No verbatim quotes captured yet — see the{" "}
+                  <Link href={`/tools/${tool.slug}`} className="text-primary underline">full tool profile</Link>.
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {relatedComparisons.length ? (
+        <section aria-labelledby="related-comparisons-title" className="flex flex-col gap-3">
+          <h2 id="related-comparisons-title" className="h2">Related comparisons</h2>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedComparisons.map((p) => {
+              const ta = getTool(p.a);
+              const tb = getTool(p.b);
+              if (!ta || !tb) return null;
+              const slug = compareSlug(p.a, p.b);
+              const hubTitle = getHub(ta.categories[0])?.title ?? "Comparison";
+              return (
+                <Link
+                  key={slug}
+                  href={`/compare/${slug}`}
+                  className="panel flex flex-col justify-between gap-1.5 rounded-xl p-3.5 transition-colors hover:border-primary/70"
+                >
+                  <span className="font-heading text-sm font-semibold text-foreground">
+                    {ta.name} vs {tb.name}
+                  </span>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    {hubTitle}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <nav aria-label="Related pages" className="flex flex-col gap-3">
         <h2 className="h2">Related pages</h2>

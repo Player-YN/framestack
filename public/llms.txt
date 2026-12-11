@@ -1,54 +1,72 @@
 # FrameStack
 
-> Authoritative directory of AI agent video editing tools: MCP servers, editing APIs, programmatic video frameworks, and studio NLE plugins. Canonical site: https://framestack.tools
+> Authoritative, evidence-backed directory of AI agent video editing tools: MCP servers, video editing APIs, programmatic video frameworks, agent skills, and studio NLE plugins. Canonical site: https://framestack.tools
 > Operated by ExGrowth LLC (https://exgrowth.tech), a Wyoming Limited Liability Company, USA. Principal Office: 447 Broadway, 2nd Floor 3595, New York, NY 10013, United States.
 
-FrameStack lists 115 tools across 11 workflow hubs, backed by 465 verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored homepage cards carry rel="sponsored noopener").
+FrameStack catalogs 117 tools across 11 workflow hubs, backed by 475 verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Across the catalog: 67 MCP servers, 53 APIs, 36 CLIs, 27 agent skills, 22 SDKs, 14 NLE plugins, 26 NLE-export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid), 40 open-source (OSS) projects, and 65 tools with confirmed free tiers.
 
-The primary catalog is English and Simplified Chinese (/zh). Separate regional market guides exist at /ja, /ko, /hi, and /zh-Hant.
+Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored cards carry `rel="sponsored noopener"`).
+
+The primary catalog is English and Simplified Chinese (`/zh`, with 58 dedicated `/zh/tools/{slug}` pages). Regional market guides exist at `/ja`, `/ko`, `/hi`, and `/zh-Hant`.
+
+## Full index, MCP & dynamic badges
+
+- [Full Catalog Index (llms-full.txt)](https://framestack.tools/llms-full.txt): Complete structured summary of all 117 tools, evidence receipt counts, control surfaces, exports, licensing, categories, and top comparisons.
+- [Player-YN/framestack-mcp](https://github.com/Player-YN/framestack-mcp): Open-source Model Context Protocol (MCP) server exposing the FrameStack verified tool catalog for Claude Code, Codex, Cursor, and MCP-compatible agents.
+- [Live Dynamic Evidence Badge API](https://framestack.tools/api/badge/{slug}): Dynamic shields.io-style SVG badge endpoint (`?theme=dark` default or `?theme=light`) rendering verified receipt counts and top 2 control surfaces (e.g., `FrameStack Verified | 11 receipts · MCP · API`).
+- [Badge Builder](https://framestack.tools/badge): Generator for live dynamic evidence badges and static Listed on FrameStack badges with `?tool={slug}` deep-linking. Chinese: https://framestack.tools/zh/badge
 
 ## Workflow architecture tracks
 
-- [MCP Agent Pipeline](https://framestack.tools/tools?control=mcp): Tools exposing verified Model Context Protocol servers for Claude Code, Codex, Cursor, Premiere Pro, DaVinci Resolve, FFmpeg, and cloud editors.
-- [Programmatic API & Code](https://framestack.tools/tools?control=api): Cloud rendering APIs, embeddable SDKs, and React/HTML/Python video frameworks.
-- [Studio & NLE Hybrid](https://framestack.tools/category/nle-plugins): Chat editors, Premiere/Resolve/FCP plugins, silence cutters, and XML/FCPXML round-trip workflows.
+- [MCP Agent Pipeline](https://framestack.tools/tools?control=mcp): 67 tools exposing verified Model Context Protocol servers for Claude Code, Codex, Cursor, Premiere Pro, DaVinci Resolve, FFmpeg, and cloud editors.
+- [Programmatic API & Code](https://framestack.tools/tools?control=api): 53 cloud rendering APIs, embeddable SDKs, and React/HTML/Python video frameworks.
+- [CLI & Agent Skills](https://framestack.tools/tools?control=cli): 36 CLI toolkits and 27 installable agent skills for headless local or CI video pipelines.
+- [Studio & NLE Export](https://framestack.tools/category/nle-plugins): 26 tools exporting Premiere XML, FCPXML, EDL, or direct NLE timelines across Premiere, DaVinci Resolve, and Final Cut Pro.
+- [Open-Source Tools](https://framestack.tools/tools?oss=1): 40 open-source video editing tools, MCP servers, and programmatic frameworks.
 
-## Browse
+## Browse & top comparison hubs
 
 - [Home](https://framestack.tools/): Directory home with workflow architecture selector
-- [Chinese home](https://framestack.tools/zh): Simplified Chinese mirror of the home page
-- [Tools](https://framestack.tools/tools): Full filterable tool index. A tool page is /tools/{slug}
-- [Tools (zh)](https://framestack.tools/zh/tools): Chinese tool index. A Chinese tool page is /zh/tools/{slug}
-- [Alternatives](https://framestack.tools/alternatives): Alternatives index. A tool's alternatives page is /alternatives/{slug}
-- [Alternatives (zh)](https://framestack.tools/zh/alternatives): Chinese alternatives index. Per-tool alternatives pages are English only
-- [Compare](https://framestack.tools/compare): Comparison index. A pair page is /compare/{slug}-vs-{slug}
-- [Compare (zh)](https://framestack.tools/zh/compare): Chinese comparison index. Pair pages are English only
-- [Sitemap](https://framestack.tools/sitemap.xml): Indexable URLs
+- [Chinese Home](https://framestack.tools/zh): Simplified Chinese mirror of the home page
+- [Tools Index](https://framestack.tools/tools): Full filterable 117-tool index. Individual tool evidence page: `/tools/{slug}`
+- [Tools Index (zh)](https://framestack.tools/zh/tools): Chinese tool index. Individual Chinese tool page: `/zh/tools/{slug}`
+- [Alternatives Hub](https://framestack.tools/alternatives): Side-by-side alternatives index across all 117 tools (`/alternatives/{slug}`)
+- [Alternatives Hub (zh)](https://framestack.tools/zh/alternatives): Chinese alternatives index (per-tool alternatives pages are English only)
+- [Compare Hub](https://framestack.tools/compare): Head-to-head comparison index (`/compare/{a}-vs-{b}`), featuring 24 curated matchups plus closest catalog pairings
+- [Compare Hub (zh)](https://framestack.tools/zh/compare): Chinese comparison index (pair pages are English only)
+- [Sitemap](https://framestack.tools/sitemap.xml): Canonical indexable URLs
 
-## Categories
+### Featured comparisons
 
-A category page is /category/{slug}. Each category also has a Chinese page at /zh/category/{slug}.
+- [Remotion vs HyperFrames](https://framestack.tools/compare/remotion-vs-hyperframes): React programmatic video vs Apache-2.0 HTML composition with official agent skill
+- [Descript vs OpenCut](https://framestack.tools/compare/descript-vs-opencut): Hosted transcript/MCP editor vs open-source timeline editor
+- [OpusClip vs Vizard](https://framestack.tools/compare/opus-clip-vs-vizard): Long-to-shorts clipping platforms with API and MCP automation
+- [Shotstack vs Creatomate](https://framestack.tools/compare/shotstack-vs-creatomate): Cloud video rendering APIs with official MCP servers
+- [DaVinci Resolve MCP vs Premiere MCP](https://framestack.tools/compare/davinci-resolve-mcp-vs-premiere-mcp): Local MCP servers for professional NLE timelines
+- [Eddie AI vs Cardboard](https://framestack.tools/compare/eddie-vs-cardboard): AI rough-cut and MCP-enabled studio editing assistants
 
-- [Chat & transcript AI video editors](https://framestack.tools/category/chat-editors)
-- [Agent-native video editors](https://framestack.tools/category/agent-native-editors)
-- [Video editing MCP servers](https://framestack.tools/category/mcp-servers)
-- [Video skills for Claude Code, Codex & Cursor](https://framestack.tools/category/agent-skills)
-- [Programmatic video frameworks](https://framestack.tools/category/code-frameworks)
-- [Video editing APIs & SDKs](https://framestack.tools/category/video-apis)
-- [AI assistants for Premiere, Resolve & Final Cut](https://framestack.tools/category/nle-plugins)
-- [Silence & filler removal / automated rough cut](https://framestack.tools/category/silence-cutters)
-- [Auto captions, clipping & reframe](https://framestack.tools/category/captions-shorts)
-- [Prompt-to-video agents (B-roll + voice-over)](https://framestack.tools/category/prompt-to-video)
-- [Generative video editing (in-shot edits)](https://framestack.tools/category/generative-edit)
+## Categories (11 workflow hubs)
+
+Each category page is `/category/{slug}` with a Simplified Chinese mirror at `/zh/category/{slug}`:
+
+- [Video editing MCP servers](https://framestack.tools/category/mcp-servers) (39 tools)
+- [Video editing APIs & SDKs](https://framestack.tools/category/video-apis) (28 tools)
+- [Auto captions, clipping & reframe](https://framestack.tools/category/captions-shorts) (19 tools)
+- [AI assistants for Premiere, Resolve & Final Cut](https://framestack.tools/category/nle-plugins) (17 tools)
+- [Agent-native video editors](https://framestack.tools/category/agent-native-editors) (15 tools)
+- [Video skills for Claude Code, Codex & Cursor](https://framestack.tools/category/agent-skills) (15 tools)
+- [Chat & transcript AI video editors](https://framestack.tools/category/chat-editors) (13 tools)
+- [Generative video editing (in-shot edits)](https://framestack.tools/category/generative-edit) (12 tools)
+- [Programmatic video frameworks](https://framestack.tools/category/code-frameworks) (11 tools)
+- [Prompt-to-video agents (B-roll + voice-over)](https://framestack.tools/category/prompt-to-video) (11 tools)
+- [Silence & filler removal / automated rough cut](https://framestack.tools/category/silence-cutters) (10 tools)
 
 ## Methodology, partnerships & commercial inquiries
 
 - [About & Benchmark Methodology](https://framestack.tools/about#methodology): Four-pillar audit rubric, verification status definitions, and commercial firewall. Chinese: https://framestack.tools/zh/about#methodology
 - [Submit a listing](https://framestack.tools/submit): Free vendor listing application and attribute corrections. Chinese: https://framestack.tools/zh/submit
-- [Sponsor & Verified Express](https://framestack.tools/sponsor): Fixed 30-day one-time native sponsor slots, Verified Express 48-hour expedited audits, and editorial firewall rules. Chinese: https://framestack.tools/zh/sponsor
-- [Pro Dataset, Local MCP & Advisory](https://framestack.tools/pricing): One-time normalized JSON/CSV dataset & local framestack-mcp stdio pack, Hosted API waitlist, and enterprise video pipeline advisory. Chinese: https://framestack.tools/zh/pricing
-- [Badge](https://framestack.tools/badge): Light and dark Listed-on-FrameStack SVG badges with ?tool={slug} deep-linking. Chinese: https://framestack.tools/zh/badge
-- [Contact](https://framestack.tools/contact): Structured inquiry desk (contact@framestack.tools). Chinese: https://framestack.tools/zh/contact
+- [Sponsor & Verified Express](https://framestack.tools/sponsor): Fixed 30-day native sponsor slots, Verified Express 48-hour expedited audits, Pro Dataset / local framestack-mcp inquiries, and editorial firewall rules. Chinese: https://framestack.tools/zh/sponsor
+- [Contact](https://framestack.tools/contact): Structured inquiry desk (`contact@framestack.tools`). Chinese: https://framestack.tools/zh/contact
 - [Newsletter](https://framestack.tools/newsletter): FrameStack Dispatch pre-launch waitlist. Chinese: https://framestack.tools/zh/newsletter
 - [Privacy](https://framestack.tools/privacy): Chinese: https://framestack.tools/zh/privacy
 - [Terms](https://framestack.tools/terms): Chinese: https://framestack.tools/zh/terms

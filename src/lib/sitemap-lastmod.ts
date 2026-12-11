@@ -35,7 +35,7 @@ export const copyGroups: CopyGroup[] = [
   { id: "toolsIndex", date: "2026-12-11", sources: ["src/components/views/tools-index-view.tsx", "src/app/(en)/tools/page.tsx", "src/app/(zh)/zh/tools/page.tsx"] },
   { id: "alternativesDetail", date: "2026-12-09", sources: ["src/app/(en)/alternatives/[tool]/page.tsx"] },
   { id: "alternativesIndex", date: "2026-12-11", sources: ["src/app/(en)/alternatives/page.tsx", "src/app/(zh)/zh/alternatives/page.tsx"] },
-  { id: "compareDetail", date: "2026-12-09", sources: ["src/app/(en)/compare/[pair]/page.tsx"] },
+  { id: "compareDetail", date: "2026-12-11", sources: ["src/app/(en)/compare/[pair]/page.tsx", "src/components/compare-copy-table.tsx"] },
   { id: "compareIndex", date: "2026-12-11", sources: ["src/app/(en)/compare/page.tsx", "src/app/(zh)/zh/compare/page.tsx", "src/components/compare-picker.tsx"] },
   { id: "category", date: "2026-12-09", sources: ["src/components/views/hub-view.tsx", "src/data/hubs.ts", "src/app/(en)/category/[slug]/page.tsx", "src/app/(zh)/zh/category/[slug]/page.tsx"] },
   { id: "sponsor", date: "2026-12-11", sources: ["src/components/views/sponsor-view.tsx", "src/components/views/sponsor-with-faq.tsx", "src/app/(en)/sponsor/page.tsx", "src/app/(zh)/zh/sponsor/page.tsx"] },

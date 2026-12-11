@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "Listed on FrameStack badge",
+  title: "Listed on FrameStack & Live Evidence Badges",
   description:
-    "Embed a light or dark Listed on FrameStack badge linking directly to your verified tool profile on docs, GitHub README, or launch pages.",
+    "Embed a live dynamic evidence SVG badge (with real-time receipt count and MCP/API surfaces) or a static Listed on FrameStack badge linking to your verified tool profile.",
   path: "/badge",
   alt: { en: "/badge", zh: "/zh/badge" },
 });
@@ -30,11 +30,11 @@ export default function BadgePage() {
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Badge" }]} />
 
       <Hero20
-        eyebrow="Vendor assets · SVG badges"
-        title="Listed on FrameStack badge"
+        eyebrow="Vendor assets · Live & static SVG badges"
+        title="FrameStack verified badges"
         description={
           <p>
-            Verified in the FrameStack directory? Embed a crisp light or dark badge on your documentation, GitHub README, or launch page linking directly to your evidence profile. A backlink is appreciated and never required for listing.
+            Verified in the FrameStack directory? Embed a live dynamic evidence badge (auto-updating receipt count and top control surfaces via <code className="font-mono text-xs">/api/badge/&lt;slug&gt;</code>) or a classic static badge on your documentation, GitHub README, or launch page. A backlink is appreciated and never required for listing.
           </p>
         }
         actions={

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeftRight, ExternalLink } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, ExternalLink } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import type { CompactTool } from "@/lib/filter-core";
@@ -11,13 +11,16 @@ import type { Locale } from "@/lib/types";
 export function ComparePicker({
   tools,
   locale,
+  pairSlugs,
 }: {
   tools: CompactTool[];
   locale: Locale;
+  pairSlugs?: string[];
 }) {
   const zh = locale === "zh";
   const prefix = zh ? "/zh" : "";
   const sorted = useMemo(() => tools.toSorted((a, b) => a.name.localeCompare(b.name)), [tools]);
+  const pairSet = useMemo(() => new Set(pairSlugs ?? []), [pairSlugs]);
   const [slugA, setSlugA] = useState(() => sorted.find((t) => t.slug === "kling-o1")?.slug ?? sorted[0]?.slug ?? "");
   const [slugB, setSlugB] = useState(() => sorted.find((t) => t.slug === "remotion")?.slug ?? sorted[1]?.slug ?? "");
 
@@ -25,6 +28,10 @@ export function ComparePicker({
   const b = sorted.find((t) => t.slug === slugB) ?? sorted[1];
 
   if (!a || !b) return null;
+
+  const directSlug = `${a.slug}-vs-${b.slug}`;
+  const reverseSlug = `${b.slug}-vs-${a.slug}`;
+  const matchedPairSlug = pairSet.has(directSlug) ? directSlug : pairSet.has(reverseSlug) ? reverseSlug : null;
 
   const swap = () => {
     setSlugA(slugB);
@@ -203,6 +210,24 @@ export function ComparePicker({
           </tbody>
         </table>
       </div>
+
+      {matchedPairSlug ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-surface-1 px-4 py-3 text-sm">
+          <span className="text-muted-foreground">
+            {zh
+              ? "这对工具有完整证据对比页（决策指南、能力差异、官网原话引用与 Markdown 导出）："
+              : "Full verified comparison page available (decision guide, capability diff, vendor quotes & Markdown export):"}
+          </span>
+          <Link
+            href={`/compare/${matchedPairSlug}`}
+            hrefLang={zh ? "en" : undefined}
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-px"
+          >
+            {zh ? "打开完整对比页 (EN)" : "Open full comparison"}
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        </div>
+      ) : null}
     </section>
   );
 }
