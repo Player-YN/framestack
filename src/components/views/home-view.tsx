@@ -5,19 +5,87 @@ import { Cta14 } from "@/components/blocks/cta-14";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { Features5 } from "@/components/blocks/features-5";
 import { Hero18 } from "@/components/blocks/hero-18";
+import { HomeBannerCarousel, type BannerSlide } from "@/components/home-banner-carousel";
 import { Showcase8, type TrendItem } from "@/components/blocks/showcase-8";
 import { EnterpriseAdvisoryCard, MethodologySummary } from "@/components/editorial-methodology-band";
 import { ToolCard } from "@/components/tool-card";
 import { WorkflowTracks } from "@/components/workflow-tracks";
 import { siteConfig } from "@/config/site";
-import { facets, getHub, hostOf, hubs, summaryFor, thumbUrl, toCompact, tools, toolsInHub, clampWords } from "@/lib/catalog";
+import { facets, getHub, getTool, hostOf, hubs, score, summaryFor, thumbUrl, toCompact, tools, toolsInHub, clampWords } from "@/lib/catalog";
 import { vl } from "@/lib/labels";
 import { homePageFaq } from "@/lib/page-faq";
-import { firstScreen, type Entry } from "@/lib/sponsors";
+import { activeSponsors, firstScreen, type Entry } from "@/lib/sponsors";
 import { faqSchema, JsonLd, itemListSchema } from "@/lib/structured-data";
 import type { Locale, Tool } from "@/lib/types";
 
 const shortKeys = ["control", "autonomy", "free"] as const;
+
+const CURATED_BANNER_SLUGS = ["kling-o1", "klap", "vizard", "submagic", "remotion"] as const;
+
+function bannerSlides(locale: Locale): BannerSlide[] {
+  const zh = locale === "zh";
+  const p = zh ? "/zh" : "";
+  const slides: BannerSlide[] = [];
+
+  for (const sponsor of activeSponsors().filter((s) => s.slot === "carousel").slice(0, 2)) {
+    slides.push({
+      id: `sponsor-${sponsor.name}`,
+      badge: zh ? "赞助" : "Sponsored",
+      name: sponsor.name,
+      headline: sponsor.name,
+      summary: zh ? sponsor.taglineZh || sponsor.tagline : sponsor.tagline,
+      href: sponsor.url,
+      external: true,
+      sponsored: true,
+      ctaLabel: zh ? `访问 ${sponsor.name}` : `Visit ${sponsor.name}`,
+      domain: hostOf(sponsor.url),
+      tags: [zh ? "赞助精选位" : "Featured Sponsor"],
+      thumb: null,
+    });
+  }
+
+  for (const slug of CURATED_BANNER_SLUGS) {
+    if (slides.length >= 5) break;
+    const tool = getTool(slug);
+    if (!tool) continue;
+    const hub = getHub(tool.categories[0]);
+    slides.push({
+      id: tool.slug,
+      badge: hub ? (zh ? hub.titleZh : hub.title) : zh ? "已核验工具" : "Verified tool",
+      name: tool.name,
+      headline:
+        slug === "kling-o1"
+          ? zh
+            ? "Kling AI — 全球端与国内端双区域 MCP 与官方插件套件"
+            : "Kling AI — Official MCP & Multi-Client Agent Plugins (Global + CN)"
+          : slug === "klap"
+            ? zh
+              ? "Klap — 官网核验 API + MCP 长视频自动切片工具"
+              : "Klap — Verified API + MCP Long-to-Short Clipping Engine"
+            : slug === "vizard"
+              ? zh
+                ? "Vizard — AI 播客与会议视频自动拆条、字幕与 API 流水线"
+                : "Vizard — Automated Social Clipping, Captions & Developer API"
+              : slug === "submagic"
+                ? zh
+                  ? "Submagic — 短视频动态字幕、自动 B-roll 与开发者 API"
+                  : "Submagic — High-Retention Captions, Auto B-Roll & API"
+                : zh
+                  ? "Remotion — 基于 React 的程序化视频框架与官方 Agent Skills"
+                  : "Remotion — Programmatic React Video Engine + Official MCP & Skills",
+      summary: clampWords(summaryFor(tool, locale), 175),
+      href: `${p}/tools/${tool.slug}`,
+      ctaLabel: zh ? `查看 ${tool.name} 核验档案` : `Inspect ${tool.name} profile`,
+      domain: hostOf(tool.url),
+      tags: tool.controlSurface.slice(0, 4).map((v) => vl(v, locale)),
+      evidenceCount: score(tool),
+      promoCode: slug === "klap" ? "GROWTHFRAMESTACK" : undefined,
+      thumb: thumbUrl(tool),
+    });
+  }
+
+  return slides.slice(0, 5);
+}
 
 const questions: Record<(typeof shortKeys)[number], { en: string; zh: string }> = {
   control: { en: "How should the agent drive it?", zh: "Agent 怎么驱动它？" },
@@ -170,6 +238,8 @@ export function HomeView({ locale }: { locale: Locale }) {
       />
 
       <div className="mx-auto flex w-full min-w-0 max-w-content flex-col gap-20 px-4 pb-6 [&>*]:min-w-0">
+        <HomeBannerCarousel slides={bannerSlides(locale)} locale={locale} />
+
         <WorkflowTracks locale={locale} />
 
         <FeaturedRow locale={locale} />
