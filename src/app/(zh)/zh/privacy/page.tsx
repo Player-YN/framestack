@@ -23,7 +23,7 @@ export default function PrivacyPageZh() {
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "隐私" }]} />
       <h1 className="font-heading text-5xl">隐私政策</h1>
-      <p>最近更新：2026 年 12 月 9 日。</p>
+      <p>最近更新：2026 年 12 月 11 日。</p>
       <p>
         FrameStack（framestack.tools）是由 <strong>{operator.legalName}</strong>（美国怀俄明州有限责任公司，{operator.jurisdiction}）运营的公开目录，主要办公地址为{" "}
         {operator.address.formatted}（母公司网站：{" "}
@@ -33,11 +33,13 @@ export default function PrivacyPageZh() {
         ）。{operator.legalName} 为通过 FrameStack 收集的个人信息的数据控制方。浏览目录无需账号，厂商收录免费。
       </p>
       <p>
-        若你申请收录，我们会保存工具名称、网站、分类、简介、联系邮箱以及免费收录提交内容。若你加入订阅，我们会保存该邮箱。这些记录用于审核收录。邮件订阅尚未开始发送。我们不会出售上述信息。
+        若你通过 <code>/zh/submit</code> 提交收录申请，你填写的工具名称、官网、分类、定价与演示链接、技术能力、简介及联系邮箱将通过{" "}
+        <a className="underline" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> 直接投递至我们的审核收件箱（<code>{operator.email}</code>）。上述信息仅用于依据{" "}
+        <a className="text-primary underline" href="/zh/terms#review-policy">上架与审核细则</a> 对照公开官网完成资质审核、回复补充说明或状态问询，以及防垃圾拦截。若你加入邮件订阅，我们仅保存邮箱以便后续发信。我们绝不向任何第三方出售或出租提交邮箱。
       </p>
       <p>
-        付费服务（Pro 目录数据集与本地 MCP、Verified Express 加急核验、原生赞助位）的支付由{" "}
-        <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> 按 PCI-DSS 合规标准处理。{operator.legalName} 不会接收或存储原始银行卡号，仅通过 Stripe Webhook 接收订单确认元数据（结账会话 ID、付款邮箱、支付状态及所购方案）用于交付、开具发票与售后服务。
+        付费服务（Fast-Track 快速收录与高权重详情包 $49、全站精选赞助位 $149 / 30 天、Pro 目录数据集与本地 MCP）的支付由{" "}
+        <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> 按 PCI-DSS 合规标准处理。{operator.legalName} 不会接收或存储原始银行卡号，仅通过 Stripe Webhook 接收订单确认元数据（结账会话 ID、付款邮箱、支付状态及所购方案）用于交付、准入复核、开具发票与售后服务。
       </p>
       <p>
         订单确认与交付回信通过{" "}

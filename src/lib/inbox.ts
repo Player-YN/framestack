@@ -31,7 +31,7 @@ export type InboxRecord =
 
 export type InboxSave = {
   id: string;
-  stored: "file" | "webhook" | "file+webhook" | "mailto-fallback";
+  stored: "file" | "webhook" | "email" | "file+webhook" | "mailto-fallback";
 };
 
 function inboxFile(): string {
@@ -76,6 +76,62 @@ async function postWebhook(record: InboxRecord): Promise<boolean> {
   return true;
 }
 
+async function sendInboxEmail(record: InboxRecord): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) return false;
+  const isListing = record.kind === "listing";
+  const subject = isListing
+    ? `[FrameStack Submit] ${record.name} (${record.category})`
+    : `[FrameStack Newsletter] ${record.email}`;
+  const text = isListing
+    ? [
+        `Submission ID: ${record.id}`,
+        `Submitted at: ${record.createdAt}`,
+        `Tool: ${record.name}`,
+        `Website: ${record.website}`,
+        `Hub: ${record.category}`,
+        `Contact email: ${record.email}`,
+        record.pricingUrl ? `Pricing URL: ${record.pricingUrl}` : null,
+        record.demoUrl ? `Demo URL: ${record.demoUrl}` : null,
+        record.controlSurface.length ? `Control surface: ${record.controlSurface.join(", ")}` : null,
+        record.exports.length ? `Exports: ${record.exports.join(", ")}` : null,
+        record.hosting.length ? `Hosting: ${record.hosting.join(", ")}` : null,
+        record.pricingModel ? `Pricing model: ${record.pricingModel}` : null,
+        `Free tier: ${record.freeTier}`,
+        "",
+        `Pitch:\n${record.pitch}`,
+      ]
+        .filter((line): line is string => line !== null)
+        .join("\n")
+    : [`Newsletter ID: ${record.id}`, `Subscribed at: ${record.createdAt}`, `Email: ${record.email}`].join("\n");
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "FrameStack Team <contact@framestack.tools>",
+        to: ["contact@framestack.tools"],
+        reply_to: record.email,
+        subject,
+        text,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    return res.ok;
+  } catch (error) {
+    console.error("[framestack] resend inbox dispatch failed", {
+      id: record.id,
+      kind: record.kind,
+      message: error instanceof Error ? error.message : "unknown",
+    });
+    return false;
+  }
+}
+
 export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
   let wroteWebhook = false;
   if (process.env.SUBMISSIONS_WEBHOOK_URL) {
@@ -90,9 +146,10 @@ export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
     }
   }
   const wroteFile = await writeRecord(record);
+  const sentEmail = !wroteFile && !wroteWebhook ? await sendInboxEmail(record) : false;
 
-  if (!wroteFile && !wroteWebhook) {
-    // On Vercel without SUBMISSIONS_WEBHOOK_URL, do NOT pretend durable persistence
+  if (!wroteFile && !wroteWebhook && !sentEmail) {
+    // On Vercel without SUBMISSIONS_WEBHOOK_URL or RESEND_API_KEY, do NOT pretend durable persistence
     // into ephemeral /tmp. Return a transparent mailto-fallback state so the UI
     // gives the submitter a prefilled email + copyable payload directly.
     console.warn("[framestack] durable inbox unconfigured; returning mailto-fallback", {
@@ -102,7 +159,7 @@ export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
     return { id: record.id, stored: "mailto-fallback" };
   }
 
-  const stored = wroteFile && wroteWebhook ? "file+webhook" : wroteWebhook ? "webhook" : "file";
+  const stored = wroteFile && wroteWebhook ? "file+webhook" : wroteWebhook ? "webhook" : sentEmail ? "email" : "file";
   console.info("[framestack] submission stored", {
     id: record.id,
     kind: record.kind,

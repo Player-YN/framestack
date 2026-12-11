@@ -4,7 +4,7 @@ import { facets, hubs } from "@/lib/catalog";
 import { saveInboxRecord } from "@/lib/inbox";
 
 export type ActionResult =
-  | { ok: true; id: string; stored: "file" | "webhook" | "file+webhook" | "mailto-fallback" }
+  | { ok: true; id: string; stored: "file" | "webhook" | "email" | "file+webhook" | "mailto-fallback" }
   | { ok: false; error: string };
 
 const categorySlugs = new Set<string>(hubs.map((hub) => hub.slug));

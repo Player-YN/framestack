@@ -131,7 +131,7 @@ export function EnterpriseAdvisoryCard({ locale }: { locale: Locale }) {
         </h2>
         <p className="text-base leading-relaxed text-muted-foreground">
           {zh
-            ? "ExGrowth LLC 提供面向工程团队的视频工具栈选型评审、MCP 集成架构咨询，以及透明的 FrameStack 官网赞助与 48 小时加急核验服务。"
+            ? "ExGrowth LLC 提供面向工程团队的视频工具栈选型评审、MCP 集成架构咨询，以及透明的 FrameStack 快速收录与精选赞助方案。"
             : "ExGrowth LLC advises engineering and media teams on video API stack selection, custom Premiere/Resolve/FFmpeg MCP architectures, and transparent FrameStack sponsorships."}
         </p>
       </div>
@@ -142,7 +142,7 @@ export function EnterpriseAdvisoryCard({ locale }: { locale: Locale }) {
         </a>
         <div className="flex items-center justify-center gap-2">
           <Link href={`${p}/sponsor`} className="btn-secondary rounded-full px-5 text-sm">
-            {zh ? "赞助与加急核验" : "Sponsor & Express"}
+            {zh ? "赞助与快速收录" : "Sponsor & Fast-Track"}
           </Link>
           <CopyButton
             text={email}

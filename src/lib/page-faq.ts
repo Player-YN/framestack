@@ -616,57 +616,28 @@ export function pricingPageFaq(locale: Locale, stripeConfigured = false): FaqIte
         : "Hosted API metering and live webhooks are not billed until live. Join the early-access waitlist to be notified at launch.",
     },
     {
-      q: zh ? "免费收录、加急核验和赞助广告位的链接是什么？" : "Where does this page link for free listings, Verified Express, or sponsor slots?",
+      q: zh ? "免费收录、快速收录和赞助广告位的链接是什么？" : "Where does this page link for free listings, Fast-Track, or sponsor slots?",
       a: zh
-        ? "提交收录供人工审核始终免费。提交收录。想推广你的工具或申请 48 小时加急核验？查看赞助与加急方案。"
-        : "Submitting a listing for review is always free. Submit a listing. Want to promote your tool or book Verified Express? View sponsor & express slots.",
+        ? "提交收录供人工审核始终免费。提交收录。想推广你的工具或购买 $49 快速收录详情包？查看赞助与快速收录。"
+        : "Submitting a listing for review is always free. Submit a listing. Want to promote your tool or book a $49 Fast-Track profile? View sponsor & Fast-Track slots.",
     },
   ];
 }
 
-const sponsorSlotCopy = [
-  {
-    slot: "category",
-    en: "Category Hub Spotlight",
-    zh: "分类页精选位",
-    descEn: "1 clearly labeled Sponsored card inside one workflow hub (e.g. MCP servers, Video APIs, Captions, Chat editors) for 30 days.",
-    descZh: "在指定工作流分类页（如 MCP、视频 API、字幕切片或对话剪辑）展示 1 张明确标注 Sponsored 的卡片，固定 30 天。",
-  },
-  {
-    slot: "homepage",
-    en: "Homepage Featured Slot",
-    zh: "首页精选 / 热门第 2 位",
-    descEn: "Featured row card (1 of 4) OR fixed Trending #2 position on `/` and `/zh` for 30 days. Trending #1 is never for sale.",
-    descZh: "在 `/` 与 `/zh` 首页精选行（4 张中最多 1 张）或 Trending 固定第 2 位展示 30 天。热门 #1 永不出售。",
-  },
-  {
-    slot: "takeover",
-    en: "Launch Takeover Bundle",
-    zh: "新品发布全站组合",
-    descEn: "Homepage Featured + 1 Category Hub Spotlight + Verified Express 48h official setup module for a major launch month.",
-    descZh: "首页精选位 + 1 个核心分类页精选位 + 48 小时加急官方配置档案（含 MCP/CLI 卡片），适合重大版本发布月。",
-  },
-] as const;
-
 function sponsorSlotsAnswer(locale: Locale) {
   const zh = locale === "zh";
-  return sponsorSlotCopy
-    .map((group) => {
-      const plan = sponsorPlans.find((entry) => entry.slot === group.slot)!;
-      const price = zh
-        ? `创始三席特惠 ${usd(plan.foundingAmount)}（标准价 ${usd(plan.amount)}）/ 30 天（一次性）`
-        : `Founding-3 rate ${usd(plan.foundingAmount)} (standard ${usd(plan.amount)}) / 30 days once`;
-      return zh ? `${group.zh}。${group.descZh}${price}。` : `${group.en}. ${group.descEn} ${price}.`;
-    })
-    .join(zh ? "" : " ");
+  const plan = sponsorPlans[0];
+  return zh
+    ? `${plan.nameZh} ${usd(plan.amount)} / 30 天（一次性）：首页精选行 + 1 个目标核心分类页顶部 + 对应替代方案页清晰「Sponsored」曝光，固定 30 天绝不自动续费，全站严格限 2 席。`
+    : `${plan.name} ${usd(plan.amount)} / 30 days once: Clearly labeled Sponsored placement on Homepage Featured row + 1 target Category Hub + relevant /alternatives pages, strictly capped at 2 slots site-wide with zero auto-renew.`;
 }
 
 function sponsorExpressAnswer(locale: Locale) {
   const zh = locale === "zh";
-  const [express, annual] = verificationPlans;
+  const fastTrack = verificationPlans[0];
   return zh
-    ? `${express.nameZh} ${usd(express.amount)} 一次性：48 个工作小时内完成官方页面逐项核验、双语简介与可复制 MCP/CLI 配置卡片上线；超时全额退款。${annual.nameZh} ${usd(annual.amount)}/年（一次性）：包含首次 48 小时加急官方配置 + 未来 4 次季度文档/定价/MCP 变动复核更新（单次年付，不自动续费）。仅加速审核与排版，绝不售卖核验勾号或自然排名。`
-    : `${express.name} ${usd(express.amount)} one-time: 48-business-hour official-page audit, bilingual EN+ZH summary, and copyable Official Setup & Resources card; 100% refund if SLA is missed. ${annual.name} ${usd(annual.amount)}/yr once: Initial 48h Verified Express setup plus 4 quarterly doc, pricing, and MCP re-verifications (one-time annual pass, no auto-renew). Expedited formatting & review only — never buys checkmarks or rankings.`;
+    ? `${fastTrack.nameZh} ${usd(fastTrack.amount)} 一次性：48 个工作小时内完成审核与上线，含永久 dofollow 外链、中英双语富媒体卡片、MCP/CLI 配置块、framestack-mcp 与 AI 数据集优先同步，以及 1 年内 1 次免费规格更新。不符合准入或超时 100% 退款；绝不售卖准入与自然排名。`
+    : `${fastTrack.name} ${usd(fastTrack.amount)} one-time: Guaranteed review & publish within 48 business hours, permanent dofollow backlink, bilingual EN+ZH rich profile (embedded demo + MCP/CLI setup block), priority sync into framestack-mcp & open AI datasets, plus 1 free spec update within 12 months. 100% refund if ineligible or 48h SLA is missed; never buys approval or organic rank.`;
 }
 
 function sponsorRulesAnswer(locale: Locale) {
@@ -674,9 +645,9 @@ function sponsorRulesAnswer(locale: Locale) {
   const lines = [
     zh ? "所有赞助位标注「Sponsored」，链接使用 rel=\"sponsored noopener\"。" : "Every paid slot is labeled “Sponsored”; links use rel=\"sponsored noopener\".",
     zh ? "付费内容最多占首屏 30%；未售出的位置显示自然结果。" : "Paid entries take at most 30% of the first screen; unsold slots show organic results.",
-    zh ? "赞助不改变工具页、证据、自然排序或 MCP/API 输出。" : "Sponsorship never changes tool pages, evidence, organic ranking, or MCP/API output.",
+    zh ? "赞助与快速收录均不改变工具页官网证据、自然排序或 MCP/API 输出。" : "Paid plans never change official evidence checkmarks, organic ranking, or MCP/API output.",
     ...sponsorInquiryTerms[locale],
-    zh ? "投放前人工审核素材，不符合目录主题的可全额退款。" : "Creative is reviewed before going live; off-topic placements receive a 100% refund.",
+    zh ? "投放或审核前如不符合准入主题，3 个工作日内 100% 原路退款。" : "Creative or tool eligibility is reviewed before launch; ineligible submissions receive a 100% refund within 3 business days.",
   ];
   return `${zh ? "规则与退款保障" : "Rules & refund policy"}. ${lines.join(" ")}`;
 }
@@ -685,39 +656,41 @@ function sponsorRulesAnswer(locale: Locale) {
 export function sponsorPageFaq(locale: Locale, stripeConfigured = false): FaqItem[] {
   const zh = locale === "zh";
   const inquiry = sponsorInquiryCta(sponsorPlans[0], locale).label;
+  const fastTrack = verificationPlans[0];
+  const sponsor = sponsorPlans[0];
   const action = stripeConfigured
     ? zh
-      ? `在线预订 30 天。一次性 30 天付费，不自动续费；上线前审核素材。`
-      : `Book 30 days. One-time 30-day pass, no auto-renew; creative reviewed before launch.`
+      ? `立即购买快速收录 — ${usd(fastTrack.amount)}。预订 30 天精选位 — ${usd(sponsor.amount)}。一次性 30 天付费，不自动续费；上线前审核素材。`
+      : `Get Fast-Track Profile — ${usd(fastTrack.amount)}. Book 30 days — ${usd(sponsor.amount)}. One-time 30-day pass, no auto-renew; creative reviewed before launch.`
     : zh
       ? `${inquiry}。咨询不会扣款，也不自动锁定档期。`
       : `${inquiry}. An inquiry does not take payment or hold the slot.`;
   return [
     {
-      q: zh ? "本页怎么介绍赞助位？" : "What does this page say a sponsored slot does?",
+      q: zh ? "本页怎么介绍两档合作方案？" : "What does this page say the two paid offers do?",
       a: zh
-        ? "赞助 FrameStack 广告位或预约加急核验。把你的 AI 视频工具、MCP 服务器或渲染 API 放在正在做技术选型的开发者与创作者面前。所有赞助位明确标注「Sponsored」，绝不影响自然排序、官网证据或 MCP/API 数据。"
-        : "Sponsor a FrameStack slot or book Verified Express. Put your AI video editor, MCP server, or rendering API in front of engineers and creators actively comparing stacks. Every paid slot is labeled “Sponsored” and never alters organic ranking, evidence quotes, or MCP/API output.",
+        ? "快速收录详情包或精选赞助位。把你的 AI 视频工具、MCP 服务器或渲染 API 放在正在选型的开发者面前。所有赞助位明确标注「Sponsored」，绝不影响自然排名、官网证据或 MCP/API 数据。"
+        : "Fast-Track Profile or Featured Sponsor Slot. Put your AI video editor, MCP server, or rendering API in front of engineers and creators actively comparing stacks. Every paid slot is labeled “Sponsored” and never alters organic ranking, evidence quotes, or MCP/API output.",
     },
     {
-      q: zh ? "本页显示哪些投放限制？" : "What placement limits does this page show?",
+      q: zh ? "本页显示哪些关键数字与限制？" : "What placement limits and rates does this page show?",
       a: zh
-        ? "≤30% 首屏付费占比上限。#1 热门第一永不出售。30d 固定档期无自动续费。rel=sponsored 所有赞助链接。"
-        : "≤30% Paid share of first screen. #1 Trending #1 never for sale. 30d Fixed term, no auto-renew. rel=sponsored On every sponsored link.",
+        ? "$49 快速收录 + dofollow。$149 30 天精选赞助（限 2 席）。#1 热门第一永不出售。≤30% 首屏付费占比上限。"
+        : "$49 Fast-Track + dofollow. $149 30d Sponsor (max 2). #1 Trending #1 never for sale. ≤30% Paid share of first screen.",
     },
     {
-      q: zh ? "本页列出哪些 30 天赞助版位和价格？" : "Which 30-day sponsor slots and prices does this page list?",
+      q: zh ? "30 天精选赞助位包含什么，多少钱？" : "What does the 30-day Featured Sponsor Slot include?",
       a: sponsorSlotsAnswer(locale),
     },
     {
-      q: zh ? "Verified Express 48 小时加急核验包含什么？" : "What does Verified Express 48-hour expedited audit include?",
+      q: zh ? "$49 快速收录 + 高权重详情包包含什么？" : "What does the $49 Fast-Track & Rich SEO/GEO Profile include?",
       a: sponsorExpressAnswer(locale),
     },
     {
       q: stripeConfigured
         ? zh
-          ? "在线预订按钮怎么说，会自动续费吗？"
-          : "What do the booking buttons say, and do passes auto-renew?"
+          ? "购买与预订按钮怎么说，会自动续费吗？"
+          : "What do the checkout buttons say, and do plans auto-renew?"
         : zh
           ? "预约咨询按钮怎么说，会扣款或自动锁档吗？"
           : "What does the inquiry button say, and does an inquiry take payment?",

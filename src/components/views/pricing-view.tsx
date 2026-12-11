@@ -323,8 +323,8 @@ export function PricingView({
           <Link href={`${prefix}/submit`} className="text-primary underline">{zh ? "提交收录" : "Submit a listing"}</Link>
         </p>
         <p>
-          {zh ? "想推广你的工具或申请 48 小时加急核验？" : "Want to promote your tool or book Verified Express?"}{" "}
-          <Link href={`${prefix}/sponsor`} className="text-primary underline">{zh ? "查看赞助与加急方案" : "View sponsor & express slots"}</Link>
+          {zh ? "想推广你的工具或购买 $49 快速收录详情包？" : "Want to promote your tool or book a $49 Fast-Track profile?"}{" "}
+          <Link href={`${prefix}/sponsor`} className="text-primary underline">{zh ? "查看赞助与快速收录" : "View sponsor & Fast-Track slots"}</Link>
         </p>
       </div>
       {faq}

@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const plan = sponsor ?? verification;
   if (!plan) return Response.json({ error: "Choose a valid sponsor or verification plan.", code: "INVALID_PLAN" }, { status: 400 });
 
-  const product = sponsor ? "framestack-sponsor-slot" : "framestack-verified-express";
+  const product = sponsor ? "framestack-sponsor-slot" : "framestack-fast-track";
   const returnPath = "/sponsor";
 
   const stripe = getStripe();

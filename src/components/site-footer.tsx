@@ -25,11 +25,12 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
     {
       title: "FrameStack",
       links: [
-        { href: zh ? "/zh/sponsor" : "/sponsor", label: zh ? "赞助与加急核验" : "Sponsor & Express" },
+        { href: zh ? "/zh/sponsor" : "/sponsor", label: zh ? "赞助与快速收录" : "Sponsor & Fast-Track" },
         { href: zh ? "/zh/compare" : "/compare", label: zh ? "工具对比" : "Comparisons" },
         { href: zh ? "/zh/alternatives" : "/alternatives", label: zh ? "替代方案" : "Alternatives" },
         { href: zh ? "/zh/about" : "/about", label: zh ? "关于与评测方法" : "About & methodology" },
         { href: zh ? "/zh/submit" : "/submit", label: zh ? "提交收录" : "Submit a listing" },
+        { href: zh ? "/zh/terms#review-policy" : "/terms#review-policy", label: zh ? "上架与审核细则" : "Listing & review policy" },
         { href: zh ? "/zh/badge" : "/badge", label: zh ? "收录徽章" : "Verified badge" },
         { href: zh ? "/zh/newsletter" : "/newsletter", label: zh ? "订阅" : "Newsletter" },
         { href: zh ? "/zh/contact" : "/contact", label: zh ? "联系" : "Contact" },

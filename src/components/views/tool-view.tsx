@@ -212,8 +212,8 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
             <Link href={`${p}/badge?tool=${encodeURIComponent(tool.slug)}`} className="rounded-full border border-border bg-surface-2 px-3.5 py-2 text-foreground transition-colors hover:border-primary/70">
               {zh ? "获取核验徽章" : "Embed badge"}
             </Link>
-            <Link href={`${p}/sponsor#express`} className="rounded-full bg-primary px-3.5 py-2 font-semibold text-primary-foreground transition-transform hover:-translate-y-px">
-              {zh ? "加急官方配置 ($149)" : "Verified Express ($149)"}
+            <Link href={`${p}/sponsor#fast-track`} className="rounded-full bg-primary px-3.5 py-2 font-semibold text-primary-foreground transition-transform hover:-translate-y-px">
+              {zh ? "快速收录与配置 ($49)" : "Fast-Track Profile ($49)"}
             </Link>
           </div>
         </div>

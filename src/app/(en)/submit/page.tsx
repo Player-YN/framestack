@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { Crumbs } from "@/components/crumbs";
@@ -36,6 +37,29 @@ export default function SubmitPage() {
         description={<>List an AI agent video editing tool for free. Every attribute is checked against your official pages before it appears as verified.</>}
         metrics={[{ value: "Free", label: "Listing fee" }, { value: "Vendor pages", label: "Verified against" }, { value: hubs.length, label: "Hubs" }]}
       />
+      <aside aria-label="Review criteria and queue options" className="panel flex flex-col gap-3 rounded-2xl p-5 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            Editorial Eligibility &amp; Free vs. Fast-Track ($49)
+          </p>
+          <Link href="/terms#review-policy" className="font-mono text-xs text-primary underline underline-offset-4">
+            Full Listing &amp; Review Policy →
+          </Link>
+        </div>
+        <ul className="list-disc space-y-1.5 pl-5 text-muted-foreground">
+          <li>
+            <strong className="text-foreground">Eligibility:</strong> Must be an active AI video editing tool, NLE plugin, MCP server, CLI skill, or render API with live public docs/pricing. Generic wrappers, dead URLs, and off-topic sites are rejected.
+          </li>
+          <li>
+            <strong className="text-foreground">Free Queue:</strong> Reviewed in monthly editorial batches (no SLA), with a basic English card and <code>rel=&quot;nofollow ugc&quot;</code> link. Adding our optional{" "}
+            <Link href="/badge" className="text-primary underline">Listed on FrameStack badge</Link> moves eligible free submissions to the weekly review queue.
+          </li>
+          <li>
+            <strong className="text-foreground">Need 48h publish + dofollow?</strong> Upgrade anytime to{" "}
+            <Link href="/sponsor#fast-track" className="text-primary underline">Fast-Track &amp; Rich SEO/GEO Profile ($49 one-time)</Link> for 48h publish, permanent <code>dofollow</code> link, bilingual EN+ZH rich card, and dataset/MCP sync.
+          </li>
+        </ul>
+      </aside>
       <SubmitForm categories={hubs.map(({ slug, title }) => ({ slug, name: title }))} />
       <Faq1 id="faq" title="FAQ" items={faq} />
     </div>

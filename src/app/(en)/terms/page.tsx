@@ -22,7 +22,7 @@ export default function TermsPage() {
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Terms" }]} />
       <h1 className="font-heading text-5xl">Terms of Service</h1>
-      <p>Last updated 10 December 2026.</p>
+      <p>Last updated 11 December 2026.</p>
       <p>
         FrameStack (framestack.tools) is a reference directory operated by{" "}
         <strong>{operator.legalName}</strong> ({operator.jurisdiction}), with its principal office at{" "}
@@ -50,18 +50,37 @@ export default function TermsPage() {
         before you ship.
       </p>
       <p>
-        Vendor submissions and human directory browsing are free. Separate commercial products offered by {operator.legalName} include Verified Express expedited review and official setup formatting ($149 one-time or $299 annual maintenance pass without auto-renewal), and fixed 30-day native sponsor placements ($179–$799 one-time, never auto-renewing). Some outbound links to software vendors may include affiliate tracking links, which are disclosed and never influence organic rankings or verified attributes.
+        Vendor submissions and human directory browsing are free. Separate commercial products offered by {operator.legalName} include the Fast-Track &amp; Rich SEO/GEO Profile ($49 one-time, zero auto-renewal) and the Featured Sponsor Slot ($149 for 30 days, max 2 site-wide, zero auto-renewal). Some outbound links to software vendors may include affiliate tracking links, which are disclosed and never influence organic rankings or verified attributes.
       </p>
+      <h2 id="review-policy" className="mt-4 scroll-mt-24 font-heading text-2xl font-semibold">
+        Listing &amp; Editorial Review Policy
+      </h2>
+      <ul className="list-disc space-y-1.5 pl-5">
+        <li>
+          <strong>Eligibility &amp; Rejection Criteria:</strong> Submitted products must be active AI video editing tools, NLE plugins, MCP servers, CLI agent skills, or rendering/video APIs with live public documentation and pricing pages. Generic thin wrappers, dead URLs, deceptive clones, or off-topic sites are rejected regardless of payment status.
+        </li>
+        <li>
+          <strong>Free Listing Queue:</strong> Free submissions submitted on <code>/submit</code> are reviewed in monthly editorial batches (no guaranteed SLA or ETA). Approved free listings receive a standard English card with a <code>rel=&quot;nofollow ugc&quot;</code> external link. Displaying our optional{" "}
+          <a className="text-primary underline" href="/badge">Listed on FrameStack badge</a> moves eligible free submissions into the weekly review queue without guaranteeing approval.
+        </li>
+        <li>
+          <strong>Editorial Firewall on Paid Plans:</strong> Purchasing the Fast-Track &amp; Rich SEO/GEO Profile ($49) delivers a 48-business-hour audit SLA, permanent <code>dofollow</code> link (<code>rel=&quot;noopener&quot;</code>), bilingual EN+ZH card, demo/MCP setup formatting, and priority sync into <code>framestack-mcp</code> &amp; open datasets. Purchasing a Featured Sponsor Slot ($149 / 30 days) adds a labeled Sponsored card across Homepage, 1 Category Hub, and relevant alternatives pages (<code>rel=&quot;sponsored noopener&quot;</code>). Neither purchase buys approval of ineligible tools, fabricated checkmarks, or higher organic rank.
+        </li>
+        <li>
+          <strong>Corrections &amp; Delisting:</strong> Vendors or copyright holders may request factual updates, evidence corrections, or removal anytime by emailing{" "}
+          <a className="text-primary underline" href={`mailto:${operator.email}`}>{operator.email}</a> with public source links.
+        </li>
+      </ul>
       <h2 className="mt-2 font-heading text-2xl font-semibold">Billing, Refunds &amp; Cancellations</h2>
       <p>
         All paid products are one-time purchases with no automatic renewal. Payments are processed by Stripe and include a downloadable receipt.
       </p>
       <ul className="list-disc space-y-1.5 pl-5">
         <li>
-          <strong>Sponsor placements:</strong> 100% refund if submitted creative is rejected before launch; pro-rated refund for any calendar days a paid placement is not displayed.
+          <strong>Featured Sponsor Slot ($149 / 30d):</strong> 100% refund if submitted creative or tool fails eligibility review before launch; pro-rated refund for any calendar days a paid placement is not displayed.
         </li>
         <li>
-          <strong>Verified Express:</strong> 100% refund if our editorial team does not complete the expedited review within 48 business hours of receiving your official documentation URLs. Verified Express expedites review and official setup formatting only — attributes still require public official-page evidence and rankings are never sold.
+          <strong>Fast-Track &amp; Rich SEO/GEO Profile ($49):</strong> 100% refund if the submitted tool does not meet eligibility criteria or if our editorial team does not publish the review within 48 business hours of receiving public documentation URLs.
         </li>
       </ul>
       <p>
@@ -74,11 +93,11 @@ export default function TermsPage() {
       <h2 className="mt-2 font-heading text-2xl font-semibold">Pre-Sales &amp; After-Sales Support Policy</h2>
       <ul className="list-disc space-y-1.5 pl-5">
         <li>
-          <strong>Pre-Sales Verification:</strong> Before purchasing, buyers may inspect real slot availability and placement previews on <code>/sponsor</code> and our public verification rubric on <code>/about</code>. Pre-sales technical or scheduling inquiries sent to{" "}
+          <strong>Pre-Sales Verification:</strong> Before purchasing, buyers may inspect real slot availability and placement previews on <code>/sponsor</code>, review criteria above, and our verification rubric on <code>/about</code>. Pre-sales inquiries sent to{" "}
           <a className="text-primary underline" href={`mailto:${operator.email}`}>{operator.email}</a> are answered within 24 business hours.
         </li>
         <li>
-          <strong>After-Sales Fulfillment &amp; SLA:</strong> Automated Stripe receipts and confirmation emails from <code>{operator.email}</code> dispatch upon payment completion. Verified Express reviews finish within 48 business hours; Sponsor placements are scheduled and confirmed with the buyer prior to publication.
+          <strong>After-Sales Fulfillment &amp; SLA:</strong> Automated Stripe receipts and confirmation emails from <code>{operator.email}</code> dispatch upon payment completion. Fast-Track profiles publish within 48 business hours (plus 1 free spec update within 12 months); Sponsor placements are scheduled and confirmed with the buyer prior to publication.
         </li>
         <li>
           <strong>Disputes &amp; Refund Processing:</strong> Every purchase is strictly one-time with zero automatic renewals. Eligible refund requests emailed to <code>{operator.email}</code> with a Stripe receipt ID are reviewed and issued back to the original payment method within 3 business days.

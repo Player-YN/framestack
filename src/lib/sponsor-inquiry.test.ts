@@ -10,8 +10,7 @@ import {
   sponsorOfferAnalytics,
 } from "./sponsor-inquiry.ts";
 
-const category = sponsorPlans.find((plan) => plan.id === "sponsor-category-30d");
-const takeover = sponsorPlans.find((plan) => plan.id === "sponsor-takeover-30d");
+const featured = sponsorPlans.find((plan) => plan.id === "featured-sponsor-30d");
 
 function parsed(href: string) {
   const url = new URL(href);
@@ -24,8 +23,8 @@ function parsed(href: string) {
 }
 
 test("every sponsor plan has an inquiry mailto using RFC 6068 %20 encoding, not checkout", () => {
-  assert.ok(category);
-  assert.ok(takeover);
+  assert.ok(featured);
+  assert.equal(sponsorPlans.length, 1);
   for (const plan of sponsorPlans) {
     for (const locale of ["en", "zh"] as const) {
       const cta = sponsorInquiryCta(plan, locale);
@@ -48,14 +47,13 @@ test("every sponsor plan has an inquiry mailto using RFC 6068 %20 encoding, not 
 });
 
 test("inquiry label is fixed and names the slot for assistive tech", () => {
-  assert.ok(category);
-  const en = sponsorInquiryCta(category, "en");
-  const zh = sponsorInquiryCta(category, "zh");
+  assert.ok(featured);
+  const en = sponsorInquiryCta(featured, "en");
+  const zh = sponsorInquiryCta(featured, "zh");
   assert.equal(en.label, "Inquire about this slot");
   assert.equal(zh.label, "预约此档期 / 发邮件咨询");
-  assert.equal(en.accessibleName, `Inquire about this slot: ${category.name}`);
-  assert.equal(zh.accessibleName, `预约此档期 / 发邮件咨询：${category.nameZh}`);
-  assert.notEqual(en.href, sponsorInquiryCta(takeover!, "en").href);
+  assert.equal(en.accessibleName, `Inquire about this slot: ${featured.name}`);
+  assert.equal(zh.accessibleName, `预约此档期 / 发邮件咨询：${featured.nameZh}`);
 });
 
 test("terms withhold guarantees, auto-renew, and pre-payment refunds", () => {
@@ -72,14 +70,14 @@ test("terms withhold guarantees, auto-renew, and pre-payment refunds", () => {
 });
 
 test("analytics events name the offer without a revenue figure", () => {
-  assert.ok(category);
+  assert.ok(featured);
   assert.equal(SPONSOR_OFFER_VIEW, "sponsor_offer_view");
   assert.equal(SPONSOR_INQUIRY_CLICK, "sponsor_inquiry_click");
-  const props = sponsorOfferAnalytics(category);
+  const props = sponsorOfferAnalytics(featured);
   assert.deepEqual(props, {
     site: "FrameStack",
-    slot: "category",
-    tier: "sponsor-category-30d",
+    slot: "featured",
+    tier: "featured-sponsor-30d",
     period: "30-day",
   });
   assert.equal("amount" in props, false);

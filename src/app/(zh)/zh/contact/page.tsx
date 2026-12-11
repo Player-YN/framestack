@@ -9,7 +9,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "联系、赞助合作与企业咨询",
-  description: "就工具收录与更正、厂商赞助广告位、48 小时加急核验或企业视频流水线架构咨询联系 FrameStack 及其运营方 ExGrowth LLC。",
+  description: "就工具收录与更正、$149 精选赞助位、$49 快速收录或企业视频流水线架构咨询联系 FrameStack 及其运营方 ExGrowth LLC。",
   path: "/zh/contact",
   locale: "zh",
   alt: { en: "/contact", zh: "/zh/contact" },
@@ -58,15 +58,15 @@ export default function ContactPageZh() {
     },
     {
       icon: Code2,
-      title: "48 小时加急核验与官方配置（Verified Express）",
-      description: "由编辑团队在 48 个工作小时内优先完成官方文档、MCP/CLI 与定价页证据核验与配置排版。自然排名与勾号绝不出售。",
+      title: "48 小时快速收录 + 高权重详情包（$49）",
+      description: "48 个工作小时内完成审核与上线，含永久 dofollow 外链、中英双语富媒体卡片、MCP/CLI 配置模块与数据集优先同步。不售卖准入与自然排名。",
       primary: {
-        href: "/zh/sponsor#express",
-        label: "查看加急核验",
+        href: "/zh/sponsor#fast-track",
+        label: "查看快速收录（$49）",
         internal: true,
       },
       secondary: {
-        href: mailtoHref(operator.email, "FrameStack 加急核验咨询", [
+        href: mailtoHref(operator.email, "FrameStack 快速收录咨询", [
           "站点：FrameStack",
           "产品名称与官网 URL：",
           "待核验官方文档 / 定价页 / MCP / CLI 链接：",

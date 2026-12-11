@@ -14,9 +14,7 @@ export function SponsorWithFaq({ locale }: { locale: Locale }) {
     [...sponsorPlans, ...verificationPlans].map((plan) => [plan.id, stripePaymentLink(plan.paymentLinkEnv)]),
   );
   const availability = {
-    category: slotAvailability("category"),
-    homepage: slotAvailability("homepage"),
-    takeover: slotAvailability("takeover"),
+    featured: slotAvailability("featured"),
   };
   const stripeConfigured = Object.values(paymentLinks).some(Boolean);
   const faq = sponsorPageFaq(locale, stripeConfigured);

@@ -1021,14 +1021,12 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   assert.ok(pro && annual);
   assert.deepEqual([pro.amount, annual.amount], [4900, 12900]);
   assert.deepEqual(
-    ["sponsor-category-30d", "sponsor-homepage-30d", "sponsor-takeover-30d"].map(
-      (id) => sponsorPlans.find((plan) => plan.id === id)?.foundingAmount,
-    ),
-    [17900, 34900, 59900],
+    ["featured-sponsor-30d"].map((id) => sponsorPlans.find((plan) => plan.id === id)?.amount),
+    [14900],
   );
   assert.deepEqual(
-    ["verified-express", "verified-annual"].map((id) => verificationPlans.find((plan) => plan.id === id)?.amount),
-    [14900, 29900],
+    ["fast-track-profile"].map((id) => verificationPlans.find((plan) => plan.id === id)?.amount),
+    [4900],
   );
 
   for (const locale of ["en", "zh"] as const) {
@@ -1074,15 +1072,15 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
     "Hosted API metering and live webhooks are not billed until live. Join the early-access waitlist to be notified at launch.",
     "Submitting a listing for review is always free.",
     "Submit a listing",
-    "Want to promote your tool or book Verified Express?",
-    "View sponsor & express slots",
+    "Want to promote your tool or book a $49 Fast-Track profile?",
+    "View sponsor & Fast-Track slots",
     "Pro 目录数据集与本地 MCP 包",
     "目录浏览永久免费。",
     "当前通过邮件发单交付（一次性买断，不自动续费）；7 天内如数据与文档 Schema 不符可全额退款。",
     "托管计量 API 与实时 Webhook 仍在开发中，我们不会对未上线功能预收费用。欢迎登记候补名单。",
     "提交收录供人工审核始终免费。",
-    "想推广你的工具或申请 48 小时加急核验？",
-    "查看赞助与加急方案",
+    "想推广你的工具或购买 $49 快速收录详情包？",
+    "查看赞助与快速收录",
   ]) {
     assertPhrase(pricingView, phrase);
     assert.equal([...pricingEn, ...pricingZh].some((item) => item.a.includes(phrase)), true, phrase);
@@ -1096,32 +1094,32 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   assertPhrase(pricingView, "Get instant access — $49");
   assertPhrase(pricingView, "Buy annual pass — $129");
 
-  for (const phrase of ["$179", "$249", "$349", "$499", "$599", "$799"]) {
-    assert.equal(answer(sponsorEn, "Which 30-day sponsor slots and prices does this page list?").includes(phrase), true, phrase);
-    assert.equal(answer(sponsorZh, "本页列出哪些 30 天赞助版位和价格？").includes(phrase), true, phrase);
-  }
-  assert.match(answer(sponsorEn, "What does Verified Express 48-hour expedited audit include?"), /\$149 one-time/);
-  assert.match(answer(sponsorEn, "What does Verified Express 48-hour expedited audit include?"), /\$299\/yr once/);
+  assert.equal(answer(sponsorEn, "What does the 30-day Featured Sponsor Slot include?").includes("$149"), true);
+  assert.equal(answer(sponsorZh, "30 天精选赞助位包含什么，多少钱？").includes("$149"), true);
+  assert.match(answer(sponsorEn, "What does the $49 Fast-Track & Rich SEO/GEO Profile include?"), /\$49 one-time/);
+  assert.match(answer(sponsorZh, "$49 快速收录 + 高权重详情包包含什么？"), /\$49 一次性/);
   for (const phrase of [
-    "Sponsor a FrameStack slot or book Verified Express",
-    "≤30%",
-    "Paid share of first screen",
+    "Fast-Track Profile or Featured Sponsor Slot",
+    "$49",
+    "Fast-Track + dofollow",
+    "$149",
+    "30d Sponsor (max 2)",
     "Trending #1 never for sale",
-    "rel=sponsored",
-    "On every sponsored link",
+    "Paid share of first screen",
     "An inquiry does not take payment or hold the slot.",
     "Paid entries take at most 30% of the first screen; unsold slots show organic results.",
-    "Sponsorship never changes tool pages, evidence, organic ranking, or MCP/API output.",
-    "Creative is reviewed before going live; off-topic placements receive a 100% refund.",
+    "Paid plans never change official evidence checkmarks, organic ranking, or MCP/API output.",
+    "Creative or tool eligibility is reviewed before launch; ineligible submissions receive a 100% refund within 3 business days.",
     "Just want a free listing?",
-    "赞助 FrameStack 广告位或预约加急核验",
-    "首屏付费占比上限",
+    "快速收录详情包或精选赞助位",
+    "快速收录 + dofollow",
+    "30 天精选赞助（限 2 席）",
     "热门第一永不出售",
-    "所有赞助链接",
+    "首屏付费占比上限",
     "咨询不会扣款，也不自动锁定档期。",
     "付费内容最多占首屏 30%；未售出的位置显示自然结果。",
-    "赞助不改变工具页、证据、自然排序或 MCP/API 输出。",
-    "投放前人工审核素材，不符合目录主题的可全额退款。",
+    "赞助与快速收录均不改变工具页官网证据、自然排序或 MCP/API 输出。",
+    "投放或审核前如不符合准入主题，3 个工作日内 100% 原路退款。",
     "只想免费收录？",
   ]) {
     assertPhrase(sponsorView, phrase);
@@ -1137,7 +1135,7 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   assert.equal(sponsorInquiryCta(sponsorPlans[0], "en").label, "Inquire about this slot");
   assert.equal(sponsorInquiryCta(sponsorPlans[0], "zh").label, "预约此档期 / 发邮件咨询");
   const sponsorOpen = sponsorPageFaq("en", true).map((item) => item.a).join(" ");
-  assert.match(sponsorOpen, /Book 30 days\. One-time 30-day pass, no auto-renew/);
+  assert.match(sponsorOpen, /Book 30 days — \$149\. One-time 30-day pass, no auto-renew/);
 
   const submitPages = `${submitEnPage}\n${submitZhPage}\n${form}`;
   for (const phrase of [

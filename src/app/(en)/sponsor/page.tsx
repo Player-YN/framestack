@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/metadata";
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: "Sponsor & Verified Express",
+  title: "Sponsor & Fast-Track Profile",
   description:
-    "Fixed 30-day native sponsor slots ($249–$799, Founding-3 launch pricing $179–$599, one-time, no auto-renew) and $149 Verified Express 48h official setup on FrameStack.",
+    "Fast-Track 48h listing + bilingual SEO/GEO profile ($49 one-time) and Featured Sponsor Slot ($149 for 30 days, max 2 site-wide, zero auto-renew) on FrameStack.",
   path: "/sponsor",
   locale: "en",
   alt: { en: "/sponsor", zh: "/zh/sponsor" },

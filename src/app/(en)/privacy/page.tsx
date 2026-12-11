@@ -22,7 +22,7 @@ export default function PrivacyPage() {
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Privacy" }]} />
       <h1 className="font-heading text-4xl font-semibold">Privacy Policy</h1>
-      <p>Last updated 9 December 2026.</p>
+      <p>Last updated 11 December 2026.</p>
       <p>
         FrameStack (framestack.tools) is a public directory operated by{" "}
         <strong>{operator.legalName}</strong> ({operator.jurisdiction}), with its principal office at{" "}
@@ -33,11 +33,13 @@ export default function PrivacyPage() {
         ). {operator.legalName} is the data controller for personal information collected through FrameStack. You do not need an account to browse the directory, and vendor listings are free.
       </p>
       <p>
-        If you apply for a listing, we store the tool name, website, category, pitch, contact email, and the free listing submission. If you join the newsletter, we store that email. We use these records to review listings. Newsletter mail is not sending yet. We do not sell this information.
+        If you apply for a listing via <code>/submit</code>, your submission payload (tool name, website, category, pricing/demo URLs, technical capabilities, pitch, and contact email) is dispatched via{" "}
+        <a className="underline" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> directly to our editorial inbox (<code>{operator.email}</code>). We use these records solely to verify eligibility against public vendor pages under our{" "}
+        <a className="text-primary underline" href="/terms#review-policy">Listing &amp; Editorial Review Policy</a>, follow up on missing documentation or status inquiries, and prevent spam submissions. If you join the newsletter, we store that email until newsletter dispatches launch. We never sell or rent submission emails to third parties.
       </p>
       <p>
-        Paid checkouts (Pro Catalog Dataset &amp; Local MCP, Verified Express, and Native Sponsor slots) are processed by{" "}
-        <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> under PCI-DSS standards. {operator.legalName} never receives or stores raw card numbers; we receive order confirmation metadata (order session ID, billing email, payment status, and selected plan) via Stripe webhooks solely to fulfill your order, issue receipts, and handle support or refunds.
+        Paid checkouts (Fast-Track &amp; Rich SEO/GEO Profile ($49), Featured Sponsor Slot ($149 / 30 days), and Pro Catalog Dataset &amp; Local MCP) are processed by{" "}
+        <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> under PCI-DSS standards. {operator.legalName} never receives or stores raw card numbers; we receive order confirmation metadata (order session ID, billing email, payment status, and selected plan) via Stripe webhooks solely to fulfill your order, issue receipts, enforce editorial eligibility checks, and handle support or refunds.
       </p>
       <p>
         Order confirmation and fulfillment emails are dispatched from <code>{operator.email}</code> via{" "}

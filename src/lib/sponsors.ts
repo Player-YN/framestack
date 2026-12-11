@@ -45,7 +45,7 @@ export function activeCategorySponsor(hubSlug: string, now = new Date()): Sponso
 }
 
 export function slotAvailability(
-  slotKind: "category" | "homepage" | "takeover",
+  slotKind: "featured" | "category" | "homepage" | "takeover",
   now = new Date(),
 ): { available: boolean; nextOpen?: string } {
   const active = activeSponsors(now);

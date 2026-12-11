@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/metadata";
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: "赞助广告位与 48 小时加急核验",
+  title: "赞助位与 48 小时快速收录",
   description:
-    "FrameStack 固定 30 天原生赞助位（一次性买断不自动续费，创始三席特惠 $179–$599）与 $149 加急 48 小时官方配置核验。",
+    "FrameStack 48 小时快速收录 + 高权重详情包（$49 一次性）与全站精选赞助位（$149 / 30 天，全站限 2 席，一次性买断不自动续费）。",
   path: "/zh/sponsor",
   locale: "zh",
   alt: { en: "/sponsor", zh: "/zh/sponsor" },

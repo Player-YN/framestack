@@ -10,7 +10,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 export const metadata = pageMetadata({
   title: "Contact, sponsorships & enterprise advisory",
   description:
-    "Reach FrameStack and its operator ExGrowth LLC for listing corrections, vendor sponsorships, Verified Express setup, or enterprise video pipeline advisory.",
+    "Reach FrameStack and its operator ExGrowth LLC for listing corrections, Featured Sponsor slots ($149/30d), Fast-Track ($49), or pipeline advisory.",
   path: "/contact",
   alt: { en: "/contact", zh: "/zh/contact" },
 });
@@ -60,16 +60,16 @@ export default function ContactPage() {
     },
     {
       icon: Code2,
-      title: "Verified Express & official setup (48h)",
+      title: "Fast-Track Profile ($49 · 48h)",
       description:
-        "Expedited 48-business-hour documentation review, MCP/CLI evidence verification, and official vendor setup formatting. Organic rankings are never sold.",
+        "Guaranteed 48-business-hour listing & audit, permanent dofollow backlink, bilingual EN+ZH card, demo/MCP setup block, and AI dataset sync. Ranking is never sold.",
       primary: {
-        href: "/sponsor#express",
-        label: "View Verified Express",
+        href: "/sponsor#fast-track",
+        label: "View Fast-Track ($49)",
         internal: true,
       },
       secondary: {
-        href: mailtoHref(operator.email, "FrameStack Verified Express Inquiry", [
+        href: mailtoHref(operator.email, "FrameStack Fast-Track Inquiry", [
           "Site: FrameStack",
           "Product name & URL:",
           "Official docs / pricing / MCP / CLI URLs to verify:",
@@ -111,7 +111,7 @@ export default function ContactPage() {
         description={
           <div className="flex flex-col gap-4">
             <p>
-              Choose the right channel below for vendor sponsorships, evidence corrections, Verified Express setup, or enterprise video pipeline advisory. Every message goes directly to the FrameStack team at{" "}
+              Choose the right channel below for vendor sponsorships, evidence corrections, Fast-Track listing ($49), or enterprise video pipeline advisory. Every message goes directly to the FrameStack team at{" "}
               <a className="text-primary underline" href={`mailto:${operator.email}`}>
                 {operator.email}
               </a>

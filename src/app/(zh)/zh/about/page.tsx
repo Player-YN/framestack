@@ -145,7 +145,7 @@ export default function AboutPageZh() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            FrameStack 通过透明的<Link href="/zh/sponsor">首页赞助广告位、48 小时加急核验服务</Link>及企业视频流水线架构咨询维持独立运营。我们的编辑红线不可逾越：
+            FrameStack 通过透明的<Link href="/zh/sponsor">精选赞助位、$49 快速收录详情包</Link>及企业视频流水线架构咨询维持独立运营。我们的编辑红线不可逾越：
           </p>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
             <li>工具提交收录完全免费，按队列对照官网证据人工审核。</li>

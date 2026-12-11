@@ -20,37 +20,7 @@ import type { Locale } from "@/lib/types";
 
 const viewedOffers = new Set<string>();
 
-type AvailabilityMap = Record<"category" | "homepage" | "takeover", { available: boolean; nextOpen?: string }>;
-
-const slotCopy = {
-  category: {
-    id: "category",
-    en: "Category Hub Spotlight",
-    zh: "分类页精选位",
-    descEn: "1 clearly labeled Sponsored card inside one workflow hub (e.g. MCP servers, Video APIs, Captions, Chat editors) for 30 days.",
-    descZh: "在指定工作流分类页（如 MCP、视频 API、字幕切片或对话剪辑）展示 1 张明确标注 Sponsored 的卡片，固定 30 天。",
-    bulletsEn: ["Fixed 30-day one-time pass (no auto-renew)", "High-intent category traffic", "Full refund if creative rejected before launch"],
-    bulletsZh: ["固定 30 天一次性买断，不自动续费", "精准触达同品类选型开发者", "上线前审核不通过全额退款"],
-  },
-  homepage: {
-    id: "homepage",
-    en: "Homepage Featured Slot",
-    zh: "首页精选 / 热门第 2 位",
-    descEn: "Featured row card (1 of 4) OR fixed Trending #2 position on `/` and `/zh` for 30 days. Trending #1 is never for sale.",
-    descZh: "在 `/` 与 `/zh` 首页精选行（4 张中最多 1 张）或 Trending 固定第 2 位展示 30 天。热门 #1 永不出售。",
-    bulletsEn: ["Fixed 30-day one-time pass (no auto-renew)", "Bilingual EN + ZH homepage visibility", "Strict ≤30% first-screen paid cap"],
-    bulletsZh: ["固定 30 天一次性买断，不自动续费", "同步覆盖英文与中文首页", "严格遵守首屏付费占比 ≤30% 上限"],
-  },
-  takeover: {
-    id: "takeover",
-    en: "Launch Takeover Bundle",
-    zh: "新品发布全站组合",
-    descEn: "Homepage Featured + 1 Category Hub Spotlight + Verified Express 48h official setup module for a major launch month.",
-    descZh: "首页精选位 + 1 个核心分类页精选位 + 48 小时加急官方配置档案（含 MCP/CLI 卡片），适合重大版本发布月。",
-    bulletsEn: ["Includes $149 Verified Express Setup", "Homepage + targeted category spotlight", "Direct launch coordination with ExGrowth LLC"],
-    bulletsZh: ["包含价值 $149 的 48 小时加急官方配置", "首页 + 核心分类双触点曝光", "ExGrowth LLC 团队一对一排期"],
-  },
-} as const;
+type AvailabilityMap = Record<"featured", { available: boolean; nextOpen?: string }>;
 
 export function SponsorView({
   locale,
@@ -69,6 +39,13 @@ export function SponsorView({
   const isSandboxLinks = Object.values(paymentLinks).some((u) => Boolean(u && /buy\.stripe\.com\/test_/i.test(u)));
   const [checkoutSuccess, setCheckoutSuccess] = useState<{ sessionId?: string; testMode: boolean } | null>(null);
 
+  const fastTrackPlan = verificationPlans[0];
+  const sponsorPlan = sponsorPlans[0];
+  const fastTrackPayLink = paymentLinks[fastTrackPlan.id];
+  const sponsorPayLink = paymentLinks[sponsorPlan.id];
+  const sponsorAvail = availability.featured;
+  const sponsorInquiry = sponsorInquiryCta(sponsorPlan, locale);
+
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     if (sp.get("checkout") === "success") {
@@ -86,13 +63,13 @@ export function SponsorView({
   }, []);
 
   const customSubject = zh
-    ? "FrameStack 定制合作咨询：多月排期 / 分类赞助 / 简报合作"
-    : "FrameStack Custom Partnership Inquiry: Multi-Month / Category / Dispatch";
+    ? "FrameStack 定制合作咨询：多月排期 / 对公发票"
+    : "FrameStack Custom Partnership Inquiry: Multi-Month / Manual Invoice";
   const customBody = (
     zh
       ? [
           "站点：FrameStack",
-          "合作类型（分类页赞助 / 首页排期 / 简报合作 / 季度组合）：",
+          "合作类型（全站精选赞助位 / 多月排期 / 对公发票）：",
           "产品名称与 URL：",
           "目标上线日期：",
           "",
@@ -100,7 +77,7 @@ export function SponsorView({
         ]
       : [
           "Site: FrameStack",
-          "Partnership type (Category hub / Homepage / Dispatch / Multi-month):",
+          "Partnership type (Featured Sponsor / Multi-month / Manual Invoice):",
           "Product name & URL:",
           "Target launch date:",
           "",
@@ -109,30 +86,59 @@ export function SponsorView({
   ).join("\n");
   const customMailto = `mailto:${SPONSOR_INQUIRY_EMAIL}?subject=${encodeURIComponent(customSubject)}&body=${encodeURIComponent(customBody)}`;
 
-  const expressMailto = (plan: (typeof verificationPlans)[number]) => {
-    const label = zh ? plan.nameZh : plan.name;
-    const subject = zh ? `FrameStack 加急核验咨询：${label}` : `FrameStack Verified Express inquiry: ${label}`;
-    const body = (
-      zh
-        ? [
-            `站点：FrameStack`,
-            `服务：${label}`,
-            "产品名称与现有 FrameStack 链接（如有）：",
-            "官方文档 / MCP / GitHub / 定价页 URL：",
-            "",
-            "了解：加急核验仅加速人工审核与官方配置模块排版，不改变自然排序，属性仍需官网原文核验。",
-          ]
-        : [
-            `Site: FrameStack`,
-            `Service: ${label}`,
-            "Product name & existing FrameStack URL (if listed):",
-            "Official docs / MCP / GitHub / pricing URLs:",
-            "",
-            "Note: Expedited review & official setup formatting only. Attributes still require official-page proof and rankings are never affected.",
-          ]
-    ).join("\n");
-    return `mailto:${SPONSOR_INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
+  const fastTrackSubject = zh
+    ? `FrameStack 快速收录咨询：${fastTrackPlan.nameZh}`
+    : `FrameStack Fast-Track inquiry: ${fastTrackPlan.name}`;
+  const fastTrackBody = (
+    zh
+      ? [
+          "站点：FrameStack",
+          `服务：${fastTrackPlan.nameZh}`,
+          "产品名称与官网 URL：",
+          "官方文档 / 定价页 / MCP / GitHub URL：",
+          "",
+          "了解：付费仅提供 48 小时快速审核、双语富媒体详情页与 dofollow 外链，绝不改变自然排序，属性仍须符合收录条件并经官网核验。",
+        ]
+      : [
+          "Site: FrameStack",
+          `Service: ${fastTrackPlan.name}`,
+          "Product name & website URL:",
+          "Official docs / pricing / MCP / GitHub URLs:",
+          "",
+          "Note: Fast-Track covers 48h expedited review, bilingual rich profile, and dofollow link only. Tool must still pass eligibility rules and organic ranking is never sold.",
+        ]
+  ).join("\n");
+  const fastTrackMailto = `mailto:${SPONSOR_INQUIRY_EMAIL}?subject=${encodeURIComponent(fastTrackSubject)}&body=${encodeURIComponent(fastTrackBody)}`;
+
+  const fastTrackBullets = zh
+    ? [
+        "48 个工作小时内完成审核与上线（普通免费通道按月批量审核）",
+        "永久高权重 dofollow 外链（rel=\"noopener\"）",
+        "中英双语富媒体详情页（嵌入官方视频演示 + MCP/CLI 配置块）",
+        "优先同步至 framestack-mcp 与开源 AI 数据集（提升 ChatGPT/Claude 引用发现）",
+        "含 1 年内 1 次免费规格更新；不符合准入或超时 100% 全额退款",
+      ]
+    : [
+        "Guaranteed editorial review & publish within 48 business hours (vs. monthly free batch)",
+        "Permanent dofollow backlink (rel=\"noopener\")",
+        "Bilingual EN + ZH rich profile (embedded official demo + copyable MCP/CLI setup block)",
+        "Priority sync into framestack-mcp & open AI dataset for ChatGPT/Claude/Perplexity discovery",
+        "1 free spec update within 12 months; 100% refund if ineligible or 48h SLA is missed",
+      ];
+
+  const sponsorBullets = zh
+    ? [
+        "首页精选行 + 1 个目标核心分类页顶部 + 对应替代方案页清晰「Sponsored」曝光（rel=\"sponsored noopener\"）",
+        "固定 30 天一次性买断，绝不自动续费；全站严格限 2 席",
+        "#1 热门与自然排名永不售卖，首屏付费占比严格 ≤30%",
+        "上线前人工审核素材；若未通过审核或未上线，100% 全额退款",
+      ]
+    : [
+        "Clearly labeled Sponsored card on Homepage Featured row + 1 target Category Hub + relevant /alternatives pages (rel=\"sponsored noopener\")",
+        "Fixed 30-day one-time pass, zero auto-renew; strictly capped at 2 slots site-wide",
+        "Trending #1 and organic ranking are never for sale; paid entries ≤30% of first screen",
+        "Creative reviewed pre-launch; 100% refund if creative is rejected before going live",
+      ];
 
   return (
     <div className="mx-auto flex max-w-content flex-col gap-10 px-4 py-10">
@@ -144,13 +150,13 @@ export function SponsorView({
                 ? "Stripe 沙盒测试订单已确认"
                 : "Stripe Sandbox test order confirmed"
               : zh
-                ? "赞助与加急订单已确认"
-                : "Sponsor & Verified Express order confirmed"}
+                ? "订单已确认"
+                : "Order confirmed"}
           </p>
           <p className="mt-1 text-foreground/90">
             {zh
-              ? "Webhook 已触发并发送订单确认回执至结账邮箱。我们将在 48 个工作小时内与你确认排期或官方文档核验细节。"
-              : "Confirmation email has been dispatched to your checkout email. Our editorial team will coordinate slot scheduling or official-doc verification within 48 business hours."}
+              ? "确认回执已发送至你的结账邮箱。我们将在 48 个工作小时内与你对接上线或档期确认。"
+              : "Confirmation email has been dispatched to your checkout email. Our editorial team will follow up within 48 business hours to complete publishing or slot scheduling."}
           </p>
           {checkoutSuccess.sessionId ? (
             <p className="mt-1 font-mono text-xs text-muted-foreground">Session ID: {checkoutSuccess.sessionId}</p>
@@ -167,247 +173,241 @@ export function SponsorView({
           </p>
           <p className="mt-1 text-muted-foreground">
             {zh
-              ? "当前全站 5 档赞助与加急核验按钮均连向 Stripe 沙盒环境，可用测试卡 4242 4242 4242 4242 测试完整结账与回信链路。"
-              : "All Sponsor & Verified Express checkout links currently run in Stripe Sandbox. Test checkout & email confirmation with card 4242 4242 4242 4242 (zero real charge)."}
+              ? "当前结账链接连向 Stripe 沙盒环境，可用测试卡 4242 4242 4242 4242 测试完整结账与回信链路。"
+              : "Checkout links currently run in Stripe Sandbox. Test checkout & email confirmation with card 4242 4242 4242 4242 (zero real charge)."}
           </p>
         </div>
       ) : null}
       <Hero20
-        eyebrow={zh ? "厂商合作 · 固定 30 天一次性买断，不自动续费" : "Vendor partnerships · Fixed 30-day passes, no auto-renew"}
-        title={zh ? "赞助 FrameStack 广告位或预约加急核验" : "Sponsor a FrameStack slot or book Verified Express"}
+        eyebrow={zh ? "仅两档透明方案 · 一次性买断不自动续费" : "Two transparent offers · One-time, zero auto-renew"}
+        title={zh ? "快速收录详情包或精选赞助位" : "Fast-Track Profile or Featured Sponsor Slot"}
         description={
           <div className="flex max-w-3xl flex-col gap-3">
             <p className="text-lg text-muted-foreground">
               {zh
-                ? "把你的 AI 视频工具、MCP 服务器或渲染 API 放在正在做技术选型的开发者与创作者面前。所有赞助位明确标注「Sponsored」，绝不影响自然排序、官网证据或 MCP/API 数据。"
+                ? "把你的 AI 视频工具、MCP 服务器或渲染 API 放在正在选型的开发者面前。所有赞助位明确标注「Sponsored」，绝不影响自然排名、官网证据或 MCP/API 数据。"
                 : "Put your AI video editor, MCP server, or rendering API in front of engineers and creators actively comparing stacks. Every paid slot is labeled “Sponsored” and never alters organic ranking, evidence quotes, or MCP/API output."}
             </p>
             <p className="font-mono text-xs text-primary">
               {zh
-                ? "创始三席特惠进行中（Founding-3）：一次性 30 天固定档期，支持发票，不自动续费。"
-                : "Founding-3 launch pricing active: one-time 30-day passes with PDF invoice, zero auto-renew, and instant refund if creative is not a fit."}
+                ? "全站仅保留 2 个清晰付费方案：$49 快速收录 + 双语高权重详情包，以及 $149 / 30 天精选赞助位（限 2 席）。"
+                : "Two focused offers only: $49 one-time Fast-Track & Rich SEO/GEO Profile, and $149 Featured Sponsor Slot (30 days, max 2 site-wide)."}
             </p>
           </div>
         }
         metrics={[
-          { value: "≤30%", label: zh ? "首屏付费占比上限" : "Paid share of first screen" },
+          { value: "$49", label: zh ? "快速收录 + dofollow" : "Fast-Track + dofollow" },
+          { value: "$149", label: zh ? "30 天精选赞助（限 2 席）" : "30d Sponsor (max 2)" },
           { value: "#1", label: zh ? "热门第一永不出售" : "Trending #1 never for sale" },
-          { value: "30d", label: zh ? "固定档期无自动续费" : "Fixed term, no auto-renew" },
-          { value: "rel=sponsored", label: zh ? "所有赞助链接" : "On every sponsored link" },
+          { value: "≤30%", label: zh ? "首屏付费占比上限" : "Paid share of first screen" },
         ]}
       />
 
       <section aria-labelledby="why-sponsor-title" className="grid gap-4 md:grid-cols-3">
         <h2 id="why-sponsor-title" className="sr-only">
-          {zh ? "为什么 AI 视频厂商赞助 FrameStack" : "Why AI video teams sponsor FrameStack"}
+          {zh ? "为什么 AI 视频厂商选择 FrameStack" : "Why AI video teams choose FrameStack"}
         </h2>
         <div className="panel flex flex-col gap-2 rounded-2xl p-5">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             <Target className="size-4" aria-hidden />
-            {zh ? "高意向技术选型者" : "Decision-stage technical buyers"}
+            {zh ? "真实选型场景 + AI 搜索引用" : "Technical buyers + AI discovery"}
           </span>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {zh
-              ? "触达正在对比 MCP 服务器、视频渲染 API 与 Premiere/达芬奇工作流的工程负责人、AI Agent 开发者与工作室剪辑师。"
-              : "Reach engineering leads, AI agent builders, and post-production teams actively comparing MCP servers, cloud render APIs, and NLE plugins."}
+              ? "触达正在对比 MCP 服务器、视频渲染 API 与 NLE 工作流的开发团队，同时通过双语结构化档案与 framestack-mcp 提升被 AI 搜索工具引用的机会。"
+              : "Reach builders comparing MCP servers, render APIs, and NLE workflows—while structured bilingual data and framestack-mcp boost AI search visibility."}
           </p>
         </div>
         <div className="panel flex flex-col gap-2 rounded-2xl p-5">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             <Sparkles className="size-4" aria-hidden />
-            {zh ? "原生剪辑室卡片呈现" : "Native format, zero banner blindness"}
+            {zh ? "清晰明确的交付价值" : "Tangible deliverables, zero fluff"}
           </span>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {zh
-              ? "赞助位与目录卡片采用一致的排版与清晰标签，直接展示产品名称、域名与一句核心定位，避免弹窗与廉价横幅广告。"
-              : "Placements render in the same high-contrast editorial card system as organic listings — clear product name, domain, and positioning with zero intrusive popups."}
+              ? "付费不再只买“排队加速”，而是直接交付 48 小时上线、永久 dofollow 外链、中英双语视频/MCP 配置展示以及全站仅限 2 席的稀缺曝光。"
+              : "Every dollar buys concrete deliverables: 48h publishing SLA, permanent dofollow backlink, bilingual rich demo/MCP card, or one of only 2 site-wide sponsor slots."}
           </p>
         </div>
         <div className="panel flex flex-col gap-2 rounded-2xl p-5">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-info-verified">
             <ShieldCheck className="size-4" aria-hidden />
-            {zh ? "真实公信力溢价" : "Credibility halo from strict independence"}
+            {zh ? "严格准入与审核防火墙" : "Strict editorial firewall"}
           </span>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {zh
-              ? "买家信任 FrameStack，正是因为自然排名、官网证据与 #1 位置绝不售卖。出现在克制且透明的赞助位里，本身就是品牌背书。"
-              : "Developers trust FrameStack because organic rankings, evidence quotes, and Trending #1 are never for sale. Appearing inside a disciplined, capped sponsor slot preserves brand equity."}
+              ? "付费绝不能让不符合条件的产品过审，也绝不售卖自然排名或虚构的官网核验勾号。不符合收录标准全额退款。"
+              : "Payment never buys approval for off-topic or thin wrappers, fabricated evidence checkmarks, or organic rank. Ineligible submissions are refunded 100%."}
           </p>
         </div>
       </section>
 
-      <section id="category" aria-labelledby="sponsor-slots-heading" className="flex scroll-mt-24 flex-col gap-5">
+      <section id="offers" aria-labelledby="offers-heading" className="flex scroll-mt-24 flex-col gap-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              {zh ? "原生 30 天赞助档期" : "Native 30-day sponsor slots"}
+              {zh ? "两档高确定性合作方案" : "Two focused, one-time offers"}
             </p>
-            <h2 id="sponsor-slots-heading" className="h2 mt-1">
-              {zh ? "固定周期买断，零自动续费" : "Fixed 30-day passes, zero auto-renew"}
+            <h2 id="offers-heading" className="h2 mt-1">
+              {zh ? "无隐藏续费，未达标全额退款" : "No auto-renew, 100% refund if SLA or eligibility fails"}
             </h2>
           </div>
-          <p className="font-mono text-xs text-muted-foreground">
-            {zh ? "实时档期状态读取自 sponsors.json" : "Live slot availability read directly from sponsors.json"}
-          </p>
+          <Link href={`${prefix}/terms#review-policy`} className="font-mono text-xs text-primary underline underline-offset-4">
+            {zh ? "查看上架与审核细则 →" : "Read Listing & Review Policy →"}
+          </Link>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-3">
-          {sponsorPlans.map((plan) => {
-            const copy = slotCopy[plan.slot];
-            const avail = availability[plan.slot];
-            const payLink = paymentLinks[plan.id];
-            const inquiry = sponsorInquiryCta(plan, locale);
-            const featured = plan.slot === "homepage";
-            return (
-              <section
-                key={plan.id}
-                data-slot={plan.slot}
-                className={`panel flex min-w-0 flex-col gap-5 rounded-2xl p-6 ${featured ? "border-primary shadow-[0_18px_48px_-28px_hsl(40_79%_35%)]" : ""}`}
-                aria-label={zh ? copy.zh : copy.en}
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Card 1: $49 Fast-Track & Rich SEO/GEO Profile */}
+          <section
+            id="fast-track"
+            data-slot="fast-track"
+            aria-label={zh ? fastTrackPlan.nameZh : fastTrackPlan.name}
+            className="panel flex min-w-0 scroll-mt-24 flex-col gap-5 rounded-2xl p-6 sm:p-7"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+                <Zap className="size-3.5" aria-hidden />
+                {zh ? "48 小时交付 · SEO & GEO 详情包" : "48h Launch · SEO & GEO Pack"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-info-verified/40 bg-info-verified/10 px-2.5 py-0.5 font-mono text-[11px] text-info-verified">
+                <span className="size-1.5 rounded-full bg-info-verified" aria-hidden />
+                {zh ? "随时可提交" : "Open now"}
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="font-heading text-2xl font-semibold text-foreground">
+                {zh ? fastTrackPlan.nameZh : fastTrackPlan.name}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {zh
+                  ? "无需等待每月免费批量审核。一次买断即可在 48 小时内上线完整中英双语富媒体详情页、获批永久 dofollow 外链，并优先同步到 framestack-mcp 与 AI 数据集。"
+                  : "Skip the monthly free batch queue. Get reviewed and published in 48 business hours with a permanent dofollow link, bilingual rich media card, and priority MCP/dataset sync."}
+              </p>
+            </div>
+
+            <div className="flex items-baseline gap-2">
+              <span className="font-heading text-4xl font-semibold text-foreground">${fastTrackPlan.amount / 100}</span>
+              <span className="text-xs text-muted-foreground">{zh ? "一次性（无续费）" : "one-time (no renewal)"}</span>
+            </div>
+
+            <ul className="space-y-2.5 text-sm text-foreground/85">
+              {fastTrackBullets.map((b) => (
+                <li key={b} className="flex items-start gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-auto flex flex-col gap-2 pt-2">
+              <a
+                href={fastTrackPayLink ?? fastTrackMailto}
+                target={fastTrackPayLink ? "_blank" : undefined}
+                rel={fastTrackPayLink ? "noopener noreferrer" : undefined}
+                className="btn-primary w-full rounded-full text-center text-sm"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-                    {zh ? "创始三席特惠" : "Founding-3 rate"}
-                  </span>
-                  {avail.available ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-info-verified/40 bg-info-verified/10 px-2.5 py-0.5 font-mono text-[11px] text-info-verified">
-                      <span className="size-1.5 rounded-full bg-info-verified" aria-hidden />
-                      {zh ? "立即可排期" : "Available now"}
-                    </span>
-                  ) : (
-                    <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                      {zh ? `下期开放：${avail.nextOpen}` : `Next open: ${avail.nextOpen}`}
-                    </span>
-                  )}
-                </div>
+                {fastTrackPayLink
+                  ? zh
+                    ? `立即购买快速收录 — $${fastTrackPlan.amount / 100}`
+                    : `Get Fast-Track Profile — $${fastTrackPlan.amount / 100}`
+                  : zh
+                    ? `预约快速收录 — $${fastTrackPlan.amount / 100}`
+                    : `Request Fast-Track — $${fastTrackPlan.amount / 100}`}
+                <ArrowRight className="size-4" aria-hidden />
+              </a>
+              <p className="text-xs text-muted-foreground">
+                {zh
+                  ? "须符合视频编辑/Agent/MCP/API 收录条件；不符合准入或超时 100% 退款。"
+                  : "Tool must pass eligibility guidelines; 100% refunded if ineligible or 48h SLA is missed."}
+              </p>
+            </div>
+          </section>
 
-                <div className="space-y-2">
-                  <h3 className="font-heading text-xl font-semibold text-foreground">{zh ? copy.zh : copy.en}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{zh ? copy.descZh : copy.descEn}</p>
-                </div>
+          {/* Card 2: $149 / 30d Featured Sponsor Slot (Max 2 site-wide) */}
+          <section
+            id="featured"
+            data-slot="featured"
+            aria-label={zh ? sponsorPlan.nameZh : sponsorPlan.name}
+            className="panel flex min-w-0 scroll-mt-24 flex-col gap-5 rounded-2xl border-primary p-6 shadow-[0_18px_48px_-28px_hsl(40_79%_35%)] sm:p-7"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+                {zh ? "全站限 2 席 · 30 天原生曝光" : "Max 2 slots site-wide · 30 days"}
+              </span>
+              {sponsorAvail.available ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-info-verified/40 bg-info-verified/10 px-2.5 py-0.5 font-mono text-[11px] text-info-verified">
+                  <span className="size-1.5 rounded-full bg-info-verified" aria-hidden />
+                  {zh ? "有空席位，立即可排" : "Slot open now"}
+                </span>
+              ) : (
+                <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  {zh ? `下期开放：${sponsorAvail.nextOpen}` : `Next open: ${sponsorAvail.nextOpen}`}
+                </span>
+              )}
+            </div>
 
-                <div className="flex items-baseline gap-2.5">
-                  <span className="font-heading text-4xl font-semibold text-foreground">${plan.foundingAmount / 100}</span>
-                  <span className="font-mono text-sm text-muted-foreground line-through">${plan.amount / 100}</span>
-                  <span className="text-xs text-muted-foreground">{zh ? "/ 30 天（一次性）" : "/ 30 days once"}</span>
-                </div>
+            <div className="space-y-2">
+              <h3 className="font-heading text-2xl font-semibold text-foreground">
+                {zh ? sponsorPlan.nameZh : sponsorPlan.name}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {zh
+                  ? "拒绝 10-20 个轮播相互稀释曝光。全站最多只放 2 个赞助席位，覆盖首页精选、核心分类页与高意向替代方案页。"
+                  : "Never diluted in a 20-banner carousel. Only 2 featured sponsor slots exist across the entire site—covering Homepage, 1 target Hub, and relevant /alternatives pages."}
+              </p>
+            </div>
 
-                <ul className="space-y-2 text-sm text-foreground/85">
-                  {(zh ? copy.bulletsZh : copy.bulletsEn).map((b) => (
-                    <li key={b} className="flex items-start gap-2">
-                      <Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+            <div className="flex items-baseline gap-2">
+              <span className="font-heading text-4xl font-semibold text-foreground">${sponsorPlan.amount / 100}</span>
+              <span className="text-xs text-muted-foreground">{zh ? "/ 30 天（一次性）" : "/ 30 days once"}</span>
+            </div>
 
-                <div className="mt-auto flex flex-col gap-2 pt-2">
-                  {payLink ? (
-                    <a
-                      href={payLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${featured ? "btn-primary" : "btn-secondary"} w-full rounded-full text-center text-sm`}
-                      onClick={() => track(SPONSOR_INQUIRY_CLICK, sponsorOfferAnalytics(plan))}
-                    >
-                      {zh ? `在线预订 30 天 — $${plan.foundingAmount / 100}` : `Book 30 days — $${plan.foundingAmount / 100}`}
-                      <ArrowRight className="size-4" aria-hidden />
-                    </a>
-                  ) : (
-                    <a
-                      href={inquiry.href}
-                      className={`${featured ? "btn-primary" : "btn-secondary"} w-full min-w-0 whitespace-normal rounded-full text-center text-sm`}
-                      data-sponsor-inquiry={plan.id}
-                      aria-describedby="sponsor-inquiry-terms"
-                      onClick={() => track(SPONSOR_INQUIRY_CLICK, sponsorOfferAnalytics(plan))}
-                    >
-                      {inquiry.label}
-                      <span className="sr-only">{zh ? `：${plan.nameZh}` : `: ${plan.name}`}</span>
-                    </a>
-                  )}
-                  <p className="text-xs text-muted-foreground">
-                    {payLink
-                      ? zh
-                        ? "一次性 30 天付费，不自动续费；上线前审核素材。"
-                        : "One-time 30-day pass, no auto-renew; creative reviewed before launch."
-                      : zh
-                        ? "咨询不会扣款，也不自动锁定档期。"
-                        : "An inquiry does not take payment or hold the slot."}
-                  </p>
-                </div>
-              </section>
-            );
-          })}
-        </div>
-      </section>
+            <ul className="space-y-2.5 text-sm text-foreground/85">
+              {sponsorBullets.map((b) => (
+                <li key={b} className="flex items-start gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
 
-      <section id="express" aria-labelledby="verified-express-title" className="panel flex scroll-mt-24 flex-col gap-6 rounded-2xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border/60 pb-5">
-          <div className="max-w-2xl space-y-2">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              <Zap className="size-4" aria-hidden />
-              {zh ? "厂商加急审核与官方配置模块" : "Verified Express & Official Setup Profile"}
-            </p>
-            <h2 id="verified-express-title" className="h2">
-              {zh ? "48 小时加急核验 + 专属 MCP/CLI 配置卡片" : "48-hour expedited audit + dedicated MCP/CLI setup module"}
-            </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {zh
-                ? "免费提交排队审核通常需要 2–4 周。选择加急核验可在 48 个工作小时内完成官方文档逐项核验、中英双语技术简介、专属可复制 MCP/CLI 配置模块与直达工具页的 SVG 徽章。"
-                : "Free listing submissions are reviewed in queue order (typically 2–4 weeks). Verified Express delivers a 48-business-hour audit against your official docs, bilingual EN+ZH summary, a dedicated copyable MCP/CLI/regional setup card (as live on Kling AI), and direct-link SVG badges."}
-            </p>
-          </div>
-          <p className="rounded-xl border border-info-verified/35 bg-info-verified/10 px-3.5 py-2 font-mono text-xs text-info-verified">
-            {zh ? "仅加速审核与排版 · 绝不售卖核验勾号或自然排名" : "Expedited formatting & review only · Never buys checkmarks or rankings"}
-          </p>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {verificationPlans.map((plan) => {
-            const payLink = paymentLinks[plan.id];
-            const isAnnual = plan.id === "verified-annual";
-            return (
-              <div key={plan.id} className="flex flex-col justify-between gap-4 rounded-2xl border border-border/70 bg-background/50 p-5">
-                <div className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-heading text-lg font-semibold text-foreground">
-                      {zh ? plan.nameZh : plan.name}
-                    </h3>
-                    <p className="font-heading text-2xl font-semibold text-foreground">
-                      ${plan.amount / 100}
-                      <span className="ml-1 font-mono text-xs font-normal text-muted-foreground">
-                        {isAnnual ? (zh ? "/年（一次性）" : "/yr once") : zh ? "一次性" : "one-time"}
-                      </span>
-                    </p>
-                  </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {isAnnual
-                      ? zh
-                        ? "包含首次 48 小时加急官方配置 + 未来 4 次季度文档/定价/MCP 变动复核更新（单次年付，不自动续费）。"
-                        : "Initial 48h Verified Express setup plus 4 quarterly doc, pricing, and MCP re-verifications (one-time annual pass, no auto-renew)."
-                      : zh
-                        ? "48 个工作小时内完成官方页面逐项核验、双语简介与可复制 MCP/CLI 配置卡片上线；超时全额退款。"
-                        : "48-business-hour official-page audit, bilingual EN+ZH summary, and copyable Official Setup & Resources card; 100% refund if SLA is missed."}
-                  </p>
-                </div>
+            <div className="mt-auto flex flex-col gap-2 pt-2">
+              {sponsorPayLink ? (
                 <a
-                  href={payLink ?? expressMailto(plan)}
-                  target={payLink ? "_blank" : undefined}
-                  rel={payLink ? "noopener noreferrer" : undefined}
-                  className={`${isAnnual ? "btn-secondary" : "btn-primary"} w-fit rounded-full px-5 text-sm`}
+                  href={sponsorPayLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary w-full rounded-full text-center text-sm"
+                  onClick={() => track(SPONSOR_INQUIRY_CLICK, sponsorOfferAnalytics(sponsorPlan))}
                 >
-                  {payLink
-                    ? zh
-                      ? `立即预订 — $${plan.amount / 100}`
-                      : `Book now — $${plan.amount / 100}`
-                    : zh
-                      ? `预约此服务 — $${plan.amount / 100}`
-                      : `Request service — $${plan.amount / 100}`}
+                  {zh ? `预订 30 天精选位 — $${sponsorPlan.amount / 100}` : `Book 30 days — $${sponsorPlan.amount / 100}`}
                   <ArrowRight className="size-4" aria-hidden />
                 </a>
-              </div>
-            );
-          })}
+              ) : (
+                <a
+                  href={sponsorInquiry.href}
+                  className="btn-secondary w-full min-w-0 whitespace-normal rounded-full text-center text-sm"
+                  data-sponsor-inquiry={sponsorPlan.id}
+                  aria-describedby="sponsor-inquiry-terms"
+                  onClick={() => track(SPONSOR_INQUIRY_CLICK, sponsorOfferAnalytics(sponsorPlan))}
+                >
+                  {sponsorInquiry.label}
+                  <span className="sr-only">{zh ? `：${sponsorPlan.nameZh}` : `: ${sponsorPlan.name}`}</span>
+                </a>
+              )}
+              <p className="text-xs text-muted-foreground">
+                {sponsorPayLink
+                  ? zh
+                    ? "一次性 30 天付费，不自动续费；上线前审核素材。"
+                    : "One-time 30-day pass, no auto-renew; creative reviewed before launch."
+                  : zh
+                    ? "咨询不会扣款，也不自动锁定档期。"
+                    : "An inquiry does not take payment or hold the slot."}
+              </p>
+            </div>
+          </section>
         </div>
       </section>
 
@@ -450,17 +450,17 @@ export function SponsorView({
         <div className="flex flex-col gap-2.5">
           <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             <Layers className="size-4" aria-hidden />
-            {zh ? "定制合作与新品发布档期" : "Custom sponsorships & launch packages"}
+            {zh ? "定制合作与对公发票" : "Custom sponsorships & manual invoicing"}
           </p>
           <h2 id="custom-sponsorship-title" className="font-heading text-2xl font-semibold text-foreground">
             {zh
-              ? "需要多月排期、对公发票或新品发布组合合作？"
-              : "Need an invoice, multi-month calendar, or custom launch package?"}
+              ? "需要多月排期、联盟分润合作或对公发票？"
+              : "Need a multi-month calendar, affiliate setup, or manual invoice?"}
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {zh
               ? "由 ExGrowth LLC 团队直接对接，提供清晰的对公发票与排期确认。"
-              : "Reach out directly to the ExGrowth LLC team for custom launch calendars, multi-category packages, or manual invoicing."}
+              : "Reach out directly to the ExGrowth LLC team for multi-month calendars, affiliate partnerships, or manual invoicing."}
           </p>
         </div>
         <div className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-background/50 p-5">
@@ -487,11 +487,11 @@ export function SponsorView({
         <ul id="sponsor-inquiry-terms" className="list-disc space-y-1.5 pl-5">
           <li>{zh ? "所有赞助位标注「Sponsored」，链接使用 rel=\"sponsored noopener\"。" : "Every paid slot is labeled “Sponsored”; links use rel=\"sponsored noopener\"."}</li>
           <li>{zh ? "付费内容最多占首屏 30%；未售出的位置显示自然结果。" : "Paid entries take at most 30% of the first screen; unsold slots show organic results."}</li>
-          <li>{zh ? "赞助不改变工具页、证据、自然排序或 MCP/API 输出。" : "Sponsorship never changes tool pages, evidence, organic ranking, or MCP/API output."}</li>
+          <li>{zh ? "赞助与快速收录均不改变工具页官网证据、自然排序或 MCP/API 输出。" : "Paid plans never change official evidence checkmarks, organic ranking, or MCP/API output."}</li>
           {terms.map((line) => (
             <li key={line}>{line}</li>
           ))}
-          <li>{zh ? "投放前人工审核素材，不符合目录主题的可全额退款。" : "Creative is reviewed before going live; off-topic placements receive a 100% refund."}</li>
+          <li>{zh ? "投放或审核前如不符合准入主题，3 个工作日内 100% 原路退款。" : "Creative or tool eligibility is reviewed before launch; ineligible submissions receive a 100% refund within 3 business days."}</li>
         </ul>
       </section>
 
