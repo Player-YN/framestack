@@ -13,7 +13,7 @@ export function ToolsIndexView({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
   const p = zh ? "/zh" : "";
   const basePath = `${p}/tools`;
-  const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name));
+  const sorted = tools.toSorted((a, b) => a.name.localeCompare(b.name));
   const items = tools.map((t) => toCompact(t, locale));
   const mcp = tools.filter((t) => t.controlSurface.includes("mcp")).length;
   const api = tools.filter((t) => t.controlSurface.includes("api")).length;

@@ -16,7 +16,7 @@ import {
   type FilterState,
 } from "@/lib/filter-core";
 
-export const tools = (toolsJson as unknown as Tool[]).slice().sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+export const tools = (toolsJson as unknown as Tool[]).toSorted((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
 export { hubs };
 
 const bySlug = new Map(tools.map((tool) => [tool.slug, tool]));
@@ -271,7 +271,7 @@ export function isCuratedPair(slug: string): boolean {
 export const comparePairs: ComparePair[] = (() => {
   const pairs = pairSeeds.filter((p) => bySlug.has(p.a) && bySlug.has(p.b));
   const paired = new Set(pairs.flatMap((p) => [p.a, p.b]));
-  for (const tool of [...tools].sort((a, b) => a.slug.localeCompare(b.slug))) {
+  for (const tool of tools.toSorted((a, b) => a.slug.localeCompare(b.slug))) {
     if (paired.has(tool.slug)) continue;
     const other = alternativesFor(tool, 1)[0];
     if (!other) continue;

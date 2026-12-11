@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
 import { AttrBadge, fieldKind, KindDot, Legend, NotVerified } from "@/components/attr-badge";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { SectionHeader } from "@/components/section-header";
@@ -8,7 +9,7 @@ import { ToolCard } from "@/components/tool-card";
 import { ToolOfficialResources } from "@/components/tool-official-resources";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { outboundLink } from "@/lib/affiliates";
-import { alternativesFor, compareSlug, getHub, getTool, hasEvidence, hostOf, relatedPairs, summaryFor, toCompact } from "@/lib/catalog";
+import { alternativesFor, compareSlug, getHub, getTool, hasEvidence, hostOf, relatedPairs, score, summaryFor, toCompact } from "@/lib/catalog";
 import { fl, vl } from "@/lib/labels";
 import { attributeEvidence, toolAttributeGroups, toolFreeTierValue, toolOpenSourceText, toolPageFaq } from "@/lib/page-faq";
 import { breadcrumbSchema, faqSchema, JsonLd, softwareSchema } from "@/lib/structured-data";
@@ -128,6 +129,67 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
           { label: fl("verified_at", locale), value: <span className="font-mono text-base">{tool.verified_at}</span> },
         ]}
       />
+
+      <section
+        aria-label={zh ? "核验摘要一览" : "Verified capabilities at a glance"}
+        className="panel grid gap-4 rounded-2xl border border-info-verified/25 bg-surface-1/85 p-5 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <div className="flex flex-col gap-1.5">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-info-verified">
+            {zh ? "官网证据总览" : "Verified receipts"}
+          </span>
+          <div className="flex items-center gap-2 font-heading text-lg font-semibold text-foreground">
+            <ShieldCheck className="size-5 shrink-0 text-info-verified" aria-hidden />
+            <span>{zh ? `${score(tool)} 条可查原文` : `${score(tool)} vendor receipts`}</span>
+          </div>
+          <span className="font-mono text-xs text-muted-foreground">
+            {zh ? `最近核验：${tool.verified_at}` : `Checked ${tool.verified_at}`}
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            {fl("controlSurface", locale)}
+          </span>
+          <div className="flex flex-wrap gap-1">
+            {tool.controlSurface.length ? (
+              tool.controlSurface.map((v) => (
+                <AttrBadge key={v} value={v} locale={locale} kind="control" evidence={evKey("controlSurface", v)} />
+              ))
+            ) : (
+              <NotVerified locale={locale} />
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            {fl("exports", locale)}
+          </span>
+          <div className="flex flex-wrap gap-1">
+            {tool.exports.length ? (
+              tool.exports.slice(0, 4).map((v) => (
+                <AttrBadge key={v} value={v} locale={locale} kind="export" evidence={evKey("exports", v)} />
+              ))
+            ) : (
+              <NotVerified locale={locale} />
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            {fl("autonomy", locale)}
+          </span>
+          <div className="flex flex-wrap gap-1">
+            {tool.autonomy ? (
+              <AttrBadge value={tool.autonomy} locale={locale} kind="autonomy" evidence={evKey("autonomy", tool.autonomy)} />
+            ) : (
+              <NotVerified locale={locale} />
+            )}
+          </div>
+        </div>
+      </section>
 
       <ToolOfficialResources tool={tool} locale={locale} />
 

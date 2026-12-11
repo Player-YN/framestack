@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 });
 
 export default function ZhAlternativesIndex() {
-  const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name));
+  const sorted = tools.toSorted((a, b) => a.name.localeCompare(b.name));
   const faq = alternativesIndexPageFaq("zh");
   return (
     <div className="mx-auto flex max-w-content flex-col gap-6 px-gutter py-10">

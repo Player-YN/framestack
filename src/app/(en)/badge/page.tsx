@@ -15,8 +15,8 @@ export const metadata = pageMetadata({
 });
 
 export default function BadgePage() {
-  const options = [...tools]
-    .sort((a, b) => a.name.localeCompare(b.name))
+  const options = tools
+    .toSorted((a, b) => a.name.localeCompare(b.name))
     .map((t) => ({ slug: t.slug, name: t.name }));
 
   return (

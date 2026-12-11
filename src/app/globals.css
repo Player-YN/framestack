@@ -665,9 +665,129 @@
 .marquee-group:focus-within .marquee-track { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-caret, .hero-shimmer { animation: none; }
+  .hero-caret, .hero-shimmer, .tv-ken-burns-active, .tv-progress-fill { animation: none; }
   .hero-shimmer { display: none; }
   .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
   .marquee-track > :nth-child(n + 7) { display: none; }
   html { scroll-behavior: auto; }
+}
+
+/* ---------- Modern Web Guidance: Cross-document transitions, TV spotlight track, cards, off-screen deferral ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.tv-banner-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+}
+.tv-banner-track::-webkit-scrollbar {
+  display: none;
+}
+
+.tv-banner-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tv-banner-track {
+    scroll-behavior: smooth;
+  }
+  @keyframes tv-ken-burns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.065);
+    }
+  }
+  .tv-ken-burns-active {
+    animation: tv-ken-burns 6.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform;
+  }
+  @keyframes tv-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .tv-progress-fill {
+    transform-origin: left center;
+    animation: tv-progress 5.5s linear forwards;
+  }
+  .tv-progress-paused {
+    animation-play-state: paused;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes tv-slide-choreo {
+      0% {
+        opacity: 0.55;
+        transform: scale(0.965);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0.55;
+        transform: scale(0.965);
+      }
+    }
+    .tv-banner-slide-inner {
+      animation: tv-slide-choreo linear both;
+      animation-timeline: view(inline);
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+.fs-card {
+  container-type: inline-size;
+  position: relative;
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fs-card a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.fs-card a:not(.card-link),
+.fs-card button {
+  position: relative;
+  z-index: 1;
+}
+.fs-card:has(a.card-link:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.fs-card:has(a.card-link:hover) {
+  border-color: hsl(var(--primary) / 0.75);
+  box-shadow: 0 22px 46px -24px hsl(40 79% 30% / 0.65);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fs-card:has(a.card-link:hover) {
+    transform: translateY(-2px);
+  }
+}
+
+.mwg-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 480px;
 }

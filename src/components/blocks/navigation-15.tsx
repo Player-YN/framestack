@@ -47,9 +47,20 @@ function Logo({ zh }: { zh: boolean }) {
   );
 }
 
-export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; links: NavLinkItem[]; submit: { href: string; label: string } }) {
+export function Navigation15({
+  locale,
+  links,
+  submit,
+  searchPlaceholder,
+}: {
+  locale: "en" | "zh";
+  links: NavLinkItem[];
+  submit: { href: string; label: string };
+  searchPlaceholder?: string;
+}) {
   const zh = locale === "zh";
   const home = zh ? "/zh" : "/";
+  const searchLabel = searchPlaceholder ?? (zh ? "搜索工具、MCP、API…" : "Search tools, MCP, APIs…");
   const pathname = usePathname() || "/";
   const { openSearch, preloadSearch } = useStudio();
   const [menuOn, setMenuOn] = useState(false);
@@ -127,14 +138,23 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
             onClick={openSearch}
             onPointerEnter={preloadSearch}
             onFocus={preloadSearch}
-            aria-label={zh ? "搜索工具（⌘K）" : "Search tools (⌘K)"}
+            aria-haspopup="dialog"
+            aria-label={searchLabel}
             className={cn(
-              "group hidden h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 text-sm text-muted-foreground transition-colors duration-150 hover:border-primary/50 hover:bg-white/[0.06] hover:text-foreground lg:inline-flex",
+              "group hidden h-10 w-52 items-center gap-2.5 rounded-full border border-white/12 bg-surface-1/85 px-3.5 text-left text-sm text-muted-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[border-color,background-color,box-shadow] duration-150 hover:border-primary/60 hover:bg-surface-2/90 hover:text-foreground md:inline-flex lg:w-68 xl:w-80",
               focusRing,
             )}
           >
-            <Search className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
-            <kbd className="font-mono text-[11px] text-muted-foreground/85">⌘K</kbd>
+            <Search className="size-4 shrink-0 text-primary" aria-hidden />
+            <span className="min-w-0 flex-1 truncate">{searchLabel}</span>
+            <span className="hidden shrink-0 items-center gap-1 lg:inline-flex">
+              <kbd className="inline-flex h-5 items-center rounded border border-white/10 bg-white/[0.04] px-1.5 font-mono text-[10px] text-muted-foreground">
+                ⌘K
+              </kbd>
+              <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-white/10 bg-white/[0.04] px-1 font-mono text-[10px] text-muted-foreground">
+                /
+              </kbd>
+            </span>
           </button>
           <div className="hidden sm:block">
             <LangSwitch />
@@ -154,8 +174,9 @@ export function Navigation15({ locale, links, submit }: { locale: "en" | "zh"; l
             onClick={openSearch}
             onPointerEnter={preloadSearch}
             onFocus={preloadSearch}
-            aria-label={zh ? "搜索工具" : "Search tools"}
-            className={cn("grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-foreground transition-colors hover:border-primary/50 lg:hidden", focusRing)}
+            aria-haspopup="dialog"
+            aria-label={searchLabel}
+            className={cn("grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-foreground transition-colors hover:border-primary/50 md:hidden", focusRing)}
           >
             <Search className="size-4" aria-hidden />
           </button>

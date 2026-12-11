@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { HotlinkImage } from "@/components/hotlink-image";
 import type { Locale } from "@/lib/types";
@@ -11,13 +11,13 @@ export interface BannerSlide {
   id: string;
   badge: string;
   name: string;
-  headline: string;
-  summary: string;
+  tagline: string;
   href: string;
   external?: boolean;
   sponsored?: boolean;
   ctaLabel: string;
   domain: string;
+  logoUrl?: string | null;
   tags: string[];
   evidenceCount?: number;
   promoCode?: string;
@@ -39,7 +39,9 @@ export function HomeBannerCarousel({
   const [playing, setPlaying] = useState(true);
   const [hold, setHold] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const hoverRef = useRef(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(0);
+  activeRef.current = active;
 
   const count = slides.length;
   const current = slides[active] ?? slides[0];
@@ -60,41 +62,81 @@ export function HomeBannerCarousel({
     };
   }, []);
 
+  const syncActiveFromScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (!track || !track.clientWidth) return;
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    const clamped = Math.max(0, Math.min(count - 1, idx));
+    if (clamped !== activeRef.current) setActive(clamped);
+  }, [count]);
+
   useEffect(() => {
-    if (!playing || hold || reduced || count <= 1) return;
-    const timer = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % count);
-    }, INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, [playing, hold, reduced, count]);
+    const track = trackRef.current;
+    if (!track) return;
+    let fallbackTimer = 0;
+    const hasScrollEnd = "onscrollend" in window;
+    const onScrollEnd = () => syncActiveFromScroll();
+    const onScroll = () => {
+      if (hasScrollEnd) return;
+      window.clearTimeout(fallbackTimer);
+      fallbackTimer = window.setTimeout(syncActiveFromScroll, 120);
+    };
+    if (hasScrollEnd) {
+      track.addEventListener("scrollend", onScrollEnd);
+    } else {
+      track.addEventListener("scroll", onScroll, { passive: true });
+    }
+    return () => {
+      if (hasScrollEnd) {
+        track.removeEventListener("scrollend", onScrollEnd);
+      } else {
+        track.removeEventListener("scroll", onScroll);
+        window.clearTimeout(fallbackTimer);
+      }
+    };
+  }, [syncActiveFromScroll]);
 
   const go = useCallback(
     (index: number) => {
       if (!count) return;
-      setActive(((index % count) + count) % count);
+      const target = ((index % count) + count) % count;
+      setActive(target);
+      const track = trackRef.current;
+      if (track && track.clientWidth) {
+        track.scrollTo({
+          left: target * track.clientWidth,
+          behavior: reduced ? "auto" : "smooth",
+        });
+      }
     },
-    [count],
+    [count, reduced],
   );
 
-  const onPauseHover = () => {
-    hoverRef.current = true;
-    setHold(true);
-  };
+  useEffect(() => {
+    if (!playing || hold || reduced || count <= 1) return;
+    const timer = window.setInterval(() => {
+      go(activeRef.current + 1);
+    }, INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [playing, hold, reduced, count, go]);
+
+  const onPauseHover = () => setHold(true);
 
   const onResumeHover = (container: HTMLElement, related: EventTarget | null) => {
     if (related instanceof Node && container.contains(related)) return;
-    hoverRef.current = false;
     setHold(false);
   };
 
   if (!current) return null;
 
   const padded = (n: number) => String(n + 1).padStart(2, "0");
+  const isPaused = !playing || hold || reduced;
 
   return (
     <section
+      role="region"
       aria-roledescription="carousel"
-      aria-label={zh ? "首页 5 档精选横屏播报" : "Homepage 5-slide spotlight carousel"}
+      aria-label={zh ? "首页 5 档电视广告级精选播报" : "Homepage 5-slide spotlight showcase"}
       onMouseEnter={onPauseHover}
       onMouseLeave={(e) => onResumeHover(e.currentTarget, e.relatedTarget)}
       onFocusCapture={() => setHold(true)}
@@ -108,154 +150,202 @@ export function HomeBannerCarousel({
           go(active + 1);
         }
       }}
-      className="panel relative overflow-hidden rounded-3xl border border-border/75 bg-surface-1/90 shadow-[0_24px_64px_-32px_rgba(0,0,0,0.85)]"
+      className="relative w-full overflow-hidden rounded-3xl border border-white/12 bg-surface-1 shadow-[0_28px_80px_-28px_rgba(0,0,0,0.92)]"
     >
-      {/* Top control strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-surface-2/40 px-5 py-3 sm:px-7">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-            <Sparkles className="size-3.5" aria-hidden />
-            {zh ? `精选横屏播报 · ${count} 款热门工具` : `Spotlight · ${count} Featured Tools`}
-          </span>
-          <span className="rounded-md border border-border/70 bg-background/60 px-2 py-0.5 font-mono text-[11px] tabular-nums text-muted-foreground">
-            {padded(active)} / {padded(count - 1)}
+      <p role="status" aria-live="polite" className="sr-only">
+        {zh
+          ? `当前播报第 ${active + 1} / ${count} 档：${current.name}`
+          : `Spotlight slide ${active + 1} of ${count}: ${current.name}`}
+      </p>
+
+      {/* Top floating cinema HUD */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 p-3.5 sm:p-5">
+        <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
+          <span
+            aria-hidden
+            className={cn(
+              "size-2 rounded-full bg-primary",
+              !isPaused ? "animate-pulse" : "opacity-65",
+            )}
+          />
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/95">
+            {zh ? `电视广告精选 · ${padded(active)} / ${padded(count - 1)}` : `ON AIR · ${padded(active)} / ${padded(count - 1)}`}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="pointer-events-auto flex items-center gap-1.5">
           <Link
             href={`${prefix}/sponsor#featured`}
-            className="mr-1 hidden font-mono text-xs text-primary/90 underline-offset-4 hover:text-primary hover:underline sm:inline-block"
+            className="hidden rounded-full border border-white/15 bg-black/55 px-3 py-1.5 font-mono text-[11px] font-medium text-primary/95 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-primary sm:inline-flex"
           >
-            {zh ? "预订精选横幅位 ($149) →" : "Feature your tool ($149) →"}
+            {zh ? "预订精选位 ($149) →" : "Sponsor slot ($149) →"}
           </Link>
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? (zh ? "暂停自动轮播" : "Pause auto-rotation") : zh ? "继续自动轮播" : "Resume auto-rotation"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             {playing ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
           </button>
           <button
             type="button"
             onClick={() => go(active - 1)}
-            aria-label={zh ? "上一张横幅" : "Previous spotlight"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
+            aria-label={zh ? "上一档广告" : "Previous spotlight"}
+            className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
           </button>
           <button
             type="button"
             onClick={() => go(active + 1)}
-            aria-label={zh ? "下一张横幅" : "Next spotlight"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
+            aria-label={zh ? "下一档广告" : "Next spotlight"}
+            className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowRight className="size-3.5" aria-hidden />
           </button>
         </div>
       </div>
 
-      {/* Main widescreen horizontal stage */}
-      <div className="grid min-h-[235px] items-center gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)]">
-        <div className="flex min-w-0 flex-col items-start gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={cn(
-                "rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider",
-                current.sponsored
-                  ? "border-primary/65 bg-primary/15 text-primary"
-                  : "border-info-verified/40 bg-info-verified/10 text-info-verified",
-              )}
+      {/* Horizontal native CSS Scroll-Snap track */}
+      <div ref={trackRef} className="tv-banner-track">
+        {slides.map((slide, i) => {
+          const isFirst = i === 0;
+          const priority = isFirst ? "high" : "low";
+          return (
+            <div
+              key={slide.id}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={zh ? `第 ${i + 1} / ${count} 档：${slide.name}` : `Slide ${i + 1} of ${count}: ${slide.name}`}
+              className="tv-banner-slide"
             >
-              {current.badge}
-            </span>
-            <span className="font-mono text-xs text-muted-foreground">{current.domain}</span>
-            {current.promoCode ? (
-              <span className="rounded-full border border-primary/50 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-primary">
-                {zh ? `优惠码：${current.promoCode}` : `Code: ${current.promoCode}`}
-              </span>
-            ) : null}
-          </div>
+              <div className="tv-banner-slide-inner relative aspect-[16/10] min-h-[340px] w-full overflow-hidden bg-surface-1 sm:aspect-[21/9] sm:min-h-[410px] lg:min-h-[450px]">
+                {/* Full-bleed showcase media backdrop */}
+                {slide.thumb ? (
+                  <HotlinkImage
+                    src={slide.thumb}
+                    alt={`${slide.name} showcase`}
+                    width={1280}
+                    height={560}
+                    priority={priority}
+                    className={cn(
+                      "h-full w-full object-cover object-center",
+                      i === active && !reduced ? "tv-ken-burns-active" : "",
+                    )}
+                    fallback={<BannerStudioPoster slide={slide} />}
+                  />
+                ) : (
+                  <BannerStudioPoster slide={slide} />
+                )}
 
-          <div className="space-y-2">
-            <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              {current.headline}
-            </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {current.summary}
-            </p>
-          </div>
+                {/* Cinematic edge scrims keeping right artwork clean & lower-left readable */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/45 to-black/25"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/82 via-black/38 to-transparent"
+                />
 
-          <div className="flex flex-wrap items-center gap-2">
-            {current.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md border border-border/70 bg-background/60 px-2.5 py-1 font-mono text-[11px] text-foreground/85"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+                {/* Bottom-left visual lockup: Prominent Logo + Brand Name + Short Tagline + CTA */}
+                <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 p-5 sm:p-8 lg:max-w-2xl">
+                  {/* Micro verification / sponsor / promo row */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={cn(
+                        "rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md",
+                        slide.sponsored
+                          ? "border-primary/70 bg-primary/20 text-primary"
+                          : "border-white/20 bg-black/50 text-white/90",
+                      )}
+                    >
+                      {slide.badge}
+                    </span>
+                    {slide.evidenceCount ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-info-verified/40 bg-black/55 px-2.5 py-0.5 font-mono text-[11px] text-info-verified backdrop-blur-md">
+                        <ShieldCheck className="size-3" aria-hidden />
+                        {zh ? `${slide.evidenceCount} 条官网证据` : `${slide.evidenceCount} receipts`}
+                      </span>
+                    ) : null}
+                    {slide.promoCode ? (
+                      <span className="rounded-full border border-primary/55 bg-black/55 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-primary backdrop-blur-md">
+                        {zh ? `优惠码 ${slide.promoCode}` : `Code: ${slide.promoCode}`}
+                      </span>
+                    ) : null}
+                  </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            {current.external ? (
-              <a
-                href={current.href}
-                target="_blank"
-                rel={current.sponsored ? "sponsored noopener" : "noopener"}
-                className="btn-primary rounded-full px-6 text-sm"
-              >
-                {current.ctaLabel}
-                <ArrowUpRight className="size-4" aria-hidden />
-              </a>
-            ) : (
-              <Link href={current.href} className="btn-primary rounded-full px-6 text-sm">
-                {current.ctaLabel}
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            )}
-            <Link
-              href={`${prefix}/sponsor#featured`}
-              className="font-mono text-xs text-muted-foreground underline-offset-4 hover:text-primary hover:underline sm:hidden"
-            >
-              {zh ? "预订精选横幅位 ($149) →" : "Feature your tool ($149) →"}
-            </Link>
-          </div>
-        </div>
+                  {/* Hero Brand Logo + Title */}
+                  <div className="flex items-center gap-3.5 sm:gap-4">
+                    <div className="grid size-13 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/20 bg-black/60 p-2 shadow-2xl backdrop-blur-md sm:size-16">
+                      {slide.logoUrl ? (
+                        <HotlinkImage
+                          src={slide.logoUrl}
+                          alt={`${slide.name} logo`}
+                          width={64}
+                          height={64}
+                          priority={priority}
+                          className="size-full rounded-lg object-contain"
+                          fallback={<BrandMonogram name={slide.name} />}
+                        />
+                      ) : (
+                        <BrandMonogram name={slide.name} />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate font-heading text-2xl font-semibold leading-none tracking-tight text-white sm:text-4xl lg:text-[2.6rem]">
+                        {slide.name}
+                      </h2>
+                      <p className="mt-1.5 font-mono text-xs text-white/70 sm:text-sm">{slide.domain}</p>
+                    </div>
+                  </div>
 
-        {/* Right visual card */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border/75 bg-background/80">
-          {current.thumb ? (
-            <HotlinkImage
-              src={current.thumb}
-              alt={`${current.name} preview`}
-              width={640}
-              height={360}
-              eager={active === 0}
-              className="h-full w-full object-cover"
-              fallback={<BannerSpecFallback slide={current} zh={zh} />}
-            />
-          ) : (
-            <BannerSpecFallback slide={current} zh={zh} />
-          )}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 pb-3 pt-8 font-mono text-xs text-white/90">
-            <span className="truncate font-semibold">{current.name}</span>
-            {current.evidenceCount ? (
-              <span className="inline-flex shrink-0 items-center gap-1 text-info-verified">
-                <ShieldCheck className="size-3.5" aria-hidden />
-                {zh ? `${current.evidenceCount} 条官网证据` : `${current.evidenceCount} vendor receipts`}
-              </span>
-            ) : null}
-          </div>
-        </div>
+                  {/* Ultra-short single-line tagline */}
+                  <p className="line-clamp-2 max-w-xl text-sm font-medium leading-snug text-white/90 sm:text-lg">
+                    {slide.tagline}
+                  </p>
+
+                  {/* Action CTA + up to 3 compact capability tags */}
+                  <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                    {slide.external ? (
+                      <a
+                        href={slide.href}
+                        target="_blank"
+                        rel={slide.sponsored ? "sponsored noopener" : "noopener"}
+                        className="btn-primary h-10 rounded-full px-5 text-sm shadow-lg"
+                      >
+                        {slide.ctaLabel}
+                        <ArrowUpRight className="size-4" aria-hidden />
+                      </a>
+                    ) : (
+                      <Link href={slide.href} className="btn-primary h-10 rounded-full px-5 text-sm shadow-lg">
+                        {slide.ctaLabel}
+                        <ArrowRight className="size-4" aria-hidden />
+                      </Link>
+                    )}
+                    <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
+                      {slide.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-[11px] text-white/85 backdrop-blur-md"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Bottom 5-tab selector bar */}
+      {/* Bottom 5-channel broadcast switcher with animated progress bar */}
       <div
-        role="tablist"
-        aria-label={zh ? "切换推荐横幅" : "Select spotlight slide"}
-        className="grid grid-cols-2 border-t border-border/60 sm:grid-cols-5"
+        aria-label={zh ? "切换广告档位" : "Select spotlight channel"}
+        className="grid grid-cols-5 border-t border-white/10 bg-black/45 backdrop-blur-md"
       >
         {slides.map((slide, i) => {
           const selected = i === active;
@@ -263,27 +353,37 @@ export function HomeBannerCarousel({
             <button
               key={slide.id}
               type="button"
-              role="tab"
-              aria-selected={selected}
+              aria-current={selected ? "true" : undefined}
               onClick={() => go(i)}
               className={cn(
-                "relative flex min-w-0 items-center gap-2 border-r border-border/50 px-4 py-3 text-left transition-colors last:border-r-0",
+                "relative flex min-h-12 min-w-0 items-center justify-center gap-2 border-r border-white/10 px-2 py-2.5 text-left transition-colors last:border-r-0 sm:justify-start sm:px-4",
                 selected
-                  ? "bg-surface-2/80 text-foreground"
-                  : "bg-transparent text-muted-foreground hover:bg-surface-2/35 hover:text-foreground",
+                  ? "bg-white/[0.08] text-white"
+                  : "text-white/55 hover:bg-white/[0.04] hover:text-white/90",
               )}
             >
-              <span className="font-mono text-[11px] tabular-nums text-primary/90">{padded(i)}</span>
-              <span className="truncate text-xs font-medium sm:text-sm">{slide.name}</span>
               {selected ? (
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-x-0 bottom-0 h-0.5 bg-primary",
-                    playing && !hold && !reduced ? "animate-pulse" : "",
-                  )}
-                />
+                <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-white/15">
+                  <span
+                    key={`${slide.id}-${active}`}
+                    className={cn(
+                      "tv-progress-fill block size-full bg-primary",
+                      isPaused ? "tv-progress-paused" : "",
+                    )}
+                  />
+                </span>
               ) : null}
+              <span
+                className={cn(
+                  "font-mono text-[11px] tabular-nums",
+                  selected ? "font-semibold text-primary" : "text-white/45",
+                )}
+              >
+                {padded(i)}
+              </span>
+              <span className="hidden truncate text-xs font-medium sm:inline sm:text-sm">
+                {slide.name}
+              </span>
             </button>
           );
         })}
@@ -292,19 +392,19 @@ export function HomeBannerCarousel({
   );
 }
 
-function BannerSpecFallback({ slide, zh }: { slide: BannerSlide; zh: boolean }) {
+function BrandMonogram({ name }: { name: string }) {
   return (
-    <div className="flex h-full w-full flex-col justify-between bg-[radial-gradient(circle_at_top_right,hsl(40_79%_49%/0.18),transparent_60%)] p-5">
-      <div className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
-        <span>{slide.domain}</span>
-        <span>{slide.badge}</span>
-      </div>
-      <div>
-        <p className="font-heading text-2xl font-semibold text-foreground">{slide.name}</p>
-        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{slide.headline}</p>
-      </div>
-      <div className="font-mono text-xs text-primary">
-        {zh ? "点击查看核验详情 →" : "Inspect verified profile →"}
+    <span className="font-heading text-lg font-bold tracking-tight text-primary sm:text-xl">
+      {name.slice(0, 2).toUpperCase()}
+    </span>
+  );
+}
+
+function BannerStudioPoster({ slide }: { slide: BannerSlide }) {
+  return (
+    <div className="relative flex size-full items-center justify-end overflow-hidden bg-[radial-gradient(circle_at_75%_35%,hsl(40_79%_49%/0.28),hsl(30_20%_9%)_62%)] p-8">
+      <div className="pointer-events-none select-none font-heading text-[7rem] font-bold leading-none tracking-tighter text-white/[0.06] sm:text-[11rem]">
+        {slide.name.slice(0, 4).toUpperCase()}
       </div>
     </div>
   );

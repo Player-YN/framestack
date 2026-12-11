@@ -247,10 +247,10 @@ function DirectoryView({
   const filtered = useMemo(() => filterList(items, state, facets), [items, state, facets]);
   const results = useMemo(() => {
     if (sort === "recent") {
-      return [...filtered].sort((a, b) => (b.verifiedAt ?? "").localeCompare(a.verifiedAt ?? "") || (b.verifiedCount ?? 0) - (a.verifiedCount ?? 0) || a.name.localeCompare(b.name));
+      return filtered.toSorted((a, b) => (b.verifiedAt ?? "").localeCompare(a.verifiedAt ?? "") || (b.verifiedCount ?? 0) - (a.verifiedCount ?? 0) || a.name.localeCompare(b.name));
     }
     if (sort === "name") {
-      return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+      return filtered.toSorted((a, b) => a.name.localeCompare(b.name));
     }
     return filtered;
   }, [filtered, sort]);

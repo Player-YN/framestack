@@ -1,4 +1,5 @@
 import { Navigation15, type NavLinkItem } from "@/components/blocks/navigation-15";
+import { tools } from "@/lib/catalog";
 
 export function SiteHeader({ locale = "en" }: { locale?: "en" | "zh" }) {
   const zh = locale === "zh";
@@ -9,5 +10,12 @@ export function SiteHeader({ locale = "en" }: { locale?: "en" | "zh" }) {
     { href: `${p}/compare`, match: `${p}/compare`, label: zh ? "对比" : "Compare" },
     { href: `${p}/sponsor`, match: `${p}/sponsor`, label: zh ? "赞助" : "Sponsor" },
   ];
-  return <Navigation15 locale={locale} links={links} submit={{ href: `${p}/submit`, label: zh ? "提交收录" : "Submit a listing" }} />;
+  return (
+    <Navigation15
+      locale={locale}
+      links={links}
+      searchPlaceholder={zh ? `搜索 ${tools.length} 个工具、MCP、API…` : `Search ${tools.length} tools, MCP, APIs…`}
+      submit={{ href: `${p}/submit`, label: zh ? "提交收录" : "Submit a listing" }}
+    />
+  );
 }

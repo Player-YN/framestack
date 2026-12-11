@@ -22,24 +22,37 @@ const shortKeys = ["control", "autonomy", "free"] as const;
 
 const CURATED_BANNER_SLUGS = ["kling-o1", "klap", "vizard", "submagic", "remotion"] as const;
 
+const BANNER_TAGLINES: Record<(typeof CURATED_BANNER_SLUGS)[number], { en: string; zh: string }> = {
+  "kling-o1": { en: "Official MCP & plugins — Global & China", zh: "官方 MCP 与多端插件 · 全球与国内双区" },
+  klap: { en: "Long-to-short clipping via API & MCP", zh: "长视频自动切片 · 官方 API 与 MCP" },
+  vizard: { en: "Podcast & meeting clips with developer API", zh: "播客会议自动拆条与开发者 API" },
+  submagic: { en: "Dynamic captions, auto B-roll & API", zh: "爆款动态字幕、自动 B-Roll 与 API" },
+  remotion: { en: "Programmatic React video + official Agent Skills", zh: "React 程序化视频框架 + 官方 Agent Skills" },
+};
+
+function faviconFor(host: string, size = 128): string {
+  return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=${size}`;
+}
+
 function bannerSlides(locale: Locale): BannerSlide[] {
   const zh = locale === "zh";
   const p = zh ? "/zh" : "";
   const slides: BannerSlide[] = [];
 
   for (const sponsor of activeSponsors().filter((s) => s.slot === "carousel").slice(0, 2)) {
+    const domain = hostOf(sponsor.url);
     slides.push({
       id: `sponsor-${sponsor.name}`,
       badge: zh ? "赞助" : "Sponsored",
       name: sponsor.name,
-      headline: sponsor.name,
-      summary: zh ? sponsor.taglineZh || sponsor.tagline : sponsor.tagline,
+      tagline: clampWords(zh ? sponsor.taglineZh || sponsor.tagline : sponsor.tagline, 64),
       href: sponsor.url,
       external: true,
       sponsored: true,
       ctaLabel: zh ? `访问 ${sponsor.name}` : `Visit ${sponsor.name}`,
-      domain: hostOf(sponsor.url),
-      tags: [zh ? "赞助精选位" : "Featured Sponsor"],
+      domain,
+      logoUrl: faviconFor(domain),
+      tags: [zh ? "赞助精选" : "Featured Sponsor"],
       thumb: null,
     });
   }
@@ -49,35 +62,17 @@ function bannerSlides(locale: Locale): BannerSlide[] {
     const tool = getTool(slug);
     if (!tool) continue;
     const hub = getHub(tool.categories[0]);
+    const domain = hostOf(tool.url);
     slides.push({
       id: tool.slug,
       badge: hub ? (zh ? hub.titleZh : hub.title) : zh ? "已核验工具" : "Verified tool",
       name: tool.name,
-      headline:
-        slug === "kling-o1"
-          ? zh
-            ? "Kling AI — 全球端与国内端双区域 MCP 与官方插件套件"
-            : "Kling AI — Official MCP & Multi-Client Agent Plugins (Global + CN)"
-          : slug === "klap"
-            ? zh
-              ? "Klap — 官网核验 API + MCP 长视频自动切片工具"
-              : "Klap — Verified API + MCP Long-to-Short Clipping Engine"
-            : slug === "vizard"
-              ? zh
-                ? "Vizard — AI 播客与会议视频自动拆条、字幕与 API 流水线"
-                : "Vizard — Automated Social Clipping, Captions & Developer API"
-              : slug === "submagic"
-                ? zh
-                  ? "Submagic — 短视频动态字幕、自动 B-roll 与开发者 API"
-                  : "Submagic — High-Retention Captions, Auto B-Roll & API"
-                : zh
-                  ? "Remotion — 基于 React 的程序化视频框架与官方 Agent Skills"
-                  : "Remotion — Programmatic React Video Engine + Official MCP & Skills",
-      summary: clampWords(summaryFor(tool, locale), 175),
+      tagline: BANNER_TAGLINES[slug][locale],
       href: `${p}/tools/${tool.slug}`,
-      ctaLabel: zh ? `查看 ${tool.name} 核验档案` : `Inspect ${tool.name} profile`,
-      domain: hostOf(tool.url),
-      tags: tool.controlSurface.slice(0, 4).map((v) => vl(v, locale)),
+      ctaLabel: zh ? `查看 ${tool.name}` : `Inspect ${tool.name}`,
+      domain,
+      logoUrl: faviconFor(domain),
+      tags: tool.controlSurface.slice(0, 3).map((v) => vl(v, locale)),
       evidenceCount: score(tool),
       promoCode: slug === "klap" ? "GROWTHFRAMESTACK" : undefined,
       thumb: thumbUrl(tool),
@@ -189,7 +184,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const p = zh ? "/zh" : "";
   const toolsHref = `${p}/tools`;
   const hubCards = hubs.map((h) => ({ slug: h.slug, href: `${p}/category/${h.slug}`, title: zh ? h.titleZh : h.title, keyword: zh ? h.keywordZh : h.keyword, count: toolsInHub(h.slug).length }));
-  const chips = [...hubCards].sort((a, b) => b.count - a.count).slice(0, 6).map((h) => ({ href: h.href, label: h.title, count: h.count }));
+  const chips = hubCards.toSorted((a, b) => b.count - a.count).slice(0, 6).map((h) => ({ href: h.href, label: h.title, count: h.count }));
   const results = tools.slice(0, 4).map((t) => {
     const hub = getHub(t.categories[0]);
     return { href: `${p}/tools/${t.slug}`, name: t.name, meta: hub ? (zh ? hub.keywordZh : hub.keyword) : hostOf(t.url) };
@@ -229,7 +224,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             ? "对话式剪辑、Premiere/达芬奇/剪映 MCP、剪辑 API、自动粗剪、字幕与切片。没确认的字段就留空。"
             : "Chat editors, MCP servers for Premiere, Resolve and CapCut, editing APIs, auto rough cut, captions and clipping. If the vendor's page doesn't say it, we leave it blank."
         }
-        placeholder={zh ? `搜索 ${tools.length} 个工具、能力或分类…` : `Search ${tools.length} tools, ops or hubs…`}
+        spotlight={<HomeBannerCarousel slides={bannerSlides(locale)} locale={locale} />}
         chips={chips}
         results={results}
         allHref={toolsHref}
@@ -238,8 +233,6 @@ export function HomeView({ locale }: { locale: Locale }) {
       />
 
       <div className="mx-auto flex w-full min-w-0 max-w-content flex-col gap-20 px-4 pb-6 [&>*]:min-w-0">
-        <HomeBannerCarousel slides={bannerSlides(locale)} locale={locale} />
-
         <WorkflowTracks locale={locale} />
 
         <FeaturedRow locale={locale} />
@@ -264,16 +257,18 @@ export function HomeView({ locale }: { locale: Locale }) {
           }}
         />
 
-        <Features5
-          id="hubs"
-          title={zh ? "选一个分类" : "Pick a hub"}
-          description={zh ? "每个分类有简答、对比表和常见问题。" : "Each hub opens with a short answer, a comparison table and an FAQ."}
-          cards={hubCards}
-          all={{ href: toolsHref, title: zh ? "全部工具" : "Every tool", description: zh ? "筛选、表格对比、A–Z 索引" : "Filters, table compare, A–Z index" }}
-          countLabel={zh ? "个工具" : "tools"}
-        />
+        <div className="mwg-defer-section">
+          <Features5
+            id="hubs"
+            title={zh ? "选一个分类" : "Pick a hub"}
+            description={zh ? "每个分类有简答、对比表和常见问题。" : "Each hub opens with a short answer, a comparison table and an FAQ."}
+            cards={hubCards}
+            all={{ href: toolsHref, title: zh ? "全部工具" : "Every tool", description: zh ? "筛选、表格对比、A–Z 索引" : "Filters, table compare, A–Z index" }}
+            countLabel={zh ? "个工具" : "tools"}
+          />
+        </div>
 
-        <section id="questions" aria-labelledby="questions-title" className="grid scroll-mt-24 items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <section id="questions" aria-labelledby="questions-title" className="mwg-defer-section grid scroll-mt-24 items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <div className="flex flex-col gap-5">
             <div className="flex max-w-2xl flex-col gap-2">
               <h2 id="questions-title" className="h2">{zh ? "或者回答三个问题" : "Or answer three questions"}</h2>
@@ -323,42 +318,52 @@ export function HomeView({ locale }: { locale: Locale }) {
           </figure>
         </section>
 
-        <MethodologySummary locale={locale} />
+        <div className="mwg-defer-section">
+          <MethodologySummary locale={locale} />
+        </div>
 
-        <Cta14
-          eyebrow={zh ? "收录你的工具" : "List your tool"}
-          title={zh ? "免费提交，按官网证据审核。" : "Submit for free. We check it against your own pages."}
-          description={
-            zh
-              ? "填写官网与价格页链接。每个属性都要在官网找到原文才会标为已核验；找不到就显示“未核验”。"
-              : "Send the official site and pricing page. An attribute shows as verified only when your own page says it; otherwise it reads Not verified."
-          }
-          primary={{ href: `${p}/submit`, label: zh ? "提交收录" : "Submit a listing" }}
-          secondary={{ href: `${p}/badge`, label: zh ? "获取收录徽章" : "Get the listing badge" }}
-          points={[
-            { title: zh ? "免费收录" : "Free listing", body: zh ? "提交不收费，按队列人工审核。" : "No fee to be listed; submissions are reviewed in order." },
-            { title: zh ? "证据优先" : "Evidence first", body: zh ? "控制方式、导出格式、免费档逐项对照官网。" : "Control surface, exports and free tier are checked value by value." },
-            { title: zh ? "赞助与收录分开" : "Sponsorship is separate", body: zh ? "赞助位单独标注，不改变自然排序或数据。" : "Sponsored slots are labeled and never change organic order or data." },
-          ]}
-          tags={tags}
-        />
+        <div className="mwg-defer-section">
+          <Cta14
+            eyebrow={zh ? "收录你的工具" : "List your tool"}
+            title={zh ? "免费提交，按官网证据审核。" : "Submit for free. We check it against your own pages."}
+            description={
+              zh
+                ? "填写官网与价格页链接。每个属性都要在官网找到原文才会标为已核验；找不到就显示“未核验”。"
+                : "Send the official site and pricing page. An attribute shows as verified only when your own page says it; otherwise it reads Not verified."
+            }
+            primary={{ href: `${p}/submit`, label: zh ? "提交收录" : "Submit a listing" }}
+            secondary={{ href: `${p}/badge`, label: zh ? "获取收录徽章" : "Get the listing badge" }}
+            points={[
+              { title: zh ? "免费收录" : "Free listing", body: zh ? "提交不收费，按队列人工审核。" : "No fee to be listed; submissions are reviewed in order." },
+              { title: zh ? "证据优先" : "Evidence first", body: zh ? "控制方式、导出格式、免费档逐项对照官网。" : "Control surface, exports and free tier are checked value by value." },
+              { title: zh ? "赞助与收录分开" : "Sponsorship is separate", body: zh ? "赞助位单独标注，不改变自然排序或数据。" : "Sponsored slots are labeled and never change organic order or data." },
+            ]}
+            tags={tags}
+          />
+        </div>
 
-        <Cta12
-          eyebrow={zh ? "赞助" : "Sponsor"}
-          title={zh ? "把你的工具放在正在挑选的人面前。" : "Put your tool in front of people choosing one."}
-          description={
-            zh
-              ? "首页精选卡片与热门第 2、3 位可赞助，明确标注 Sponsored，首屏付费占比不超过 30%。"
-              : "A Featured card and Trending #2/#3 are available. Each is labeled Sponsored, and paid entries never exceed 30% of the first screen."
-          }
-          primary={{ href: `${p}/sponsor`, label: zh ? "查看赞助位" : "See sponsor slots" }}
-          secondary={{ href: `${p}/contact`, label: zh ? "联系我们" : "Contact" }}
-          terminal={zh ? "#1 永不出售 · rel=sponsored · 不影响排名" : "#1 is never for sale · rel=sponsored · no ranking change"}
-        />
+        <div className="mwg-defer-section">
+          <Cta12
+            eyebrow={zh ? "赞助" : "Sponsor"}
+            title={zh ? "把你的工具放在正在挑选的人面前。" : "Put your tool in front of people choosing one."}
+            description={
+              zh
+                ? "首页精选卡片与热门第 2、3 位可赞助，明确标注 Sponsored，首屏付费占比不超过 30%。"
+                : "A Featured card and Trending #2/#3 are available. Each is labeled Sponsored, and paid entries never exceed 30% of the first screen."
+            }
+            primary={{ href: `${p}/sponsor`, label: zh ? "查看赞助位" : "See sponsor slots" }}
+            secondary={{ href: `${p}/contact`, label: zh ? "联系我们" : "Contact" }}
+            terminal={zh ? "#1 永不出售 · rel=sponsored · 不影响排名" : "#1 is never for sale · rel=sponsored · no ranking change"}
+          />
+        </div>
 
-        <EnterpriseAdvisoryCard locale={locale} />
+        <div className="mwg-defer-section">
+          <EnterpriseAdvisoryCard locale={locale} />
+        </div>
 
-        <Faq1 id="faq" title={zh ? "常见问题" : "FAQ"} items={faq} />
+        <div className="mwg-defer-section">
+          <Faq1 id="faq" title={zh ? "常见问题" : "FAQ"} items={faq} />
+        </div>
       </div>
     </div>
   );

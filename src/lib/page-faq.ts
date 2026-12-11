@@ -309,7 +309,7 @@ export function toolsIndexPageFaq(locale: Locale): FaqItem[] {
   const api = tools.filter((tool) => tool.controlSurface.includes("api")).length;
   const free = tools.filter((tool) => tool.freeTier === true).length;
   const hubLabels = hubs.map((hub) => (zh ? hub.titleZh : hub.title));
-  const names = [...tools].sort((a, b) => a.name.localeCompare(b.name)).map((tool) => tool.name);
+  const names = tools.toSorted((a, b) => a.name.localeCompare(b.name)).map((tool) => tool.name);
   const pageSize = 24;
   const groups = facets
     .map((facet) => {
@@ -384,7 +384,7 @@ export function alternativesPageFaq(input: { name: string; alternatives: CardFac
 }
 
 function sortedToolsByName() {
-  return [...tools].sort((a, b) => a.name.localeCompare(b.name));
+  return tools.toSorted((a, b) => a.name.localeCompare(b.name));
 }
 
 function pairLabel(pair: { a: string; b: string }) {

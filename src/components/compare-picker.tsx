@@ -17,7 +17,7 @@ export function ComparePicker({
 }) {
   const zh = locale === "zh";
   const prefix = zh ? "/zh" : "";
-  const sorted = useMemo(() => [...tools].sort((a, b) => a.name.localeCompare(b.name)), [tools]);
+  const sorted = useMemo(() => tools.toSorted((a, b) => a.name.localeCompare(b.name)), [tools]);
   const [slugA, setSlugA] = useState(() => sorted.find((t) => t.slug === "kling-o1")?.slug ?? sorted[0]?.slug ?? "");
   const [slugB, setSlugB] = useState(() => sorted.find((t) => t.slug === "remotion")?.slug ?? sorted[1]?.slug ?? "");
 

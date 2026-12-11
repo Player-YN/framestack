@@ -67,7 +67,7 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   assert.equal(lastmodForPath("/about"), "2026-12-11");
   assert.equal(lastmodForPath("/contact"), "2026-12-11");
   assert.equal(lastmodForPath("/newsletter"), "2026-12-08");
-  assert.equal(lastmodForPath("/badge"), "2026-12-09");
+  assert.equal(lastmodForPath("/badge"), "2026-12-11");
 });
 
 test("legal lastmod matches the date printed on the page", () => {

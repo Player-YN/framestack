@@ -12,6 +12,7 @@ export function HotlinkImage({
   width,
   height,
   eager = false,
+  priority,
   className,
   fallback,
 }: {
@@ -20,11 +21,14 @@ export function HotlinkImage({
   width: number;
   height: number;
   eager?: boolean;
+  priority?: "high" | "low";
   className?: string;
   fallback: React.ReactNode;
 }) {
   const [failed, setFailed] = useState(false);
   if (failed) return fallback;
+  const loadEager = priority === "high" || eager;
+  const fetchPriority = priority === "high" ? "high" : priority === "low" ? "low" : undefined;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -32,9 +36,9 @@ export function HotlinkImage({
       alt={alt}
       width={width}
       height={height}
-      loading={eager ? "eager" : "lazy"}
+      loading={loadEager ? "eager" : "lazy"}
       decoding="async"
-      fetchPriority={eager ? "auto" : "low"}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       draggable={false}
       onError={() => setFailed(true)}
