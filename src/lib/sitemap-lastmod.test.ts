@@ -9,8 +9,10 @@ import { marketHomeMetadata } from "./market-meta.ts";
 import { MARKET_COPY_DAY, marketIndexablePaths, marketLastmodInputs } from "./markets.ts";
 import { ALTERNATIVES_ON_PAGE, copyGroups, lastmodForPath, latestDay } from "./sitemap-lastmod.ts";
 
+const MARKET_PREFIXES = ["/ja", "/ko", "/hi", "/zh-Hant", "/es", "/pt", "/de", "/fr", "/it", "/ar"] as const;
+
 function isMarketPath(path: string): boolean {
-  return path === "/ja" || path.startsWith("/ja/") || path === "/ko" || path.startsWith("/ko/") || path === "/hi" || path.startsWith("/hi/") || path === "/zh-Hant" || path.startsWith("/zh-Hant/");
+  return MARKET_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -118,8 +120,12 @@ test("market lastmod is the later of the copy day and the listing source-check d
     assert.ok(inputs.sourceDays.length > 0, path);
     const day = lastmodForPath(path);
     assert.equal(day, latestDay([inputs.copyDay, ...inputs.sourceDays]));
-    assert.equal(day, MARKET_COPY_DAY, path);
+    assert.equal(day, inputs.copyDay, path);
     assert.ok(day <= today, path);
+  }
+  assert.equal(lastmodForPath("/ja"), "2026-11-07");
+  for (const prefix of ["/es", "/pt", "/de", "/fr", "/it", "/ar"]) {
+    assert.equal(lastmodForPath(prefix), "2026-12-11", prefix);
   }
   assert.equal(lastmodForPath("/ja/tools/not-a-tool"), null);
   assert.equal(lastmodForPath("/hi/compare/vrew-vs-video-brain"), null);

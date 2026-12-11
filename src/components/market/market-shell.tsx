@@ -11,9 +11,9 @@ import { JsonLd, organizationSchema, websiteSchema } from "@/lib/structured-data
 import { getMarket, marketComparePath, marketToolPath, markets, type MarketLocale } from "@/lib/markets";
 import { cn } from "@/lib/utils";
 
-/** Latin body face, then the regional faces these four markets actually need. */
+/** Latin body face, then the regional faces these markets actually need. */
 const marketFontFamily =
-  'var(--font-body), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "PingFang TC", "Microsoft JhengHei", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans Devanagari", "Nirmala UI", sans-serif';
+  'var(--font-body), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "PingFang TC", "Microsoft JhengHei", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans Devanagari", "Nirmala UI", "Noto Sans Arabic", "Geeza Pro", "Tahoma", sans-serif';
 
 const directories = [
   { href: "/", hrefLang: "en", labelKey: "directoryEn" as const },
@@ -28,7 +28,7 @@ export function MarketShell({ locale, children }: { locale: MarketLocale; childr
     { href: marketComparePath(locale), label: market.ui.choose },
   ];
   return (
-    <html lang={market.htmlLang} className="dark" suppressHydrationWarning>
+    <html lang={market.htmlLang} dir={market.dir ?? "ltr"} className="dark" suppressHydrationWarning>
       <body
         className={cn("market-root flex min-h-screen flex-col bg-background text-foreground antialiased", fontHeading.variable, fontBody.variable, fontMono.variable)}
         style={{ fontFamily: marketFontFamily }}
@@ -53,14 +53,14 @@ export function MarketShell({ locale, children }: { locale: MarketLocale; childr
                   </Button>
                 ))}
               </nav>
-              <div className="ml-auto flex items-center gap-2">
+              <div className="ms-auto flex items-center gap-2">
                 <Sheet>
                   <SheetTrigger asChild>
                     <Button variant="outline" size="icon" className="xl:hidden" aria-label={market.ui.menu}>
                       <Menu />
                     </Button>
                   </SheetTrigger>
-                  <SheetContent side="right">
+                  <SheetContent side={market.dir === "rtl" ? "left" : "right"}>
                     <SheetHeader>
                       <SheetTitle className="font-heading">FrameStack</SheetTitle>
                     </SheetHeader>

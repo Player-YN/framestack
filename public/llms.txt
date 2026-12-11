@@ -7,7 +7,7 @@ FrameStack catalogs 117 tools across 11 workflow hubs, backed by 475 verbatim ev
 
 Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored cards carry `rel="sponsored noopener"`).
 
-The primary catalog is English and Simplified Chinese (`/zh`, with 58 dedicated `/zh/tools/{slug}` pages). Regional market guides exist at `/ja`, `/ko`, `/hi`, and `/zh-Hant`.
+The primary catalog is English and Simplified Chinese (`/zh`, with 58 dedicated `/zh/tools/{slug}` pages). Regional market guides exist in 10 additional languages (`/es`, `/pt`, `/de`, `/fr`, `/it`, `/ar`, `/ja`, `/ko`, `/hi`, `/zh-Hant`).
 
 ## Full index, MCP & dynamic badges
 
@@ -70,3 +70,20 @@ Each category page is `/category/{slug}` with a Simplified Chinese mirror at `/z
 - [Newsletter](https://framestack.tools/newsletter): FrameStack Dispatch pre-launch waitlist. Chinese: https://framestack.tools/zh/newsletter
 - [Privacy](https://framestack.tools/privacy): Chinese: https://framestack.tools/zh/privacy
 - [Terms](https://framestack.tools/terms): Chinese: https://framestack.tools/zh/terms
+
+## Multilingual Market Guides (12 Languages)
+
+FrameStack publishes the primary directory in English (`/`) and Simplified Chinese (`/zh`), plus 10 independent regional market guides (each with localized tool analyses and head-to-head comparisons):
+
+- [English Directory](https://framestack.tools/) (`en`)
+- [Simplified Chinese Directory (简体中文)](https://framestack.tools/zh) (`zh-CN`)
+- [Spanish Market Guide (Español)](https://framestack.tools/es) (`es`)
+- [Portuguese Market Guide (Português)](https://framestack.tools/pt) (`pt`)
+- [German Market Guide (Deutsch)](https://framestack.tools/de) (`de`)
+- [French Market Guide (Français)](https://framestack.tools/fr) (`fr`)
+- [Italian Market Guide (Italiano)](https://framestack.tools/it) (`it`)
+- [Arabic Market Guide (العربية)](https://framestack.tools/ar) (`ar`, RTL)
+- [Japanese Market Guide (日本語)](https://framestack.tools/ja) (`ja`)
+- [Korean Market Guide (한국어)](https://framestack.tools/ko) (`ko`)
+- [Hindi Market Guide (हिन्दी)](https://framestack.tools/hi) (`hi`)
+- [Traditional Chinese Market Guide (繁體中文)](https://framestack.tools/zh-Hant) (`zh-Hant`)

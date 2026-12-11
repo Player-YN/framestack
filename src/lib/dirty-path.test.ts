@@ -181,8 +181,12 @@ test("market tool and compare paths strip the same glued suffix", () => {
   assert.equal(dirtyPathRedirect("/ko/compare/vrew-vs-gom-mix%3Futm=1"), "/ko/compare/vrew-vs-gom-mix");
   assert.equal(dirtyPathRedirect("/zh-Hant/tools/fomofly&ct=ga"), "/zh-Hant/tools/fomofly");
   assert.equal(dirtyPathRedirect("/hi/tools/buttercut%23frag"), "/hi/tools/buttercut");
+  assert.equal(dirtyPathRedirect("/es/tools/klap&ct=ga"), "/es/tools/klap");
+  assert.equal(dirtyPathRedirect("/ar/compare/kling-o1-vs-runway-aleph%3Futm=1"), "/ar/compare/kling-o1-vs-runway-aleph");
   assert.equal(dirtyPathRedirect("/ja"), null);
   assert.equal(dirtyPathRedirect("/zh-Hant"), null);
+  assert.equal(dirtyPathRedirect("/es"), null);
+  assert.equal(dirtyPathRedirect("/ar"), null);
 });
 
 test("uppercase encodings and an unknown slug still strip only the glued suffix", () => {

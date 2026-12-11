@@ -1,4 +1,7 @@
-export type MarketLocale = "ja" | "ko" | "hi" | "zh-Hant";
+import { westMarkets } from "@/lib/markets-west";
+import { itArMarkets } from "@/lib/markets-it-ar";
+
+export type MarketLocale = "ja" | "ko" | "hi" | "zh-Hant" | "es" | "pt" | "de" | "fr" | "it" | "ar";
 
 export interface MarketSource {
   url: string;
@@ -64,6 +67,8 @@ export interface MarketCopy {
   locale: MarketLocale;
   htmlLang: string;
   ogLocale: string;
+  dir?: "ltr" | "rtl";
+  copyDay?: string;
   path: string;
   nativeName: string;
   metaTitle: string;
@@ -111,7 +116,7 @@ export interface MarketCopy {
 export const MARKET_COPY_DAY = "2026-11-07";
 const checked = MARKET_COPY_DAY;
 
-export const markets: MarketCopy[] = [
+const existing4: MarketCopy[] = [
   {
     locale: "ja",
     htmlLang: "ja",
@@ -1123,6 +1128,8 @@ export const markets: MarketCopy[] = [
   },
 ];
 
+export const markets: MarketCopy[] = [...existing4, ...westMarkets, ...itArMarkets];
+
 const byLocale = new Map(markets.map((market) => [market.locale, market]));
 
 for (const market of markets) {
@@ -1174,17 +1181,18 @@ export interface MarketLastmodInputs {
 /** Copy day plus the source-check days of the listings that page actually renders. */
 export function marketLastmodInputs(path: string): MarketLastmodInputs | null {
   for (const market of markets) {
+    const copyDay = market.copyDay ?? MARKET_COPY_DAY;
     if (path === market.path) {
-      return { copyDay: MARKET_COPY_DAY, sourceDays: market.tools.map((tool) => tool.discovery.queriedOn) };
+      return { copyDay, sourceDays: market.tools.map((tool) => tool.discovery.queriedOn) };
     }
     if (path === marketComparePath(market.locale)) {
       const left = getMarketTool(market.locale, market.compare.left);
       const right = getMarketTool(market.locale, market.compare.right);
       if (!left || !right) return null;
-      return { copyDay: MARKET_COPY_DAY, sourceDays: [left.discovery.queriedOn, right.discovery.queriedOn] };
+      return { copyDay, sourceDays: [left.discovery.queriedOn, right.discovery.queriedOn] };
     }
     const tool = market.tools.find((item) => marketToolPath(market.locale, item.slug) === path);
-    if (tool) return { copyDay: MARKET_COPY_DAY, sourceDays: [tool.discovery.queriedOn] };
+    if (tool) return { copyDay, sourceDays: [tool.discovery.queriedOn] };
   }
   return null;
 }

@@ -41,11 +41,11 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
         {
       title: zh ? "热门对比与工具" : "Popular & Guides",
       links: [
-        { href: zh ? "/zh/compare/opus-clip-vs-vizard" : "/compare/opus-clip-vs-vizard", label: "Opus Clip vs Vizard" },
-        { href: zh ? "/zh/compare/submagic-vs-captions" : "/compare/submagic-vs-captions", label: "Submagic vs Captions" },
-        { href: zh ? "/zh/compare/klap-vs-opus-clip" : "/compare/klap-vs-opus-clip", label: "Klap vs Opus Clip" },
-        { href: zh ? "/zh/alternatives/vizard" : "/alternatives/vizard", label: zh ? "Vizard 替代方案" : "Vizard alternatives" },
-        { href: zh ? "/zh/alternatives/klap" : "/alternatives/klap", label: zh ? "Klap 替代方案" : "Klap alternatives" },
+        { href: "/compare/opus-clip-vs-vizard", label: "Opus Clip vs Vizard" },
+        { href: "/compare/submagic-vs-captions", label: "Submagic vs Captions" },
+        { href: "/compare/klap-vs-opus-clip", label: "Klap vs Opus Clip" },
+        { href: "/alternatives/vizard", label: zh ? "Vizard 替代方案" : "Vizard alternatives" },
+        { href: "/alternatives/klap", label: zh ? "Klap 替代方案" : "Klap alternatives" },
         { href: zh ? "/zh/tools/klap" : "/tools/klap", label: "Klap" },
         { href: zh ? "/zh/tools/vizard" : "/tools/vizard", label: "Vizard" },
         { href: zh ? "/zh/tools/submagic" : "/tools/submagic", label: "Submagic" },
