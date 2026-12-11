@@ -6629,5 +6629,51 @@
     "note": "Windows 11 offline desktop app using Whisper.cpp for local speech recognition (one-time model setup required). Free trial available; $79 launch price ($119 regular), one-time purchase with commercial use allowed.",
     "existingInCatalog": false,
     "summaryZh": "miyabix 开发的 Windows 11 本地桌面工具，通过离线 Whisper.cpp 自动检测静音与生成字幕，支持导出 Premiere Pro 与达芬奇可编辑 FCP7 XML / CMX3600 EDL 时间线及同步 SRT 字幕，一次性买断无订阅。"
+  },
+  {
+    "slug": "reelpeat",
+    "name": "Reelpeat",
+    "url": "https://www.reelpeat.com/",
+    "pricingUrl": "https://www.reelpeat.com/pricing",
+    "summary": "Standalone Chinese-interface AI product-video workspace for ecommerce sellers that starts from product links or images and lets teams review scripts and storyboards before video generation.",
+    "categories": [
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "app"
+    ],
+    "autonomy": "copilot",
+    "editOps": [
+      "storyboard",
+      "generate"
+    ],
+    "inputs": [
+      "url",
+      "image",
+      "script"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "credits"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:app": "Paste a TikTok video link. We break down its structure, swap the product, and rebuild the storyboard into a launch-ready video.",
+      "autonomy": "Replace the source content with your product, real-life scenes, and an ad-ready rhythm while retaining the viral structure.",
+      "pricingModel:credits": "Confirm the estimate and reserve credits before generation. Successful shots are settled by actual use; unused credits are released."
+    },
+    "agent_features_since": null,
+    "agent_features_source": null,
+    "verified_at": "2026-12-11",
+    "note": "Standalone Chinese-interface web workspace for ecommerce product videos starting from product links or images, with script and storyboard review prior to generation. Credit-based pricing with sign-in trial credits; no permanent free tier or native Shopify integration is claimed.",
+    "existingInCatalog": false,
+    "summaryZh": "面向电商卖家的独立中文界面 AI 商品视频工作台，支持从商品链接或图片起步，在视频生成前审阅和调整脚本与分镜，按积分预估并在生成成功后结算。"
   }
 ]
