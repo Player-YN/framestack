@@ -6675,5 +6675,227 @@
     "note": "Standalone Chinese-interface web workspace for ecommerce product videos starting from product links or images, with script and storyboard review prior to generation. Credit-based pricing with sign-in trial credits; no permanent free tier or native Shopify integration is claimed.",
     "existingInCatalog": false,
     "summaryZh": "面向电商卖家的独立中文界面 AI 商品视频工作台，支持从商品链接或图片起步，在视频生成前审阅和调整脚本与分镜，按积分预估并在生成成功后结算。"
+  },
+  {
+    "slug": "talkpix",
+    "name": "TalkPix",
+    "url": "https://www.talkpix.ai/claude",
+    "pricingUrl": "https://www.talkpix.ai/pricing",
+    "summary": "Cloud AI video and talking-photo studio with a hosted Claude/ChatGPT MCP connector (`https://www.talkpix.ai/api/mcp`) that drafts product ads and talking-presenter MP4s inside chat with prepaid credit packs.",
+    "summaryZh": "TalkPix 是云端 AI 口播与商品广告视频工具，提供托管 MCP 接口（`https://www.talkpix.ai/api/mcp`），可在 Claude/ChatGPT 对话中根据商品图自动写脚本、报积分预估并生成 720p/1080p MP4 成片，采用无订阅按积分预付制。",
+    "categories": [
+      "mcp-servers",
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "mcp",
+      "chat",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "avatar",
+      "voiceover",
+      "generate",
+      "render"
+    ],
+    "inputs": [
+      "image",
+      "prompt",
+      "audio"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "credits"
+    ],
+    "freeTier": false,
+    "apiPricing": "credits",
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://www.talkpix.ai/assets/og/home.jpg",
+      "source": "https://www.talkpix.ai/",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Add the custom connector in Claude with URL: https://www.talkpix.ai/api/mcp (talkpix.ai/claude).",
+      "controlSurface:chat": "Make videos without leaving Claude: attach a product photo and ask for an ad; the video plays right in the chat (talkpix.ai/claude).",
+      "controlSurface:app": "Prepare your draft before paying across Talking Photo, Product Ad, and AI Video studios (talkpix.ai).",
+      "exports:mp4": "Get an MP4 you can download and share; ~10 Product ad videos 10s each at 720p HD MP4 (talkpix.ai, talkpix.ai/pricing).",
+      "autonomy": "Claude writes the script, states the credit cost for approval, and enforces per-video and daily spending caps (talkpix.ai/claude).",
+      "freeTier": "Packs from $5 · no free trial; no subscription required, credits never expire (talkpix.ai/pricing)."
+    },
+    "officialResources": {
+      "regionalNotice": "Global hosted MCP connector for Claude and ChatGPT using prepaid TalkPix credits.",
+      "regionalNoticeZh": "面向全球的托管 MCP 连接器，支持 Claude 与 ChatGPT 使用 TalkPix 预付积分生成视频。",
+      "globalEndpoint": "https://www.talkpix.ai/api/mcp",
+      "links": [
+        {
+          "label": "TalkPix in Claude MCP setup guide",
+          "labelZh": "TalkPix Claude MCP 配置指南",
+          "url": "https://www.talkpix.ai/claude",
+          "region": "global",
+          "kind": "guide",
+          "detail": "Step-by-step connector URL, OAuth sign-in, and spend-cap controls.",
+          "detailZh": "包含 MCP 连接器地址、OAuth 登录及单条/每日积分上限设置说明。"
+        },
+        {
+          "label": "TalkPix credit packs & pricing",
+          "labelZh": "TalkPix 积分包与定价页",
+          "url": "https://www.talkpix.ai/pricing",
+          "region": "global",
+          "kind": "guide",
+          "detail": "One-time credit packs from $5 USD; failed renders auto-refund.",
+          "detailZh": "5 美元起一次性积分包，无订阅，失败渲染自动退回积分。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-11",
+    "agent_features_source": "https://www.talkpix.ai/claude",
+    "verified_at": "2026-12-12"
+  },
+  {
+    "slug": "kunavo-claude-plugin",
+    "name": "Kunavo for Claude Code",
+    "url": "https://github.com/cooldk/kunavo-claude-plugin",
+    "pricingUrl": "https://kunavo.com/pricing",
+    "summary": "Open-source MIT Claude Code plugin combining the `kunavo` skill and `kunavo-mcp` server to call Kunavo's video generation APIs (Veo 3.1, Seedance, Wan 2.7), state prices upfront, and poll async render jobs.",
+    "summaryZh": "Kunavo for Claude Code 是基于 MIT 协议开源的 Claude Code 插件，整合 `kunavo` 技能与 `kunavo-mcp` 服务器，支持先查询价格再调用 Veo 3.1、Seedance、Wan 2.7 等异步视频生成 API 并轮询任务状态，采用按量预付计费。",
+    "categories": [
+      "agent-skills",
+      "mcp-servers",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "skill",
+      "mcp",
+      "api"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "generate",
+      "render"
+    ],
+    "inputs": [
+      "prompt",
+      "image"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "usage-based",
+      "credits"
+    ],
+    "freeTier": false,
+    "apiPricing": "usage-based",
+    "openSource": true,
+    "license": "MIT",
+    "demo": {
+      "type": "og-image",
+      "url": "https://kunavo.com/en/pricing/opengraph-image-ptzax/share?91b692cd9c641e90",
+      "source": "https://kunavo.com/pricing",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:skill": "Ships the `kunavo` skill reading catalog prices, stating listed video cost before rendering, and polling saved job IDs (cooldk/kunavo-claude-plugin SKILL.md).",
+      "controlSurface:mcp": "Includes `kunavo-mcp` (`npx -y kunavo-mcp`) exposing `list_models`, `generate_video`, `get_task`, and `get_balance` (cooldk/kunavo-claude-plugin README.md).",
+      "controlSurface:api": "OpenAI-compatible gateway at `https://api.kunavo.com/v1` with `POST /v1/videos` + `GET /v1/videos/{id}` async video endpoints (kunavo.com/docs/video).",
+      "autonomy": "Skill reads live catalog prices, submits a job once, polls task progress by ID, and stops when balance is low (cooldk/kunavo-claude-plugin SKILL.md).",
+      "openSource": "Published on GitHub under the MIT license in `cooldk/kunavo-claude-plugin` (`license: MIT` in SKILL.md).",
+      "freeTier": "Pay-as-you-go pre-paid wallet starting from a $10 Starter deposit with no subscription (kunavo.com/pricing)."
+    },
+    "officialResources": {
+      "regionalNotice": "Open-source MIT Claude Code plugin paired with Kunavo's paid prepaid API gateway.",
+      "regionalNoticeZh": "MIT 开源 Claude Code 插件，需配置 Kunavo 预付 API 密钥调用云端模型网关。",
+      "links": [
+        {
+          "label": "Claude Code plugin & kunavo skill",
+          "labelZh": "Claude Code 插件与 kunavo 技能源码",
+          "url": "https://github.com/cooldk/kunavo-claude-plugin/tree/main/skills/kunavo",
+          "region": "global",
+          "kind": "plugin",
+          "detail": "MIT plugin adding the `kunavo` skill and sensitive API-key configuration.",
+          "detailZh": "MIT 开源插件，提供 kunavo 技能与密钥安全配置。",
+          "command": "/plugin marketplace add cooldk/kunavo-claude-plugin && /plugin install kunavo@kunavo"
+        },
+        {
+          "label": "kunavo-mcp npm package",
+          "labelZh": "kunavo-mcp 官方 npm 包",
+          "url": "https://www.npmjs.com/package/kunavo-mcp",
+          "region": "global",
+          "kind": "package",
+          "detail": "MCP server package for model lookup, video jobs, and balance queries.",
+          "detailZh": "用于查询模型报价、提交视频任务与查看余额的 MCP 服务包。",
+          "command": "npx -y kunavo-mcp"
+        },
+        {
+          "label": "Kunavo video generation API docs",
+          "labelZh": "Kunavo 视频生成 API 文档",
+          "url": "https://kunavo.com/docs/video",
+          "region": "global",
+          "kind": "guide",
+          "detail": "Sync `POST /v1/video/generations` and async `POST /v1/videos` endpoint guide.",
+          "detailZh": "同步与异步视频生成 API 接口及轮询开发文档。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://github.com/cooldk/kunavo-claude-plugin",
+    "verified_at": "2026-12-12"
+  },
+  {
+    "slug": "tago-movie",
+    "name": "Tago Movie",
+    "url": "https://tago.movie/",
+    "pricingUrl": null,
+    "summary": "Agent-assisted web studio for AI short dramas and scripted sequences with reusable character/voice/scene assets, a 6-step storyboard pipeline, canvas shot refinement, subtitles, and upscaling.",
+    "summaryZh": "Tago Movie 是面向 AI 短剧与叙事短片的网页工作室，提供故事大纲、分集剧本、角色/音色/场景资产跨集复用、六步 Agent 引导流程、画布单镜头精修以及字幕与高清处理。免费注册提示赠送 300 积分，暂无公开独立定价页与导出格式说明。",
+    "categories": [
+      "generative-edit",
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "app"
+    ],
+    "autonomy": "copilot",
+    "editOps": [
+      "story",
+      "storyboard",
+      "generate",
+      "generative-edit",
+      "captions"
+    ],
+    "inputs": [
+      "prompt",
+      "script"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "credits"
+    ],
+    "freeTier": null,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "demo": null,
+    "evidence": {
+      "controlSurface:app": "Browser-based creative canvas supporting free and paid accounts with shot script, framing, and duration edits (tago.movie).",
+      "autonomy": "You bring the idea or script and the Agent guides six structured stages while users review and refine individual shots (tago.movie)."
+    },
+    "note": "Homepage states 300 signup credits ('Sign up free, get 300 credits') with in-app billing rules; no public pricing page or documented export formats were available at verification time.",
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://tago.movie/",
+    "verified_at": "2026-12-12"
   }
 ]
