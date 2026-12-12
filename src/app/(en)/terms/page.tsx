@@ -22,7 +22,7 @@ export default function TermsPage() {
       />
       <Crumbs items={[{ name: "Directory", href: "/" }, { name: "Terms" }]} />
       <h1 className="font-heading text-5xl">Terms of Service</h1>
-      <p>Last updated 11 December 2026.</p>
+      <p>Last updated 12 December 2026.</p>
       <p>
         FrameStack (framestack.tools) is a reference directory operated by{" "}
         <strong>{operator.legalName}</strong> ({operator.jurisdiction}), with its principal office at{" "}
@@ -57,10 +57,10 @@ export default function TermsPage() {
       </h2>
       <ul className="list-disc space-y-1.5 pl-5">
         <li>
-          <strong>Eligibility &amp; Rejection Criteria:</strong> Submitted products must be active AI video editing tools, NLE plugins, MCP servers, CLI agent skills, or rendering/video APIs with live public documentation and pricing pages. Generic thin wrappers, dead URLs, deceptive clones, or off-topic sites are rejected regardless of payment status.
+          <strong>3-Point Eligibility &amp; Rejection Criteria:</strong> Submitted products must (1) expose a verifiable agent/programmatic interface (<code>MCP</code>, <code>API</code>, <code>CLI</code>, <code>SDK</code>, <code>Agent Skill</code>, or <code>NLE plugin</code>) or be a dedicated video editor with publicly documented edit operations and export formats; (2) provide login-free public docs AND a live pricing page (or open-source license) supporting at least 3 primary-source evidence checks; and (3) link only live, non-404 URLs. Closed generic web wrappers without interfaces or pricing pages, dead URLs, deceptive clones, and off-topic sites are rejected regardless of payment status.
         </li>
         <li>
-          <strong>Free Listing Queue:</strong> Free submissions submitted on <code>/submit</code> are reviewed in monthly editorial batches (no guaranteed SLA or ETA). Approved free listings receive a standard English card with a <code>rel=&quot;nofollow ugc&quot;</code> external link. Displaying our optional{" "}
+          <strong>Free Listing Queue:</strong> Free submissions submitted on <code>/submit</code> enter bi-weekly/monthly editorial review batches (2–3 weeks, no guaranteed SLA). Approved free listings receive a standard English card with a <code>rel=&quot;nofollow ugc&quot;</code> external link. Displaying our optional{" "}
           <a className="text-primary underline" href="/badge">Listed on FrameStack badge</a> moves eligible free submissions into the weekly review queue without guaranteeing approval.
         </li>
         <li>

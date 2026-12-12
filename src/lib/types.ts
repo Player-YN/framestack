@@ -53,6 +53,7 @@ export interface Tool {
   note?: string | null;
   officialResources?: OfficialResources | null;
   existingInCatalog?: boolean;
+  freeNofollow?: boolean;
 }
 
 export interface HubFaq {

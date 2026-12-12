@@ -132,6 +132,59 @@ async function sendInboxEmail(record: InboxRecord): Promise<boolean> {
   }
 }
 
+async function sendSubmitterAckEmail(record: Extract<InboxRecord, { kind: "listing" }>): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) return;
+  const text = [
+    `Hi ${record.name} team,`,
+    "",
+    `We received your submission for ${record.name} (${record.website}) on FrameStack (Submission ID: ${record.id}).`,
+    "",
+    "What happens next — Free Queue vs. Fast-Track ($49):",
+    "1) Free Editorial Queue (monthly batches, no guaranteed ETA): Submissions are screened against our 3-point rubric:",
+    "   • Verifiable agent/programmatic interface (MCP, API, CLI, SDK, Skill, NLE plugin) or dedicated editor with documented capabilities & exports",
+    "   • Public, login-free docs and pricing page (or open-source license) supporting >= 3 primary-source checks",
+    "   • Approved free listings receive a standard English card with rel=\"nofollow ugc\".",
+    "   Tip: Adding an optional Listed on FrameStack badge (https://framestack.tools/badge) moves eligible free listings to the weekly review queue.",
+    "",
+    "2) Launching now or want 48h priority + dofollow SEO? Fast-Track ($49 one-time, zero auto-renew):",
+    "   • 48-business-hour editorial review & publish SLA (100% refund if ineligible)",
+    "   • Permanent dofollow backlink (rel=\"noopener\"), bilingual EN + ZH rich card, MCP/CLI setup block, A vs B inclusion, and instant IndexNow ping",
+    "   • Details: https://framestack.tools/sponsor#fast-track",
+    "   • Direct Stripe checkout ($49): https://buy.stripe.com/bJe5kC0P0a2oe2H13p3AY05",
+    "",
+    "3) Want homepage top-of-funnel visibility? Check our 5-slide TV spotlight Sponsor Slot ($149 / 30 days, max 2 site-wide):",
+    "   • https://framestack.tools/sponsor#featured",
+    "",
+    "Best regards,",
+    "FrameStack Editorial Team",
+    "https://framestack.tools",
+  ].join("\n");
+
+  try {
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "FrameStack Team <contact@framestack.tools>",
+        to: [record.email],
+        reply_to: "contact@framestack.tools",
+        subject: `Received: ${record.name} — FrameStack Free Queue vs. 48h Fast-Track ($49)`,
+        text,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch (error) {
+    console.warn("[framestack] submitter ack email failed", {
+      id: record.id,
+      message: error instanceof Error ? error.message : "unknown",
+    });
+  }
+}
+
 export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
   let wroteWebhook = false;
   if (process.env.SUBMISSIONS_WEBHOOK_URL) {
@@ -147,6 +200,10 @@ export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
   }
   const wroteFile = await writeRecord(record);
   const sentEmail = !wroteFile && !wroteWebhook ? await sendInboxEmail(record) : false;
+
+  if (sentEmail && record.kind === "listing") {
+    await sendSubmitterAckEmail(record);
+  }
 
   if (!wroteFile && !wroteWebhook && !sentEmail) {
     // On Vercel without SUBMISSIONS_WEBHOOK_URL or RESEND_API_KEY, do NOT pretend durable persistence

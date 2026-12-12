@@ -40,11 +40,12 @@ export interface OutboundTarget {
 
 /**
  * Affiliate-enabled tools route through `/go/[slug]` with `rel="sponsored noopener"`.
- * Non-affiliate editorial tools link directly to the vendor URL with `rel="noopener"`
+ * Basic unboosted free listings marked `freeNofollow: true` use `rel="nofollow ugc noopener"`.
+ * Editorial benchmark tools link directly to the vendor URL with `rel="noopener"`
  * (preserving referrer attribution so vendors see framestack.tools in their analytics).
  */
 export function outboundLink(
-  tool: { slug: string; url: string; pricingUrl?: string | null },
+  tool: { slug: string; url: string; pricingUrl?: string | null; freeNofollow?: boolean },
   target: "site" | "pricing" = "site",
   src = "tool",
 ): OutboundTarget {
@@ -62,7 +63,7 @@ export function outboundLink(
   const direct = target === "pricing" && tool.pricingUrl ? tool.pricingUrl : tool.url;
   return {
     href: direct,
-    rel: "noopener",
+    rel: tool.freeNofollow ? "nofollow ugc noopener" : "noopener",
     isAffiliate: false,
   };
 }

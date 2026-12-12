@@ -39,13 +39,13 @@ export const copyGroups: CopyGroup[] = [
   { id: "compareIndex", date: "2026-12-11", sources: ["src/app/(en)/compare/page.tsx", "src/app/(zh)/zh/compare/page.tsx", "src/components/compare-picker.tsx"] },
   { id: "category", date: "2026-12-09", sources: ["src/components/views/hub-view.tsx", "src/data/hubs.ts", "src/app/(en)/category/[slug]/page.tsx", "src/app/(zh)/zh/category/[slug]/page.tsx"] },
   { id: "sponsor", date: "2026-12-11", sources: ["src/components/views/sponsor-view.tsx", "src/components/views/sponsor-with-faq.tsx", "src/app/(en)/sponsor/page.tsx", "src/app/(zh)/zh/sponsor/page.tsx"] },
-  { id: "submit", date: "2026-12-11", sources: ["src/app/(en)/submit/page.tsx", "src/app/(zh)/zh/submit/page.tsx"] },
+  { id: "submit", date: "2026-12-12", sources: ["src/app/(en)/submit/page.tsx", "src/app/(zh)/zh/submit/page.tsx"] },
   { id: "about", date: "2026-12-11", sources: ["src/app/(en)/about/page.tsx", "src/app/(zh)/zh/about/page.tsx"] },
   { id: "contact", date: "2026-12-11", sources: ["src/app/(en)/contact/page.tsx", "src/app/(zh)/zh/contact/page.tsx"] },
   { id: "newsletter", date: "2026-12-08", sources: ["src/app/(en)/newsletter/page.tsx", "src/app/(zh)/zh/newsletter/page.tsx"] },
   { id: "badge", date: "2026-12-11", sources: ["src/app/(en)/badge/page.tsx", "src/app/(zh)/zh/badge/page.tsx", "src/components/badge-builder.tsx"] },
   { id: "privacy", date: "2026-12-11", sources: [] },
-  { id: "terms", date: "2026-12-11", sources: [] },
+  { id: "terms", date: "2026-12-12", sources: [] },
 ];
 
 const copyById = new Map(copyGroups.map((group) => [group.id, group]));

@@ -99,10 +99,48 @@ export function SubmitForm({
   }
 
   if (done) {
+    const p = zh ? "/zh" : "";
     return (
-      <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-6" role="status">
-        <h2 className="font-heading text-2xl">{zh ? "已收到申请，等待人工审核。" : "Application received for review."}</h2>
-        <p className="text-sm text-muted-foreground">{zh ? "工具收录免费，属性将依据官网核验。" : "Vendor listings are free. Attributes are checked against official sources."}</p>
+      <div className="flex flex-col gap-5" role="status">
+        <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-6">
+          <h2 className="font-heading text-2xl">{zh ? "已收到申请，等待人工审核。" : "Application received for review."}</h2>
+          <p className="text-sm text-muted-foreground">{zh ? "工具收录免费，属性将依据官网核验。" : "Vendor listings are free. Attributes are checked against official sources."}</p>
+        </div>
+
+        <div className="flex flex-col gap-4 rounded-2xl border border-primary/50 bg-surface-1/90 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              {zh ? "跳过 2–3 周免费排队 · 48 小时优先上架 ($49)" : "Skip the 2–3 week queue · Publish in 48h ($49)"}
+            </p>
+            <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] text-primary">
+              {zh ? "一次性买断 · 不自动续费" : "One-time · Zero auto-renew"}
+            </span>
+          </div>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {zh
+              ? "免费申请按月度/双周批次审核且使用 rel=\"nofollow ugc\" 基础卡片。如果您正在发布窗口期，可升级快速收录详情包："
+              : "Free submissions enter our monthly editorial queue with a basic card and rel=\"nofollow ugc\". Launching now? Upgrade to Fast-Track & Rich SEO/GEO Profile:"}
+          </p>
+          <ul className="list-disc space-y-1 pl-5 text-sm text-foreground/90">
+            <li>{zh ? "48 个工作小时内优先完成核验并上线（不通过全额退款）" : "48-business-hour verification & publish SLA (100% refund if ineligible)"}</li>
+            <li>{zh ? "永久 dofollow 外链、中英双语富媒体详情页与 MCP/CLI 配置栏" : "Permanent dofollow link, bilingual EN+ZH card, and MCP/CLI setup block"}</li>
+            <li>{zh ? "优先纳入 A vs B 长尾对比页、framestack-mcp 与 IndexNow 秒推" : "Priority inclusion in A vs B comparisons, framestack-mcp & IndexNow ping"}</li>
+          </ul>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href={`${p}/sponsor#fast-track`}
+              className="btn-primary rounded-full px-5 text-sm"
+            >
+              {zh ? "升级 48 小时快速收录 ($49) →" : "Upgrade to Fast-Track ($49) →"}
+            </a>
+            <a
+              href={`${p}/badge`}
+              className="font-mono text-xs text-muted-foreground underline underline-offset-4 hover:text-primary"
+            >
+              {zh ? "或挂载免费徽章进入周审队列" : "Or embed free badge for weekly queue"}
+            </a>
+          </div>
+        </div>
       </div>
     );
   }

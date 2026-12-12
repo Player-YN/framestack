@@ -48,15 +48,15 @@ export default function SubmitPage() {
         </div>
         <ul className="list-disc space-y-1.5 pl-5 text-muted-foreground">
           <li>
-            <strong className="text-foreground">Eligibility:</strong> Must be an active AI video editing tool, NLE plugin, MCP server, CLI skill, or render API with live public docs/pricing. Generic wrappers, dead URLs, and off-topic sites are rejected.
+            <strong className="text-foreground">3-Point Quality Bar:</strong> (1) Verifiable agent/programmatic interface (<code>MCP</code>, <code>API</code>, <code>CLI</code>, <code>SDK</code>, <code>Skill</code>, or <code>NLE plugin</code>) or dedicated video editor with documented edit ops &amp; exports; (2) login-free public docs AND pricing page (or OSS repo license) supporting &ge; 3 evidence checks; (3) working non-404 demo/media links. Thin closed web wrappers and broken links are rejected.
           </li>
           <li>
-            <strong className="text-foreground">Free Queue:</strong> Reviewed in monthly editorial batches (no SLA), with a basic English card and <code>rel=&quot;nofollow ugc&quot;</code> link. Adding our optional{" "}
+            <strong className="text-foreground">Free Queue (2–3 Weeks):</strong> Reviewed in monthly/bi-weekly batches (no SLA), publishing a basic English card with <code>rel=&quot;nofollow ugc&quot;</code>. Adding our optional{" "}
             <Link href="/badge" className="text-primary underline">Listed on FrameStack badge</Link> moves eligible free submissions to the weekly review queue.
           </li>
           <li>
             <strong className="text-foreground">Need 48h publish + dofollow?</strong> Upgrade anytime to{" "}
-            <Link href="/sponsor#fast-track" className="text-primary underline">Fast-Track &amp; Rich SEO/GEO Profile ($49 one-time)</Link> for 48h publish, permanent <code>dofollow</code> link, bilingual EN+ZH rich card, and dataset/MCP sync.
+            <Link href="/sponsor#fast-track" className="text-primary underline">Fast-Track &amp; Rich SEO/GEO Profile ($49 one-time)</Link> for 48h publish, permanent <code>dofollow</code> link, bilingual EN+ZH rich card, A vs B comparison coverage, and dataset/MCP/IndexNow sync.
           </li>
         </ul>
       </aside>

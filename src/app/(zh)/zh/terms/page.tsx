@@ -23,7 +23,7 @@ export default function TermsPageZh() {
       />
       <Crumbs items={[{ name: "目录", href: "/zh" }, { name: "条款" }]} />
       <h1 className="font-heading text-5xl">服务条款</h1>
-      <p>最近更新：2026 年 12 月 11 日。</p>
+      <p>最近更新：2026 年 12 月 12 日。</p>
       <p>
         FrameStack（framestack.tools）是由 <strong>{operator.legalName}</strong>（美国怀俄明州有限责任公司，{operator.jurisdiction}）运营的参考性目录，主要办公地址为{" "}
         {operator.address.formatted}（母公司网站：{" "}
@@ -52,10 +52,10 @@ export default function TermsPageZh() {
       </h2>
       <ul className="list-disc space-y-1.5 pl-5">
         <li>
-          <strong>准入门槛与拒收标准：</strong>提交产品须为真实在运营的 AI 视频编辑工具、NLE 插件、MCP 服务器、CLI Agent 技能或视频渲染 API，且具备可公开访问的官网、功能说明或定价文档。纯套壳应用、死链、仿冒站或无关产品无论是否付费均不予通过。
+          <strong>三项硬性准入门槛与拒收标准：</strong>提交产品须同时满足：(1) 具备可验证的 Agent/程序化控制面（<code>MCP</code>、<code>API</code>、<code>CLI</code>、<code>SDK</code>、<code>Skill</code> 或 <code>NLE 插件</code>），或为文档明确写明剪辑操作与导出格式的专用视频编辑器；(2) 提供免登录可访问的公开产品文档与价格页（或 GitHub 开源协议），足以支持不少于 3 条官网原文核验；(3) 官网与演示链接均真实有效无 404。无公开接口与价格页的封闭网页套壳站、死链、仿冒站及无关产品无论是否付费均直接拒收。
         </li>
         <li>
-          <strong>免费收录队列机制：</strong>通过 <code>/zh/submit</code> 提交的免费申请按月批量人工审核，不承诺上线时间（SLA）；通过后上线基础英文档案，外链标记 <code>rel=&quot;nofollow ugc&quot;</code>。在官网或 GitHub README 挂载{" "}
+          <strong>免费收录队列机制：</strong>通过 <code>/zh/submit</code> 提交的免费申请进入约 2–3 周/按月批量人工审核队列（不承诺上线 SLA）；通过后上线基础英文档案，外链标记 <code>rel=&quot;nofollow ugc&quot;</code>。在官网或 GitHub README 挂载{" "}
           <a className="text-primary underline" href="/zh/badge">FrameStack 收录徽章</a> 的符合条件产品，可进入每周优先审核队列（不改变内容审核标准）。
         </li>
         <li>

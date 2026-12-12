@@ -187,6 +187,7 @@ export function toCompact(tool: Tool, locale: Locale): CompactTool {
     ev,
     verifiedAt: tool.verified_at,
     verifiedCount: score(tool),
+    ...(tool.freeNofollow ? { freeNofollow: true } : {}),
   };
 }
 

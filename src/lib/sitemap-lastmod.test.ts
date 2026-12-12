@@ -63,7 +63,7 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   assert.equal(lastmodForPath("/pricing"), null);
   assert.equal(lastmodForPath("/zh/pricing"), null);
   assert.equal(lastmodForPath("/sponsor"), "2026-12-11");
-  assert.equal(lastmodForPath("/submit"), "2026-12-11");
+  assert.equal(lastmodForPath("/submit"), "2026-12-12");
   assert.equal(lastmodForPath("/category/chat-editors"), "2026-12-09");
   assert.equal(lastmodForPath("/zh/category/chat-editors"), "2026-12-09");
   assert.equal(lastmodForPath("/about"), "2026-12-11");
@@ -75,12 +75,12 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
 test("legal lastmod matches the date printed on the page", () => {
   assert.equal(lastmodForPath("/privacy"), "2026-12-11");
   assert.equal(lastmodForPath("/zh/privacy"), "2026-12-11");
-  assert.equal(lastmodForPath("/terms"), "2026-12-11");
-  assert.equal(lastmodForPath("/zh/terms"), "2026-12-11");
+  assert.equal(lastmodForPath("/terms"), "2026-12-12");
+  assert.equal(lastmodForPath("/zh/terms"), "2026-12-12");
   assert.match(read("src/app/(en)/privacy/page.tsx"), /Last updated 11 December 2026/);
   assert.match(read("src/app/(zh)/zh/privacy/page.tsx"), /2026 年 12 月 11 日/);
-  assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 11 December 2026/);
-  assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 12 月 11 日/);
+  assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 12 December 2026/);
+  assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 12 月 12 日/);
 });
 
 test("every sitemap path has its own content day and the set is not one stamp", () => {
@@ -106,8 +106,8 @@ test("every sitemap path has its own content day and the set is not one stamp", 
     const day = lastmodForPath(`/tools/${tool.slug}`);
     assert.equal(day, latestDay(["2026-12-11", tool.verified_at]));
   }
-  assert.equal(lastmodForPath("/tools/kling-o1"), "2026-12-11");
-  assert.equal(lastmodForPath("/zh/tools/kling-o1"), "2026-12-11");
+  assert.equal(lastmodForPath("/tools/kling-o1"), "2026-12-12");
+  assert.equal(lastmodForPath("/zh/tools/kling-o1"), "2026-12-12");
   assert.equal(lastmodForPath("/tools/remotion"), "2026-12-11");
 });
 

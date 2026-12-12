@@ -42,6 +42,7 @@ export interface CompactTool extends Filterable {
   ev: string[];
   verifiedAt?: string;
   verifiedCount?: number;
+  freeNofollow?: boolean;
 }
 
 export const FACET_KEYS: FacetKey[] = ["control", "autonomy", "ops", "export", "hosting", "pricing", "free", "oss"];
