@@ -2020,7 +2020,7 @@
       "license": "vendor-owned; use as linked preview/fair-use attribution, do not rehost without permission"
     },
     "evidence": {
-      "controlSurface:mcp": "Official Global remote MCP (Streamable HTTP + OAuth 2.1 DCR + S256 PKCE): https://kling.ai/mcp (plugin config also uses https://kling.ai/mcp/plugin); China connects to https://klingai.com/mcp/plugin.",
+      "controlSurface:mcp": "Official Global remote MCP endpoint: https://kling.ai/mcp/plugin (Streamable HTTP + OAuth 2.1 DCR + PKCE; guide at kling.ai/app/mcp/guide); China accounts connect to https://klingai.com/mcp/plugin.",
       "controlSurface:cli": "Official npm packages @klingai/cli-global and @klingai/cli-cn ship the Kling AI CLI for image/video generation, reusable Elements, and motion control as a thin MCP client.",
       "controlSurface:skill": "Official Claude, Cursor, ChatGPT/Codex, Antigravity, OpenClaw, WorkBuddy, and Pi plugins plus Agent Skills CLI (npx skills add klingai-tech/skills).",
       "controlSurface:app": "Create and edit images, generate videos, reuse Elements, and check Kling tasks and credits via the Kling AI studio on kling.ai (Global) or klingai.com (China).",
@@ -2028,12 +2028,12 @@
     },
     "agent_features_since": "2025-12",
     "agent_features_source": "https://kling.ai/release-note/release-notes/vaxrndo66h",
-    "verified_at": "2026-12-12",
-    "note": "Global (kling.ai, MCP https://kling.ai/mcp & https://kling.ai/mcp/plugin) and China (klingai.com, MCP https://klingai.com/mcp/plugin) use separate account regions, OAuth endpoints, credits, and tasks. Global suite adds ChatGPT/Codex, Antigravity, OpenClaw, WorkBuddy, Pi, and Agent Skills CLI (npx skills add klingai-tech/skills).",
+    "verified_at": "2026-12-13",
+    "note": "Global (kling.ai, MCP https://kling.ai/mcp/plugin) and China (klingai.com, MCP https://klingai.com/mcp/plugin) use separate account regions, OAuth endpoints, credits, and tasks. Global suite adds ChatGPT/Codex, Antigravity, OpenClaw, WorkBuddy, Pi, and Agent Skills CLI (npx skills add klingai-tech/skills).",
     "officialResources": {
       "regionalNotice": "Kling AI Global (kling.ai) and China (klingai.com) operate as separate account regions with distinct OAuth endpoints, credits, Elements, and task histories. Install the region-matched plugin or CLI package for your account.",
       "regionalNoticeZh": "可灵 AI 国际区（kling.ai）与中国区（klingai.com）为相互独立的账号区域，OAuth 端点、灵感值/积分、主体（Elements）与任务记录互不互通。请根据账号所属区域选择对应的指南、插件与 CLI 包。",
-      "globalEndpoint": "https://kling.ai/mcp",
+      "globalEndpoint": "https://kling.ai/mcp/plugin",
       "chinaEndpoint": "https://klingai.com/mcp/plugin",
       "links": [
         {
@@ -2042,8 +2042,9 @@
           "url": "https://kling.ai/app/mcp/guide",
           "region": "global",
           "kind": "guide",
-          "detail": "Official Global region docs for Streamable HTTP OAuth 2.1 DCR + PKCE remote MCP (https://kling.ai/mcp), CLI, and multi-client setup.",
-          "detailZh": "面向 kling.ai 国际区账号的官方 Streamable HTTP + OAuth 2.1 远程 MCP（https://kling.ai/mcp）、CLI 与多端插件接入指南。"
+          "detail": "Official Global setup guide for the remote OAuth MCP endpoint (https://kling.ai/mcp/plugin), CLI usage, and multi-client plugins.",
+          "detailZh": "面向 kling.ai 国际区账号的官方远程 OAuth MCP 接入指南（端点：https://kling.ai/mcp/plugin）、CLI 用法与多端插件说明。",
+          "command": "https://kling.ai/mcp/plugin"
         },
         {
           "label": "Agent Skills & CLI (klingai-tech/skills)",
@@ -6934,5 +6935,88 @@
     "agent_features_since": "2026-12",
     "agent_features_source": "https://tago.movie/",
     "verified_at": "2026-12-12"
+  },
+  {
+    "slug": "zsky-ai",
+    "name": "ZSky AI",
+    "url": "https://zsky.ai/mcp-setup",
+    "pricingUrl": "https://zsky.ai/pricing",
+    "summary": "Hosted cloud MCP server (https://zsky.ai/mcp) and ChatGPT/Claude app that generates images and 5–10s HD video clips with synchronized audio directly inside chat, with an unlimited queued free tier and Pro/Max plans.",
+    "summaryZh": "ZSky AI 提供托管远程 MCP 服务器（https://zsky.ai/mcp）与 ChatGPT/Claude 对话应用，支持先生成图片再同对话动画化为 5–10 秒带音轨高清视频；含不限次排队免费档及 Pro/Max 订阅。",
+    "categories": [
+      "mcp-servers",
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "mcp",
+      "chat",
+      "api",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "generate",
+      "render"
+    ],
+    "inputs": [
+      "prompt",
+      "image"
+    ],
+    "exports": [],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": "usage-based",
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://zsky.ai/images/og/pricing.png",
+      "source": "https://zsky.ai/pricing",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Add custom connector with URL https://zsky.ai/mcp; supports ChatGPT, Claude, Codex, Claude Code, Grok, and Gemini CLI (zsky.ai/mcp-setup).",
+      "controlSurface:chat": "Type @ZSky in ChatGPT or enable ZSky connector in Claude to generate images and animate clips directly in chat (zsky.ai/mcp-setup).",
+      "controlSurface:api": "Developer API link and separate API billing documented alongside MCP setup (zsky.ai/mcp-setup).",
+      "controlSurface:app": "Web studio offering gallery storage, 1080p audio-synced video, and instant queue priority on Pro/Max plans (zsky.ai/pricing).",
+      "autonomy": "Connect ZSky via MCP to Claude, Codex, Claude Code, or ChatGPT to generate a still and animate that image inside one agent workflow (zsky.ai/mcp-setup).",
+      "freeTier": "Unlimited free images and 5-second Fast HD video clips (one at a time, queued, watermarked, public by default) with no credit card; Pro $19/mo, Max $99/mo (zsky.ai/pricing, zsky.ai/blog/free-ai-video-and-images-in-chatgpt)."
+    },
+    "officialResources": {
+      "regionalNotice": "Free queued generation is shared across ChatGPT, Claude, Codex, and Claude Code; Pro ($19/mo) and Max ($99/mo) remove queues and watermarks.",
+      "regionalNoticeZh": "同一 ZSky 免费账号可用于 ChatGPT、Claude、Codex 与 Claude Code 排队生成；Pro（$19/月）与 Max（$99/月）提供无排队无水印加速。",
+      "globalEndpoint": "https://zsky.ai/mcp",
+      "links": [
+        {
+          "label": "ZSky MCP Setup Guide",
+          "labelZh": "ZSky MCP 多客户端配置指南",
+          "url": "https://zsky.ai/mcp-setup",
+          "region": "global",
+          "kind": "guide",
+          "detail": "Official remote OAuth MCP endpoint (https://zsky.ai/mcp) setup for Claude, ChatGPT, Codex, Claude Code, Grok, and Gemini CLI.",
+          "detailZh": "涵盖 Claude、ChatGPT、Codex、Claude Code、Grok 与 Gemini CLI 的远程 OAuth MCP 配置步骤。",
+          "command": "https://zsky.ai/mcp"
+        },
+        {
+          "label": "ZSky AI Pricing & Free Tier",
+          "labelZh": "ZSky AI 定价与免费档说明",
+          "url": "https://zsky.ai/pricing",
+          "region": "global",
+          "kind": "guide",
+          "detail": "Unlimited free tier terms alongside Pro ($19/mo) and Max ($99/mo) subscription options.",
+          "detailZh": "永久免费排队档规则以及 Pro（$19/月）、Max（$99/月）套餐详情。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://zsky.ai/blog/free-ai-video-and-images-in-chatgpt",
+    "verified_at": "2026-12-13"
   }
 ]

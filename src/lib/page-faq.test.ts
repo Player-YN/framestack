@@ -412,7 +412,7 @@ test("tool FAQs stay on catalog cells for every tool, including empty and noted 
       else assert.equal(faq.some((item) => item.q.includes("note") || item.q.includes("说明")), false);
     }
   }
-  assert.equal(tools.length, 120);
+  assert.equal(tools.length, 121);
   assert.equal(answer(pageFacts(noted, "en").faq, `What note does this page show for ${noted.name}?`), noted.note);
 });
 
@@ -731,7 +731,7 @@ test("alternatives and compare index FAQs repeat only the facts already shown on
   assert.deepEqual(shared.rest, legacy.rest);
   const listedPairs = legacy.sections.reduce((count, section) => count + section.pairs.length, 0) + legacy.rest.length;
   assert.equal(listedPairs, comparePairs.length);
-  assert.equal(tools.length, 120);
+  assert.equal(tools.length, 121);
 
   for (const locale of ["en", "zh"] as const) {
     const alternatives = alternativesIndexPageFaq(locale);

@@ -87,8 +87,8 @@ test("every sitemap path has its own content day and the set is not one stamp", 
   const paths = allSitePaths().map((entry) => entry.path);
   const existing = paths.filter((path) => !isMarketPath(path));
   const market = paths.filter(isMarketPath);
-  assert.equal(existing.length, 607);
-  assert.equal(new Set(existing).size, 607);
+  assert.equal(existing.length, 610);
+  assert.equal(new Set(existing).size, 610);
   assert.deepEqual(market, marketIndexablePaths());
   assert.equal(new Set(paths).size, paths.length);
   const days = paths.map((path) => {
@@ -106,8 +106,8 @@ test("every sitemap path has its own content day and the set is not one stamp", 
     const day = lastmodForPath(`/tools/${tool.slug}`);
     assert.equal(day, latestDay(["2026-12-11", tool.verified_at]));
   }
-  assert.equal(lastmodForPath("/tools/kling-o1"), "2026-12-12");
-  assert.equal(lastmodForPath("/zh/tools/kling-o1"), "2026-12-12");
+  assert.equal(lastmodForPath("/tools/kling-o1"), "2026-12-13");
+  assert.equal(lastmodForPath("/zh/tools/kling-o1"), "2026-12-13");
   assert.equal(lastmodForPath("/tools/remotion"), "2026-12-11");
 });
 
