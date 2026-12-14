@@ -31,7 +31,7 @@ export interface CopyGroup {
  */
 export const copyGroups: CopyGroup[] = [
   { id: "home", date: "2026-12-11", sources: ["src/components/views/home-view.tsx", "src/components/home-banner-carousel.tsx", "src/components/workflow-tracks.tsx", "src/components/editorial-methodology-band.tsx", "src/app/(en)/page.tsx", "src/app/(zh)/zh/page.tsx"] },
-  { id: "tool", date: "2026-12-11", sources: ["src/components/views/tool-view.tsx", "src/components/tool-official-resources.tsx"] },
+  { id: "tool", date: "2026-12-13", sources: ["src/components/views/tool-view.tsx", "src/components/tool-official-resources.tsx"] },
   { id: "toolsIndex", date: "2026-12-11", sources: ["src/components/views/tools-index-view.tsx", "src/app/(en)/tools/page.tsx", "src/app/(zh)/zh/tools/page.tsx"] },
   { id: "alternativesDetail", date: "2026-12-09", sources: ["src/app/(en)/alternatives/[tool]/page.tsx"] },
   { id: "alternativesIndex", date: "2026-12-11", sources: ["src/app/(en)/alternatives/page.tsx", "src/app/(zh)/zh/alternatives/page.tsx"] },

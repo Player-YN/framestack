@@ -3,14 +3,35 @@ import { CopyButton } from "@/components/copy-button";
 import { SectionHeader } from "@/components/section-header";
 import type { Locale, OfficialResourceLink, Tool } from "@/lib/types";
 
-function regionBadge(region: OfficialResourceLink["region"], zh: boolean) {
-  if (region === "global") {
+function cleanHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+function regionBadge(item: OfficialResourceLink, isRegional: boolean, zh: boolean) {
+  const custom = zh ? item.badgeLabelZh || item.badgeLabel : item.badgeLabel;
+  if (custom) {
+    return {
+      label: custom,
+      className: "border-info-control/45 bg-info-control/10 text-info-control",
+    };
+  }
+  if (!isRegional) {
+    return {
+      label: cleanHost(item.url),
+      className: "border-info-control/45 bg-info-control/10 text-info-control",
+    };
+  }
+  if (item.region === "global") {
     return {
       label: zh ? "国际区 · Global (kling.ai)" : "Global (kling.ai)",
       className: "border-info-control/45 bg-info-control/10 text-info-control",
     };
   }
-  if (region === "china") {
+  if (item.region === "china") {
     return {
       label: zh ? "中国区 · China (klingai.com)" : "China (klingai.com)",
       className: "border-info-export/45 bg-info-export/10 text-info-export",
@@ -32,6 +53,29 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
   const resources = tool.officialResources;
   if (!resources || !resources.links.length) return null;
   const zh = locale === "zh";
+  const isRegional = Boolean(resources.chinaEndpoint);
+  const linkRel = tool.freeNofollow ? "nofollow ugc noopener noreferrer" : "noopener noreferrer";
+  const sectionTitle = isRegional
+    ? zh
+      ? "官方接入指南、插件与分区端点"
+      : "Official setup guides, agent plugins & regional endpoints"
+    : zh
+      ? "官方接入指南与 Agent 资源"
+      : "Official setup guides & agent resources";
+  const bannerTitle = isRegional
+    ? zh
+      ? "国际区 / 中国区独立账号与 OAuth 端点"
+      : "Separate Global vs. China accounts & OAuth endpoints"
+    : zh
+      ? resources.noticeTitleZh || "官方接入与端点说明"
+      : resources.noticeTitle || "Official setup & endpoint summary";
+  const primaryEndpointLabel = isRegional
+    ? zh
+      ? "国际区 MCP 端点 (Global)"
+      : "Global MCP endpoint"
+    : zh
+      ? "官方托管 MCP 端点"
+      : "Hosted MCP endpoint";
 
   return (
     <section
@@ -41,7 +85,7 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
     >
       <SectionHeader
         id="official-resources-title"
-        title={zh ? "官方接入指南、插件与分区端点" : "Official setup guides, agent plugins & regional endpoints"}
+        title={sectionTitle}
         desc={
           zh
             ? `所有链接与包名均对照官方仓库与注册表核验（核验日期 ${tool.verified_at}）。`
@@ -57,19 +101,19 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
           <div className="flex min-w-0 flex-1 flex-col gap-3">
             <div className="space-y-1">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                {zh ? "国际区 / 中国区独立账号与 OAuth 端点" : "Separate Global vs. China accounts & OAuth endpoints"}
+                {bannerTitle}
               </p>
               <p className="text-sm leading-relaxed text-foreground/90">
                 {zh ? resources.regionalNoticeZh : resources.regionalNotice}
               </p>
             </div>
             {(resources.globalEndpoint || resources.chinaEndpoint) ? (
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className={resources.chinaEndpoint ? "grid gap-3 md:grid-cols-2" : "grid gap-3"}>
                 {resources.globalEndpoint ? (
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-background/50 px-3.5 py-2.5">
                     <div className="min-w-0">
                       <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-info-control">
-                        {zh ? "国际区 MCP 端点 (Global)" : "Global MCP endpoint"}
+                        {primaryEndpointLabel}
                       </p>
                       <p className="truncate font-mono text-xs text-foreground">{resources.globalEndpoint}</p>
                     </div>
@@ -103,7 +147,7 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {resources.links.map((item) => {
-          const badge = regionBadge(item.region, zh);
+          const badge = regionBadge(item, isRegional, zh);
           const Icon = kindIcon(item.kind);
           return (
             <article
@@ -125,7 +169,7 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
                     <a
                       href={item.url}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel={linkRel}
                       className="inline-flex items-center gap-1.5 hover:text-primary"
                     >
                       <span>{zh ? item.labelZh : item.label}</span>
@@ -154,7 +198,7 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
                 <a
                   href={item.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={linkRel}
                   className="inline-flex items-center gap-1.5 font-mono text-xs text-primary underline-offset-4 hover:underline"
                 >
                   <span className="truncate">{item.url.replace(/^https?:\/\//, "")}</span>

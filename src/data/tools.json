@@ -6941,8 +6941,8 @@
     "name": "ZSky AI",
     "url": "https://zsky.ai/mcp-setup",
     "pricingUrl": "https://zsky.ai/pricing",
-    "summary": "Hosted cloud MCP server (https://zsky.ai/mcp) and ChatGPT/Claude app that generates images and 5–10s HD video clips with synchronized audio directly inside chat, with an unlimited queued free tier and Pro/Max plans.",
-    "summaryZh": "ZSky AI 提供托管远程 MCP 服务器（https://zsky.ai/mcp）与 ChatGPT/Claude 对话应用，支持先生成图片再同对话动画化为 5–10 秒带音轨高清视频；含不限次排队免费档及 Pro/Max 订阅。",
+    "summary": "Hosted cloud MCP server (https://zsky.ai/mcp) and ChatGPT/Claude app for generating images and HD video clips with synchronized audio in chat. Free tier includes unlimited queued generation (one 5-second Fast HD video clip at a time); Pro ($19/mo) and Max ($99/mo) plans unlock longer 5–10s clips and instant queue priority.",
+    "summaryZh": "ZSky AI 提供托管远程 MCP 服务器（https://zsky.ai/mcp）与 ChatGPT/Claude 对话应用，支持在对话内生成图片与带音轨高清视频。免费档支持不限次排队生成（每次限排 1 条 5 秒 Fast HD 视频片段）；Pro（$19/月）与 Max（$99/月）套餐解锁 5–10 秒视频与免排队优先加速。",
     "categories": [
       "mcp-servers",
       "prompt-to-video"
@@ -6990,8 +6990,10 @@
       "freeTier": "Unlimited free images and 5-second Fast HD video clips (one at a time, queued, watermarked, public by default) with no credit card; Pro $19/mo, Max $99/mo (zsky.ai/pricing, zsky.ai/blog/free-ai-video-and-images-in-chatgpt)."
     },
     "officialResources": {
-      "regionalNotice": "Free queued generation is shared across ChatGPT, Claude, Codex, and Claude Code; Pro ($19/mo) and Max ($99/mo) remove queues and watermarks.",
-      "regionalNoticeZh": "同一 ZSky 免费账号可用于 ChatGPT、Claude、Codex 与 Claude Code 排队生成；Pro（$19/月）与 Max（$99/月）提供无排队无水印加速。",
+      "noticeTitle": "Single hosted MCP connector & free-tier queue rules",
+      "noticeTitleZh": "单一托管 MCP 端点与免费档排队规则",
+      "regionalNotice": "Single hosted MCP connector at https://zsky.ai/mcp across ChatGPT, Claude, Codex, Claude Code, Grok, and Gemini CLI. Free tier includes unlimited queued images and one queued 5-second Fast HD video clip at a time; Pro ($19/mo) and Max ($99/mo) remove queues and watermarks.",
+      "regionalNoticeZh": "通过单一托管端点 https://zsky.ai/mcp 接入 ChatGPT、Claude、Codex、Claude Code、Grok 与 Gemini CLI。免费档支持不限次排队生图与每次 1 条 5 秒 Fast HD 排队视频；Pro（$19/月）与 Max（$99/月）套餐移除排队限制与水印。",
       "globalEndpoint": "https://zsky.ai/mcp",
       "links": [
         {
@@ -7000,8 +7002,10 @@
           "url": "https://zsky.ai/mcp-setup",
           "region": "global",
           "kind": "guide",
-          "detail": "Official remote OAuth MCP endpoint (https://zsky.ai/mcp) setup for Claude, ChatGPT, Codex, Claude Code, Grok, and Gemini CLI.",
-          "detailZh": "涵盖 Claude、ChatGPT、Codex、Claude Code、Grok 与 Gemini CLI 的远程 OAuth MCP 配置步骤。",
+          "badgeLabel": "ZSky (zsky.ai)",
+          "badgeLabelZh": "ZSky (zsky.ai)",
+          "detail": "Official single hosted OAuth MCP connector (https://zsky.ai/mcp) setup for Claude, ChatGPT, Codex, Claude Code, Grok, and Gemini CLI.",
+          "detailZh": "单一官方远程 OAuth MCP 端点（https://zsky.ai/mcp）在 Claude、ChatGPT、Codex、Claude Code、Grok 与 Gemini CLI 中的配置指南。",
           "command": "https://zsky.ai/mcp"
         },
         {
@@ -7010,8 +7014,10 @@
           "url": "https://zsky.ai/pricing",
           "region": "global",
           "kind": "guide",
-          "detail": "Unlimited free tier terms alongside Pro ($19/mo) and Max ($99/mo) subscription options.",
-          "detailZh": "永久免费排队档规则以及 Pro（$19/月）、Max（$99/月）套餐详情。"
+          "badgeLabel": "ZSky (zsky.ai)",
+          "badgeLabelZh": "ZSky (zsky.ai)",
+          "detail": "Free tier includes unlimited queued images and one queued 5-second Fast HD video clip at a time; Pro ($19/mo) and Max ($99/mo) unlock 5–10s clips and instant priority.",
+          "detailZh": "免费档含不限次排队生图及每次 1 条 5 秒 Fast HD 排队视频；Pro（$19/月）与 Max（$99/月）解锁 5–10 秒视频与优先加速。"
         }
       ]
     },

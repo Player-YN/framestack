@@ -16,9 +16,13 @@ export interface OfficialResourceLink {
   detail: string;
   detailZh: string;
   command?: string;
+  badgeLabel?: string;
+  badgeLabelZh?: string;
 }
 
 export interface OfficialResources {
+  noticeTitle?: string;
+  noticeTitleZh?: string;
   regionalNotice: string;
   regionalNoticeZh: string;
   globalEndpoint?: string;
