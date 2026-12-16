@@ -7024,5 +7024,662 @@
     "agent_features_since": "2026-12",
     "agent_features_source": "https://zsky.ai/blog/free-ai-video-and-images-in-chatgpt",
     "verified_at": "2026-12-13"
+  },
+  {
+    "slug": "wordcut",
+    "name": "WordCut",
+    "url": "https://zzgtylor.github.io/WordCut/",
+    "pricingUrl": "https://github.com/zzgtylor/WordCut/blob/main/LICENSE",
+    "summary": "MIT open-source, local-first transcript video and audio editor with on-device Whisper, local stdio MCP server (wordcut-mcp), CLI, and JavaScript/TypeScript SDK for planning cuts and exporting MP4, SRT, WebVTT, Premiere XML, or FCPXML.",
+    "summaryZh": "WordCut 是一款基于 MIT 开源协议、完全本地运行的逐字稿音视频剪辑工具，内置端侧 Whisper 识别，并提供本地 stdio MCP 服务器（wordcut-mcp）、CLI 与 JS/TS SDK，支持输出 MP4、SRT、WebVTT、Premiere XML 与 FCPXML。",
+    "categories": [
+      "chat-editors",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli",
+      "sdk",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "transcription",
+      "rough-cut",
+      "silence-removal",
+      "captions",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "audio",
+      "transcript",
+      "json"
+    ],
+    "exports": [
+      "mp4",
+      "fcpxml",
+      "xml-premiere",
+      "xml",
+      "json"
+    ],
+    "hosting": [
+      "open-source-self-host"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "MIT",
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://zzgtylor.github.io/WordCut/wordcut-social.png",
+      "source": "https://zzgtylor.github.io/WordCut/",
+      "license": "MIT"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Local stdio MCP server (`node build/wordcut/mcp.js` or `wordcut-mcp`) exposing `wordcut_plan`, `wordcut_suggest`, and `wordcut_export` over JSON (github.com/zzgtylor/WordCut/blob/main/docs/developers.md).",
+      "controlSurface:cli": "Reproducible CLI workflow (`wordcut validate`, `wordcut plan`, `wordcut export`) using local ffprobe and FFmpeg (docs/developers.md).",
+      "controlSurface:sdk": "JavaScript/TypeScript SDK (`plan`, `exportEdit`, `render`) documented with job-v1 and edl-v5 JSON schemas (docs/developers.md).",
+      "controlSurface:app": "Browser transcript editor running on-device Whisper locally with no media upload required (zzgtylor.github.io/WordCut).",
+      "exports:fcpxml": "Exports MP4 media alongside SRT, WebVTT, Premiere XML, and FCPXML timeline files from edited transcript selections (docs/developers.md).",
+      "autonomy": "Coding agents drive transcript cut planning, filler/repetition suggestions, and caption export via stdio MCP JSON tools before local CLI/browser rendering (docs/developers.md)."
+    },
+    "officialResources": {
+      "noticeTitle": "Local stdio MCP server, CLI & SDK (MIT Open Source)",
+      "noticeTitleZh": "本地 stdio MCP 服务、CLI 与 SDK（MIT 开源免上传）",
+      "regionalNotice": "WordCut's MCP server (`wordcut-mcp`) operates over stdio on supplied JSON schemas (`wordcut_plan`, `wordcut_suggest`, `wordcut_export`) without opening network ports or reading local media; use the browser editor or FFmpeg CLI to render final MP4 files.",
+      "regionalNoticeZh": "WordCut 的 stdio MCP 服务（`wordcut-mcp`）仅基于传入的 JSON 结构规划剪辑与导出字幕，不开启网络端口或上传本地素材；实际 MP4 渲染由本地浏览器编辑器或 FFmpeg CLI 完成。",
+      "links": [
+        {
+          "label": "WordCut Developer Docs (MCP / CLI / SDK)",
+          "labelZh": "WordCut 开发者文档（MCP / CLI / SDK）",
+          "url": "https://github.com/zzgtylor/WordCut/blob/main/docs/developers.md",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "GitHub Docs",
+          "badgeLabelZh": "GitHub Docs",
+          "detail": "MIT-licensed CLI commands, JS/TS SDK usage, job schemas, and stdio MCP configuration (`node build/wordcut/mcp.js`).",
+          "detailZh": "涵盖 MIT 开源协议下的 CLI 命令、JS/TS SDK、JSON Schema 与 stdio MCP 配置示例。",
+          "command": "node build/wordcut/mcp.js"
+        },
+        {
+          "label": "WordCut Examples & Browser Editor",
+          "labelZh": "WordCut 在线示例与编辑器",
+          "url": "https://zzgtylor.github.io/WordCut/examples/",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "WordCut Demo",
+          "badgeLabelZh": "WordCut Demo",
+          "detail": "Live transcript editing examples and sample multi-take join exports running locally on-device.",
+          "detailZh": "展示端侧 Whisper 逐字稿删词剪辑、多段拼接与本地导出的实操示例。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://github.com/zzgtylor/WordCut/blob/main/docs/developers.md",
+    "verified_at": "2026-12-16"
+  },
+  {
+    "slug": "exemplary-ai",
+    "name": "Exemplary AI",
+    "url": "https://exemplary.ai/",
+    "pricingUrl": "https://exemplary.ai/pricing",
+    "summary": "AI video repurposing studio and remote MCP server (https://exemplary.ai/mcp) that turns long recordings into captioned, reframed MP4 shorts, transcripts in 100+ languages, and written posts inside Claude, ChatGPT, Cursor, or VS Code.",
+    "summaryZh": "Exemplary AI 是面向长视频二次剪辑的 AI 工作室，并提供远程 MCP 服务器（https://exemplary.ai/mcp），支持在浏览器或 Claude、ChatGPT、Cursor、VS Code 内一键剪出带动态字幕与重构画幅的 MP4 短片，并生成 100+ 语言字幕与文案。",
+    "categories": [
+      "captions-shorts",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "app",
+      "chat"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "clipping",
+      "captions",
+      "reframe",
+      "transcription",
+      "translate",
+      "summarize"
+    ],
+    "inputs": [
+      "video",
+      "audio",
+      "url"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://exemplary.ai/img/cover/root-og.png",
+      "source": "https://exemplary.ai/",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Remote video MCP server at https://exemplary.ai/mcp works with Claude, ChatGPT, Cursor, and VS Code on paid plans to clip, transcribe, translate, and publish (exemplary.ai/mcp).",
+      "controlSurface:chat": "Built-in Dollop chat assistant creates edits, animated captions, and zooms from recordings (exemplary.ai/pricing).",
+      "controlSurface:app": "Web studio turning long recordings up to 30 min (free) into captioned, reframed short MP4 clips with virality scores (exemplary.ai/ai-clips).",
+      "freeTier": "$0 forever Free plan includes 200 one-time credits (approx. 20 min transcription or 10 min of 720p watermarked shorts) with no card required; remote MCP server unlocks on paid plans (exemplary.ai/pricing, exemplary.ai/mcp.md).",
+      "autonomy": "Agents connect over MCP to go from raw recording to captioned MP4 shorts, translations, and social posts inside one conversation (exemplary.ai/mcp.md)."
+    },
+    "officialResources": {
+      "noticeTitle": "Remote MCP connector & AI Clips studio",
+      "noticeTitleZh": "远程 MCP 服务器与 AI 短片剪辑工作台",
+      "regionalNotice": "Connect Claude, ChatGPT, Cursor, or VS Code to Exemplary AI over MCP (available on every paid plan); the Free $0 plan provides 200 one-time trial credits with 720p watermarked web exports.",
+      "regionalNoticeZh": "所有付费套餐均开放远程 MCP 接入（支持 Claude、ChatGPT、Cursor 与 VS Code）；免费 $0 套餐含 200 一次性试用积分（720p 带水印网页导出）。",
+      "globalEndpoint": "https://exemplary.ai/mcp",
+      "links": [
+        {
+          "label": "Exemplary AI MCP Server",
+          "labelZh": "Exemplary AI 远程 MCP 文档",
+          "url": "https://exemplary.ai/mcp",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Exemplary AI (exemplary.ai)",
+          "badgeLabelZh": "Exemplary AI (exemplary.ai)",
+          "detail": "Video MCP endpoint and setup overview for Claude, ChatGPT, Cursor, and VS Code (https://exemplary.ai/mcp).",
+          "detailZh": "面向 Claude、ChatGPT、Cursor 与 VS Code 的视频 MCP 接入指南。",
+          "command": "https://exemplary.ai/mcp"
+        },
+        {
+          "label": "AI Clips Feature Overview",
+          "labelZh": "AI 长转短剪辑功能页",
+          "url": "https://exemplary.ai/ai-clips",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Exemplary AI (exemplary.ai)",
+          "badgeLabelZh": "Exemplary AI (exemplary.ai)",
+          "detail": "Long-to-short video clipping with virality scoring, animated captions, reframing, and MP4 export.",
+          "detailZh": "长视频自动切分短片、爆款评分、动态字幕与画幅重构导出。"
+        },
+        {
+          "label": "Exemplary AI Pricing",
+          "labelZh": "Exemplary AI 定价方案",
+          "url": "https://exemplary.ai/pricing",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Exemplary AI (exemplary.ai)",
+          "badgeLabelZh": "Exemplary AI (exemplary.ai)",
+          "detail": "Free $0 forever plan (200 one-time credits) and paid plans unlocking remote MCP access and unwatermarked exports.",
+          "detailZh": "永久免费体验档（200 一次性积分）及解锁无水印导出与 MCP 权限的付费方案。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://exemplary.ai/mcp.md",
+    "verified_at": "2026-12-16"
+  },
+  {
+    "slug": "eggapi",
+    "name": "EggAPI",
+    "url": "https://eggapi.ai/",
+    "pricingUrl": "https://eggapi.ai/pricing",
+    "summary": "Unified pay-as-you-go REST API and remote Streamable HTTP MCP server (https://api.eggapi.ai/mcp) providing multi-model image and video generation (Seedance, Wan, Kling, MAGI, PixVerse) under a single prepaid balance with no subscription.",
+    "summaryZh": "EggAPI 提供按量预付费统一 REST API 与远程 Streamable HTTP MCP 服务（https://api.eggapi.ai/mcp），单密钥与单余额即可调用 Seedance、Wan、Kling、MAGI、PixVerse 等主流视频与图像模型，无月费订阅且失败任务全额退款。",
+    "categories": [
+      "video-apis",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "api"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "generate",
+      "render"
+    ],
+    "inputs": [
+      "prompt",
+      "image",
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "usage-based",
+      "credits"
+    ],
+    "freeTier": false,
+    "apiPricing": "usage-based",
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://eggapi.ai/brand/eggapi-og-v3.png",
+      "source": "https://eggapi.ai/",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Live Streamable HTTP JSON-RPC MCP endpoint verified at https://api.eggapi.ai/mcp alongside agent workflow skills in docs (eggapi.ai/docs).",
+      "controlSurface:api": "Single API key unified REST endpoint (https://api.eggapi.ai/v1/generate) plus compatible OpenAI/fal/Replicate schemas (eggapi.ai, eggapi.ai/docs).",
+      "apiPricing": "Prepaid pay-as-you-go credit balance starting at $10 with no monthly fee; video billed per second and failed tasks refunded in full (eggapi.ai/pricing).",
+      "autonomy": "Coding agents invoke remote MCP tools to query published model pricing, submit async video jobs, and retrieve rendered outputs (eggapi.ai/docs)."
+    },
+    "officialResources": {
+      "noticeTitle": "Unified REST API & Streamable HTTP MCP gateway",
+      "noticeTitleZh": "统一视频 REST API 与 Streamable HTTP MCP 网关",
+      "regionalNotice": "One API key and prepaid balance ($10+ pay-as-you-go, no monthly subscription) cover both the REST API and https://api.eggapi.ai/mcp for coding agents; failed tasks are refunded automatically.",
+      "regionalNoticeZh": "单密钥与预付余额（$10 起按量计费、无月租）同时通用于 REST API 与远程 MCP 端点 https://api.eggapi.ai/mcp；任务失败全额退回余额。",
+      "globalEndpoint": "https://api.eggapi.ai/mcp",
+      "links": [
+        {
+          "label": "EggAPI Documentation & MCP Setup",
+          "labelZh": "EggAPI 接口与 MCP 接入文档",
+          "url": "https://eggapi.ai/docs",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "EggAPI (eggapi.ai)",
+          "badgeLabelZh": "EggAPI (eggapi.ai)",
+          "detail": "Quickstart for REST API, compatible SDK adapters, agent skills, and remote MCP (https://api.eggapi.ai/mcp).",
+          "detailZh": "涵盖 REST API 快速入门、多平台兼容适配器、Agent Skills 与远程 MCP 接入方式。",
+          "command": "https://api.eggapi.ai/mcp"
+        },
+        {
+          "label": "EggAPI Pay-As-You-Go Pricing",
+          "labelZh": "EggAPI 按量预付费定价表",
+          "url": "https://eggapi.ai/pricing",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "EggAPI (eggapi.ai)",
+          "badgeLabelZh": "EggAPI (eggapi.ai)",
+          "detail": "Prepaid credit packs from $10 with published per-second video and per-image rates across all models.",
+          "detailZh": "$10 起充预付余额，透明公示每个视频与图像模型的按秒/按张计费单价。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://eggapi.ai/docs",
+    "verified_at": "2026-12-16"
+  },
+  {
+    "slug": "framecompose",
+    "name": "FrameCompose",
+    "url": "https://www.framecompose.com/",
+    "pricingUrl": "https://www.framecompose.com/pricing",
+    "summary": "Agent-native browser timeline editor paired with an npm CLI (npm install -g framecompose) and one-command MCP integration for Claude Code and Codex, enabling JSON recipe multi-track edits, silence removal, captions, and free MP4 exports.",
+    "summaryZh": "FrameCompose 是面向终端与 AI Agent 的多轨视频编辑器，提供免费 npm CLI（npm install -g framecompose）与一键式 Claude Code / Codex MCP 接入；可用 JSON 配方组装音视频与字幕，并同步在浏览器时间线手动精修与免费导出 MP4。",
+    "categories": [
+      "agent-native-editors",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "cli",
+      "app",
+      "chat"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "timeline-edit",
+      "compose",
+      "captions",
+      "silence-removal",
+      "voiceover",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "audio",
+      "json",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "subscription",
+      "credits"
+    ],
+    "freeTier": true,
+    "apiPricing": "credits",
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://www.framecompose.com/landing/showcase/editor-timeline.png",
+      "source": "https://www.framecompose.com/cli",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:cli": "Free npm CLI (`npm install -g framecompose`, Node 20+) with `--json` output, dry runs, silence removal, highlight finding, and beat-synced montage tools (framecompose.com/cli).",
+      "controlSurface:mcp": "Connects Claude Code or Codex directly as an MCP server in one command alongside a free API key on every plan (framecompose.com/cli).",
+      "controlSurface:app": "Every CLI/agent build opens as a live multi-track timeline in the browser editor for manual adjustments and free MP4 rendering (framecompose.com/cli, framecompose.com/pricing).",
+      "freeTier": "Editing, exporting, dry runs, analysis tools, and an API key stay free on every plan; Pro ($25/mo), Studio ($50/mo), Max ($100/mo), and non-expiring credit packs ($5.99+) cover AI generation scenes (framecompose.com/pricing).",
+      "autonomy": "Agents assemble local clips and JSON recipes via MCP/CLI in ~1s per scene change, then open the same timeline live in the browser for review (framecompose.com/cli)."
+    },
+    "officialResources": {
+      "noticeTitle": "Terminal CLI, one-command MCP & browser timeline",
+      "noticeTitleZh": "终端 CLI、一键 MCP 接入与浏览器多轨时间线",
+      "regionalNotice": "Install `npm install -g framecompose` on macOS, Windows, or Linux (Node 20+), create a free API key, and connect Claude Code or Codex via MCP; CLI edits, dry runs, and exports are free while AI scene generation uses optional credits/plans.",
+      "regionalNoticeZh": "运行 `npm install -g framecompose`（需 Node 20+）并创建免费 API Key 即可一键接入 Claude Code / Codex MCP；命令行剪辑、预演和导出均免费，AI 生成画面按需使用订阅或积分包。",
+      "links": [
+        {
+          "label": "FrameCompose CLI & MCP Guide",
+          "labelZh": "FrameCompose CLI 与 MCP 接入指南",
+          "url": "https://www.framecompose.com/cli",
+          "region": "global",
+          "kind": "package",
+          "badgeLabel": "FrameCompose CLI & MCP",
+          "badgeLabelZh": "FrameCompose CLI & MCP",
+          "detail": "Free npm CLI (`framecompose`), JSON recipe editing, silence removal, `--json` agent output, and MCP setup for Claude Code and Codex.",
+          "detailZh": "免费 npm CLI 安装、JSON 多轨编排、静音切除、`--json` 输出及 Claude Code / Codex MCP 连接说明。",
+          "command": "npm install -g framecompose"
+        },
+        {
+          "label": "FrameCompose Pricing & Credit Packs",
+          "labelZh": "FrameCompose 定价与积分包",
+          "url": "https://www.framecompose.com/pricing",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "FrameCompose Pricing",
+          "badgeLabelZh": "FrameCompose Pricing",
+          "detail": "Free manual editing and exporting; Pro ($25/mo), Studio ($50/mo), Max ($100/mo), and one-time credit packs from $5.99.",
+          "detailZh": "剪辑与导出永久免费；Pro（$25/月）、Studio（$50/月）、Max（$100/月）及 $5.99 起永久有效积分包。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-11",
+    "agent_features_source": "https://www.framecompose.com/cli",
+    "verified_at": "2026-12-16"
+  },
+  {
+    "slug": "diffio",
+    "name": "Diffio",
+    "url": "https://diffio.ai/api-overview/",
+    "pricingUrl": "https://diffio.ai/api-pricing/",
+    "summary": "Speech restoration REST API and official Python & Node.js SDKs built to clean dialogue in MP4, MOV, and WebM video footage—returning a synced restored MP4 or isolated speech MP3 billed per second from $5.00/hour with a $5 starter credit.",
+    "summaryZh": "Diffio 提供面向视频人声净化的 REST API 与官方 Python / Node.js SDK，可直接输入 MP4、MOV 或 WebM 视频去除背景噪音与混响，输出原画质同步 MP4 或人声 MP3；按秒计费（Flash $5.00/小时、Pro $10.00/小时），注册即赠 $5 免卡起步额度。",
+    "categories": [
+      "video-apis"
+    ],
+    "controlSurface": [
+      "api",
+      "sdk",
+      "app"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "audio-cleanup",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "audio"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "usage-based"
+    ],
+    "freeTier": false,
+    "apiPricing": "per-minute",
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://diffio.ai/og/pages/docs-overview-capabilities-video-support.png?v=32b4e96657",
+      "source": "https://diffio.ai/docs/overview/capabilities/video-support/",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:api": "Metered speech restoration REST API documented alongside `DIFFIO_API_KEY` authentication (diffio.ai/api-overview).",
+      "controlSurface:sdk": "Official Python (`pip install diffio==1.0.0`) and Node.js (`npm install diffio@1.0.0`) SDKs with single-call `restore_audio` / `restoreAudio` methods (diffio.ai/api-overview).",
+      "controlSurface:app": "Web dashboard offering free restoration previews with paid full-file MP4/MP3 downloads (diffio.ai/api-pricing).",
+      "apiPricing": "Billed per second of source media (60s minimum): Diffio 4.7 Flash at $5.00/hr ($0.001389/sec) and Pro at $10.00/hr ($0.002778/sec), plus $5 starter credit with no card required (diffio.ai/api-pricing).",
+      "exports:mp4": "Supports MP4, MOV, and WebM video inputs while keeping picture and dialogue in sync and outputting restored MP4 or voice-only MP3 (diffio.ai/docs/overview/capabilities/video-support)."
+    },
+    "officialResources": {
+      "noticeTitle": "Python / Node.js SDKs & MP4/MOV/WebM audio restoration",
+      "noticeTitleZh": "Python / Node.js SDK 与视频人声修复接口",
+      "regionalNotice": "Upload MP4, MOV, or WebM files via `diffio==1.0.0` (Python) or `diffio@1.0.0` (Node.js) to remove background noise/echo and keep video frames in sync. Starts with a one-time $5 credit (no card required); Flash costs $5.00/hour and Pro costs $10.00/hour.",
+      "regionalNoticeZh": "通过官方 Python（`diffio==1.0.0`）或 Node.js（`diffio@1.0.0`）SDK 上传 MP4/MOV/WebM 视频，即可同步画面输出降噪后 MP4 或纯人声 MP3；免信用卡赠送 $5 起步额度，Flash $5.00/小时、Pro $10.00/小时。",
+      "links": [
+        {
+          "label": "Diffio API Overview & SDK Quickstart",
+          "labelZh": "Diffio API 与 Python/Node SDK 快速入门",
+          "url": "https://diffio.ai/api-overview/",
+          "region": "global",
+          "kind": "package",
+          "badgeLabel": "Diffio API & SDKs",
+          "badgeLabelZh": "Diffio API & SDKs",
+          "detail": "Quickstart code snippets for Python (`pip install diffio==1.0.0`) and Node.js (`npm install diffio@1.0.0`).",
+          "detailZh": "官方 Python 与 Node.js SDK 安装命令及人声修复调用示例。",
+          "command": "pip install diffio==1.0.0"
+        },
+        {
+          "label": "Diffio Video Support (MP4 / MOV / WebM)",
+          "labelZh": "Diffio 视频人声修复文档",
+          "url": "https://diffio.ai/docs/overview/capabilities/video-support/",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Video Support Docs",
+          "badgeLabelZh": "Video Support Docs",
+          "detail": "Frame-synced dialogue restoration workflow with agent-ready Markdown docs and Node.js SDK.",
+          "detailZh": "MP4/MOV/WebM 画音同步降噪文档与输出示例（提供面向 Agent 的 Markdown 文档）。",
+          "command": "npm install diffio@1.0.0"
+        },
+        {
+          "label": "Diffio API Per-Second Pricing",
+          "labelZh": "Diffio API 按秒计费表",
+          "url": "https://diffio.ai/api-pricing/",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Diffio Pricing",
+          "badgeLabelZh": "Diffio Pricing",
+          "detail": "Diffio 4.7 Flash ($5.00/hr) and Pro ($10.00/hr) rates with $5 one-time starter credit.",
+          "detailZh": "Diffio 4.7 Flash（$5.00/小时）与 Pro（$10.00/小时）费率详情与 $5 起步额度。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-11",
+    "agent_features_source": "https://diffio.ai/docs/overview/capabilities/video-support/",
+    "verified_at": "2026-12-16"
+  },
+  {
+    "slug": "ave-online",
+    "name": "AVE Online",
+    "url": "https://www.aivideoeditor.app/online-video-editor/",
+    "pricingUrl": "https://www.aivideoeditor.app/pro/",
+    "summary": "Browser-based AI video editor and Mac companion where you describe edits or delete words in a transcript to cut pauses, add captions, reframe, and adjust clips on a timeline—with free no-account 1080p MP4 manual exports and credit-based AI edits (no MCP or CLI).",
+    "summaryZh": "AVE Online 是一款浏览器端与 Mac 端同步的 AI 视频剪辑器，支持通过文字指令或删除逐字稿文本来剪切停顿、添加字幕与重定画幅，并在时间线上精细调整；支持免注册无水印免费手动剪辑导出 1080p MP4，AI 剪辑按积分收费（暂不提供网页 MCP 或 CLI）。",
+    "categories": [
+      "chat-editors"
+    ],
+    "controlSurface": [
+      "app",
+      "chat"
+    ],
+    "autonomy": "copilot",
+    "editOps": [
+      "rough-cut",
+      "silence-removal",
+      "captions",
+      "reframe",
+      "timeline-edit",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "prompt",
+      "transcript"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud",
+      "desktop"
+    ],
+    "pricingModel": [
+      "freemium",
+      "subscription",
+      "one-time"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://www.aivideoeditor.app/visuals/share/online-v2.jpg",
+      "source": "https://www.aivideoeditor.app/online-video-editor/",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:app": "Timeline editor in browser (and Apple Silicon Mac app) supporting manual editing and watermark-free 1080p MP4 export without creating an account (aivideoeditor.app/online-video-editor).",
+      "controlSurface:chat": "Written edit instructions and transcript word deletion generate an editable first cut on the timeline; browser chat editing only with no public web MCP or CLI (aivideoeditor.app/online-video-editor).",
+      "freeTier": "Free manual timeline editing and 1080p MP4 export with no account or watermark, plus 7-day Mac trial with 2,000 credits; AVE Pro $9.99/mo (20k credits), Pro Plus $29/mo (60k credits), Lifetime $99 one-time (aivideoeditor.app/pro)."
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://www.aivideoeditor.app/online-video-editor/",
+    "verified_at": "2026-12-16"
+  },
+  {
+    "slug": "wm-ai-editor",
+    "name": "WM AI Editor",
+    "url": "https://wemaide.com/products/wm-ai-editor",
+    "pricingUrl": "https://wemaide.com/products/wm-ai-editor",
+    "summary": "Local-first Windows and macOS desktop video editor that turns a folder of raw clips and a plain-language brief into a transcript-linked timeline draft with subtitles, framing controls, and local 9:16 or 16:9 MP4 export for a $50 one-time price.",
+    "summaryZh": "WM AI Editor 是一款本地优先运行的 Windows / macOS 桌面 AI 视频编辑器：导入多段原始素材并用自然语言描述需求，即可自动生成可编辑的逐字稿时间线初剪、字幕与构图，支持本地导出 9:16 或 16:9 MP4，采用 $50 一次性买断制（无订阅）。",
+    "categories": [
+      "chat-editors"
+    ],
+    "controlSurface": [
+      "app",
+      "chat"
+    ],
+    "autonomy": "copilot",
+    "editOps": [
+      "transcription",
+      "rough-cut",
+      "captions",
+      "reframe",
+      "timeline-edit",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "audio",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "local-desktop",
+      "desktop"
+    ],
+    "pricingModel": [
+      "one-time"
+    ],
+    "freeTier": false,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://wemaide.com/cases/ai-video-editor/wm-ai-editor-cover-en.webp",
+      "source": "https://wemaide.com/products/wm-ai-editor",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:chat": "Turns raw clips and a plain-language creative brief into an editable transcript-based first cut in the workspace (wemaide.com/products/wm-ai-editor).",
+      "controlSurface:app": "Local-first Windows and macOS timeline UI for refining scenes, timecodes, subtitles, framing (9:16 / 16:9), and exporting local MP4 files (wemaide.com/products/wm-ai-editor).",
+      "pricingModel:one-time": "Listed at $50 one-time purchase for Windows and macOS with no recurring subscription (wemaide.com/products/wm-ai-editor)."
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://wemaide.com/products/wm-ai-editor",
+    "verified_at": "2026-12-16"
+  },
+  {
+    "slug": "lyricfast",
+    "name": "LyricFast",
+    "url": "https://lyricfast.com/",
+    "pricingUrl": "https://lyricfast.com/pricing",
+    "summary": "Dedicated web lyric-video editor that aligns uploaded recordings word-for-word to lyrics with free full-song browser previews, 11 typography motion styles, SRT/VTT/LRC/TXT caption export, and credit-based 1080p MP4 rendering in 16:9, 9:16, or 1:1.",
+    "summaryZh": "LyricFast 是一款专用的网页端 AI 歌词视频编辑器，支持上传歌曲自动逐字对轨或粘贴歌词、在浏览器免费完整预览全部动画样式，并导出 SRT/VTT/LRC/TXT 字幕及 1080p 横竖屏/方形 MP4（预览免费，导出视频按积分或月付套餐计费）。",
+    "categories": [
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "app"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "transcription",
+      "captions",
+      "templates",
+      "render"
+    ],
+    "inputs": [
+      "audio",
+      "transcript"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "credits",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://lyricfast.com/demo-poster.jpg",
+      "source": "https://lyricfast.com/",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:app": "Dedicated web lyric-video editor aligning words to vocals with 11 lyric motion styles, hook clips, and SRT/VTT/LRC/TXT + 1080p MP4 (16:9, 9:16, 1:1) export (lyricfast.com, lyricfast.com/pricing).",
+      "freeTier": "Free $0 plan supports full-song browser preview, word-level lyric timing edits, and style testing with no payment required; Starter ($12/mo, 250 credits) and Creator ($29/mo, 800 credits) unlock MP4 exports and brand presets (lyricfast.com/pricing)."
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://lyricfast.com/pricing",
+    "verified_at": "2026-12-16"
   }
 ]

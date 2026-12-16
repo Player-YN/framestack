@@ -64,8 +64,8 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   assert.equal(lastmodForPath("/zh/pricing"), null);
   assert.equal(lastmodForPath("/sponsor"), "2026-12-11");
   assert.equal(lastmodForPath("/submit"), "2026-12-12");
-  assert.equal(lastmodForPath("/category/chat-editors"), "2026-12-09");
-  assert.equal(lastmodForPath("/zh/category/chat-editors"), "2026-12-09");
+  assert.equal(lastmodForPath("/category/chat-editors"), "2026-12-16");
+  assert.equal(lastmodForPath("/zh/category/chat-editors"), "2026-12-16");
   assert.equal(lastmodForPath("/about"), "2026-12-11");
   assert.equal(lastmodForPath("/contact"), "2026-12-11");
   assert.equal(lastmodForPath("/newsletter"), "2026-12-08");
@@ -87,8 +87,8 @@ test("every sitemap path has its own content day and the set is not one stamp", 
   const paths = allSitePaths().map((entry) => entry.path);
   const existing = paths.filter((path) => !isMarketPath(path));
   const market = paths.filter(isMarketPath);
-  assert.equal(existing.length, 610);
-  assert.equal(new Set(existing).size, 610);
+  assert.equal(existing.length, 634);
+  assert.equal(new Set(existing).size, 634);
   assert.deepEqual(market, marketIndexablePaths());
   assert.equal(new Set(paths).size, paths.length);
   const days = paths.map((path) => {
