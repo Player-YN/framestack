@@ -8323,5 +8323,580 @@
     "agent_features_since": "2026-12",
     "agent_features_source": "https://vimezzo.com/en-us/pricing",
     "verified_at": "2026-12-19"
+  },
+  {
+    "slug": "openvfx",
+    "name": "OpenVFX",
+    "url": "https://openvfx.ai/",
+    "pricingUrl": "https://github.com/open-era/OpenVFX",
+    "summary": "Zlib open-source library of 6,623+ seekable 2D and 3D visual effects for WebGL2, Canvas 2D, Three.js, Phaser, and PixiJS with a Streamable HTTP MCP server (https://openvfx.ai/mcp), search API, and standalone JS registry module.",
+    "summaryZh": "OpenVFX 是基于 Zlib 开源协议的 6,623+ 可逐帧定位 2D/3D 视觉特效库，适配 WebGL2、Canvas 2D、Three.js、Phaser 与 PixiJS；支持通过 Streamable HTTP MCP（https://openvfx.ai/mcp）、自然语言检索 API 与独立 JS 模块直接让编码 Agent 调用特效代码。",
+    "categories": [
+      "agent-skills",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "api",
+      "cli",
+      "sdk",
+      "skill"
+    ],
+    "autonomy": "programmatic",
+    "editOps": [
+      "effects",
+      "generate",
+      "compose"
+    ],
+    "inputs": [
+      "prompt",
+      "code-ts"
+    ],
+    "exports": [
+      "json"
+    ],
+    "hosting": [
+      "open-source-self-host",
+      "cloud"
+    ],
+    "pricingModel": [
+      "free-oss"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": true,
+    "license": "Zlib",
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://openvfx.ai/media/social.jpg",
+      "source": "https://openvfx.ai/",
+      "license": "Zlib"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Streamable HTTP MCP server verified at https://openvfx.ai/mcp alongside natural-language search API at https://openvfx.ai/api/search (openvfx.ai).",
+      "controlSurface:sdk": "Ready-made seekable TypeScript effects for WebGL2, Canvas 2D, Three.js, Phaser, and PixiJS distributed under Zlib license via github.com/open-era/OpenVFX and openvfx.ai/registry/vfx.mjs.",
+      "freeTier": "Free and Zlib open-source (github.com/open-era/OpenVFX)."
+    },
+    "officialResources": {
+      "noticeTitle": "Streamable HTTP MCP & Zlib open-source 2D/3D VFX registry",
+      "noticeTitleZh": "Streamable HTTP MCP 与 Zlib 开源 2D/3D 特效代码库",
+      "regionalNotice": "Describe any explosion, magic, weather, or UI visual effect in natural language via https://openvfx.ai/mcp or https://openvfx.ai/api/search to fetch seekable TypeScript effect code (Zlib license).",
+      "regionalNoticeZh": "通过 https://openvfx.ai/mcp 或 https://openvfx.ai/api/search 用自然语言描述所需特效，即可返回可逐帧控制时间的 TypeScript/WebGL 特效代码（Zlib 开源）。",
+      "globalEndpoint": "https://openvfx.ai/mcp",
+      "links": [
+        {
+          "label": "OpenVFX MCP Endpoint & Docs",
+          "labelZh": "OpenVFX MCP 端点与文档",
+          "url": "https://openvfx.ai/mcp",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "OpenVFX MCP",
+          "badgeLabelZh": "OpenVFX MCP",
+          "detail": "Streamable HTTP MCP endpoint returning seekable 2D/3D effect code from plain-language prompts.",
+          "detailZh": "Streamable HTTP MCP 服务端点，支持自然语言检索特效片段。",
+          "command": "https://openvfx.ai/mcp"
+        },
+        {
+          "label": "OpenVFX GitHub Repository (Zlib)",
+          "labelZh": "OpenVFX GitHub 开源仓库（Zlib）",
+          "url": "https://github.com/open-era/OpenVFX",
+          "region": "global",
+          "kind": "package",
+          "badgeLabel": "GitHub (Zlib)",
+          "badgeLabelZh": "GitHub (Zlib)",
+          "detail": "Open-source TypeScript VFX catalog for WebGL2, Canvas 2D, Three.js, Phaser, and PixiJS.",
+          "detailZh": "面向 WebGL2、Canvas 2D、Three.js、Phaser 与 PixiJS 的开源特效代码仓库。",
+          "command": "curl -fsSLO https://openvfx.ai/registry/vfx.mjs"
+        },
+        {
+          "label": "OpenVFX Interactive Library",
+          "labelZh": "OpenVFX 在线特效预览库",
+          "url": "https://openvfx.ai/",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "OpenVFX Library",
+          "badgeLabelZh": "OpenVFX Library",
+          "detail": "Browse 6,623+ open-source effects and interactive playground.",
+          "detailZh": "在线试看 6,623+ 开源 2D/3D 特效。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://openvfx.ai/",
+    "verified_at": "2026-12-21"
+  },
+  {
+    "slug": "easyclippers",
+    "name": "EasyClippers",
+    "url": "https://easyclippers.com/",
+    "pricingUrl": "https://easyclippers.com/pricing",
+    "summary": "Live-stream AI clipping platform and hosted Streamable HTTP MCP server (https://easyclippers.com/mcp) letting Claude, Claude Code, and ChatGPT monitor Twitch, Kick, or YouTube streams, clip vertical captioned MP4 Shorts in real time, and post after approval.",
+    "summaryZh": "EasyClippers 是实时直播 AI 切片与短视频剪辑平台，提供远程 Streamable HTTP MCP 服务器（https://easyclippers.com/mcp），让 Claude、Claude Code 与 ChatGPT 直接录制直播流、截取高光瞬间、生成带字幕竖屏 MP4 并在确认后分发（免费档每周 30 分钟）。",
+    "categories": [
+      "mcp-servers",
+      "captions-shorts"
+    ],
+    "controlSurface": [
+      "mcp",
+      "api",
+      "app",
+      "chat"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "clipping",
+      "captions",
+      "reframe",
+      "chapters",
+      "render"
+    ],
+    "inputs": [
+      "url",
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://easyclippers.com/static/assets/og-home.jpg?v=13.23.15",
+      "source": "https://easyclippers.com/",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Streamable HTTP JSON-RPC MCP server verified at https://easyclippers.com/mcp (OAuth or token auth) with public Claude, Claude Code, and ChatGPT docs (easyclippers.com/guides/connect-claude-and-chatgpt).",
+      "controlSurface:app": "Monitors Twitch, Kick, YouTube, TikTok, Facebook, and X live streams to generate captioned vertical Shorts while still on air (easyclippers.com).",
+      "freeTier": "Free plan includes 30 minutes of live-stream clipping every week with no credit card required (easyclippers.com)."
+    },
+    "officialResources": {
+      "noticeTitle": "Hosted live-stream clipping MCP & REST docs",
+      "noticeTitleZh": "实时直播切片 MCP 与 REST 接口文档",
+      "regionalNotice": "Connect Claude, Claude Code, or ChatGPT via OAuth or token to https://easyclippers.com/mcp to record live stream links, clip moments on demand, and post approved vertical Shorts; Free tier covers 30 min/week.",
+      "regionalNoticeZh": "支持通过 OAuth 或 Token 将 Claude、Claude Code 或 ChatGPT 接入 https://easyclippers.com/mcp，实现直播流监控与一句话切高光短片；免费档每周含 30 分钟额度。",
+      "globalEndpoint": "https://easyclippers.com/mcp",
+      "links": [
+        {
+          "label": "EasyClippers MCP & Claude/ChatGPT Guide",
+          "labelZh": "EasyClippers MCP 与多端接入指南",
+          "url": "https://easyclippers.com/guides/connect-claude-and-chatgpt",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "EasyClippers MCP & REST",
+          "badgeLabelZh": "EasyClippers MCP & REST",
+          "detail": "Official setup steps for Claude, Claude Code, ChatGPT, and REST endpoints (`https://easyclippers.com/mcp`).",
+          "detailZh": "Claude、Claude Code 与 ChatGPT 连接 https://easyclippers.com/mcp 及 REST 接口说明。",
+          "command": "https://easyclippers.com/mcp"
+        },
+        {
+          "label": "EasyClippers Stream-Hour Pricing",
+          "labelZh": "EasyClippers 按直播时长定价",
+          "url": "https://easyclippers.com/pricing",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "EasyClippers Pricing",
+          "badgeLabelZh": "EasyClippers Pricing",
+          "detail": "30-minute/week free plan and stream-hour paid plans.",
+          "detailZh": "每周 30 分钟免费档及按直播小时计费方案。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://easyclippers.com/guides/connect-claude-and-chatgpt",
+    "verified_at": "2026-12-21"
+  },
+  {
+    "slug": "animgen",
+    "name": "AnimGen",
+    "url": "https://animgen.com/developers",
+    "pricingUrl": "https://animgen.com/pricing",
+    "summary": "Developer animation API (OpenAPI 3.1) and OAuth remote MCP server enabling AI agents to turn character images and motion prompts into loopable animation clips, sprite sheets, and frame-rate-tuned MP4, WebM, or GIF exports.",
+    "summaryZh": "AnimGen 提供面向开发者的动画生成公开测试版 REST API（OpenAPI 3.1）与 OAuth 远程 MCP 服务，支持 AI Agent 根据角色图与动作提示词生成可循环片段、调整帧率切分与导出精灵图（Sprite Sheet）及 MP4 / WebM / GIF。",
+    "categories": [
+      "mcp-servers",
+      "video-apis"
+    ],
+    "controlSurface": [
+      "mcp",
+      "api",
+      "app",
+      "chat"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "generate",
+      "render"
+    ],
+    "inputs": [
+      "image",
+      "prompt"
+    ],
+    "exports": [
+      "mp4",
+      "webm",
+      "gif"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "credits",
+      "subscription"
+    ],
+    "freeTier": false,
+    "apiPricing": "credits",
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://animgen.com/og/animgen-og.png",
+      "source": "https://animgen.com/developers",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Official OAuth remote MCP (public beta) lets Claude, Codex, and Perplexity discover models, upload character images, quote credits, preview animations, and select loops (animgen.com/developers, animgen.com/docs/en/mcp/standard-workflow).",
+      "controlSurface:api": "Public Beta v1 asynchronous REST API with downloadable OpenAPI 3.1 specification (animgen.com/developers).",
+      "apiPricing": "Free $0 welcome pack includes 90 credits (valid 7 days) for generation/preview only; sprite sheets, video exports, and commercial use require Basic ($9.99/mo, 1,100 credits), Expert ($29.99/mo), or Ultra ($99.99/mo) (animgen.com/pricing)."
+    },
+    "officialResources": {
+      "noticeTitle": "OAuth remote MCP & OpenAPI 3.1 character animation API",
+      "noticeTitleZh": "OAuth 远程 MCP 与 OpenAPI 3.1 角色动画接口",
+      "regionalNotice": "Free welcome credits cover generation and preview inside Studio; exporting sprite sheets, MP4/WebM/GIF loops, and commercial licensing require a paid subscription (Basic $9.99/mo+) or credit pack.",
+      "regionalNoticeZh": "注册赠送 90 积分可用于生成与预览；导出精灵图、MP4/WebM/GIF 及商用授权需订阅 Basic（$9.99/月起）或购买积分包。",
+      "links": [
+        {
+          "label": "AnimGen MCP Standard Workflow",
+          "labelZh": "AnimGen MCP 标准工作流文档",
+          "url": "https://animgen.com/docs/en/mcp/standard-workflow",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "AnimGen MCP Workflow",
+          "badgeLabelZh": "AnimGen MCP Workflow",
+          "detail": "Generate character clips, preview motion, select clean loops, and export sprite sheets at chosen FPS.",
+          "detailZh": "角色动画生成、循环帧筛选与自定义帧率导出完整流程。"
+        },
+        {
+          "label": "AnimGen Developer Center & OpenAPI 3.1",
+          "labelZh": "AnimGen 开发者中心与 OpenAPI 3.1",
+          "url": "https://animgen.com/developers",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Public API v1 (OpenAPI 3.1)",
+          "badgeLabelZh": "Public API v1 (OpenAPI 3.1)",
+          "detail": "Public beta asynchronous REST API v1 and OAuth MCP setup.",
+          "detailZh": "公开测试版异步 REST API v1 快速入门与 OAuth MCP 配置。"
+        },
+        {
+          "label": "AnimGen Pricing & Credits",
+          "labelZh": "AnimGen 定价与积分套餐",
+          "url": "https://animgen.com/pricing",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "AnimGen Pricing",
+          "badgeLabelZh": "AnimGen Pricing",
+          "detail": "90-credit preview pack (no export) and Basic ($9.99/mo), Expert ($29.99/mo), Ultra ($99.99/mo) export plans.",
+          "detailZh": "90 预览积分体验规则与 Basic（$9.99/月）等带导出授权套餐。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://animgen.com/developers",
+    "verified_at": "2026-12-21"
+  },
+  {
+    "slug": "kopi-video",
+    "name": "Kopi Video",
+    "url": "https://kopi.video/",
+    "pricingUrl": "https://kopi.video/pricing",
+    "summary": "AI UGC ad remake and character-replacement studio paired with a 0-credit, no-key Read-Only Streamable HTTP MCP server (https://kopi.video/mcp) for planning e-commerce ad formats, quoting credits, checking compliance, and staging human-approved briefs.",
+    "summaryZh": "Kopi Video 是 AI 电商 UGC 广告重制与人物/商品替换工作室，提供免密钥零积分消耗的只读 Streamable HTTP MCP 服务（https://kopi.video/mcp），帮助 Agent 查询结构化广告模板、实时估算积分、校验合规并在人类批准后交由 Studio 渲染 MP4。",
+    "categories": [
+      "generative-edit",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "app"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "generative-edit",
+      "avatar",
+      "storyboard",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "url",
+      "image",
+      "prompt"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "credits"
+    ],
+    "freeTier": true,
+    "apiPricing": "credits",
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://kopi.video/brand/og-default.png",
+      "source": "https://kopi.video/",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Live zero-credit, no-API-key Read-Only Streamable HTTP JSON-RPC 2.0 MCP at https://kopi.video/mcp for planning ad formats, live credit quotes, compliance checks, and staging approval briefs (kopi.video/mcp).",
+      "controlSurface:app": "Browser Studio performs authorized Structure Remakes, 1:1 Remakes, and presenter swaps with upfront credit quotes before rendering (kopi.video/docs/character-swap).",
+      "freeTier": "New accounts receive 150 free credits (no card, watermarked); paid credits are priced from $1.00 per 100 credits with Structure Remakes from 50 credits (kopi.video/pricing)."
+    },
+    "officialResources": {
+      "noticeTitle": "Zero-credit Read-Only MCP planner & character-swap Studio",
+      "noticeTitleZh": "零积分只读规划 MCP 与人物替换渲染工作室",
+      "regionalNotice": "Connect Claude Code, Cursor, Codex, or Windsurf to https://kopi.video/mcp with zero API key and zero autonomous credit spend; rendered Studio videos require human approval and use account credits (150 free to start).",
+      "regionalNoticeZh": "无需 API Key 即可将 Claude Code、Cursor 或 Codex 接入只读端点 https://kopi.video/mcp 规划分镜与报价，零自主扣费；最终渲染在 Studio 确认后扣减积分（新账号赠 150 积分）。",
+      "globalEndpoint": "https://kopi.video/mcp",
+      "links": [
+        {
+          "label": "Kopi Read-Only MCP Server",
+          "labelZh": "Kopi 只读规划 MCP 接入指南",
+          "url": "https://kopi.video/mcp",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Kopi Read-Only MCP",
+          "badgeLabelZh": "Kopi Read-Only MCP",
+          "detail": "Public Streamable HTTP JSON-RPC 2.0 planning endpoint with no API key required.",
+          "detailZh": "免密钥公开 Streamable HTTP JSON-RPC 2.0 广告规划端点。",
+          "command": "claude mcp add --transport http kopi-video https://kopi.video/mcp"
+        },
+        {
+          "label": "Character Swap Documentation",
+          "labelZh": "视频人物/商品替换文档",
+          "url": "https://kopi.video/docs/character-swap",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Character Swap Docs",
+          "badgeLabelZh": "Character Swap Docs",
+          "detail": "Guidelines and credit estimation for replacing speakers or products inside authorized clips.",
+          "detailZh": "授权片段内替换出镜人与手持商品的规范及积分预估说明。"
+        },
+        {
+          "label": "Kopi Video Pricing",
+          "labelZh": "Kopi Video 积分定价",
+          "url": "https://kopi.video/pricing",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Kopi Pricing",
+          "badgeLabelZh": "Kopi Pricing",
+          "detail": "150 free starter credits and per-second / per-remake credit pricing ($1.00 = 100 credits).",
+          "detailZh": "150 免费试用积分规则与按秒/按模版透明报价（$1 = 100 积分）。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://kopi.video/mcp",
+    "verified_at": "2026-12-21"
+  },
+  {
+    "slug": "agentreel",
+    "name": "AgentReel",
+    "url": "https://agentreel.ai/",
+    "pricingUrl": "https://agentreel.ai/pricing",
+    "summary": "AI B-roll video editor and conversational editing agent that screens hours of raw clips, matches footage to scripts, cuts captioned videos with voiceover, and exports MP4 plus editable timelines for Premiere Pro, DaVinci Resolve, and Final Cut Pro.",
+    "summaryZh": "AgentReel 是 AI B-roll 智能混剪与对话式剪辑工具：上传脚本与海量原始素材后自动筛选画面、匹配台词、配音加字幕并生成 MP4，同时支持导出 Premiere Pro、DaVinci Resolve 与 Final Cut Pro 可编辑时间线（提供免费试用及 $19.99 永久积分包）。",
+    "categories": [
+      "agent-native-editors",
+      "chat-editors",
+      "prompt-to-video"
+    ],
+    "controlSurface": [
+      "app",
+      "chat"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "b-roll",
+      "rough-cut",
+      "captions",
+      "voiceover",
+      "clipping",
+      "translate",
+      "reframe",
+      "render"
+    ],
+    "inputs": [
+      "video",
+      "script",
+      "prompt"
+    ],
+    "exports": [
+      "mp4",
+      "premiere",
+      "resolve",
+      "fcp"
+    ],
+    "hosting": [
+      "cloud",
+      "desktop"
+    ],
+    "pricingModel": [
+      "freemium",
+      "credits",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://agentreel.ai/og.png",
+      "source": "https://agentreel.ai/",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:chat": "Chat-driven editing agent pairs raw footage libraries with scripts/recordings up to 2 hours and builds captioned rough cuts (agentreel.ai, agentreel.ai/pricing).",
+      "exports:premiere": "Supports exporting editable timelines to Adobe Premiere Pro, DaVinci Resolve, and Final Cut Pro alongside rendered MP4s (agentreel.ai/pricing).",
+      "freeTier": "Free to try on docs/studio workflows, with non-expiring 100-credit packs starting at $19.99 one-time (agentreel.ai/docs, agentreel.ai/pricing)."
+    },
+    "officialResources": {
+      "noticeTitle": "AI B-roll editor & NLE timeline export",
+      "noticeTitleZh": "AI B-roll 混剪文档与 NLE 时间线导出",
+      "regionalNotice": "Screen raw clips against scripts or recordings up to 2 hours and export MP4 or editable timelines to Premiere Pro, DaVinci Resolve, and Final Cut Pro.",
+      "regionalNoticeZh": "自动将长达 2 小时的素材匹配至脚本，导出成品 MP4 或 Premiere Pro / DaVinci Resolve / Final Cut Pro 可编辑工程。",
+      "links": [
+        {
+          "label": "AgentReel Tool Guides & Docs",
+          "labelZh": "AgentReel 使用指南与文档",
+          "url": "https://agentreel.ai/docs",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "AgentReel Docs",
+          "badgeLabelZh": "AgentReel Docs",
+          "detail": "Guides covering AI B-roll cut, voiceover matching, talking-head cuts, and translation workflows.",
+          "detailZh": "涵盖 B-roll 混剪、配音对轨、口播精剪与多语种翻译的操作文档。"
+        },
+        {
+          "label": "AgentReel Pricing & Credit Packs",
+          "labelZh": "AgentReel 定价与不限时积分包",
+          "url": "https://agentreel.ai/pricing",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "AgentReel Pricing",
+          "badgeLabelZh": "AgentReel Pricing",
+          "detail": "Non-expiring 100-credit pack ($19.99 one-time), subscriptions, and NLE export support.",
+          "detailZh": "永不过期积分包（$19.99 一次性 / 100 积分）、订阅方案及 NLE 工程导出支持。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://agentreel.ai/pricing",
+    "verified_at": "2026-12-21"
+  },
+  {
+    "slug": "sum-video-to-text",
+    "name": "Sum Video to Text Converter",
+    "url": "https://sumtranscribe.com/video-to-text",
+    "pricingUrl": "https://sumtranscribe.com/pricing",
+    "summary": "Cloud video transcription and subtitle editor accepting MP4, MOV, or WebM directly with timestamped playback review, SRT/VTT caption export, MCP server integration (https://sumtranscribe.com/mcp), and a $0 no-account daily free tier (1 file/day up to 30 min).",
+    "summaryZh": "Sum Video to Text Converter 支持直接上传 MP4、MOV 或 WebM 视频提取可编辑逐字稿与时间戳回听校对，导出 SRT / VTT 字幕及摘要，并配备 MCP 服务器接入；免注册每天免费转写 1 个最高 30 分钟文件。",
+    "categories": [
+      "captions-shorts",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "app",
+      "mcp"
+    ],
+    "autonomy": "assist",
+    "editOps": [
+      "transcription",
+      "captions",
+      "summarize"
+    ],
+    "inputs": [
+      "video",
+      "audio"
+    ],
+    "exports": [
+      "json"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://sumtranscribe.com/opengraph-image",
+      "source": "https://sumtranscribe.com/video-to-text",
+      "license": "vendor-og-image"
+    },
+    "evidence": {
+      "controlSurface:app": "Direct MP4, MOV, and WebM upload without separate audio extraction, producing editable transcripts and timed SRT/VTT captions (sumtranscribe.com/video-to-text).",
+      "controlSurface:mcp": "Official Sum MCP Server documentation published at https://sumtranscribe.com/mcp.",
+      "freeTier": "Free $0 no-account plan covers 1 file per day up to 30 minutes per file (sumtranscribe.com/pricing)."
+    },
+    "officialResources": {
+      "noticeTitle": "Video transcript editor & Sum MCP server",
+      "noticeTitleZh": "视频逐字稿字幕导出与 Sum MCP 服务",
+      "regionalNotice": "Transcribe MP4, MOV, or WebM videos (1 file/day up to 30 min free without an account), export SRT/VTT captions, or connect agents via https://sumtranscribe.com/mcp.",
+      "regionalNoticeZh": "免注册每日可免费转写 1 个最高 30 分钟的 MP4/MOV/WebM 视频并导出 SRT/VTT 字幕，也可通过 https://sumtranscribe.com/mcp 接入 Agent。",
+      "links": [
+        {
+          "label": "Sum MCP Server",
+          "labelZh": "Sum MCP 服务说明",
+          "url": "https://sumtranscribe.com/mcp",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Sum MCP Server",
+          "badgeLabelZh": "Sum MCP Server",
+          "detail": "Connect AI assistants to Sum transcription and subtitle workflows.",
+          "detailZh": "将 AI 助手接入 Sum 音视频转写与摘要工作流。"
+        },
+        {
+          "label": "Sum Free Tier & Pricing",
+          "labelZh": "Sum 免费额度与定价",
+          "url": "https://sumtranscribe.com/pricing",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Sum Pricing",
+          "badgeLabelZh": "Sum Pricing",
+          "detail": "Free $0 tier (1 file/day up to 30 min, no account needed) and hour-based paid plans.",
+          "detailZh": "免账号每日 1 个（最高 30 分钟）免费档与按小时订阅方案。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://sumtranscribe.com/mcp",
+    "verified_at": "2026-12-21"
   }
 ]

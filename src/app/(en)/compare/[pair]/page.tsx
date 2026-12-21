@@ -5,7 +5,7 @@ import { AttrBadge, fieldKind, NotVerified } from "@/components/attr-badge";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { CompareCopyTable } from "@/components/compare-copy-table";
 import { Crumbs } from "@/components/crumbs";
-import { outboundLink } from "@/lib/affiliates";
+import { isAffiliateTool, outboundLink } from "@/lib/affiliates";
 import {
   cleanEvidenceSnippet,
   comparePairs,
@@ -257,7 +257,7 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
       <section aria-label="Direct vendor comparison cards" className="grid gap-4 md:grid-cols-2">
         {[a, b].map((t) => {
           const evCount = Object.keys(t.evidence ?? {}).length;
-          const siteOut = outboundLink(t, "site", "compare_card");
+          const siteOut = outboundLink(t, isAffiliateTool(t.slug) && t.pricingUrl ? "pricing" : "site", "compare_card");
           const pricingOut = t.pricingUrl ? outboundLink(t, "pricing", "compare_card") : null;
           return (
             <div key={t.slug} className="panel flex flex-col justify-between gap-4 rounded-2xl p-6">
@@ -386,7 +386,7 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
             <tr className="border-t border-border bg-surface-2/40">
               <th scope="row" className="p-3 font-mono text-[11px] font-normal uppercase text-muted-foreground">Try it</th>
               {[a, b].map((t) => {
-                const out = outboundLink(t, "site", "compare_table");
+                const out = outboundLink(t, isAffiliateTool(t.slug) && t.pricingUrl ? "pricing" : "site", "compare_table");
                 return (
                   <td key={t.slug} className="p-3">
                     <a href={out.href} target="_blank" rel={out.rel} className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-px">
