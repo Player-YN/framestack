@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { dirtyPathRedirect } from "./dirty-path.ts";
+import { reversedCompareRedirect } from "./compare-redirect.ts";
 
 test("percent-encoded query glue after a tool slug redirects to the clean path", () => {
   assert.equal(
@@ -202,4 +203,17 @@ test("uppercase encodings and an unknown slug still strip only the glued suffix"
     dirtyPathRedirect("/tools/final-cut-pro%2Fextra%26ct=ga"),
     "/tools/final-cut-pro%2Fextra",
   );
+});
+
+test("reversed compare pairs redirect to canonical a-vs-b slug", () => {
+  assert.equal(
+    reversedCompareRedirect("/compare/mux-mcp-vs-json2video"),
+    "/compare/json2video-vs-mux-mcp",
+  );
+  assert.equal(
+    reversedCompareRedirect("/zh/compare/mux-mcp-vs-json2video/"),
+    "/zh/compare/json2video-vs-mux-mcp",
+  );
+  assert.equal(reversedCompareRedirect("/compare/json2video-vs-mux-mcp"), null);
+  assert.equal(reversedCompareRedirect("/compare/not-a-tool-vs-other"), null);
 });

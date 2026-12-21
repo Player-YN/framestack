@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
       { source: "/pricing/:path*", destination: "/sponsor", statusCode: 301 as const },
       { source: "/zh/pricing", destination: "/zh/sponsor", statusCode: 301 as const },
       { source: "/zh/pricing/:path*", destination: "/zh/sponsor", statusCode: 301 as const },
+      { source: "/zh-Hant/tools/opuscut", destination: "/tools/opus-clip", statusCode: 301 as const },
     ];
     return (redirectList as Array<{ source: string; destination: string; statusCode: 301 }>)
       .map((r) => ({

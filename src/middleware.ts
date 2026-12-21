@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { dirtyPathRedirect } from "./lib/dirty-path";
+import { reversedCompareRedirect } from "./lib/compare-redirect";
 import { facets } from "./lib/catalog";
 import { redirectHomeFilters } from "./lib/filter-core";
 
@@ -24,6 +25,13 @@ export function middleware(request: NextRequest) {
   if (redirectTo) return NextResponse.redirect(redirectTo, 308);
 
   const cleanPath = dirtyPathRedirect(request.nextUrl.pathname);
+  const candidatePath = cleanPath ?? request.nextUrl.pathname;
+  const reversedCompare = reversedCompareRedirect(candidatePath);
+  if (reversedCompare) {
+    const url = request.nextUrl.clone();
+    url.pathname = reversedCompare;
+    return NextResponse.redirect(url, 301);
+  }
   if (!cleanPath) return NextResponse.next();
 
   const url = request.nextUrl.clone();
