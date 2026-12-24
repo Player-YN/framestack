@@ -1,0 +1,116 @@
+name: Cloud Paid Order Auto-Fulfillment
+
+on:
+  repository_dispatch:
+    types: [fulfill_paid_order]
+  workflow_dispatch:
+    inputs:
+      order_id:
+        description: "Order ID in Vercel Blob (ord_...)"
+        required: true
+        type: string
+      session_id:
+        description: "Stripe Checkout Session ID (cs_...)"
+        required: false
+        default: ""
+        type: string
+      sku:
+        description: "SKU override (optional)"
+        required: false
+        default: ""
+        type: string
+      livemode:
+        description: "Set true only for live paid orders"
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: "Dry run opens a Draft PR without pushing to main"
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: catalog-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  fulfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure git identity
+        run: |
+          git config user.name "FrameStack Fulfillment Bot"
+          git config user.email "contact@framestack.tools"
+
+      - name: Resolve dispatch parameters safely
+        id: params
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD_JSON: ${{ toJSON(github.event.client_payload) }}
+          INPUT_ORDER_ID: ${{ inputs.order_id }}
+          INPUT_SESSION_ID: ${{ inputs.session_id }}
+          INPUT_SKU: ${{ inputs.sku }}
+          INPUT_LIVEMODE: ${{ inputs.livemode }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const payload = process.env.EVENT_NAME === "repository_dispatch"
+              ? JSON.parse(process.env.CLIENT_PAYLOAD_JSON || "{}")
+              : {};
+            const orderId = String(payload.orderId || process.env.INPUT_ORDER_ID || "").trim();
+            const sessionId = String(payload.sessionId || process.env.INPUT_SESSION_ID || "").trim();
+            const sku = String(payload.sku || process.env.INPUT_SKU || "").trim();
+            const livemode = typeof payload.livemode === "boolean"
+              ? payload.livemode
+              : process.env.INPUT_LIVEMODE === "true";
+            const dryRun = typeof payload.dryRun === "boolean"
+              ? payload.dryRun
+              : (process.env.EVENT_NAME === "workflow_dispatch" ? process.env.INPUT_DRY_RUN !== "false" : !livemode);
+            const lines = [
+              `order_id=${orderId}`,
+              `session_id=${sessionId}`,
+              `sku=${sku}`,
+              `livemode=${livemode}`,
+              `dry_run=${dryRun}`,
+            ];
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, lines.join("\n") + "\n");
+          '
+
+      - name: Run cloud order fulfillment
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          MCP_SYNC_PAT: ${{ secrets.MCP_SYNC_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/cloud/fulfill-order.mjs \
+            --order-id "${{ steps.params.outputs.order_id }}" \
+            --session-id "${{ steps.params.outputs.session_id }}" \
+            --sku "${{ steps.params.outputs.sku }}" \
+            --livemode "${{ steps.params.outputs.livemode }}" \
+            --dry-run "${{ steps.params.outputs.dry_run }}"

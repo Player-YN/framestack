@@ -1,0 +1,47 @@
+name: Weekly Hot Tools, MCP & Skills Radar
+
+on:
+  schedule:
+    # Weekly Tuesday 08:00 UTC
+    - cron: "0 8 * * 2"
+  workflow_dispatch:
+
+concurrency:
+  group: catalog-radar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure git identity
+        run: |
+          git config user.name "FrameStack Radar Bot"
+          git config user.email "contact@framestack.tools"
+
+      - name: Discover and verify trending tools, MCP servers, and skills
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RADAR_MIN_STARS: "50"
+          RADAR_MAX_ADD: "8"
+        run: node scripts/cloud/discover-hot-tools.mjs

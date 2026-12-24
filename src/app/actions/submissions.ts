@@ -2,9 +2,15 @@
 
 import { facets, hubs } from "@/lib/catalog";
 import { saveInboxRecord } from "@/lib/inbox";
+import { isValidPlanId } from "@/lib/stripe-prices";
 
 export type ActionResult =
-  | { ok: true; id: string; stored: "file" | "webhook" | "email" | "file+webhook" | "mailto-fallback" }
+  | {
+      ok: true;
+      id: string;
+      submissionId: string;
+      stored: "blob" | "file" | "webhook" | "email" | "file+webhook" | "mailto-fallback";
+    }
   | { ok: false; error: string };
 
 const categorySlugs = new Set<string>(hubs.map((hub) => hub.slug));
@@ -49,21 +55,23 @@ export async function applyForListing(input: {
   freeTier?: string;
   pitch: string;
   email: string;
-  tier: string;
+  tier?: string;
 }): Promise<ActionResult> {
   const name = clean(input.name, 80);
   const website = websiteOk(clean(input.website, 300));
   const category = clean(input.category, 40);
   const pitch = clean(input.pitch, 500);
   const email = clean(input.email, 200).toLowerCase();
-  const tier = input.tier;
+  const tier = clean(input.tier || "free", 64) || "free";
 
   if (name.length < 2) return { ok: false, error: "Enter the tool name." };
   if (!website) return { ok: false, error: "Enter a website that starts with http:// or https://." };
   if (!categorySlugs.has(category)) return { ok: false, error: "Choose a category." };
   if (pitch.length < 12) return { ok: false, error: "Pitch should be at least a short sentence." };
   if (!emailOk(email)) return { ok: false, error: "Enter a contact email." };
-  if (tier !== "free") return { ok: false, error: "Vendor listings are free. Choose the free listing." };
+  if (tier !== "free" && !isValidPlanId(tier)) {
+    return { ok: false, error: "Choose a valid listing tier." };
+  }
 
   try {
     const saved = await saveInboxRecord({
@@ -84,7 +92,7 @@ export async function applyForListing(input: {
       email,
       tier,
     });
-    return { ok: true, id: saved.id, stored: saved.stored };
+    return { ok: true, id: saved.id, submissionId: saved.id, stored: saved.stored };
   } catch {
     return { ok: false, error: "We could not save the application. Try again in a moment." };
   }
@@ -101,7 +109,7 @@ export async function joinNewsletter(input: { email: string }): Promise<ActionRe
       createdAt: new Date().toISOString(),
       email,
     });
-    return { ok: true, id: saved.id, stored: saved.stored };
+    return { ok: true, id: saved.id, submissionId: saved.id, stored: saved.stored };
   } catch {
     return { ok: false, error: "We could not save that address. Try again in a moment." };
   }

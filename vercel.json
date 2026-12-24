@@ -9,5 +9,11 @@
     { "source": "/zh/category/:slug([^&]+)&:rest*", "destination": "/zh/category/:slug", "permanent": true },
     { "source": "/compare/:slug([^&]+)&:rest*", "destination": "/compare/:slug", "permanent": true },
     { "source": "/zh/compare/:slug([^&]+)&:rest*", "destination": "/zh/compare/:slug", "permanent": true }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/expire-sponsors",
+      "schedule": "*/15 * * * *"
+    }
   ]
 }
