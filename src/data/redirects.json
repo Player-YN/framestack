@@ -10,16 +10,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/after-effects-mcp",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/after-effects-mcp",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/alibaba-model-studio",
     "destination": "/category/video-apis",
     "statusCode": 301
@@ -147,26 +137,6 @@
   {
     "source": "/alternatives/chatterbox",
     "destination": "/",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/claude-motion-design",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/claude-motion-design",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/claude-remotion-skill",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/claude-remotion-skill",
-    "destination": "/category/agent-skills",
     "statusCode": 301
   },
   {
@@ -530,16 +500,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/hunyuan-video",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/hunyuan-video",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/hunyuan3d",
     "destination": "/",
     "statusCode": 301
@@ -720,36 +680,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/ltx-video",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/ltx-video",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/manim",
-    "destination": "/category/code-frameworks",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/manim",
-    "destination": "/category/code-frameworks",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/manim-skill",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/manim-skill",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/manimgl",
     "destination": "/category/code-frameworks",
     "statusCode": 301
@@ -890,16 +820,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/obs-mcp",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/obs-mcp",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/onetake",
     "destination": "/category/agent-skills",
     "statusCode": 301
@@ -990,16 +910,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/pixverse",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/pixverse",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/playht",
     "destination": "/",
     "statusCode": 301
@@ -1027,16 +937,6 @@
   {
     "source": "/alternatives/remotion-ui",
     "destination": "/category/code-frameworks",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/replicate",
-    "destination": "/category/video-apis",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/replicate",
-    "destination": "/category/video-apis",
     "statusCode": 301
   },
   {
@@ -1230,16 +1130,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/sync-labs",
-    "destination": "/category/generative-edit",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/sync-labs",
-    "destination": "/category/generative-edit",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/tavus",
     "destination": "/category/generative-edit",
     "statusCode": 301
@@ -1267,16 +1157,6 @@
   {
     "source": "/alternatives/together",
     "destination": "/category/video-apis",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/topaz-video",
-    "destination": "/category/generative-edit",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/topaz-video",
-    "destination": "/category/generative-edit",
     "statusCode": 301
   },
   {
@@ -1360,26 +1240,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/video-shotcraft",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/video-shotcraft",
-    "destination": "/category/agent-skills",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/vidu",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/vidu",
-    "destination": "/category/prompt-to-video",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/viggle",
     "destination": "/category/generative-edit",
     "statusCode": 301
@@ -1457,16 +1317,6 @@
   {
     "source": "/alternatives/wavespeed",
     "destination": "/category/video-apis",
-    "statusCode": 301
-  },
-  {
-    "source": "/tools/whisperx",
-    "destination": "/category/captions-shorts",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/whisperx",
-    "destination": "/category/captions-shorts",
     "statusCode": 301
   },
   {

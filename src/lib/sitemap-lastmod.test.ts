@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { siteConfig } from "../config/site.ts";
-import { allSitePaths, alternativesFor, getPair, getTool, tools } from "./catalog.ts";
+import { allSitePaths, alternativesFor, getPair, getTool, hubs, indexedComparePairs, tools, toolsInHub } from "./catalog.ts";
 import { marketHomeMetadata } from "./market-meta.ts";
 import { MARKET_COPY_DAY, marketIndexablePaths, marketLastmodInputs } from "./markets.ts";
 import { ALTERNATIVES_ON_PAGE, copyGroups, lastmodForPath, latestDay } from "./sitemap-lastmod.ts";
@@ -21,14 +21,33 @@ function read(path: string): string {
   return readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 }
 
+const isShallowRepo = (() => {
+  try {
+    return (
+      execFileSync("git", ["rev-parse", "--is-shallow-repository"], {
+        cwd: root,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }).trim() === "true"
+    );
+  } catch {
+    return false;
+  }
+})();
+
 function gitCommitDay(paths: string[]): string | null {
   try {
-    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...paths], {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs|%P", "--", ...paths], {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
-    return out || null;
+    if (!out) return null;
+    const [day, parents = ""] = out.split("|");
+    // In a shallow clone, files unchanged since before the shallow boundary report
+    // the grafted root commit (no parents). Skip those instead of falsely failing.
+    if (isShallowRepo && !parents.trim()) return null;
+    return day || null;
   } catch {
     return null;
   }
@@ -64,8 +83,12 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   assert.equal(lastmodForPath("/zh/pricing"), null);
   assert.equal(lastmodForPath("/sponsor"), "2026-12-11");
   assert.equal(lastmodForPath("/submit"), "2026-12-12");
-  assert.equal(lastmodForPath("/category/chat-editors"), "2026-12-21");
-  assert.equal(lastmodForPath("/zh/category/chat-editors"), "2026-12-21");
+  const categoryCopyDate = copyGroups.find((g) => g.id === "category")!.date;
+  for (const hub of hubs) {
+    const expectedHubDay = latestDay([categoryCopyDate, ...toolsInHub(hub.slug).map((entry) => entry.verified_at)]);
+    assert.equal(lastmodForPath(`/category/${hub.slug}`), expectedHubDay, hub.slug);
+    assert.equal(lastmodForPath(`/zh/category/${hub.slug}`), expectedHubDay, `zh:${hub.slug}`);
+  }
   assert.equal(lastmodForPath("/about"), "2026-12-11");
   assert.equal(lastmodForPath("/contact"), "2026-12-11");
   assert.equal(lastmodForPath("/newsletter"), "2026-12-08");
@@ -87,8 +110,10 @@ test("every sitemap path has its own content day and the set is not one stamp", 
   const paths = allSitePaths().map((entry) => entry.path);
   const existing = paths.filter((path) => !isMarketPath(path));
   const market = paths.filter(isMarketPath);
-  assert.equal(existing.length, 697);
-  assert.equal(new Set(existing).size, 697);
+  const zhToolCount = tools.filter((tool) => Boolean(tool.summaryZh?.trim())).length;
+  const expectedExistingCount = 24 + hubs.length * 2 + tools.length * 2 + zhToolCount + indexedComparePairs.length;
+  assert.equal(existing.length, expectedExistingCount);
+  assert.equal(new Set(existing).size, expectedExistingCount);
   assert.deepEqual(market, marketIndexablePaths());
   assert.equal(new Set(paths).size, paths.length);
   const days = paths.map((path) => {

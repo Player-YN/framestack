@@ -44,7 +44,7 @@ for (const p of catalog.comparePairs) {
   assert(!pairs.has(key), `Duplicate comparison ${key}`);
   pairs.add(key);
   const slug = catalog.compareSlug(p.a, p.b);
-  assert.equal(paths.has(`/compare/${slug}`), catalog.isCuratedPair(slug), `sitemap curated mismatch for ${slug}`);
+  assert.equal(paths.has(`/compare/${slug}`), catalog.isIndexedPair(slug), `sitemap indexed mismatch for ${slug}`);
 }
 let hidden = 0, readable = 0;
 for (const tool of tools) {
