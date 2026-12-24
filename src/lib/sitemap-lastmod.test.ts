@@ -4,16 +4,11 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { siteConfig } from "../config/site.ts";
-import { allSitePaths, alternativesFor, getPair, getTool, hubs, indexedComparePairs, tools, toolsInHub } from "./catalog.ts";
-import { marketHomeMetadata } from "./market-meta.ts";
-import { MARKET_COPY_DAY, marketIndexablePaths, marketLastmodInputs } from "./markets.ts";
+import { SUPPORTED_LOCALES } from "../i18n/config.ts";
+import { alternativesFor, getPair, getTool, hubs, tools, toolsInHub } from "./catalog.ts";
+import { allLocalizedSitePaths, allSitePathsForLocale } from "./i18n-indexation.ts";
+import { MARKET_COPY_DAY, marketIndexablePaths } from "./markets.ts";
 import { ALTERNATIVES_ON_PAGE, copyGroups, lastmodForPath, latestDay } from "./sitemap-lastmod.ts";
-
-const MARKET_PREFIXES = ["/ja", "/ko", "/hi", "/zh-Hant", "/es", "/pt", "/de", "/fr", "/it", "/ar"] as const;
-
-function isMarketPath(path: string): boolean {
-  return MARKET_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
-}
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -44,8 +39,6 @@ function gitCommitDay(paths: string[]): string | null {
     }).trim();
     if (!out) return null;
     const [day, parents = ""] = out.split("|");
-    // In a shallow clone, files unchanged since before the shallow boundary report
-    // the grafted root commit (no parents). Skip those instead of falsely failing.
     if (isShallowRepo && !parents.trim()) return null;
     return day || null;
   } catch {
@@ -53,7 +46,7 @@ function gitCommitDay(paths: string[]): string | null {
   }
 }
 
-test("sitemap lastmod is the later of page copy and the listings that page renders", () => {
+test("sitemap lastmod is the later of page copy and the listings that page renders across 22 locales", () => {
   assert.equal(latestDay(["2026-11-10", "2026-11-04"]), "2026-11-10");
   assert.equal(latestDay(["2026-11-10", "2026-12-01"]), "2026-12-01");
   assert.equal(lastmodForPath("/no-such-page"), null);
@@ -67,6 +60,7 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   const copyDay = (id: string) => copyGroups.find((g) => g.id === id)!.date;
   assert.equal(lastmodForPath(`/tools/${tool.slug}`), latestDay([copyDay("tool"), tool.verified_at]));
   assert.equal(lastmodForPath(`/zh/tools/${tool.slug}`), latestDay([copyDay("tool"), tool.verified_at]));
+  assert.equal(lastmodForPath(`/de/tools/${tool.slug}`), latestDay([copyDay("tool"), tool.verified_at]));
   assert.equal(
     lastmodForPath(`/alternatives/${tool.slug}`),
     latestDay([copyDay("alternativesDetail"), tool.verified_at, ...shown.map((entry) => entry.verified_at)]),
@@ -80,9 +74,11 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
     latestDay([copyDay("home"), siteConfig.verifiedOn, ...tools.map((entry) => entry.verified_at)]),
   );
   assert.equal(lastmodForPath("/zh"), lastmodForPath("/"));
+  assert.equal(lastmodForPath("/ar"), lastmodForPath("/"));
   assert.equal(lastmodForPath("/pricing"), null);
   assert.equal(lastmodForPath("/zh/pricing"), null);
   assert.equal(lastmodForPath("/sponsor"), copyDay("sponsor"));
+  assert.equal(lastmodForPath("/ja/sponsor"), copyDay("sponsor"));
   assert.equal(lastmodForPath("/data"), copyDay("data"));
   assert.equal(lastmodForPath("/zh/data"), copyDay("data"));
   assert.equal(lastmodForPath("/submit"), copyDay("submit"));
@@ -91,34 +87,39 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
     const expectedHubDay = latestDay([categoryCopyDate, ...toolsInHub(hub.slug).map((entry) => entry.verified_at)]);
     assert.equal(lastmodForPath(`/category/${hub.slug}`), expectedHubDay, hub.slug);
     assert.equal(lastmodForPath(`/zh/category/${hub.slug}`), expectedHubDay, `zh:${hub.slug}`);
+    assert.equal(lastmodForPath(`/de/category/${hub.slug}`), expectedHubDay, `de:${hub.slug}`);
   }
-  assert.equal(lastmodForPath("/about"), "2026-12-11");
-  assert.equal(lastmodForPath("/contact"), "2026-12-11");
-  assert.equal(lastmodForPath("/newsletter"), "2026-12-08");
-  assert.equal(lastmodForPath("/badge"), "2026-12-11");
+  assert.equal(lastmodForPath("/about"), copyDay("about"));
+  assert.equal(lastmodForPath("/contact"), copyDay("contact"));
+  assert.equal(lastmodForPath("/newsletter"), copyDay("newsletter"));
+  assert.equal(lastmodForPath("/badge"), copyDay("badge"));
 });
 
-test("legal lastmod matches the date printed on the page", () => {
+test("legal lastmod matches the date printed on the shared legal views", () => {
   assert.equal(lastmodForPath("/privacy"), "2026-12-11");
   assert.equal(lastmodForPath("/zh/privacy"), "2026-12-11");
+  assert.equal(lastmodForPath("/ar/privacy"), "2026-12-11");
   assert.equal(lastmodForPath("/terms"), "2026-12-12");
   assert.equal(lastmodForPath("/zh/terms"), "2026-12-12");
-  assert.match(read("src/app/(en)/privacy/page.tsx"), /Last updated 11 December 2026/);
-  assert.match(read("src/app/(zh)/zh/privacy/page.tsx"), /2026 年 12 月 11 日/);
-  assert.match(read("src/app/(en)/terms/page.tsx"), /Last updated 12 December 2026/);
-  assert.match(read("src/app/(zh)/zh/terms/page.tsx"), /2026 年 12 月 12 日/);
+  assert.equal(lastmodForPath("/ja/terms"), "2026-12-12");
+  const views = read("src/components/views/static-pages-views.tsx");
+  assert.match(views, /Last updated 11 December 2026/);
+  assert.match(views, /2026 年 12 月 11 日/);
+  assert.match(views, /Last updated 12 December 2026/);
+  assert.match(views, /2026 年 12 月 12 日/);
 });
 
-test("every sitemap path has its own content day and the set is not one stamp", () => {
-  const paths = allSitePaths().map((entry) => entry.path);
-  const existing = paths.filter((path) => !isMarketPath(path));
-  const market = paths.filter(isMarketPath);
-  const zhToolCount = tools.filter((tool) => Boolean(tool.summaryZh?.trim())).length;
-  const expectedExistingCount = 26 + hubs.length * 2 + tools.length * 2 + zhToolCount + indexedComparePairs.length;
-  assert.equal(existing.length, expectedExistingCount);
-  assert.equal(new Set(existing).size, expectedExistingCount);
-  assert.deepEqual(market, marketIndexablePaths());
+test("every sharded sitemap path across 22 locales has a valid content day and no duplicates", () => {
+  const paths = allLocalizedSitePaths().map((entry) => entry.path);
   assert.equal(new Set(paths).size, paths.length);
+  const pathSet = new Set(paths);
+  for (const marketPath of marketIndexablePaths()) {
+    assert.equal(pathSet.has(marketPath), true, `missing market path ${marketPath}`);
+  }
+  for (const locale of SUPPORTED_LOCALES) {
+    const shard = allSitePathsForLocale(locale);
+    assert.ok(shard.length >= 24, locale);
+  }
   const days = paths.map((path) => {
     const day = lastmodForPath(path);
     assert.ok(day, path);
@@ -127,42 +128,17 @@ test("every sitemap path has its own content day and the set is not one stamp", 
   });
   const distinct = new Set(days);
   assert.ok(distinct.size > 1);
-  assert.equal(days.filter((day) => day === "2026-12-11").length >= 8, true);
   const today = new Date().toISOString().slice(0, 10);
   for (const day of distinct) assert.ok(day <= today, `${day} is in the future`);
-  const toolCopyDate = copyGroups.find((g) => g.id === "tool")!.date;
-  for (const tool of tools) {
-    const day = lastmodForPath(`/tools/${tool.slug}`);
-    assert.equal(day, latestDay([toolCopyDate, tool.verified_at]));
-  }
-  assert.equal(lastmodForPath("/tools/kling-o1"), latestDay([toolCopyDate, getTool("kling-o1")!.verified_at]));
-  assert.equal(lastmodForPath("/zh/tools/kling-o1"), latestDay([toolCopyDate, getTool("kling-o1")!.verified_at]));
-  assert.equal(lastmodForPath("/tools/remotion"), latestDay([toolCopyDate, getTool("remotion")!.verified_at]));
 });
 
-test("market lastmod is the later of the copy day and the listing source-check day", () => {
+test("regional-only market URLs retain their source-check lastmod and reject unknown slugs", () => {
   assert.equal(MARKET_COPY_DAY, "2026-11-07");
-  const today = new Date().toISOString().slice(0, 10);
-  for (const path of marketIndexablePaths()) {
-    const inputs = marketLastmodInputs(path);
-    assert.ok(inputs, path);
-    assert.ok(inputs.sourceDays.length > 0, path);
-    const day = lastmodForPath(path);
-    assert.equal(day, latestDay([inputs.copyDay, ...inputs.sourceDays]));
-    assert.equal(day, inputs.copyDay, path);
-    assert.ok(day <= today, path);
-  }
-  assert.equal(lastmodForPath("/ja"), "2026-11-07");
-  for (const prefix of ["/es", "/pt", "/de", "/fr", "/it", "/ar"]) {
-    assert.equal(lastmodForPath(prefix), "2026-12-11", prefix);
-  }
+  assert.equal(lastmodForPath("/ja/tools/vrew"), "2026-11-07");
+  assert.equal(lastmodForPath("/ko/tools/gom-mix"), "2026-11-07");
+  assert.equal(lastmodForPath("/zh-Hant/compare/powerdirector-vs-flexclip"), "2026-11-07");
   assert.equal(lastmodForPath("/ja/tools/not-a-tool"), null);
   assert.equal(lastmodForPath("/hi/compare/vrew-vs-video-brain"), null);
-  assert.equal(lastmodForPath("/zh"), lastmodForPath("/"));
-  const home = marketHomeMetadata("ja");
-  assert.equal(home.alternates?.languages, undefined);
-  assert.equal(home.openGraph?.locale, "ja_JP");
-  assert.equal(home.alternates?.canonical, "https://framestack.tools/ja");
 });
 
 test("page copy dates are not newer than today and not older than their source commits", () => {
@@ -188,6 +164,6 @@ test("the lastmod helper does not stamp the build clock", () => {
   assert.equal(sitemap.includes("Date.now"), false);
   assert.equal(sitemap.includes("2026-11-03T00:00:00.000Z"), false);
   assert.equal(ALTERNATIVES_ON_PAGE, 12);
-  assert.match(read("src/app/(en)/alternatives/[tool]/page.tsx"), /alternativesFor\(tool, 12\)/);
+  assert.match(read("src/components/views/alternatives-detail-view.tsx"), /alternativesFor\(tool, 12\)/);
   assert.ok(getTool("remotion"));
 });

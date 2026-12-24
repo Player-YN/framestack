@@ -2,9 +2,11 @@ import Link from "next/link";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { HotlinkImage } from "@/components/hotlink-image";
+import { localePrefix } from "@/i18n/config";
 import { outboundLink } from "@/lib/affiliates";
 import { cardAutonomyValue, cardControlValues, cardExportValues, cardFreeTierCopy, cardOpenSourceLabel } from "@/lib/card-facts";
 import type { CompactTool } from "@/lib/filter-core";
+import { uiText } from "@/lib/labels";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -44,13 +46,13 @@ export function ToolThumb({
       )}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-t from-card/75 via-transparent to-card/20" />
       {receiptCount > 0 ? (
-        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-info-verified/35 bg-black/65 px-2.5 py-0.5 font-mono text-[11px] font-medium text-info-verified backdrop-blur-sm">
+        <span className="absolute start-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-info-verified/35 bg-black/65 px-2.5 py-0.5 font-mono text-[11px] font-medium text-info-verified backdrop-blur-sm">
           <ShieldCheck className="size-3" aria-hidden />
-          {zh ? `${receiptCount} 条证据` : `${receiptCount} receipts`}
+          {zh ? `${receiptCount} 条证据` : `${receiptCount} ${uiText("verified", locale)}`}
         </span>
       ) : null}
       {tool.youtube ? (
-        <span className="absolute bottom-2 right-2 rounded-full bg-black/70 px-2 py-0.5 font-mono text-xs text-white backdrop-blur-sm">
+        <span dir="ltr" className="absolute bottom-2 end-2 rounded-full bg-black/70 px-2 py-0.5 font-mono text-xs text-white backdrop-blur-sm [unicode-bidi:isolate]">
           ▶ demo
         </span>
       ) : null}
@@ -59,8 +61,8 @@ export function ToolThumb({
 }
 
 export function ToolCard({ tool, locale = "en", className, eagerThumb = false }: { tool: CompactTool; locale?: Locale; className?: string; eagerThumb?: boolean }) {
-  const zh = locale === "zh";
-  const href = `${zh ? "/zh" : ""}/tools/${tool.slug}`;
+  const prefix = localePrefix(locale);
+  const href = `${prefix}/tools/${tool.slug}`;
   const control = cardControlValues(tool, locale);
   const autonomy = cardAutonomyValue(tool, locale);
   const exportsShown = cardExportValues(tool, locale);
@@ -68,6 +70,7 @@ export function ToolCard({ tool, locale = "en", className, eagerThumb = false }:
   const openSource = cardOpenSourceLabel(tool);
   const out = outboundLink(tool, "site", "card");
   const receiptCount = tool.verifiedCount ?? tool.ev.length;
+  const siteLabel = uiText("officialSite", locale);
 
   return (
     <article
@@ -90,13 +93,15 @@ export function ToolCard({ tool, locale = "en", className, eagerThumb = false }:
               fallback={<span className="font-mono text-xs font-bold text-primary">{tool.name.slice(0, 2).toUpperCase()}</span>}
             />
           </div>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 text-start">
             <h3 className="truncate font-heading text-lg font-semibold leading-tight text-foreground">
               <Link href={href} className="card-link hover:text-primary focus-visible:outline-hidden">
                 {tool.name}
               </Link>
             </h3>
-            <p className="truncate font-mono text-xs text-muted-foreground">{tool.host}</p>
+            <p dir="ltr" className="truncate font-mono text-xs text-muted-foreground [unicode-bidi:isolate]">
+              {tool.host}
+            </p>
           </div>
         </header>
 
@@ -118,7 +123,7 @@ export function ToolCard({ tool, locale = "en", className, eagerThumb = false }:
         </div>
 
         {/* Tier-3 restrained summary */}
-        <p className="mt-auto line-clamp-2 text-sm leading-relaxed text-muted-foreground wrap-anywhere">
+        <p className="mt-auto line-clamp-2 text-start text-sm leading-relaxed text-muted-foreground wrap-anywhere">
           {tool.summaryText}
         </p>
       </div>
@@ -132,12 +137,12 @@ export function ToolCard({ tool, locale = "en", className, eagerThumb = false }:
           <span className="text-muted-foreground">{freeTier.label}</span>
         )}
         <span className="flex items-center gap-3">
-          {openSource ? <span className="text-info-verified">{openSource}</span> : null}
+          {openSource ? <span dir="ltr" className="text-info-verified [unicode-bidi:isolate]">{openSource}</span> : null}
           <a
             href={out.href}
             target="_blank"
             rel={out.rel}
-            aria-label={zh ? `${tool.name} 官网（新标签页）` : `${tool.name} official site (opens in a new tab)`}
+            aria-label={`${tool.name} — ${siteLabel}`}
             className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
           >
             <ArrowUpRight className="size-4" aria-hidden />

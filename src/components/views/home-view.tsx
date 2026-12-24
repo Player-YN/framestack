@@ -9,13 +9,17 @@ import { Hero18 } from "@/components/blocks/hero-18";
 import { HomeBannerCarousel, type BannerSlide } from "@/components/home-banner-carousel";
 import { Showcase8, type TrendItem } from "@/components/blocks/showcase-8";
 import { EnterpriseAdvisoryCard, MethodologySummary } from "@/components/editorial-methodology-band";
+import { MarketSpotlightBand } from "@/components/market/market-view";
 import { SponsorCard } from "@/components/sponsor-card";
 import { ToolCard } from "@/components/tool-card";
 import { WorkflowTracks } from "@/components/workflow-tracks";
 import { siteConfig } from "@/config/site";
+import { localePrefix, localizePath } from "@/i18n/config";
+import { formatTemplate, getDictionary, getLocalizedHub } from "@/i18n/get-dictionary";
 import { getActiveAffiliate } from "@/lib/affiliates";
 import { facets, getHub, getTool, hostOf, hubs, score, summaryFor, thumbUrl, toCompact, tools, toolsInHub, clampWords } from "@/lib/catalog";
 import { vl } from "@/lib/labels";
+import { isMarketLocale } from "@/lib/markets";
 import { homePageFaq } from "@/lib/page-faq";
 import { activeCarouselSponsors, firstScreen, type Entry } from "@/lib/sponsors";
 import { faqSchema, JsonLd, itemListSchema } from "@/lib/structured-data";
@@ -23,11 +27,6 @@ import type { Locale, Tool } from "@/lib/types";
 
 const shortKeys = ["control", "autonomy", "free"] as const;
 
-/**
- * Curated priority pool of 28–30 verified high-craft tools with confirmed thumbnails
- * and active affiliates. First 5 render deterministically on SSR; all remaining slots
- * shuffle cleanly via Fisher-Yates on client mount while pinned paid sponsors stay locked.
- */
 const ORGANIC_POOL_SLUGS = [
   "kling-o1",
   "klap",
@@ -74,19 +73,19 @@ function faviconFor(host: string, size = 128): string {
 }
 
 function toOrganicSlide(tool: Tool, locale: Locale): BannerSlide {
-  const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const dict = getDictionary(locale);
+  const p = localePrefix(locale);
   const hub = getHub(tool.categories[0]);
   const domain = hostOf(tool.url);
   const affiliate = getActiveAffiliate(tool.slug);
-  const customTagline = BANNER_TAGLINES[tool.slug]?.[locale];
+  const customTagline = locale === "en" || locale === "zh" ? BANNER_TAGLINES[tool.slug]?.[locale] : undefined;
   return {
     id: tool.slug,
-    badge: hub ? (zh ? hub.titleZh : hub.title) : zh ? "已核验工具" : "Verified tool",
+    badge: hub ? getLocalizedHub(hub, locale).title : dict.ui.verified,
     name: tool.name,
     tagline: customTagline ?? clampWords(summaryFor(tool, locale), 76),
     href: `${p}/tools/${tool.slug}`,
-    ctaLabel: zh ? `查看 ${tool.name}` : `Inspect ${tool.name}`,
+    ctaLabel: locale === "zh" ? `查看 ${tool.name}` : `Inspect ${tool.name}`,
     domain,
     logoUrl: faviconFor(domain),
     tags: tool.controlSurface.slice(0, 3).map((v) => vl(v, locale)),
@@ -97,12 +96,13 @@ function toOrganicSlide(tool: Tool, locale: Locale): BannerSlide {
 }
 
 function buildCarouselPools(locale: Locale): { pinnedSlides: BannerSlide[]; organicPool: BannerSlide[] } {
+  const dict = getDictionary(locale);
   const zh = locale === "zh";
   const pinnedSlides: BannerSlide[] = activeCarouselSponsors().map((sponsor, idx) => {
     const domain = hostOf(sponsor.url);
     return {
       id: `sponsor-${idx}-${sponsor.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-      badge: zh ? "赞助精选" : "Sponsored",
+      badge: dict.nav.sponsored,
       name: sponsor.name,
       tagline: clampWords(zh ? sponsor.taglineZh || sponsor.tagline : sponsor.tagline, 72),
       href: sponsor.url,
@@ -111,7 +111,7 @@ function buildCarouselPools(locale: Locale): { pinnedSlides: BannerSlide[]; orga
       ctaLabel: zh ? sponsor.ctaLabelZh || `访问 ${sponsor.name}` : sponsor.ctaLabel || `Visit ${sponsor.name}`,
       domain,
       logoUrl: sponsor.logoUrl || faviconFor(domain),
-      tags: [zh ? "赞助精选" : "Featured Sponsor"],
+      tags: [dict.nav.sponsored],
       promoCode: sponsor.promoCode || undefined,
       thumb: null,
     };
@@ -127,7 +127,6 @@ function buildCarouselPools(locale: Locale): { pinnedSlides: BannerSlide[]; orga
     organicPool.push(toOrganicSlide(tool, locale));
   }
 
-  // Top up to 28 verified high-craft tools with thumbnails if any curated slug was retired.
   if (organicPool.length < 28) {
     for (const tool of tools) {
       if (organicPool.length >= 28) break;
@@ -140,15 +139,9 @@ function buildCarouselPools(locale: Locale): { pinnedSlides: BannerSlide[]; orga
   return { pinnedSlides, organicPool };
 }
 
-const questions: Record<(typeof shortKeys)[number], { en: string; zh: string }> = {
-  control: { en: "How should the agent drive it?", zh: "Agent 怎么驱动它？" },
-  autonomy: { en: "How much should it decide?", zh: "它自己决定多少？" },
-  free: { en: "Need a free tier the vendor states?", zh: "需要官网写明的免费档？" },
-};
-
 function trendItems(locale: Locale): TrendItem[] {
   const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const p = localePrefix(locale);
   const { trending } = firstScreen();
   const seen = new Set<string>();
   const toItem = (tool: Tool, tag: string): TrendItem => {
@@ -158,7 +151,7 @@ function trendItems(locale: Locale): TrendItem[] {
       key: tool.slug,
       href: `${p}/tools/${tool.slug}`,
       name: tool.name,
-      meta: hub ? (zh ? hub.titleZh : hub.title) : hostOf(tool.url),
+      meta: hub ? getLocalizedHub(hub, locale).title : hostOf(tool.url),
       summary: clampWords(summaryFor(tool, locale), 120),
       thumb: thumbUrl(tool),
       tag,
@@ -178,7 +171,6 @@ function trendItems(locale: Locale): TrendItem[] {
         }
       : toItem(entry.tool, `${zh ? "热门" : "Trending"} #${i + 1}`),
   );
-  // "New": tools whose agent features shipped most recently (vendor-dated), not already shown.
   const fresh = tools
     .filter((t) => t.agent_features_since && !seen.has(t.slug))
     .sort((a, b) => (b.agent_features_since ?? "").localeCompare(a.agent_features_since ?? ""))
@@ -188,39 +180,40 @@ function trendItems(locale: Locale): TrendItem[] {
 }
 
 function ProofBar({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const zh = locale === "zh";
   const mcpApiCount = tools.filter((t) => t.controlSurface.includes("mcp") || t.controlSurface.includes("api")).length;
   const items = [
     {
       icon: ShieldCheck,
       value: `${tools.length}+`,
-      label: zh ? "官网逐项核验工具" : "Verified video tools",
+      label: dict.home.proofVerified,
       tone: "text-info-verified",
     },
     {
       icon: Cpu,
       value: `${mcpApiCount}+`,
-      label: zh ? "MCP 服务器与剪辑 API" : "MCP servers & APIs",
+      label: dict.home.proofMcp,
       tone: "text-info-control",
     },
     {
       icon: Globe2,
-      value: zh ? "12 语种 · AI 搜索引用" : "12 locales · AI GEO",
-      label: zh ? "llms.txt + framestack-mcp" : "llms.txt + framestack-mcp",
+      value: dict.home.proofGlobal,
+      label: "llms.txt + framestack-mcp",
       tone: "text-info-autonomy",
     },
     {
       icon: Zap,
       value: zh ? "<5 分钟自助交付" : "<5 min delivery",
-      label: zh ? "极速收录与永久 Dofollow" : "Automated Launch & Dofollow",
+      label: dict.home.proofDelivery,
       tone: "text-primary",
     },
   ];
 
   return (
     <div
-      aria-label={zh ? "目录核验与分发实力" : "Directory proof metrics"}
-      className="grid grid-cols-2 gap-2.5 rounded-2xl border border-white/10 bg-surface-1/85 p-3 text-left backdrop-blur sm:grid-cols-4 sm:gap-3 sm:p-4"
+      aria-label={dict.home.proofVerified}
+      className="grid grid-cols-2 gap-2.5 rounded-2xl border border-white/10 bg-surface-1/85 p-3 text-start backdrop-blur sm:grid-cols-4 sm:gap-3 sm:p-4"
     >
       {items.map((item) => {
         const Icon = item.icon;
@@ -239,24 +232,22 @@ function ProofBar({ locale }: { locale: Locale }) {
 }
 
 function FeaturedRow({ locale }: { locale: Locale }) {
-  const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const dict = getDictionary(locale);
+  const p = localePrefix(locale);
   const { carousel } = firstScreen();
   return (
     <section aria-labelledby="featured-title" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1">
-          <h2 id="featured-title" className="h2">{zh ? "精选" : "Featured"}</h2>
-          <p className="text-sm text-muted-foreground">
-            {zh ? "赞助位明确标注，不影响自然排序或官网核验。" : "Sponsored slots are labeled and never change ranking."}
-          </p>
+          <h2 id="featured-title" className="h2">{dict.home.featuredTitle}</h2>
+          <p className="text-sm text-muted-foreground">{dict.home.featuredDesc}</p>
         </div>
         <Link
           href={`${p}/sponsor#featured`}
           className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary/55 bg-primary/10 px-4 py-1.5 font-mono text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
         >
-          {zh ? "预订精选赞助位 ($199/30天 · 限 2 席)" : "Book Featured Slot ($199/30d · max 2)"}
-          <ArrowRight className="size-3.5" aria-hidden />
+          {dict.home.bookFeatured}
+          <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
         </Link>
       </div>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -278,8 +269,9 @@ function FeaturedRow({ locale }: { locale: Locale }) {
 
 /** H5: Elevated Free vs Launch comparison strip placed above Category Hubs. */
 function LaunchComparisonBand({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const p = localePrefix(locale);
   const tiers = [
     {
       name: zh ? "免费收录队列" : "Free Queue",
@@ -289,7 +281,7 @@ function LaunchComparisonBand({ locale }: { locale: Locale }) {
         ? ["基础英文目录卡片", "rel=\"nofollow ugc\" 外链", "标准广告支持页面"]
         : ["Basic English listing card", "rel=\"nofollow ugc\" outbound link", "Standard ad-supported profile"],
       href: `${p}/submit`,
-      cta: zh ? "免费提交" : "Submit free",
+      cta: dict.hub.submitFree,
       primary: false,
     },
     {
@@ -298,8 +290,8 @@ function LaunchComparisonBand({ locale }: { locale: Locale }) {
       anchor: "$79",
       sub: zh ? "一次性 · 5 分钟极速上线" : "One-time · <5 min publish",
       bullets: zh
-        ? ["永久 dofollow 外链 + 永久零广告主页", "中英双语富媒体详情页 + MCP 配置块", "优先写入 llms.txt 与 framestack-mcp"]
-        : ["Permanent dofollow + Ad-Free profile forever", "Bilingual EN+ZH card + MCP/CLI setup block", "Priority llms.txt & framestack-mcp GEO sync"],
+        ? ["永久 dofollow 外链 + 永久零广告主页", "全球多语种富媒体详情页 + MCP 配置块", "优先写入 llms.txt 与 framestack-mcp"]
+        : ["Permanent dofollow + Ad-Free profile forever", "Multilingual rich card + MCP/CLI setup block", "Priority llms.txt & framestack-mcp GEO sync"],
       href: `${p}/sponsor#launch-packs`,
       cta: zh ? "5 分钟极速上架 ($49)" : "Launch in <5 min ($49)",
       primary: true,
@@ -326,14 +318,14 @@ function LaunchComparisonBand({ locale }: { locale: Locale }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="max-w-2xl space-y-1">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-            {zh ? "推广你的 AI 视频工具或 MCP" : "Ship a video tool, API, or MCP?"}
+            {dict.home.launchCompareEyebrow}
           </p>
           <h2 id="launch-compare-title" className="h2">
-            {zh ? "免费排队，或 5 分钟极速上线并锁定全站曝光" : "Compare Free listing vs. <5 min Launch & Sponsorships"}
+            {dict.home.launchCompareTitle}
           </h2>
         </div>
         <Link href={`${p}/sponsor`} className="font-mono text-xs text-primary underline underline-offset-4">
-          {zh ? "查看全部 8 档透明方案 →" : "See all 8 transparent plans →"}
+          {dict.home.launchCompareAll}
         </Link>
       </div>
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
@@ -371,7 +363,7 @@ function LaunchComparisonBand({ locale }: { locale: Locale }) {
               className={tier.primary ? "btn-primary w-full rounded-full text-sm" : "btn-secondary w-full rounded-full text-sm"}
             >
               {tier.cta}
-              <ArrowRight className="size-4" aria-hidden />
+              <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
             </Link>
           </div>
         ))}
@@ -381,26 +373,35 @@ function LaunchComparisonBand({ locale }: { locale: Locale }) {
 }
 
 export function HomeView({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const p = localePrefix(locale);
   const toolsHref = `${p}/tools`;
-  const hubCards = hubs.map((h) => ({ slug: h.slug, href: `${p}/category/${h.slug}`, title: zh ? h.titleZh : h.title, keyword: zh ? h.keywordZh : h.keyword, count: toolsInHub(h.slug).length }));
+  const hubCards = hubs.map((h) => {
+    const loc = getLocalizedHub(h, locale);
+    return { slug: h.slug, href: `${p}/category/${h.slug}`, title: loc.title, keyword: loc.keyword, count: toolsInHub(h.slug).length };
+  });
   const chips = hubCards.toSorted((a, b) => b.count - a.count).slice(0, 6).map((h) => ({ href: h.href, label: h.title, count: h.count }));
   const results = tools.slice(0, 4).map((t) => {
     const hub = getHub(t.categories[0]);
-    return { href: `${p}/tools/${t.slug}`, name: t.name, meta: hub ? (zh ? hub.keywordZh : hub.keyword) : hostOf(t.url) };
+    return { href: `${p}/tools/${t.slug}`, name: t.name, meta: hub ? getLocalizedHub(hub, locale).keyword : hostOf(t.url) };
   });
-  const tags = [...new Set(hubs.map((h) => (zh ? h.keywordZh : h.keyword)).concat(facets.find((f) => f.key === "ops")?.values.slice(0, 8).map((v) => vl(v, locale)) ?? []))];
+  const tags = [...new Set(hubs.map((h) => getLocalizedHub(h, locale).keyword).concat(facets.find((f) => f.key === "ops")?.values.slice(0, 8).map((v) => vl(v, locale)) ?? []))];
   const faq = homePageFaq(locale);
   const { pinnedSlides, organicPool } = buildCarouselPools(locale);
+  const questionMap: Record<(typeof shortKeys)[number], string> = {
+    control: dict.home.qControl,
+    autonomy: dict.home.qAutonomy,
+    free: dict.home.qFree,
+  };
 
   return (
     <div className="flex min-w-0 flex-col">
       <JsonLd
         data={[
           itemListSchema(
-            zh ? "AI Agent 视频剪辑工具" : "AI agent video editing tools",
-            zh ? "/zh" : "/",
+            dict.home.metaTitle,
+            localizePath("/", locale),
             tools.map((tool) => ({ name: tool.name, path: `${p}/tools/${tool.slug}` })),
           ),
           faqSchema(faq),
@@ -409,86 +410,80 @@ export function HomeView({ locale }: { locale: Locale }) {
 
       <Hero18
         locale={locale}
-        badge={zh ? `核验日期 ${siteConfig.verifiedOn} · 收录 ${tools.length} 个工具` : `Verified ${siteConfig.verifiedOn} · ${tools.length} tools`}
+        badge={formatTemplate(dict.home.badge, { date: siteConfig.verifiedOn, count: tools.length })}
         title={
           zh ? (
             <>
-              <span className="inline-block">AI Agent 视频剪辑工具目录，</span>
+              <span className="inline-block">{dict.home.heroTitleLead}</span>
               <br className="hidden sm:inline" />
-              <span className="text-primary">每项都有官网证据。</span>
+              <span className="text-primary">{dict.home.heroTitleAccent}</span>
             </>
           ) : (
-            <>A directory of AI agent video editing tools, <span className="text-primary">with receipts.</span></>
+            <>
+              {dict.home.heroTitleLead}{" "}
+              <span className="text-primary">{dict.home.heroTitleAccent}</span>
+            </>
           )
         }
-        subtitle={
-          zh
-            ? "对话式剪辑、Premiere/达芬奇/剪映 MCP、剪辑 API、自动粗剪、字幕与切片。没确认的字段就留空。"
-            : "Chat editors, MCP servers for Premiere, Resolve and CapCut, editing APIs, auto rough cut, captions and clipping. If the vendor's page doesn't say it, we leave it blank."
-        }
+        subtitle={dict.home.heroSubtitle}
         spotlight={<HomeBannerCarousel pinnedSlides={pinnedSlides} organicPool={organicPool} slotCount={5} locale={locale} />}
         proofBar={<ProofBar locale={locale} />}
         chips={chips}
         results={results}
         allHref={toolsHref}
-        allLabel={zh ? `浏览全部 ${tools.length} 个工具` : `Browse all ${tools.length} tools`}
+        allLabel={formatTemplate(dict.home.browseAll, { count: tools.length })}
         submitHref={`${p}/submit`}
-        submitLabel={zh ? "发布你的工具" : "Launch Your Tool"}
+        submitLabel={dict.home.launchTool}
       />
 
       <div className="mx-auto flex w-full min-w-0 max-w-content flex-col gap-20 px-4 pb-6 [&>*]:min-w-0">
+        {isMarketLocale(locale) ? <MarketSpotlightBand locale={locale} /> : null}
+
         <WorkflowTracks locale={locale} />
 
         <FeaturedRow locale={locale} />
 
         <Showcase8
-          title={zh ? "热门与新动态" : "Trending now, and what's new"}
-          description={
-            zh
-              ? "热门按官网证据数量排序；“新增 Agent 功能”按厂商公布的上线月份。赞助位单独标注。"
-              : "Trending ranks by evidence-backed attributes; “new agent features” uses the month the vendor shipped them. Sponsored slots are labeled."
-          }
+          title={dict.home.trendingTitle}
+          description={dict.home.trendingDesc}
           items={trendItems(locale)}
           labels={{
             prev: zh ? "上一个" : "Previous",
             next: zh ? "下一个" : "Next",
             pause: zh ? "暂停自动轮播" : "Pause auto-rotation",
             play: zh ? "继续自动轮播" : "Resume auto-rotation",
-            region: zh ? "热门工具轮播" : "Trending tools carousel",
-            sponsored: zh ? "赞助" : "Sponsored",
+            region: dict.home.trendingTitle,
+            sponsored: dict.nav.sponsored,
             external: zh ? "在新标签页打开" : "opens in a new tab",
             of: zh ? "第 {n} / {total} 个" : "{n} of {total}",
           }}
         />
 
-        {/* H5: Free vs Launch comparison elevated above Category Hubs */}
         <LaunchComparisonBand locale={locale} />
 
         <div className="mwg-defer-section">
           <Features5
             id="hubs"
-            title={zh ? "选一个分类" : "Pick a hub"}
-            description={zh ? "每个分类有简答、对比表和常见问题。" : "Each hub opens with a short answer, a comparison table and an FAQ."}
+            title={dict.home.pickHubTitle}
+            description={dict.home.pickHubDesc}
             cards={hubCards}
-            all={{ href: toolsHref, title: zh ? "全部工具" : "Every tool", description: zh ? "筛选、表格对比、A–Z 索引" : "Filters, table compare, A–Z index" }}
-            countLabel={zh ? "个工具" : "tools"}
+            all={{ href: toolsHref, title: dict.home.everyTool, description: dict.home.everyToolDesc }}
+            countLabel={dict.ui.tools}
           />
         </div>
 
         <section id="questions" aria-labelledby="questions-title" className="mwg-defer-section grid scroll-mt-24 items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <div className="flex flex-col gap-5">
             <div className="flex max-w-2xl flex-col gap-2">
-              <h2 id="questions-title" className="h2">{zh ? "或者回答三个问题" : "Or answer three questions"}</h2>
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                {zh ? "控制方式、自主程度、免费档。点选后在完整目录里查看匹配结果。" : "Control surface, autonomy, and free tier. Each answer opens the full directory with that filter applied."}
-              </p>
+              <h2 id="questions-title" className="h2">{dict.home.questionsTitle}</h2>
+              <p className="text-lg leading-relaxed text-muted-foreground">{dict.home.questionsDesc}</p>
             </div>
             {shortKeys.map((key) => {
               const facet = facets.find((item) => item.key === key);
               if (!facet) return null;
               return (
                 <fieldset key={key} className="flex min-w-0 flex-col gap-2">
-                  <legend className="mb-2 text-lg font-semibold">{questions[key][locale]}</legend>
+                  <legend className="mb-2 text-lg font-semibold">{questionMap[key]}</legend>
                   <div className="flex flex-wrap gap-2">
                     {facet.values.map((value) => {
                       const n = tools.filter((t) => (key === "free" ? t.freeTier === true : key === "control" ? t.controlSurface.includes(value) : t.autonomy === value)).length;
@@ -499,7 +494,7 @@ export function HomeView({ locale }: { locale: Locale }) {
                           rel="nofollow"
                           className="facet-chip rounded-full border-border/70 bg-card text-muted-foreground hover:border-primary/70 hover:text-foreground"
                         >
-                          {key === "free" ? (zh ? "有免费档" : "Has free tier") : vl(value, locale)}
+                          {key === "free" ? dict.home.hasFreeTier : vl(value, locale)}
                           <span className="font-mono tabular-nums text-muted-foreground/80">{n}</span>
                         </a>
                       );
@@ -516,11 +511,11 @@ export function HomeView({ locale }: { locale: Locale }) {
               height={400}
               sizes="(min-width: 1024px) 560px, 92vw"
               loading="lazy"
-              alt={zh ? "FrameStack 使用演示：选择分类、勾选 MCP 筛选、打开工具页查看证据" : "FrameStack walkthrough: open a hub, tick the MCP filter, open a tool page with evidence"}
+              alt={dict.home.walkthroughCaption}
               className="aspect-[16/10] w-full rounded-2xl object-cover"
             />
             <figcaption className="px-2 pb-1 text-base leading-snug text-muted-foreground">
-              {zh ? "选分类，或回答三个问题，然后打开工具页看官网证据。" : "Pick a hub or answer three questions, then open a tool page to read the vendor evidence."}
+              {dict.home.walkthroughCaption}
             </figcaption>
           </figure>
         </section>
@@ -531,15 +526,11 @@ export function HomeView({ locale }: { locale: Locale }) {
 
         <div className="mwg-defer-section">
           <Cta14
-            eyebrow={zh ? "收录你的工具" : "List your tool"}
-            title={zh ? "免费提交，或 5 分钟极速上线。" : "Submit free, or launch live in <5 min."}
-            description={
-              zh
-                ? "填写官网与价格页链接。每个属性都要在官网找到原文才会标为已核验；需要永久 dofollow、双语富媒体页与 AI 搜索引用可直接选择 Launch & GEO 包。"
-                : "Send the official site and pricing page. Attributes show as verified only when backed by your own page; need <5 min publish, permanent dofollow, and MCP/GEO citation? Choose Launch & GEO Pack."
-            }
-            primary={{ href: `${p}/submit`, label: zh ? "提交收录" : "Submit a listing" }}
-            secondary={{ href: `${p}/badge`, label: zh ? "获取收录徽章" : "Get the listing badge" }}
+            eyebrow={dict.home.ctaListEyebrow}
+            title={dict.home.ctaListTitle}
+            description={dict.home.ctaListDesc}
+            primary={{ href: `${p}/submit`, label: dict.home.ctaListPrimary }}
+            secondary={{ href: `${p}/badge`, label: dict.home.ctaListSecondary }}
             points={[
               { title: zh ? "免费或 5 分钟极速" : "Free or <5 min Launch", body: zh ? "免费队列按月核验，Launch 包 5 分钟自助上线。" : "Free queue reviewed monthly, or <5 min automated Launch Pack." },
               { title: zh ? "证据优先" : "Evidence first", body: zh ? "控制方式、导出格式、免费档逐项对照官网。" : "Control surface, exports and free tier are checked value by value." },
@@ -551,16 +542,12 @@ export function HomeView({ locale }: { locale: Locale }) {
 
         <div className="mwg-defer-section">
           <Cta12
-            eyebrow={zh ? "赞助与推广" : "Promote"}
-            title={zh ? "把你的工具放在正在挑选的人面前。" : "Put your tool in front of people choosing one."}
-            description={
-              zh
-                ? "全站精选轮播与分类独占位均明确标注 Sponsored，首屏付费占比严格不超过 30%，一次性买断不自动续费。"
-                : "Pinned Hero Carousel, Featured cards, and exclusive Category Hubs are clearly labeled Sponsored, capped at ≤30% of the first screen, with zero auto-renew."
-            }
-            primary={{ href: `${p}/sponsor`, label: zh ? "查看推广方案" : "See sponsor slots" }}
-            secondary={{ href: `${p}/data`, label: zh ? "开发者数据集" : "Developer datasets" }}
-            terminal={zh ? "#1 永不出售 · rel=sponsored · 不影响排名" : "#1 is never for sale · rel=sponsored · no ranking change"}
+            eyebrow={dict.home.ctaPromoteEyebrow}
+            title={dict.home.ctaPromoteTitle}
+            description={dict.home.ctaPromoteDesc}
+            primary={{ href: `${p}/sponsor`, label: dict.home.ctaPromotePrimary }}
+            secondary={{ href: `${p}/data`, label: dict.home.ctaPromoteSecondary }}
+            terminal={dict.home.ctaPromoteTerminal}
           />
         </div>
 
@@ -569,7 +556,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mwg-defer-section">
-          <Faq1 id="faq" title={zh ? "常见问题" : "FAQ"} items={faq} />
+          <Faq1 id="faq" title={dict.home.faqTitle} items={faq} />
         </div>
       </div>
     </div>

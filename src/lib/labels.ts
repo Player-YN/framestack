@@ -130,15 +130,54 @@ export const ui = {
   },
 } as const;
 
+export type UiLabelKey = keyof typeof ui;
+
+const dynamicFields = new Map<Locale, Record<string, string>>();
+const dynamicValues = new Map<Locale, Record<string, string>>();
+const dynamicUi = new Map<Locale, Record<string, string>>();
+
+/**
+ * Registers translated field/value/ui maps for a locale at runtime.
+ * Server modules register all 22 locales once on import; client StudioShell
+ * registers ONLY the single active locale so browser bundles never ship 22 dictionaries.
+ */
+export function registerLocaleLabels(
+  locale: Locale,
+  data: {
+    fields?: Record<string, string>;
+    values?: Record<string, string>;
+    ui?: Record<string, string>;
+  },
+): void {
+  if (data.fields) dynamicFields.set(locale, data.fields);
+  if (data.values) dynamicValues.set(locale, data.values);
+  if (data.ui) dynamicUi.set(locale, data.ui);
+}
+
 export function t(entry: L | undefined, locale: Locale, fallback = ""): string {
   if (!entry) return fallback;
-  return entry[locale];
+  return locale === "zh" ? entry.zh : entry.en;
 }
 
 export function vl(value: string, locale: Locale): string {
-  return valueLabels[value]?.[locale] ?? value;
+  const dyn = dynamicValues.get(locale)?.[value];
+  if (dyn) return dyn;
+  const base = valueLabels[value];
+  if (!base) return value;
+  return locale === "zh" ? base.zh : base.en;
 }
 
 export function fl(field: string, locale: Locale): string {
-  return fieldLabels[field]?.[locale] ?? field;
+  const dyn = dynamicFields.get(locale)?.[field];
+  if (dyn) return dyn;
+  const base = fieldLabels[field];
+  if (!base) return field;
+  return locale === "zh" ? base.zh : base.en;
+}
+
+export function uiText(key: UiLabelKey, locale: Locale): string {
+  const dyn = dynamicUi.get(locale)?.[key];
+  if (dyn) return dyn;
+  const base = ui[key];
+  return locale === "zh" ? base.zh : base.en;
 }

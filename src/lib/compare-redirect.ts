@@ -1,4 +1,6 @@
+import { LOCALIZED_LOCALES } from "@/i18n/config";
 import { comparePairs, compareSlug } from "@/lib/catalog";
+import { getMarket, isMarketLocale } from "@/lib/markets";
 
 const canonicalCompareSet = new Set(comparePairs.map((pair) => compareSlug(pair.a, pair.b)));
 const reversedCompareMap = new Map<string, string>();
@@ -11,14 +13,24 @@ for (const pair of comparePairs) {
   }
 }
 
-const COMPARE_PATH_RE = /^(\/(?:zh|ja|ko|de|es|fr|pt|it|ar|zh-Hant))?\/compare\/([^/]+)\/?$/;
+const LOCALE_ALTERNATION = [...LOCALIZED_LOCALES]
+  .sort((a, b) => b.length - a.length)
+  .map((code) => code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+  .join("|");
 
-/** Return canonical `/compare/a-vs-b` 301 destination when a pair is requested in reverse order. */
+const COMPARE_PATH_RE = new RegExp(`^(\\/(${LOCALE_ALTERNATION}))?\\/compare\\/([^/]+)\\/?$`);
+
+/** Return canonical `/compare/a-vs-b` (or `/{locale}/compare/a-vs-b`) 301 destination when a pair is requested in reverse order. */
 export function reversedCompareRedirect(pathname: string): string | null {
   const match = COMPARE_PATH_RE.exec(pathname);
   if (!match) return null;
   const prefix = match[1] ?? "";
-  const slug = match[2] ?? "";
+  const locale = match[2];
+  const slug = match[3] ?? "";
+  // Preserve legacy regional market compare URLs (e.g. /ar/compare/kling-o1-vs-runway-aleph)
+  if (locale && isMarketLocale(locale) && getMarket(locale).compare.slug === slug) {
+    return null;
+  }
   const canonical = reversedCompareMap.get(slug);
   return canonical ? `${prefix}/compare/${canonical}` : null;
 }

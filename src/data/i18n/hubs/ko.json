@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "채팅·스크립트 기반 AI 영상 편집기",
+    "keyword": "채팅으로 영상 편집",
+    "intro": "원하는 수정 사항(“군말 삭제”, “세로 화면으로 변경”)을 입력하면 AI가 실제 타임라인이나 대본에 적용하고 사용자가 직접 미세 조정할 수 있는 편집기입니다.",
+    "faq": [
+      { "q": "채팅 영상 편집기란 무엇인가요?", "a": "자연어 지시를 컷 편집, 자막, 리프레임 같은 실제 타임라인 작업으로 변환해 주는 편집 도구입니다." },
+      { "q": "Premiere나 DaVinci Resolve로 타임라인을 내보낼 수 있나요?", "a": "일부 도구는 지원합니다. 아래 ‘내보내기 형식’ 필터에서 공식 페이지로 확인된 형식만 표시합니다." },
+      { "q": "외부 에이전트가 제어할 수 있는 도구는?", "a": "MCP 또는 API 배지를 확인하세요. Descript, Kapwing, Cardboard, Eddie가 공식 페이지에 MCP를 명시합니다." }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "에이전트 네이티브 영상 편집기",
+    "keyword": "AI 에이전트용 영상 편집기",
+    "intro": "Claude Code, Codex, Cursor 같은 AI 에이전트가 주로 MCP로 타임라인을 직접 읽고 수정하며 사람이 GUI에서 검수할 수 있도록 설계된 편집기입니다.",
+    "faq": [
+      { "q": "채팅 편집기와 어떻게 다른가요?", "a": "채팅 편집기는 내장 어시스턴트를 쓰지만, 에이전트 네이티브 편집기는 사용자가 원하는 외부 에이전트에 타임라인을 개방합니다." },
+      { "q": "오픈소스 도구도 있나요?", "a": "네. OpenCut, WeftCut, Palmier Pro, Diffusion Studio 등이 GitHub에 소스를 공개합니다." }
+    ]
+  },
+  "mcp-servers": {
+    "title": "영상 편집 MCP 서버",
+    "keyword": "영상 편집 MCP 서버",
+    "intro": "AI 에이전트가 타입이 정의된 도구 호출로 Premiere Pro, DaVinci Resolve, CapCut, FFmpeg 또는 클라우드 편집 API를 제어하는 MCP 서버 모음입니다.",
+    "faq": [
+      { "q": "Premiere Pro용 MCP 서버가 있나요?", "a": "네. 커뮤니티 프로젝트 adb-mcp(MIT)가 UXP 플러그인으로 Premiere를 제어하며 Jumper, Eddie도 관련 MCP를 제공합니다(Adobe 공식 아님)." },
+      { "q": "DaVinci Resolve용도 있나요?", "a": "davinci-resolve-mcp(MIT)가 Resolve Studio 공식 스크립팅 API를 사용합니다." },
+      { "q": "클라우드 호스팅인가요, 로컬 실행인가요?", "a": "둘 다 있습니다. Shotstack, Kapwing, Eddie는 원격 MCP, FFmpeg MCP와 Resolve 서버는 로컬에서 실행됩니다." }
+    ]
+  },
+  "agent-skills": {
+    "title": "Claude Code·Codex·Cursor용 영상 스킬",
+    "keyword": "Claude Code 영상 편집 스킬",
+    "intro": "코딩 에이전트가 로컬 환경에서 전사, 컷 편집, 자막 삽입, 렌더링을 수행할 수 있게 하는 설치형 스킬과 CLI 툴킷입니다.",
+    "faq": [
+      { "q": "영상 스킬은 무엇을 하나요?", "a": "주로 FFmpeg와 Whisper 기반 스크립트 및 지침을 제공해 GUI 없이 원본 폴더를 편집본으로 만듭니다." },
+      { "q": "API 키가 필요한가요?", "a": "완전 로컬 실행 도구가 많으며 일부는 선택적으로 모델 API를 호출합니다." }
+    ]
+  },
+  "code-frameworks": {
+    "title": "프로그래매틱 영상 프레임워크",
+    "keyword": "코드 기반 영상 제작",
+    "intro": "React, HTML, TypeScript, Python, JSON으로 영상을 코드처럼 작성하는 프레임워크로 코딩 에이전트에 가장 자연스러운 출력 형식입니다.",
+    "faq": [
+      { "q": "Remotion과 HyperFrames 중 무엇을 고를까요?", "a": "Remotion은 React 기반(소스 공개 라이선스), HyperFrames는 HTML 기반(Apache-2.0)이며 공식 에이전트 스킬을 제공합니다." },
+      { "q": "기존 촬영 영상도 편집할 수 있나요?", "a": "MoviePy와 Editly는 컷·병합·자막에 적합하고, Remotion과 HyperFrames는 모션 그래픽 합성에 강합니다." }
+    ]
+  },
+  "video-apis": {
+    "title": "영상 편집 API & SDK",
+    "keyword": "영상 편집 API",
+    "intro": "백엔드나 에이전트가 대규모로 영상을 자동 편집·렌더링하는 클라우드 API, 임베디드 에디터 SDK, 영상 이해 API입니다.",
+    "faq": [
+      { "q": "MCP 서버를 제공하는 영상 API는?", "a": "Shotstack, JSON2Video, Creatomate, Rendley, Twelve Labs가 공식 페이지에 MCP를 명시합니다." },
+      { "q": "API 요금이 비어 있는 경우가 많은 이유는?", "a": "JavaScript로 동적 렌더링되는 가격 페이지가 많아 공식 텍스트로 확인된 정보만 표시하기 때문입니다." }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Premiere·Resolve·FCP용 AI 플러그인",
+    "keyword": "Premiere Pro AI 플러그인",
+    "intro": "전문 NLE 내부에서 무음 제거, 멀티캠, 자막, 컷 선별을 자동화하거나 AI 러프 컷을 XML로 넘겨주는 플러그인과 연동 앱입니다.",
+    "faq": [
+      { "q": "Premiere Pro로 내보내는 AI 도구는?", "a": "Gling, TimeBolt, Recut, Cardboard, OpusClip, auto-editor가 공식 페이지에서 Premiere 내보내기를 확인합니다." },
+      { "q": "DaVinci Resolve도 지원하나요?", "a": "AutoCut, FireCut, Simon Says가 Resolve 플러그인을 제공하며 다수 도구가 호환 타임라인을 내보냅니다." }
+    ]
+  },
+  "silence-cutters": {
+    "title": "무음·군말 제거 & 자동 러프 컷",
+    "keyword": "영상 무음 자동 제거",
+    "intro": "무음 구간, 군말, NG 테이크를 자동 감지해 몇 초 만에 점프 컷 러프 편집본과 NLE 타임라인을 생성합니다.",
+    "faq": [
+      { "q": "무료 도구가 있나요?", "a": "auto-editor는 무료 오픈소스(Unlicense)이며 Premiere, Resolve, Final Cut 내보내기를 지원합니다." },
+      { "q": "에이전트가 실행할 수 있나요?", "a": "auto-editor는 CLI와 에이전트 스킬을 제공하며 TimeBolt는 MCP를 명시합니다." }
+    ]
+  },
+  "captions-shorts": {
+    "title": "자동 자막·숏폼 클리핑·리프레임",
+    "keyword": "AI 쇼츠 자동 생성",
+    "intro": "긴 영상, 팟캐스트, 라이브를 자막이 포함된 세로형 숏폼으로 자동 변환하는 도구들입니다. 다수가 API와 MCP도 제공합니다.",
+    "faq": [
+      { "q": "API를 제공하는 숏폼 클리핑 도구는?", "a": "OpusClip, Vizard, Submagic, Klap, Reap, Choppity, Wisecut이 공식 페이지에 API를 명시합니다." },
+      { "q": "무료 플랜이 있는 도구는 어떻게 찾나요?", "a": "‘무료 플랜’ 필터는 공식 요금 페이지에 무료 티어가 명시된 도구만 보여줍니다." }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "프롬프트 완성형 영상 에이전트",
+    "keyword": "스크립트 영상 제작 AI",
+    "intro": "프롬프트, 대본, URL, 슬라이드를 입력하면 장면, B-roll, 내레이션, 자막까지 한 번에 조립하고 편집기로 다듬을 수 있는 에이전트입니다.",
+    "faq": [
+      { "q": "편집기인가요, 생성기인가요?", "a": "둘 다 해당합니다. 초안을 생성한 뒤 편집기나 채팅으로 세부 수정할 수 있습니다." }
+    ]
+  },
+  "generative-edit": {
+    "title": "생성형 영상 편집 (장면 내 수정)",
+    "keyword": "AI 프롬프트 영상 수정",
+    "intro": "마스크나 키프레임 없이 텍스트 프롬프트만으로 객체 제거, 조명 변경, 앵글 전환, 클립 연장을 수행하는 모델과 앱입니다.",
+    "faq": [
+      { "q": "API나 MCP를 지원하는 도구는?", "a": "Runway Aleph와 Pika가 API를 제공하며 Pika와 Kling이 에이전트용 MCP 서버를 명시합니다." }
+    ]
+  }
+}

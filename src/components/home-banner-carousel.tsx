@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { HotlinkImage } from "@/components/hotlink-image";
+import { localePrefix } from "@/i18n/config";
 import { selectCarouselSlides } from "@/lib/carousel-shuffle";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -42,7 +43,7 @@ export function HomeBannerCarousel({
   locale: Locale;
 }) {
   const zh = locale === "zh";
-  const prefix = zh ? "/zh" : "";
+  const prefix = localePrefix(locale);
 
   const usesPool = pinnedSlides !== undefined || organicPool !== undefined;
   const initialSlides = useMemo(
@@ -343,7 +344,7 @@ export function HomeBannerCarousel({
                       <h2 className="truncate font-heading text-2xl font-semibold leading-none tracking-tight text-white sm:text-4xl lg:text-[2.6rem]">
                         {slide.name}
                       </h2>
-                      <p className="mt-1.5 font-mono text-xs text-white/70 sm:text-sm">{slide.domain}</p>
+                      <p dir="ltr" className="mt-1.5 font-mono text-xs text-white/70 [unicode-bidi:isolate] sm:text-sm">{slide.domain}</p>
                     </div>
                   </div>
 
@@ -373,7 +374,7 @@ export function HomeBannerCarousel({
                         className="btn-primary h-10 rounded-full px-5 text-sm shadow-lg"
                       >
                         {slide.ctaLabel}
-                        <ArrowRight className="size-4" aria-hidden />
+                        <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
                       </Link>
                     )}
                     <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
@@ -408,7 +409,7 @@ export function HomeBannerCarousel({
               aria-current={selected ? "true" : undefined}
               onClick={() => go(i)}
               className={cn(
-                "relative flex min-h-12 min-w-0 items-center justify-center gap-2 border-r border-white/10 px-2 py-2.5 text-left transition-colors last:border-r-0 sm:justify-start sm:px-4",
+                "relative flex min-h-12 min-w-0 items-center justify-center gap-2 border-e border-white/10 px-2 py-2.5 text-start transition-colors last:border-e-0 sm:justify-start sm:px-4",
                 selected
                   ? "bg-white/[0.08] text-white"
                   : "text-white/55 hover:bg-white/[0.04] hover:text-white/90",

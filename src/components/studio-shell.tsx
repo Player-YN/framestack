@@ -2,7 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { createContext, useContext, useEffect, useState } from "react";
-import type { SearchHit } from "@/components/search-dialog";
+import { I18nProvider } from "@/components/i18n-context";
+import type { ClientI18nPayload } from "@/i18n/types";
+import type { Locale } from "@/lib/types";
 
 const SearchDialog = dynamic(() => import("@/components/search-dialog").then((m) => m.SearchDialog), { ssr: false });
 const ApplySheet = dynamic(() => import("@/components/apply-sheet").then((m) => m.ApplySheet), { ssr: false });
@@ -24,14 +26,16 @@ export function useStudio() {
 }
 
 export function StudioShell({
-  hits,
+  toolCount,
   categories,
   locale = "en",
+  i18n,
   children,
 }: {
-  hits: SearchHit[];
+  toolCount: number;
   categories: Array<{ slug: string; name: string }>;
-  locale?: "en" | "zh";
+  locale?: Locale;
+  i18n: ClientI18nPayload;
   children: React.ReactNode;
 }) {
   const [searchMounted, setSearchMounted] = useState(false);
@@ -77,24 +81,26 @@ export function StudioShell({
   }, []);
 
   return (
-    <StudioContext.Provider value={{ openSearch, preloadSearch, openApply }}>
-      {children}
-      {searchMounted ? (
-        <SearchDialog
-          open={searchOpen}
-          onOpenChange={setSearchOpen}
-          hits={hits}
-          categories={categories}
-          locale={locale}
-          onApply={() => {
-            setSearchOpen(false);
-            openApply();
-          }}
-        />
-      ) : null}
-      {applyMounted ? (
-        <ApplySheet open={applyOpen} onOpenChange={setApplyOpen} categories={categories} locale={locale} />
-      ) : null}
-    </StudioContext.Provider>
+    <I18nProvider locale={locale} i18n={i18n}>
+      <StudioContext.Provider value={{ openSearch, preloadSearch, openApply }}>
+        {children}
+        {searchMounted ? (
+          <SearchDialog
+            open={searchOpen}
+            onOpenChange={setSearchOpen}
+            toolCount={toolCount}
+            categories={categories}
+            locale={locale}
+            onApply={() => {
+              setSearchOpen(false);
+              openApply();
+            }}
+          />
+        ) : null}
+        {applyMounted ? (
+          <ApplySheet open={applyOpen} onOpenChange={setApplyOpen} categories={categories} locale={locale} />
+        ) : null}
+      </StudioContext.Provider>
+    </I18nProvider>
   );
 }

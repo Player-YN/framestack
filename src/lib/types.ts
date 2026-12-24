@@ -1,4 +1,6 @@
-export type Locale = "en" | "zh";
+import type { SupportedLocale } from "@/i18n/config";
+
+export type Locale = SupportedLocale;
 
 export interface Demo {
   type: "youtube" | "vimeo" | "og-image" | "screenshot" | string;

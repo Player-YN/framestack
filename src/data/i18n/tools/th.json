@@ -1,0 +1,272 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere โปรแกรม NLE มืออาชีพพร้อมฟีเจอร์ AI เช่น Generative Extend ซับจากเสียง และการค้นหาฟุตเทจ",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool แพลตฟอร์มวิดีโอ AI อวตาร และแปลเสียง พร้อมเซิร์ฟเวอร์ MCP โฮสต์ OpenAPI และปลั๊กอิน Claude Code/Codex",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor เครื่องมือ CLI ฟรีโอเพนซอร์สสำหรับตัดช่วงเงียบอัตโนมัติและส่งออกเข้า Premiere, Resolve และ Final Cut Pro",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut ปลั๊กอิน AI ใน Premiere Pro และ DaVinci Resolve สำหรับตัดเงียบ ซับไตเติล B-roll และซูม",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI คือ API และ MCP โอเพนซอร์สให้ Agent สร้างดราฟต์ CapCut ใส่ซับและเอฟเฟกต์อัตโนมัติ",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions (Mirage) รวมการสร้างวิดีโอ AI ซับไดนามิก และการตัดต่อไวสำหรับโซเชียลในแอปเดียว",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard ตัดคลิป ใส่ซับ รีเฟรม และประกอบวิดีโอจากคำสั่งข้อความบนเบราว์เซอร์หรือ Mac",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill เปลี่ยน Claude Code และ Claude Desktop เป็นตัวตัดต่อโมชันกราฟิก Remotion (MIT)",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI ปลั๊กอิน C++ OpenFX 1.4 สำหรับ DaVinci Resolve ติดตามและเบลอใบหน้าผู้สัญจรอัตโนมัติ",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate คือ Video API สำหรับสร้างวิดีโออัตโนมัติร่วมกับ Zapier, Make, n8n, Node.js และ Python",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "เซิร์ฟเวอร์ MCP โอเพนซอร์ส (MIT) สำหรับ DaVinci Resolve Studio ควบคุมไทม์ไลน์ มีเดีย สี และเรนเดอร์ผ่านสคริปต์ API",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript ทำให้ตัดต่อวิดีโอและเสียงง่ายเหมือนแก้ข้อความ รวมการอัด ถอดเสียง MCP และเผยแพร่ในตัว",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio ตัวตัดต่อวิดีโอบนเบราว์เซอร์ด้วย TypeScript และ WebCodecs ที่พร้อมสำหรับ AI Agent",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI นำเข้าฟุตเทจสัมภาษณ์และสร้างคัตหยาบในไม่กี่วินาทีผ่านแชทหรือเชื่อมต่อ Claude/ChatGPT ผ่าน MCP",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut ทำงานใน Premiere Pro และ DaVinci Resolve ช่วยตัดเงียบ ทำซับ ซูมคัต และแบ่งบทอัตโนมัติ",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling ออกแบบสำหรับครีเอเตอร์ YouTube ตัดเทคเสีย ช่วงเงียบ และเสียงรบกวนอัตโนมัติพร้อมส่งออก NLE",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen สร้างวิดีโอระดับมืออาชีพด้วยอวตารส่วนตัวและการแปลเสียงหลายภาษาโดยไม่ต้องถ่ายซ้ำ",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames ตัวตัดต่อวิดีโอ HTML โอเพนซอร์ส (Apache-2.0) สำหรับ Agent พร้อมสกิลทางการ",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP เซิร์ฟเวอร์ OAuth MCP เชื่อมต่อ Claude, ChatGPT, Cursor และ VS Code เพื่อสร้างวิดีโอ ภาพ และเสียง",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK ฝังตัวตัดต่อวิดีโอที่ปรับแต่งได้พร้อมไทม์ไลน์ เทมเพลต และ AI ลงในเว็บและแอปมือถือ",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI สร้างและแก้ไขวิดีโอครบชุดจากพรอมต์หรือสคริปต์ทั้งฉาก B-roll เสียงพากย์ และซับไตเติล",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video สร้างวิดีโอโฆษณาและสินค้าจำนวนมากอัตโนมัติด้วยเทมเพลต JSON และตัวแปร",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing สร้างโปรเจกต์วิดีโอจากพรอมต์เดียว รองรับการทำงานร่วมกัน ซับไตเติล เทมเพลต และ MCP",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut เซิร์ฟเวอร์ MCP และ CLI แบบโลคอลฟรีและเร็วสำหรับ AI Agent บนฐาน FFmpeg, HyperFrames และ Python",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap แปลงวิดีโอยาว พอดแคสต์ และสัมมนาเป็น TikTok, Reels และ Shorts พร้อมซับ AI และรีเฟรมในคลิกเดียว",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI รองรับเวิร์กโฟลว์วิดีโอ ภาพ และเสียงผ่านเซิร์ฟเวอร์ MCP ทางการ แพ็กเกจ CLI และปลั๊กอินสำหรับ Claude/Cursor",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP เซิร์ฟเวอร์ MCP ทางการ (MIT) เรียกใช้งานวิดีโอ Hailuo, TTS และโคลนเสียงจาก Claude และ Cursor",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip ดึงคลิปไวรัลจากวิดีโอยาว รองรับการส่งออก NLE โพสต์โซเชียล และ API",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio เปลี่ยน coding agent เป็นสตูดิโอวิดีโอ แค่บรรยายสิ่งที่ต้องการ Agent จะเขียนไทม์ไลน์และเรนเดอร์ให้",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika แอปวิดีโอ Generative ที่แก้ไขด้วยพรอมต์ (Pikadditions/Pikaswaps) พร้อม API และเซิร์ฟเวอร์ MCP",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP (adb-mcp) เซิร์ฟเวอร์ MCP โอเพนซอร์ส (MIT) ให้ AI Agent ควบคุม Adobe Premiere Pro ผ่านปลั๊กอิน UXP",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap แปลงวิดีโอยาวเป็นคลิปสั้น ซับเคลื่อนไหว และเสียงพากย์ พร้อม API, CLI และ MCP สำหรับทำงานอัตโนมัติครบวงจร",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut ตัดช่วงเงียบอัตโนมัติบน Mac, Windows และ Linux พร้อมส่งออกไป NLE ได้อย่างรวดเร็ว",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion เฟรมเวิร์กสร้างวิดีโอด้วยโค้ด React และ TypeScript พร้อม Agent Skills ทางการและ MCP",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway (Gen-4.5 & Aleph) ให้บริการแก้ไขภาพในช็อตด้วยพรอมต์ เช่น ลบวัตถุและจัดแสง ผ่านเว็บ API และ MCP",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack คือ Cloud Video API ที่ให้ระบบหลังบ้านและ AI Agent ประกอบไทม์ไลน์หลายแทร็กผ่าน JSON หรือ MCP",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says ถอดเสียง ทำซับ และแปลภาษาแม่นยำ เชื่อมต่อตรงกับ Premiere, FCPX, Avid และ Resolve",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu ตัวตัดต่อคัตหยาบวิดีโอท่องเที่ยวบน Mac Apple Silicon แบ่งบทและตัดตามจังหวะเพลงบนเครื่อง",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic เพิ่มซับไตเติล AI แบบไดนามิก B-roll อัตโนมัติ และรองรับ API สำหรับคลิปสั้น",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia แปลงสคริปต์และสไลด์เป็นวิดีโออบรมหลายภาษาด้วยอวตาร AI ผ่านเว็บและ API",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt ตัดช่วงเงียบ คำฟุ่มเฟือย และเทคเสียในไม่กี่วินาทีพร้อมควบคุมคลื่นเสียงและรองรับ MCP",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs ให้บริการ AI วิดีโอแบบ Multimodal ระดับองค์กรเพื่อค้นหาและวิเคราะห์วิดีโอผ่าน API และ MCP",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard ตัดวิดีโอยาวเป็นคลิปสั้นอัตโนมัติด้วย AI พร้อม Developer API สำหรับระบบอัตโนมัติ",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan (Wan2.2 MoE) โมเดลเปิด (Apache-2.0) สร้างวิดีโอจากข้อความ/ภาพพร้อมควบคุมแสงระดับภาพยนตร์",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut โปรแกรมตัดต่อวิดีโอ AI โอเพนซอร์สฟรี (macOS, Windows, Linux) สั่งงานไทม์ไลน์ได้เต็มรูปแบบผ่าน MCP",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

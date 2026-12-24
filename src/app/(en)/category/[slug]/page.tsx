@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { HubView } from "@/components/views/hub-view";
 import { getHub, hubs, toolsInHub } from "@/lib/catalog";
+import { buildHreflangMap } from "@/lib/i18n-indexation";
 import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
@@ -17,7 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${hub.title} (${toolsInHub(slug).length} tools compared)`,
     description: `${hub.intro} Compare control surface, autonomy, export formats and free tier — every value backed by the vendor's own page.`.slice(0, 300),
     path: `/category/${slug}`,
-    alt: { en: `/category/${slug}`, zh: `/zh/category/${slug}` },
+    locale: "en",
+    languages: buildHreflangMap("en", "hub", slug),
   });
 }
 

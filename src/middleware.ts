@@ -21,6 +21,13 @@ import { redirectHomeFilters } from "./lib/filter-core";
  */
 /** Facet/search params the home page used to read. `/` and `/zh` are now static, so send them to the catalog. */
 export function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  if (pathname === "/zh-hant" || pathname.startsWith("/zh-hant/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/zh-Hant${pathname.slice("/zh-hant".length)}`;
+    return NextResponse.redirect(url, 301);
+  }
+
   const redirectTo = redirectHomeFilters(request.nextUrl, facets);
   if (redirectTo) return NextResponse.redirect(redirectTo, 308);
 

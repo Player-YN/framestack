@@ -324,12 +324,61 @@ export function normalizeStripeLocale(locale: unknown): StripeCheckoutLocale {
   return STRIPE_LOCALE_MAP[key] ?? "auto";
 }
 
+const RETURN_PREFIX_MAP: Record<string, string> = {
+  en: "",
+  "en-us": "",
+  "en-gb": "",
+  zh: "/zh",
+  "zh-cn": "/zh",
+  "zh-hans": "/zh",
+  "zh-hant": "/zh-Hant",
+  "zh-tw": "/zh-Hant",
+  "zh-hk": "/zh-Hant",
+  ja: "/ja",
+  "ja-jp": "/ja",
+  ko: "/ko",
+  "ko-kr": "/ko",
+  de: "/de",
+  "de-de": "/de",
+  fr: "/fr",
+  "fr-fr": "/fr",
+  es: "/es",
+  "es-es": "/es",
+  pt: "/pt",
+  "pt-br": "/pt",
+  it: "/it",
+  "it-it": "/it",
+  ar: "/ar",
+  "ar-sa": "/ar",
+  hi: "/hi",
+  "hi-in": "/hi",
+  nl: "/nl",
+  "nl-nl": "/nl",
+  pl: "/pl",
+  "pl-pl": "/pl",
+  sv: "/sv",
+  "sv-se": "/sv",
+  tr: "/tr",
+  "tr-tr": "/tr",
+  vi: "/vi",
+  "vi-vn": "/vi",
+  id: "/id",
+  "id-id": "/id",
+  th: "/th",
+  "th-th": "/th",
+  ms: "/ms",
+  "ms-my": "/ms",
+  ru: "/ru",
+  "ru-ru": "/ru",
+  uk: "/uk",
+  "uk-ua": "/uk",
+};
+
 /**
- * Returns the route prefix for Stripe Checkout success/cancel URLs.
- * Only `/zh` has dedicated sponsor/data routes today; other locales return to root EN routes.
+ * Returns the route prefix for Stripe Checkout success/cancel URLs across all 22 locales.
  */
 export function returnPrefixForLocale(locale: unknown): string {
   if (typeof locale !== "string") return "";
   const normalized = locale.trim().toLowerCase().replace(/_/g, "-");
-  return normalized === "zh" || normalized === "zh-cn" || normalized === "zh-hans" ? "/zh" : "";
+  return RETURN_PREFIX_MAP[normalized] ?? "";
 }

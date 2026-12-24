@@ -1,4 +1,4 @@
-import { vl } from "@/lib/labels";
+import { fl, uiText, vl } from "@/lib/labels";
 import type { Locale } from "@/lib/types";
 
 /** Facts a directory card actually renders. Shared with alternatives FAQs so answers cannot drift from the card. */
@@ -48,8 +48,14 @@ export function cardExportValues(tool: CardFactTool, locale: Locale = "en"): Car
 }
 
 export function cardFreeTierCopy(locale: Locale, freeTier: boolean | null): { verified: boolean; label: string } {
-  if (freeTier === true) return { verified: true, label: locale === "zh" ? "有免费档" : "Free tier" };
-  return { verified: false, label: locale === "zh" ? "免费档未核验" : "Free tier not verified" };
+  if (freeTier === true) {
+    if (locale === "zh") return { verified: true, label: "有免费档" };
+    if (locale === "en") return { verified: true, label: "Free tier" };
+    return { verified: true, label: fl("freeTier", locale) };
+  }
+  if (locale === "zh") return { verified: false, label: "免费档未核验" };
+  if (locale === "en") return { verified: false, label: "Free tier not verified" };
+  return { verified: false, label: `${fl("freeTier", locale)}: ${uiText("notVerified", locale)}` };
 }
 
 export function cardOpenSourceLabel(tool: { openSource: boolean; license: string | null }): string | null {

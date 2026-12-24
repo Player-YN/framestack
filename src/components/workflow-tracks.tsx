@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, Code2, Cpu, Film, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { localePrefix } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 import { hubs, tools } from "@/lib/catalog";
 import type { Locale } from "@/lib/types";
 
 const NLE_EXPORT_KEYS = new Set(["xml-premiere", "fcpxml", "edl", "xml", "premiere", "resolve", "fcp"]);
 
 export function WorkflowTracks({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const p = localePrefix(locale);
 
   const mcpCount = tools.filter((t) => t.controlSurface.includes("mcp")).length;
   const apiCount = tools.filter((t) => t.controlSurface.includes("api")).length;
@@ -89,23 +92,21 @@ export function WorkflowTracks({ locale }: { locale: Locale }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-2">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            {zh ? "架构选型指南" : "Decision architecture"}
+            {dict.home.workflowEyebrow}
           </p>
           <h2 id="workflow-architecture-title" className="h2">
-            {zh ? "按你的视频工作流架构选型" : "Choose by workflow architecture"}
+            {dict.home.workflowTitle}
           </h2>
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {zh
-              ? "先确定由谁驱动时间线（Agent、后端 API 还是剪辑师），再看官网原文核验过的工具清单。"
-              : "Start from how your stack drives the timeline — autonomous MCP agent, programmatic render API, or studio NLE round-trip."}
+            {dict.home.workflowDesc}
           </p>
         </div>
         <Link
           href={`${p}/compare`}
           className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary underline-offset-4 hover:underline"
         >
-          {zh ? "查看并排技术对比" : "Side-by-side comparisons"}
-          <ArrowRight className="size-3.5" aria-hidden />
+          {dict.home.workflowCompareLink}
+          <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
         </Link>
       </div>
 
@@ -145,7 +146,7 @@ export function WorkflowTracks({ locale }: { locale: Locale }) {
                   className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-px"
                 >
                   {track.primary.label}
-                  <ArrowRight className="size-3.5" aria-hidden />
+                  <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
                 </Link>
                 <Link
                   href={track.secondary.href}

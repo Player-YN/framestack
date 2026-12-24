@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/types";
+
 /** Inbox already published on /contact. Inquiry only — never opens checkout directly. */
 export const SPONSOR_INQUIRY_EMAIL = "contact@framestack.tools";
 export const SPONSOR_SITE_NAME = "FrameStack";
@@ -25,11 +27,15 @@ export const sponsorInquiryTerms = {
   ],
 } as const;
 
-function tierLabel(plan: SponsorInquiryPlan, locale: "en" | "zh") {
+export function getSponsorInquiryTerms(locale: Locale): readonly string[] {
+  return locale === "zh" ? sponsorInquiryTerms.zh : sponsorInquiryTerms.en;
+}
+
+function tierLabel(plan: SponsorInquiryPlan, locale: Locale) {
   return locale === "zh" ? plan.nameZh : plan.name;
 }
 
-function periodLabel(plan: SponsorInquiryPlan, locale: "en" | "zh") {
+function periodLabel(plan: SponsorInquiryPlan, locale: Locale) {
   if (plan.interval === "30-day") return locale === "zh" ? "30 天（一次性）" : "30 days (one-time)";
   if (plan.interval === "90-day") return locale === "zh" ? "90 天（一次性）" : "90 days (one-time)";
   if (plan.interval === "year") return locale === "zh" ? "年（一次性）" : "year (one-time)";
@@ -38,7 +44,7 @@ function periodLabel(plan: SponsorInquiryPlan, locale: "en" | "zh") {
   return locale === "zh" ? "一次性" : "one-time";
 }
 
-export function sponsorInquiryCta(plan: SponsorInquiryPlan, locale: "en" | "zh") {
+export function sponsorInquiryCta(plan: SponsorInquiryPlan, locale: Locale) {
   const tier = tierLabel(plan, locale);
   const period = periodLabel(plan, locale);
   const label = locale === "zh" ? "预约此档期 / 发邮件咨询" : "Inquire about this slot";

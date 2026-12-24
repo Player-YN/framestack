@@ -1,0 +1,277 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere برنامج مونتاج احترافي يضم ميزات ذكاء اصطناعي مثل Generative Extend والترجمة الصوتية والبحث بالوسائط.",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "منصة Akool للفيديو والأفاتار والدبلجة والترجمة مع خادم MCP مستضاف وOpenAPI وإضافات رسمية لـ Claude Code وCodex.",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor أداة CLI مجانية ومفتوحة المصدر لإزالة الصمت تلقائياً مع تصدير مباشر إلى Premiere وResolve وFinal Cut Pro.",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut إضافة ذكاء اصطناعي داخل Premiere Pro وDaVinci Resolve لإزالة الصمت وإضافة الترجمة وB-roll والتكبير.",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI واجهة API وخادم MCP مفتوح المصدر لإنشاء مسودات CapCut والترجمة والمؤثرات برمجياً.",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "تجمع Captions (Mirage) بين توليد الفيديو بالذكاء الاصطناعي والترجمة الديناميكية والمونتاج السريع لمنصات التواصل.",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "يقص Cardboard ويترجم ويعيد تأطير الفيديوهات عبر وصف نصي في المتصفح أو على Mac.",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "يحوّل Claude Remotion Skill كلاً من Claude Code وClaude Desktop إلى محرر موشن جرافيك باستخدام Remotion (MIT).",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI إضافة C++ OpenFX 1.4 لـ DaVinci Resolve تتتبع وجوه المارة وتموّهها تلقائياً بدقة 32-bit.",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate واجهة API لأتمتة إنتاج الفيديو عبر Zapier وMake وn8n أو بلغات Node.js وPython.",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "خادم MCP مفتوح المصدر (MIT) لـ DaVinci Resolve Studio يتيح التحكم بالخط الزمني والألوان والتصيير عبر واجهة البرمجة النصية.",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "يجعل Descript تحرير الفيديو والصوت بسهولة تحرير النصوص، مع التسجيل والتفريغ ودعم MCP والنشر في أداة واحدة.",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio محرر فيديو بالمتصفح وTypeScript مهيأ للوكلاء ويدعم التصيير عبر WebCodecs وأتمتة الخط الزمني.",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "يتيح Eddie AI استيراد المقابلات والحصول على مونتاج أولي خلال ثوانٍ عبر المحادثة أو ربطه بـ Claude وChatGPT عبر MCP.",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "يعمل FireCut داخل Premiere Pro وDaVinci Resolve لأتمتة إزالة الصمت والترجمة والتكبير والفصول.",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "صُمم Gling لصنّاع YouTube لقص اللقطات الفاشلة والصمت والضوضاء تلقائياً مع التصدير لبرامج NLE.",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "ينشئ HeyGen فيديوهات احترافية بأفاتار شخصي ودبلجة وترجمة متعددة اللغات دون الحاجة لإعادة التصوير.",
+    "localizedNote": "يتيح HeyGen إنتاج فيديوهات واضحة باستخدام أفاتار شخصي يحاكي الوجه والصوت دون إعادة التصوير، إضافة إلى ترجمة الفيديو مع الحفاظ على نبرة المتحدث ومزامنة حركة الشفاه، مع جاهزية كاملة للمطورين عبر API وMCP وCLI.",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames محرر فيديو مفتوح المصدر بـ HTML (Apache-2.0) مخصص للوكلاء مع مهارة رسمية.",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP خادم MCP مستضاف بـ OAuth يربط Claude وChatGPT وCursor وVS Code بتوليد الفيديو والصور والصوت.",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "تتيح IMG.LY CE.SDK تضمين محرر فيديو قابل للتخصيص داخل تطبيقات الويب والجوال مع قوالب وأتمتة ذكية.",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "ينشئ invideo AI ويعدّل فيديوهات كاملة من موجه نصي أو سيناريو مع مشاهد وB-roll وتعليق صوتي.",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "يؤتمت JSON2Video إنتاج الفيديوهات الإعلانية وقصص التواصل الاجتماعي على نطاق واسع باستخدام قوالب JSON ومتغيرات.",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "ينشئ Kapwing مشاريع فيديو كاملة من موجه واحد مع تحرير تعاوني وترجمة وقوالب ودعم MCP.",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut خادم MCP وCLI محلي سريع ومجاني لوكلاء الذكاء الاصطناعي مبني على FFmpeg وHyperFrames وPython.",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "يحوّل Klap الفيديوهات الطويلة والبودكاست إلى مقاطع TikTok وReels وShorts جاهزة بنقرة واحدة مع ترجمة ذكية وتغيير أبعاد.",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "تقدّم Kling AI سير عمل للفيديو والصور والصوت عبر خوادم MCP رسمية وحزم CLI وإضافات لـ Claude وCursor.",
+    "localizedNote": "تجمع منصة Kling AI نماذج O1 وKling 4.0 وImage 4.0 وAudio 1.0 لتوليد الصور والفيديو والصوت والتحرير التوليدي وبناء لوحات القصة، مع إعادة استخدام العناصر (Elements) وتشغيلها عبر استوديو الويب أو خادم MCP بعيد أو CLI.",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP خادم MCP الرسمي (MIT) لتشغيل توليد فيديو Hailuo وتحويل النص لكلام واستنساخ الصوت من Claude وCursor.",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "يحوّل OpusClip الفيديوهات الطويلة إلى مقاطع قصيرة منتشرة مع تصدير NLE ونشر مباشر وواجهة API.",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "يحوّل Orkas VideoStudio وكيل البرمجة إلى استوديو فيديو: صف الفيديو ليقوم الوكيل بكتابة الخط الزمني وتصدير الملف.",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "تطبيق Pika للفيديو التوليدي يتيح التعديل بالموجهات النصية (Pikadditions/Pikaswaps) مع API وخادم MCP.",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP (adb-mcp) خادم MCP مفتوح المصدر (MIT) يمكّن الوكلاء من التحكم بـ Adobe Premiere Pro عبر إضافة UXP.",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "يحوّل Reap الفيديوهات الطويلة والمقابلات إلى مقاطع مترجمة ومدبلجة مع أتمتة سير العمل بالكامل عبر API وCLI وMCP.",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "يزيل Recut الصمت من الفيديوهات تلقائياً على Mac وWindows وLinux مع تصدير سريع لبرامج المونتاج.",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion إطار عمل برمجي يعتمد على React وTypeScript لتصيير MP4 والرسوم المتحركة مع مهارات Agent Skills وMCP رسمية.",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "توفر Runway (Gen-4.5 وAleph) تحريراً توليدياً داخل اللقطة لإزالة العناصر وتغيير الإضاءة والكاميرا عبر الويب وAPI وMCP.",
+    "localizedNote": "تقدّم حزمة Runway التوليدية (Gen-4.5 وAleph للتحرير داخل اللقطة) أدوات دقيقة لإزالة العناصر وإعادة الإضاءة وتغيير حركة وزوايا الكاميرا عبر الأوامر النصية، من خلال استوديو الويب وREST API وخادم MCP رسمي مستضاف.",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack واجهة API سحابية لمونتاج وتصيير الفيديو تتيح للوكلاء بناء خطوط زمنية متعددة المسارات عبر JSON أو MCP.",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "يقدّم Simon Says تفريغاً وترجمة دقيقة مع تكامل مباشر لبرامج Premiere Pro وFinal Cut Pro وAvid وDaVinci Resolve.",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu محرر مونتاج أولي لفيديوهات السفر على Mac Apple Silicon يرتب الفصول ويقص على إيقاع الموسيقى محلياً.",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "يضيف Submagic ترجمة نصية ديناميكية ولقطات B-roll ومونتاجاً ذكياً للفيديوهات القصيرة مع دعم API.",
+    "localizedNote": "يركز Submagic على تلميع المقاطع القصيرة بسرعة عبر التسميات التوضيحية الجذابة، وإضافة لقطات B-roll، وحذف فترات الصمت، وإعادة التأطير، والقص المعتمد على النص، مع إتاحة واجهة API تعتمد على الرصيد.",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "تحوّل Synthesia النصوص والعروض إلى فيديوهات تدريبية متعددة اللغات بأفاتار ذكي عبر الاستوديو وAPI.",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "يزيل TimeBolt فترات الصمت وكلمات الحشو واللقطات الفاشلة خلال ثوانٍ بدقة عالية ومع دعم MCP.",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "توفّر Twelve Labs ذكاءً اصطناعياً متعدد الوسائط للبحث في الفيديو وتحليله وفهمه عبر API وMCP.",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "يقص Vizard الفيديوهات الطويلة إلى مقاطع قصيرة جذابة بالذكاء الاصطناعي ويوفر واجهة API للأتمتة.",
+    "localizedNote": "يحوّل Vizard الفيديوهات الطويلة أو الروابط إلى أكثر من 30 مقطعًا قصيرًا جاهزًا للنشر عبر التقطيع الآلي وإضافة التسميات التوضيحية وإعادة التأطير، مع توفير REST API وقالب جاهز لمنصة n8n.",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan (Wan2.2 MoE) عائلة نماذج مفتوحة الأوزان (Apache-2.0) لتوليد الفيديو من النص والصورة مع تحكم بالإضاءة.",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut محرر فيديو مجاني ومفتوح المصدر لأنظمة macOS وWindows وLinux يمكن التحكم بخطه الزمني بالكامل عبر MCP.",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

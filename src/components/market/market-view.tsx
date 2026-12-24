@@ -111,6 +111,7 @@ const MARKET_PROMOTE_COPY: Record<
 
 function MarketPromoteBand({ locale }: { locale: MarketLocale }) {
   const copy = MARKET_PROMOTE_COPY[locale];
+  const localizedHref = `/${locale}/sponsor`;
   return (
     <section className="panel flex flex-wrap items-center justify-between gap-4 rounded-2xl border-primary/35 p-5 text-sm">
       <div className="max-w-xl space-y-1">
@@ -118,9 +119,9 @@ function MarketPromoteBand({ locale }: { locale: MarketLocale }) {
         <h2 className="font-heading text-lg font-semibold text-foreground">{copy.title}</h2>
         <p className="text-muted-foreground">{copy.body}</p>
       </div>
-      <Link href={copy.href} className="btn-primary shrink-0 rounded-full px-5 py-2 text-sm">
+      <Link href={localizedHref} className="btn-primary shrink-0 rounded-full px-5 py-2 text-sm">
         {copy.cta}
-        <ArrowRight className="size-4" aria-hidden />
+        <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
       </Link>
     </section>
   );
@@ -188,7 +189,7 @@ export function MarketHome({ locale }: { locale: MarketLocale }) {
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-2xl">{market.criteriaTitle}</h2>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 ps-5">
           {market.criteria.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -224,14 +225,14 @@ export function MarketHome({ locale }: { locale: MarketLocale }) {
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-2xl">{market.gapsTitle}</h2>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 ps-5">
           {market.gaps.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       </section>
       <MarketPromoteBand locale={locale} />
-      <AdSenseUnit slotKey="market" locale={locale === "zh-Hant" ? "zh" : "en"} />
+      <AdSenseUnit slotKey="market" locale={locale} />
     </article>
   );
 }
@@ -274,7 +275,7 @@ export function MarketToolPage({ locale, slug }: { locale: MarketLocale; slug: s
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-2xl">{market.ui.fits}</h2>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 ps-5">
           {tool.fits.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -282,7 +283,7 @@ export function MarketToolPage({ locale, slug }: { locale: MarketLocale; slug: s
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-2xl">{market.ui.unfit}</h2>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 ps-5">
           {tool.unfit.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -301,7 +302,7 @@ export function MarketToolPage({ locale, slug }: { locale: MarketLocale; slug: s
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-2xl">{market.ui.limits}</h2>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 ps-5">
           {tool.limits.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -382,7 +383,153 @@ export function MarketComparePage({ locale }: { locale: MarketLocale }) {
         <p>{market.compare.neither}</p>
       </section>
       <MarketPromoteBand locale={locale} />
-      <AdSenseUnit slotKey="market" locale={locale === "zh-Hant" ? "zh" : "en"} />
+      <AdSenseUnit slotKey="market" locale={locale} />
     </article>
+  );
+}
+
+/** Embedded on unified /[locale] HomeView when `markets.ts` carries regional editorial & provenance. */
+export function MarketSpotlightBand({ locale }: { locale: MarketLocale }) {
+  const market = getMarket(locale);
+  return (
+    <section
+      id="regional-guide"
+      aria-labelledby="regional-guide-title"
+      className="flex flex-col gap-6 rounded-3xl border border-primary/35 bg-surface-1 p-6 sm:p-8"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border/60 pb-5">
+        <div className="max-w-3xl space-y-2">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            {market.nativeName} · {market.ui.home}
+          </p>
+          <h2 id="regional-guide-title" className="h2">
+            {market.heading}
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">{market.lede}</p>
+          <p className="text-xs text-muted-foreground">{market.ui.review}</p>
+        </div>
+        <Link href={marketComparePath(locale)} className="btn-secondary shrink-0 rounded-full px-5 text-sm">
+          {market.ui.choose}
+          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+        </Link>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {market.tools.map((tool) => (
+          <article key={tool.slug} className="flex flex-col justify-between gap-3 rounded-2xl border border-border/70 bg-background/50 p-4">
+            <div className="space-y-2">
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                <Link href={marketToolPath(locale, tool.slug)} className="hover:text-primary hover:underline">
+                  {tool.brand}
+                </Link>
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{tool.lede}</p>
+            </div>
+            <div className="space-y-1 border-t border-border/50 pt-2.5 text-xs text-muted-foreground">
+              <p>
+                <span>{market.ui.query}: </span>
+                <span className="text-foreground/85">{tool.discovery.query}</span>
+              </p>
+              <a
+                href={tool.discovery.foundUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block break-all text-primary underline underline-offset-2"
+              >
+                {tool.discovery.foundLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="grid gap-4 text-sm md:grid-cols-2">
+        <div className="rounded-2xl border border-border/60 bg-background/40 p-4">
+          <h3 className="font-heading text-base font-semibold text-foreground">{market.criteriaTitle}</h3>
+          <ul className="mt-2 list-disc space-y-1.5 ps-5 text-muted-foreground">
+            {market.criteria.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-border/60 bg-background/40 p-4">
+          <h3 className="font-heading text-base font-semibold text-foreground">{market.gapsTitle}</h3>
+          <ul className="mt-2 list-disc space-y-1.5 ps-5 text-muted-foreground">
+            {market.gaps.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Embedded inside ToolView when a catalog tool also carries regional editorial notes & provenance in `markets.ts`. */
+export function MarketToolEditorialSection({ locale, slug }: { locale: MarketLocale; slug: string }) {
+  const market = getMarket(locale);
+  const tool = getMarketTool(locale, slug);
+  if (!tool) return null;
+  return (
+    <section
+      id="regional-notes"
+      aria-labelledby="regional-notes-title"
+      className="flex flex-col gap-6 rounded-3xl border border-primary/35 bg-surface-1 p-6 sm:p-8"
+    >
+      <div className="space-y-2 border-b border-border/60 pb-4">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+          {market.nativeName} · {market.ui.checked}
+        </p>
+        <h2 id="regional-notes-title" className="font-heading text-2xl font-semibold text-foreground">
+          {tool.heading}
+        </h2>
+        <p className="text-sm leading-relaxed text-foreground/90">{tool.lede}</p>
+        <p className="text-xs text-muted-foreground">{market.ui.review}</p>
+      </div>
+      {tool.scenario ? (
+        <div className="space-y-1.5">
+          <h3 className="font-heading text-base font-semibold text-foreground">{market.ui.scenario}</h3>
+          <p className="text-sm leading-relaxed text-muted-foreground">{tool.scenario}</p>
+        </div>
+      ) : null}
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="rounded-2xl border border-border/60 bg-background/40 p-4">
+          <h3 className="font-heading text-base font-semibold">{market.ui.fits}</h3>
+          <ul className="mt-2 list-disc space-y-1.5 ps-5 text-sm text-muted-foreground">
+            {tool.fits.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-border/60 bg-background/40 p-4">
+          <h3 className="font-heading text-base font-semibold">{market.ui.unfit}</h3>
+          <ul className="mt-2 list-disc space-y-1.5 ps-5 text-sm text-muted-foreground">
+            {tool.unfit.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <dl className="grid gap-3 sm:grid-cols-2">
+        {tool.facts.map((fact) => (
+          <div key={fact.label} className="rounded-xl border border-border/60 bg-background/40 p-3.5 text-sm">
+            <dt className="text-xs font-semibold text-muted-foreground">{fact.label}</dt>
+            <dd className="mt-1 text-foreground/90">{fact.text}</dd>
+          </div>
+        ))}
+      </dl>
+      {tool.limits.length ? (
+        <div className="rounded-2xl border border-border/60 bg-background/40 p-4">
+          <h3 className="font-heading text-base font-semibold text-foreground">{market.ui.limits}</h3>
+          <ul className="mt-2 list-disc space-y-1.5 ps-5 text-sm text-muted-foreground">
+            {tool.limits.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <Discovery market={market} tool={tool} locale={locale} />
+      <Sources title={market.ui.sources} sources={tool.sources} />
+    </section>
   );
 }

@@ -1,25 +1,28 @@
 import { Navigation15, type NavLinkItem } from "@/components/blocks/navigation-15";
 import { SiteRibbon } from "@/components/site-ribbon";
+import { localePrefix } from "@/i18n/config";
+import { formatTemplate, getDictionary } from "@/i18n/get-dictionary";
 import { tools } from "@/lib/catalog";
 import { activeRibbonSponsor } from "@/lib/sponsors";
+import type { Locale } from "@/lib/types";
 
-export function SiteHeader({ locale = "en" }: { locale?: "en" | "zh" }) {
-  const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
+  const dict = getDictionary(locale);
+  const p = localePrefix(locale);
   const ribbonSponsor = activeRibbonSponsor() ?? null;
   const links: NavLinkItem[] = [
-    { href: `${p}/tools`, match: `${p}/tools`, label: zh ? "工具" : "Tools" },
-    { href: `${p}/#hubs`, match: `${p}/category`, label: zh ? "分类" : "Hubs" },
-    { href: `${p}/compare`, match: `${p}/compare`, label: zh ? "对比" : "Compare" },
-    { href: `${p}/sponsor`, match: `${p}/sponsor`, label: zh ? "推广" : "Promote" },
+    { href: `${p}/tools`, match: `${p}/tools`, label: dict.nav.tools },
+    { href: `${p}/#hubs`, match: `${p}/category`, label: dict.nav.hubs },
+    { href: `${p}/compare`, match: `${p}/compare`, label: dict.nav.compare },
+    { href: `${p}/sponsor`, match: `${p}/sponsor`, label: dict.nav.promote },
   ];
   return (
     <Navigation15
       locale={locale}
       ribbon={<SiteRibbon locale={locale} sponsor={ribbonSponsor} />}
       links={links}
-      searchPlaceholder={zh ? `搜索 ${tools.length} 个工具、MCP、API…` : `Search ${tools.length} tools, MCP, APIs…`}
-      submit={{ href: `${p}/submit`, label: zh ? "提交收录" : "Submit a listing" }}
+      searchPlaceholder={formatTemplate(dict.nav.searchPlaceholder, { count: tools.length })}
+      submit={{ href: `${p}/submit`, label: dict.nav.submit }}
     />
   );
 }

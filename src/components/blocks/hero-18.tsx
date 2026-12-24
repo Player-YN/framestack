@@ -1,11 +1,9 @@
 "use client";
 
-/**
- * Home hero: crisp editorial heading + prominent 5-slide TV-commercial spotlight
- * banner in the hero viewport, Proof Bar (H2), quick hub chips & conversion-ready CTAs.
- */
 import Link from "next/link";
 import { ArrowRight, Rocket } from "lucide-react";
+import { useOptionalI18n } from "@/components/i18n-context";
+import type { Locale } from "@/lib/types";
 
 export interface HeroChip {
   href: string;
@@ -32,7 +30,7 @@ export function Hero18({
   submitHref,
   submitLabel,
 }: {
-  locale: "en" | "zh";
+  locale: Locale;
   badge: string;
   title: React.ReactNode;
   subtitle: string;
@@ -46,8 +44,8 @@ export function Hero18({
   submitHref: string;
   submitLabel?: string;
 }) {
-  const zh = locale === "zh";
-  const launchLabel = submitLabel ?? (zh ? "发布你的工具" : "Launch Your Tool");
+  const i18n = useOptionalI18n();
+  const launchLabel = submitLabel ?? (locale === "zh" ? "发布你的工具" : "Launch Your Tool");
   return (
     <section className="relative w-full overflow-hidden px-4 pb-8 pt-6 sm:pb-10 sm:pt-8">
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -72,7 +70,7 @@ export function Hero18({
         <div className="mt-5 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
           <Link href={allHref} className="btn-primary w-full rounded-full px-7 sm:w-auto">
             {allLabel}
-            <ArrowRight className="size-4" aria-hidden />
+            <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
           </Link>
           <Link href={submitHref} className="btn-secondary w-full rounded-full border-primary/45 px-7 sm:w-auto">
             <Rocket className="size-4 text-primary" aria-hidden />
@@ -80,12 +78,12 @@ export function Hero18({
           </Link>
         </div>
 
-        {spotlight ? <div className="mt-6 w-full text-left">{spotlight}</div> : null}
+        {spotlight ? <div className="mt-6 w-full text-start">{spotlight}</div> : null}
 
         {proofBar ? <div className="mt-5 w-full">{proofBar}</div> : null}
 
         <nav
-          aria-label={zh ? "热门分类" : "Popular hubs"}
+          aria-label={i18n?.dict.nav.popularHubs ?? "Popular hubs"}
           className="mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-1.5"
         >
           {chips.map((chip) => (

@@ -1,15 +1,16 @@
 import { SponsorWithFaq } from "@/components/views/sponsor-with-faq";
+import { buildHreflangMap } from "@/lib/i18n-indexation";
 import { pageMetadata } from "@/lib/metadata";
 
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: "Sponsor & Fast-Track Profile",
+  title: "Promote & Launch Your AI Video Tool ($19–$299)",
   description:
-    "Fast-Track 48h listing + bilingual SEO/GEO profile ($49 one-time) and Featured Sponsor Slot ($149 for 30 days, max 2 site-wide, zero auto-renew) on FrameStack.",
+    "Go live in <5 min with permanent dofollow & Ad-Free profile ($19–$49 one-time), exclusive Category Sponsor ($89/30d), Featured Sponsor Slot ($199/30d, max 2 site-wide), or Launch Surge Bundle ($299).",
   path: "/sponsor",
   locale: "en",
-  alt: { en: "/sponsor", zh: "/zh/sponsor" },
+  languages: buildHreflangMap("en", "sponsor"),
 });
 
 export default function SponsorPage() {

@@ -1,22 +1,15 @@
 "use client";
 
-/**
- * Site navigation: quiet nav with a traveling underline.
- * Adapted from React Bits Pro marketing block `navigation-15`, installed from the licensed
- * @reactbits-pro registry. Harmonized for FrameStack:
- * - real routes, current page via usePathname + aria-current
- * - the underline travels with CSS transforms (no motion/react layoutId => no motion in the
- *   shared layout chunk); it snaps instantly under prefers-reduced-motion
- * - keeps the ⌘K search trigger, the EN/中文 switcher and a persistent "Submit" CTA (top right)
- * - mobile drawer is a separate chunk (Radix Sheet: focus trap, Esc, titled dialog), loaded on open
- */
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, Search } from "lucide-react";
+import { useOptionalI18n } from "@/components/i18n-context";
 import { LangSwitch } from "@/components/lang-switch";
 import { useStudio } from "@/components/studio-shell";
+import { localizePath } from "@/i18n/config";
+import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const MobileNav = dynamic(() => import("@/components/blocks/mobile-nav").then((m) => m.MobileNav), { ssr: false });
@@ -29,7 +22,7 @@ export interface NavLinkItem {
 
 const focusRing = "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-function Logo({ zh }: { zh: boolean }) {
+function Logo({ tagline }: { tagline: string }) {
   return (
     <>
       <svg viewBox="0 0 28 20" className="h-7 w-10 text-primary" aria-hidden>
@@ -41,7 +34,7 @@ function Logo({ zh }: { zh: boolean }) {
       </svg>
       <span className="flex flex-col gap-1">
         <span className="whitespace-nowrap font-heading text-xl font-semibold leading-none tracking-tight">FrameStack</span>
-        <span className="whitespace-nowrap text-sm font-medium leading-none text-foreground/80">{zh ? "剪辑工具目录" : "Tool directory"}</span>
+        <span className="whitespace-nowrap text-sm font-medium leading-none text-foreground/80">{tagline}</span>
       </span>
     </>
   );
@@ -54,15 +47,15 @@ export function Navigation15({
   submit,
   searchPlaceholder,
 }: {
-  locale: "en" | "zh";
+  locale: Locale;
   ribbon?: ReactNode;
   links: NavLinkItem[];
   submit: { href: string; label: string };
   searchPlaceholder?: string;
 }) {
-  const zh = locale === "zh";
-  const home = zh ? "/zh" : "/";
-  const searchLabel = searchPlaceholder ?? (zh ? "搜索工具、MCP、API…" : "Search tools, MCP, APIs…");
+  const i18n = useOptionalI18n();
+  const home = localizePath("/", locale);
+  const searchLabel = searchPlaceholder ?? i18n?.dict.ui.search ?? "Search tools, MCP, APIs…";
   const pathname = usePathname() || "/";
   const { openSearch, preloadSearch } = useStudio();
   const [menuOn, setMenuOn] = useState(false);
@@ -98,18 +91,18 @@ export function Navigation15({
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-primary-foreground"
       >
-        {zh ? "跳到主要内容" : "Skip to content"}
+        {i18n?.dict.ui.skipToContent ?? "Skip to content"}
       </a>
       {ribbon}
       <div aria-hidden className="leader-bar" />
-      <nav aria-label={zh ? "主导航" : "Primary"} className="mx-auto flex min-h-16 w-full min-w-0 max-w-content items-center gap-3 px-4 py-2.5">
+      <nav aria-label={i18n?.dict.ui.menu ?? "Primary"} className="mx-auto flex min-h-16 w-full min-w-0 max-w-content items-center gap-3 px-4 py-2.5">
         <Link href={home} className={cn("flex shrink-0 items-center gap-2.5 rounded-sm", focusRing)}>
-          <Logo zh={zh} />
+          <Logo tagline={i18n?.dict.ui.directoryTagline ?? "Tool directory"} />
         </Link>
 
-        <div ref={railRef} className="relative ml-4 hidden items-center gap-6 xl:flex" onMouseLeave={() => setHovered(null)}>
+        <div ref={railRef} className="relative ms-4 hidden items-center gap-6 xl:flex" onMouseLeave={() => setHovered(null)}>
           {links.map((link) => (
             <Link
               key={link.href}
@@ -135,7 +128,7 @@ export function Navigation15({
           />
         </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="ms-auto flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={openSearch}
@@ -144,13 +137,13 @@ export function Navigation15({
             aria-haspopup="dialog"
             aria-label={searchLabel}
             className={cn(
-              "group hidden h-10 w-52 items-center gap-2.5 rounded-full border border-white/12 bg-surface-1/85 px-3.5 text-left text-sm text-muted-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[border-color,background-color,box-shadow] duration-150 hover:border-primary/60 hover:bg-surface-2/90 hover:text-foreground md:inline-flex lg:w-68 xl:w-80",
+              "group hidden h-10 w-52 items-center gap-2.5 rounded-full border border-white/12 bg-surface-1/85 px-3.5 text-start text-sm text-muted-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[border-color,background-color,box-shadow] duration-150 hover:border-primary/60 hover:bg-surface-2/90 hover:text-foreground md:inline-flex lg:w-68 xl:w-80",
               focusRing,
             )}
           >
             <Search className="size-4 shrink-0 text-primary" aria-hidden />
             <span className="min-w-0 flex-1 truncate">{searchLabel}</span>
-            <span className="hidden shrink-0 items-center gap-1 lg:inline-flex">
+            <span dir="ltr" className="hidden shrink-0 items-center gap-1 [unicode-bidi:isolate] lg:inline-flex">
               <kbd className="inline-flex h-5 items-center rounded border border-white/10 bg-white/[0.04] px-1.5 font-mono text-[10px] text-muted-foreground">
                 ⌘K
               </kbd>
@@ -190,7 +183,7 @@ export function Navigation15({
             onFocus={() => setMenuOn(true)}
             aria-expanded={menuOpen}
             aria-haspopup="dialog"
-            aria-label={zh ? "打开菜单" : "Open menu"}
+            aria-label={i18n?.dict.ui.openMenu ?? "Open menu"}
             className={cn("grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-foreground transition-colors hover:border-primary/50 xl:hidden", focusRing)}
           >
             <Menu className="size-4" aria-hidden />

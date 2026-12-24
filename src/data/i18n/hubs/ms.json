@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "Editor video AI berasaskan sembang & transkrip",
+    "keyword": "sunting video dengan sembang AI",
+    "intro": "Editor di mana anda menaip arahan (“buang kata pengisi”, “jadikan menegak”) dan AI melaksanakannya pada garis masa sebenar yang masih boleh dilaras.",
+    "faq": [
+      { "q": "Apakah editor video sembang?", "a": "Alat yang menukar arahan bahasa semula jadi kepada potongan, sari kata dan bingkai semula pada garis masa." },
+      { "q": "Bolehkah dieksport ke Premiere atau Resolve?", "a": "Sebahagiannya boleh. Gunakan penapis format eksport di bawah untuk format yang disahkan rasmi." },
+      { "q": "Alat manakah boleh dikawal ejen luaran?", "a": "Cari lencana MCP atau API. Descript, Kapwing, Cardboard dan Eddie menyenaraikan akses MCP." }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "Editor video natif ejen AI",
+    "keyword": "editor video untuk ejen AI",
+    "intro": "Editor yang dibina supaya Claude Code, Codex atau Cursor dapat membaca dan menyunting garis masa secara terus melalui MCP dengan antaramuka semakan.",
+    "faq": [
+      { "q": "Apa bezanya dengan editor sembang?", "a": "Editor sembang menggunakan pembantu terbina dalam; editor natif ejen membuka garis masa kepada ejen anda sendiri." },
+      { "q": "Adakah pilihan sumber terbuka?", "a": "Ya — OpenCut, WeftCut, Palmier Pro dan Diffusion Studio tersedia di GitHub." }
+    ]
+  },
+  "mcp-servers": {
+    "title": "Pelayan MCP suntingan video",
+    "keyword": "pelayan MCP suntingan video",
+    "intro": "Pelayan MCP yang membolehkan ejen AI mengendalikan Premiere Pro, DaVinci Resolve, CapCut, FFmpeg atau API awan melalui panggilan alat berstruktur.",
+    "faq": [
+      { "q": "Adakah pelayan MCP untuk Premiere Pro?", "a": "Ya. Projek komuniti adb-mcp (MIT) mengawal Premiere melalui pemalam UXP; Jumper dan Eddie turut menyenaraikan MCP." },
+      { "q": "Bagaimana dengan DaVinci Resolve?", "a": "davinci-resolve-mcp (MIT) menggunakan Scripting API rasmi Resolve Studio." },
+      { "q": "Awan atau setempat?", "a": "Kedua-duanya ada: Shotstack, Kapwing dan Eddie menawarkan MCP jauh; FFmpeg MCP dan Resolve MCP berjalan setempat." }
+    ]
+  },
+  "agent-skills": {
+    "title": "Kemahiran video untuk Claude Code, Codex & Cursor",
+    "keyword": "kemahiran suntingan video Claude Code",
+    "intro": "Kemahiran boleh pasang dan alat CLI yang melatih ejen kod untuk transkripsi, potongan, sari kata dan render pada komputer anda.",
+    "faq": [
+      { "q": "Apakah fungsi kemahiran video?", "a": "Memberi arahan dan skrip (lazimnya FFmpeg + Whisper) untuk menyunting folder rakaman tanpa GUI." },
+      { "q": "Perlukan kunci API?", "a": "Banyak berjalan sepenuhnya setempat; sesetengahnya memanggil API model secara pilihan." }
+    ]
+  },
+  "code-frameworks": {
+    "title": "Rangka kerja video programatik",
+    "keyword": "rangka kerja video dengan kod",
+    "intro": "Pustaka di mana video ialah kod — React, HTML, TypeScript, Python atau JSON — format ideal untuk ejen pengaturcaraan.",
+    "faq": [
+      { "q": "Remotion atau HyperFrames?", "a": "Remotion berasaskan React (lesen sumber tersedia); HyperFrames berasaskan HTML (Apache-2.0) dengan kemahiran ejen rasmi." },
+      { "q": "Bolehkah menyunting rakaman sedia ada?", "a": "MoviePy dan Editly sesuai untuk potong dan gabung; Remotion dan HyperFrames hebat untuk grafik gerakan." }
+    ]
+  },
+  "video-apis": {
+    "title": "API & SDK suntingan video",
+    "keyword": "API suntingan video",
+    "intro": "API render awan, SDK editor terbenam dan API pemahaman video untuk automasi berskala besar.",
+    "faq": [
+      { "q": "API video manakah mempunyai pelayan MCP?", "a": "Shotstack, JSON2Video, Creatomate, Rendley dan Twelve Labs menyenaraikan MCP pada halaman rasmi." },
+      { "q": "Mengapa harga API sering kosong?", "a": "Banyak halaman harga dimuat dengan JavaScript; kami hanya memaparkan model yang disahkan dalam teks rasmi." }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Pemalam AI untuk Premiere, Resolve & Final Cut",
+    "keyword": "pemalam AI Premiere Pro",
+    "intro": "Pemalam dan aplikasi pendamping yang mengautomasikan pemotongan senyap, berbilang kamera dan sari kata dalam NLE atau mengeksport XML.",
+    "faq": [
+      { "q": "Alat AI manakah mengeksport ke Premiere Pro?", "a": "Gling, TimeBolt, Recut, Cardboard, OpusClip dan auto-editor mengesahkan eksport Premiere." },
+      { "q": "Serasi dengan DaVinci Resolve?", "a": "AutoCut, FireCut dan Simon Says menyediakan pemalam Resolve; yang lain mengeksport garis masa serasi." }
+    ]
+  },
+  "silence-cutters": {
+    "title": "Pembuangan senyap & suntingan kasar automatik",
+    "keyword": "buang senyap video secara automatik",
+    "intro": "Alat yang mengesan senyap, kata pengisi dan rakaman gagal untuk menghasilkan potongan kasar dan garis masa NLE dalam beberapa saat.",
+    "faq": [
+      { "q": "Ada pilihan percuma?", "a": "auto-editor percuma dan sumber terbuka (Unlicense) dengan eksport ke Premiere, Resolve dan Final Cut." },
+      { "q": "Bolehkah dijalankan oleh ejen?", "a": "auto-editor mempunyai CLI dan kemahiran ejen; TimeBolt menyenaraikan MCP." }
+    ]
+  },
+  "captions-shorts": {
+    "title": "Sari kata auto, klip Shorts & bingkai semula",
+    "keyword": "AI tukar video panjang ke shorts",
+    "intro": "Alat automatik yang menukar video panjang dan audio siar kepada klip menegak bersari kata, banyak menyediakan API dan MCP.",
+    "faq": [
+      { "q": "Alat klip manakah mempunyai API?", "a": "OpusClip, Vizard, Submagic, Klap, Reap, Choppity dan Wisecut menyenaraikan API rasmi." },
+      { "q": "Manakah ada pelan percuma?", "a": "Penapis «Pelan percuma» hanya memaparkan alat yang mengesahkan pelan percuma di halaman harga." }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "Ejen prom-ke-video (B-roll + suara latar)",
+    "keyword": "ejen AI video daripada skrip",
+    "intro": "Ejen yang menyusun babak, B-roll, suara latar dan sari kata daripada prom atau skrip untuk dilaraskan dalam editor.",
+    "faq": [
+      { "q": "Adakah ini editor atau penjana?", "a": "Kedua-duanya: menjana potongan awal lalu membuka editor atau sembang untuk penyempurnaan." }
+    ]
+  },
+  "generative-edit": {
+    "title": "Suntingan video generatif (ubah dalam babak)",
+    "keyword": "sunting video dengan prom AI",
+    "intro": "Model dan aplikasi yang mengubah elemen di dalam babak — buang objek, pencahayaan semula, sudut baharu — melalui teks tanpa topeng.",
+    "faq": [
+      { "q": "Manakah tersedia melalui API atau MCP?", "a": "Runway Aleph dan Pika menawarkan API; Pika dan Kling menyenaraikan pelayan MCP untuk ejen." }
+    ]
+  }
+}

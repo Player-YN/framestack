@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { getLocaleMeta, type SupportedLocale } from "@/i18n/config";
 
 interface PageMetadataOptions {
   title: string;
   description: string;
   path: string;
   noIndex?: boolean;
-  /** Equivalent en and zh paths, for hreflang. Omit when the page has no equivalent. */
+  /** Legacy 2-locale shorthand (still supported when languages is omitted). */
   alt?: { en: string; zh: string };
-  locale?: "en" | "zh";
+  /** Reciprocal hreflang map (e.g. from buildHreflangMap). Omit on noIndex or regional-only pages. */
+  languages?: Record<string, string>;
+  locale?: SupportedLocale;
   /** Overrides the Open Graph locale without adding hreflang. */
   openGraphLocale?: string;
   /** Set true ONLY on routes that define a sibling opengraph-image.tsx so Next.js injects the generated OG card. */
   useRouteOgImage?: boolean;
+  /** Optional custom OG image path (e.g. reusing EN /tools/[slug]/opengraph-image on localized tool pages). */
+  ogImageUrl?: string;
 }
 
 export function generateBaseMetadata(): Metadata {
@@ -77,7 +82,7 @@ export function generateBaseMetadata(): Metadata {
   };
 }
 
-function canonicalFor(path: string): string {
+export function canonicalFor(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return normalized === "/" ? siteConfig.url : `${siteConfig.url}${normalized}`;
 }
@@ -88,32 +93,40 @@ export function pageMetadata({
   path,
   noIndex = false,
   alt,
+  languages,
   locale = "en",
   openGraphLocale,
   useRouteOgImage = false,
+  ogImageUrl,
 }: PageMetadataOptions): Metadata {
   const url = canonicalFor(path);
-  const languages = alt
-    ? {
-        en: canonicalFor(alt.en),
-        "zh-CN": canonicalFor(alt.zh),
-        "x-default": canonicalFor(alt.en),
-      }
-    : undefined;
+  // Strict SEO invariant: a noIndex page NEVER emits hreflang alternates.
+  const resolvedLanguages = noIndex
+    ? undefined
+    : languages ??
+      (alt
+        ? {
+            en: canonicalFor(alt.en),
+            "zh-CN": canonicalFor(alt.zh),
+            "x-default": canonicalFor(alt.en),
+          }
+        : undefined);
+  const imageSrc = ogImageUrl ?? "/og-default.png";
   const fallbackOgImages = useRouteOgImage
     ? undefined
     : [
         {
-          url: "/og-default.png",
+          url: imageSrc,
           width: 1200,
           height: 630,
           alt: title,
         },
       ];
+  const resolvedOgLocale = openGraphLocale ?? getLocaleMeta(locale).ogLocale;
   return {
     title,
     description,
-    alternates: { canonical: url, languages },
+    alternates: { canonical: url, ...(resolvedLanguages ? { languages: resolvedLanguages } : {}) },
     robots: noIndex
       ? { index: false, follow: true }
       : {
@@ -131,7 +144,7 @@ export function pageMetadata({
       type: "website",
       url,
       siteName: siteConfig.name,
-      locale: openGraphLocale ?? (locale === "zh" ? "zh_CN" : "en_US"),
+      locale: resolvedOgLocale,
       title,
       description,
       ...(fallbackOgImages ? { images: fallbackOgImages } : {}),
@@ -140,7 +153,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title,
       description,
-      ...(useRouteOgImage ? {} : { images: ["/og-default.png"] }),
+      ...(useRouteOgImage ? {} : { images: [imageSrc] }),
     },
   };
 }

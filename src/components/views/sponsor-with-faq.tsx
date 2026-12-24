@@ -1,5 +1,6 @@
 import { Faq1 } from "@/components/blocks/faq-1";
 import { SponsorView } from "@/components/views/sponsor-view";
+import { getDictionary, getLocalizedHub } from "@/i18n/get-dictionary";
 import { hubs, tools } from "@/lib/catalog";
 import { sponsorPageFaq } from "@/lib/page-faq";
 import { slotAvailability } from "@/lib/sponsors";
@@ -9,7 +10,7 @@ import type { Locale } from "@/lib/types";
 
 /** Shared by /sponsor and /zh/sponsor. FAQ, live availability, and Stripe Payment Links resolved on server. */
 export function SponsorWithFaq({ locale }: { locale: Locale }) {
-  const zh = locale === "zh";
+  const dict = getDictionary(locale);
   const paymentLinks = resolveAllPaymentLinks();
   const availability = {
     featured: slotAvailability("featured"),
@@ -18,7 +19,7 @@ export function SponsorWithFaq({ locale }: { locale: Locale }) {
   };
   const hubOptions = hubs.map((h) => ({
     slug: h.slug,
-    label: zh ? h.titleZh : h.title,
+    label: getLocalizedHub(h, locale).title,
   }));
   const stripeConfigured = Object.values(paymentLinks).some(Boolean);
   const faq = sponsorPageFaq(locale, stripeConfigured);
@@ -29,10 +30,16 @@ export function SponsorWithFaq({ locale }: { locale: Locale }) {
       hubs={hubOptions}
       paymentLinks={paymentLinks}
       availability={availability}
+      heroCopy={{
+        eyebrow: dict.sponsor.eyebrow,
+        title: dict.sponsor.title,
+        subtitle: dict.sponsor.subtitle,
+        usdBillingNote: dict.sponsor.usdBillingNote,
+      }}
       faq={
         <>
           <JsonLd data={faqSchema(faq)} />
-          <Faq1 id="faq" title={zh ? "常见问题" : "FAQ"} items={faq} />
+          <Faq1 id="faq" title={dict.sponsor.faqTitle} items={faq} />
         </>
       }
     />

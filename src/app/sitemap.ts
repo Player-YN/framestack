@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { allSitePaths } from "@/lib/catalog";
+import { SUPPORTED_LOCALES, isSupportedLocale, type SupportedLocale } from "@/i18n/config";
+import { allSitePathsForLocale } from "@/lib/i18n-indexation";
 import { copyGroups, lastmodForPath } from "@/lib/sitemap-lastmod";
 
 export const dynamic = "force-static";
@@ -23,21 +24,28 @@ function lastModifiedFor(path: string): Date {
   return utcMidnight(day);
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/** Emits one static sitemap shard per locale at `/sitemap/{locale}.xml`. */
+export async function generateSitemaps() {
+  return SUPPORTED_LOCALES.map((id) => ({ id }));
+}
+
+export default async function sitemap(props: { id: Promise<string> | string }): Promise<MetadataRoute.Sitemap> {
+  const resolvedId = await props.id;
+  const locale: SupportedLocale = isSupportedLocale(resolvedId) ? resolvedId : "en";
   const homeDay = copyGroups.find((group) => group.id === "home")?.date;
   if (!homeDay) throw new Error("home sitemap copy date missing");
   try {
-    return allSitePaths().map((entry) => ({
+    return allSitePathsForLocale(locale).map((entry) => ({
       url: absoluteUrl(entry.path),
       lastModified: lastModifiedFor(entry.path),
       changeFrequency: entry.changeFrequency,
       priority: entry.priority,
     }));
   } catch (error) {
-    console.error("[framestack] sitemap generation failed", error);
+    console.error("[framestack] sitemap generation failed", { locale, error });
     return [
       {
-        url: absoluteUrl("/"),
+        url: absoluteUrl(locale === "en" ? "/" : `/${locale}`),
         lastModified: utcMidnight(homeDay),
         changeFrequency: "daily",
         priority: 1,

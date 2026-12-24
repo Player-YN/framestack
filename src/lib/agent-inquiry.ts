@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/types";
+
 /** Inbox already published on /contact. Inquiry fallback when a Stripe Payment Link is not configured. */
 export const AGENT_INQUIRY_EMAIL = "contact@framestack.tools";
 
@@ -7,7 +9,7 @@ export type AgentInquiryPlan = {
   nameZh: string;
 };
 
-export function agentAccessInquiry(plan: AgentInquiryPlan, locale: "en" | "zh") {
+export function agentAccessInquiry(plan: AgentInquiryPlan, locale: Locale) {
   const tier = locale === "zh" ? plan.nameZh : plan.name;
   const label = locale === "zh" ? "咨询获取此版本" : "Request this pack";
   const subject =

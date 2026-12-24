@@ -1,12 +1,14 @@
 import { HomeView } from "@/components/views/home-view";
-import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
+import { buildHreflangMap } from "@/lib/i18n-indexation";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "FrameStack — AI Agent Video Editing Tools (MCP, APIs & Chat Editors)",
   description: siteConfig.description,
   path: "/",
-  alt: { en: "/", zh: "/zh" },
+  locale: "en",
+  languages: buildHreflangMap("en", "home"),
   useRouteOgImage: true,
 });
 
@@ -14,5 +16,5 @@ export default function HomePage() {
   return <HomeView locale="en" />;
 }
 
-/** Static + ISR: no searchParams, so / and /zh are cacheable. Hourly refresh keeps sponsor windows current. */
+/** Static + ISR: hourly refresh keeps sponsor windows current. */
 export const revalidate = 3600;

@@ -2,12 +2,15 @@ import Link from "next/link";
 import { ArrowRight, Briefcase, CheckCircle2, FileSearch, Layers, Scale } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { siteConfig } from "@/config/site";
+import { localePrefix } from "@/i18n/config";
+import { formatTemplate, getDictionary } from "@/i18n/get-dictionary";
 import { tools } from "@/lib/catalog";
 import type { Locale } from "@/lib/types";
 
 export function MethodologySummary({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const p = localePrefix(locale);
   const evidenceCount = tools.reduce((sum, t) => sum + Object.keys(t.evidence ?? {}).length, 0);
 
   const pillars = [
@@ -49,23 +52,21 @@ export function MethodologySummary({ locale }: { locale: Locale }) {
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border/60 pb-6">
         <div className="flex max-w-2xl flex-col gap-2">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-info-verified">
-            {zh ? "编辑与核验基准" : "Editorial & benchmark methodology"}
+            {dict.home.methodEyebrow}
           </p>
           <h2 id="methodology-summary-title" className="h2">
-            {zh ? "为什么工程团队信任 FrameStack 的字段" : "Built like a specification sheet, not a hype list"}
+            {dict.home.methodTitle}
           </h2>
           <p className="text-base leading-relaxed text-muted-foreground">
-            {zh
-              ? `目录中 ${tools.length} 款工具共附带 ${evidenceCount} 条官网原文片段。找不到原文的字段宁可留空，也不替厂商补写。`
-              : `Across ${tools.length} tools and ${evidenceCount} archived vendor quotes, every checkmark traces to an official page — and every blank tells you what the vendor has not documented publicly.`}
+            {formatTemplate(dict.home.methodDesc, { tools: tools.length, receipts: evidenceCount })}
           </p>
         </div>
         <Link
           href={`${p}/about#methodology`}
           className="btn-secondary rounded-full px-5 text-sm"
         >
-          {zh ? "查看完整评测方法" : "Full methodology & rubric"}
-          <ArrowRight className="size-4" aria-hidden />
+          {dict.home.methodCta}
+          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
         </Link>
       </div>
 
@@ -93,8 +94,9 @@ export function MethodologySummary({ locale }: { locale: Locale }) {
 }
 
 export function EnterpriseAdvisoryCard({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const p = localePrefix(locale);
   const email = siteConfig.operator.email;
   const subject = zh
     ? "FrameStack 企业视频流水线 / MCP 架构咨询"
@@ -122,32 +124,28 @@ export function EnterpriseAdvisoryCard({ locale }: { locale: Locale }) {
       <div className="flex max-w-2xl flex-col gap-2.5">
         <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-primary">
           <Briefcase className="size-3.5" aria-hidden />
-          {zh ? "赞助合作与企业咨询" : "Sponsorships & enterprise pipeline advisory"}
+          {dict.home.advisoryEyebrow}
         </p>
         <h2 id="enterprise-advisory-title" className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          {zh
-            ? "正在为团队选型 AI 视频 API、MCP 服务或自动化剪辑流水线？"
-            : "Architecting an AI video pipeline or MCP editing workflow for your team?"}
+          {dict.home.advisoryTitle}
         </h2>
         <p className="text-base leading-relaxed text-muted-foreground">
-          {zh
-            ? "ExGrowth LLC 提供面向工程团队的视频工具栈选型评审、MCP 集成架构咨询，以及透明的 FrameStack 快速收录与精选赞助方案。"
-            : "ExGrowth LLC advises engineering and media teams on video API stack selection, custom Premiere/Resolve/FFmpeg MCP architectures, and transparent FrameStack sponsorships."}
+          {dict.home.advisoryDesc}
         </p>
       </div>
       <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row lg:flex-col">
         <a href={mailto} className="btn-primary rounded-full px-6 text-center text-sm">
-          {zh ? "发起架构咨询" : "Request pipeline advisory"}
-          <ArrowRight className="size-4" aria-hidden />
+          {dict.home.advisoryCta}
+          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
         </a>
         <div className="flex items-center justify-center gap-2">
           <Link href={`${p}/sponsor`} className="btn-secondary rounded-full px-5 text-sm">
-            {zh ? "赞助与快速收录" : "Sponsor & Fast-Track"}
+            {dict.home.advisorySponsor}
           </Link>
           <CopyButton
             text={email}
-            label={zh ? "复制邮箱" : "Copy email"}
-            copiedLabel={zh ? "已复制" : "Copied"}
+            label={dict.ui.copy}
+            copiedLabel={dict.ui.copied}
             className="rounded-full"
           />
         </div>

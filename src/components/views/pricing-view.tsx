@@ -7,6 +7,7 @@ import { CheckoutIntakeModal } from "@/components/checkout-intake-modal";
 import { CopyButton } from "@/components/copy-button";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { siteConfig } from "@/config/site";
+import { localePrefix } from "@/i18n/config";
 import { plans, type CommercialPlan } from "@/lib/plans";
 import type { Locale } from "@/lib/types";
 
@@ -16,6 +17,7 @@ export function PricingView({
   evidenceCount,
   sampleJson,
   paymentLinks,
+  heroCopy,
   faq,
 }: {
   locale: Locale;
@@ -23,10 +25,11 @@ export function PricingView({
   evidenceCount: number;
   sampleJson: string;
   paymentLinks: Record<string, string | null>;
+  heroCopy?: { eyebrow: string; title: string; subtitle: string; usdBillingNote: string };
   faq: ReactNode;
 }) {
   const zh = locale === "zh";
-  const prefix = zh ? "/zh" : "";
+  const prefix = localePrefix(locale);
   const hasAnyLiveLink = Object.values(paymentLinks).some(Boolean);
 
   const waitlistSubject = zh
@@ -94,23 +97,25 @@ export function PricingView({
         </div>
       ) : null}
       <Hero20
-        eyebrow={zh ? "开发者数据与本地 MCP · 一次性买断，不自动续费" : "Developer Dataset & Local MCP · One-time purchase, no auto-renew"}
-        title={zh ? "Pro 目录数据集与本地 MCP 包" : "Pro Catalog Dataset & Local MCP Pack"}
+        eyebrow={heroCopy?.eyebrow ?? (zh ? "开发者数据与本地 MCP · 一次性买断，不自动续费" : "Developer Dataset & Local MCP · One-time purchase, no auto-renew")}
+        title={heroCopy?.title ?? (zh ? "Pro 目录数据集与本地 MCP 包" : "Pro Catalog Dataset & Local MCP Pack")}
         description={
           <div className="flex flex-col gap-3">
             <p>
-              {zh
-                ? "目录浏览永久免费。需要离线分析、内部选型表或让 Claude Code / Cursor 无 API 限流直查全部核验数据的团队，可直接获取结构化数据集与本地 framestack-mcp 包。"
-                : "Human directory browsing is always free. Teams building agent workflows or internal vendor evaluations can get the clean verified dataset (JSON/CSV) and local framestack-mcp stdio pack as a simple one-time purchase."}
+              {heroCopy?.subtitle ??
+                (zh
+                  ? "目录浏览永久免费。需要离线分析、内部选型表或让 Claude Code / Cursor 无 API 限流直查全部核验数据的团队，可直接获取结构化数据集与本地 framestack-mcp 包。"
+                  : "Human directory browsing is always free. Teams building agent workflows or internal vendor evaluations can get the clean verified dataset (JSON/CSV) and local framestack-mcp stdio pack as a simple one-time purchase.")}
             </p>
             <p className="font-mono text-xs text-muted-foreground">
-              {hasAnyLiveLink
-                ? zh
-                  ? "支持 Stripe 一次性安全结账并附带 PDF 收据；7 天内如数据与文档 Schema 不符可全额退款。"
-                  : "One-time Stripe checkout with automatic PDF invoice; 7-day refund if files don't match the documented schema."
-                : zh
-                  ? "当前通过邮件发单交付（一次性买断，不自动续费）；7 天内如数据与文档 Schema 不符可全额退款。"
-                  : "Direct email fulfillment while live Stripe Payment Links are wired (one-time purchase, zero auto-renew); 7-day schema-match refund guarantee."}
+              {heroCopy?.usdBillingNote ??
+                (hasAnyLiveLink
+                  ? zh
+                    ? "支持 Stripe 一次性安全结账并附带 PDF 收据；7 天内如数据与文档 Schema 不符可全额退款。"
+                    : "One-time Stripe checkout with automatic PDF invoice; 7-day refund if files don't match the documented schema."
+                  : zh
+                    ? "当前通过邮件发单交付（一次性买断，不自动续费）；7 天内如数据与文档 Schema 不符可全额退款。"
+                    : "Direct email fulfillment while live Stripe Payment Links are wired (one-time purchase, zero auto-renew); 7-day schema-match refund guarantee.")}
             </p>
           </div>
         }
@@ -132,7 +137,7 @@ export function PricingView({
           </div>
           <p>
             <span className="font-heading text-4xl font-semibold">$0</span>
-            <span className="ml-2 text-sm text-muted-foreground">{zh ? "永久免费" : "always free"}</span>
+            <span className="ms-2 text-sm text-muted-foreground">{zh ? "永久免费" : "always free"}</span>
           </p>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? `浏览全部 ${toolCount} 款 AI 视频与 MCP 工具` : `Browse all ${toolCount} AI video & MCP tools`}</span></li>
@@ -158,7 +163,7 @@ export function PricingView({
           <h2 className="h3 text-xl">{zh ? proPlan.nameZh : proPlan.name}</h2>
           <p>
             <span className="font-heading text-4xl font-semibold">${proPlan.amount / 100}</span>
-            <span className="ml-2 text-sm text-muted-foreground">{zh ? "一次性" : "one-time"}</span>
+            <span className="ms-2 text-sm text-muted-foreground">{zh ? "一次性" : "one-time"}</span>
           </p>
           <ul className="space-y-2 text-sm text-foreground/85">
             <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? `完整标准化 tools.json 与 tools.csv（含 ${evidenceCount} 条原文证据）` : `Normalized tools.json & tools.csv (${evidenceCount} verbatim receipts)`}</span></li>
@@ -191,7 +196,7 @@ export function PricingView({
           </div>
           <p>
             <span className="font-heading text-4xl font-semibold">${annualPlan.amount / 100}</span>
-            <span className="ml-2 text-sm text-muted-foreground">{zh ? "/年（一次性）" : "/year once"}</span>
+            <span className="ms-2 text-sm text-muted-foreground">{zh ? "/年（一次性）" : "/year once"}</span>
           </p>
           <ul className="space-y-2 text-sm text-foreground/85">
             <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "包含当前完整 Pro 数据集与本地 MCP 包" : "Includes current Pro Dataset & local framestack-mcp pack"}</span></li>
@@ -225,7 +230,7 @@ export function PricingView({
           </div>
           <CopyButton text={sampleJson} label={zh ? "复制示例 JSON" : "Copy sample JSON"} copiedLabel={zh ? "已复制" : "Copied"} className="rounded-full" />
         </div>
-        <pre className="max-h-80 overflow-auto rounded-xl border border-border/60 bg-background/70 p-4 font-mono text-xs leading-relaxed text-foreground/90">
+        <pre dir="ltr" lang="en" className="max-h-80 overflow-auto rounded-xl border border-border/60 bg-background/70 p-4 font-mono text-xs leading-relaxed text-foreground/90 [unicode-bidi:isolate]">
           {sampleJson}
         </pre>
       </section>

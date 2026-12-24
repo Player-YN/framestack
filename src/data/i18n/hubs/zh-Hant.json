@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "對話式／逐字稿 AI 影片剪輯",
+    "keyword": "用對話剪影片",
+    "intro": "直接輸入你想要的調整（例如「去掉贅字」「改成直式」），AI 會在真實時間軸或逐字稿上執行剪輯，你仍可隨時手動微調。",
+    "faq": [
+      { "q": "什麼是對話式影片剪輯器？", "a": "透過自然語言下達指令，由 AI 轉為剪接、字幕與畫幅重構等時間軸操作的編輯器。" },
+      { "q": "可以把時間軸匯出到 Premiere 或達芬奇嗎？", "a": "部分工具支援。請用下方「匯出格式」篩選，我們僅顯示官網明確證實的格式。" },
+      { "q": "哪些工具能由外部 Agent 操作？", "a": "留意 MCP 或 API 標記。Descript、Kapwing、Cardboard 與 Eddie 均於官網明示支援 MCP。" }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "Agent 原生影片剪輯器",
+    "keyword": "給 Agent 用的影片剪輯器",
+    "intro": "專為 Claude Code、Codex、Cursor 等 Agent 直接讀寫時間軸設計的剪輯器，多透過 MCP 運作並保留視覺介面供人審閱。",
+    "faq": [
+      { "q": "和對話式剪輯器有何不同？", "a": "對話式工具內建自家助手；Agent 原生剪輯器則將時間軸開放給你自己慣用的外部 Agent。" },
+      { "q": "有開源選項嗎？", "a": "有，OpenCut、WeftCut、Palmier Pro 與 Diffusion Studio 皆於 GitHub 開源。" }
+    ]
+  },
+  "mcp-servers": {
+    "title": "影片剪輯 MCP 伺服器",
+    "keyword": "影片剪輯 MCP 伺服器",
+    "intro": "讓 AI Agent 透過型別化 MCP 工具呼叫操作 Premiere Pro、DaVinci Resolve、CapCut、FFmpeg 或雲端剪輯 API。",
+    "faq": [
+      { "q": "Premiere Pro 有 MCP 伺服器嗎？", "a": "有。社群專案 adb-mcp (MIT) 透過 UXP 外掛控制 Premiere；Jumper 與 Eddie 也列出相關 MCP（非 Adobe 官方）。" },
+      { "q": "DaVinci Resolve 呢？", "a": "davinci-resolve-mcp (MIT) 使用 Resolve Studio 官方腳本 API。" },
+      { "q": "雲端託管還是本機執行？", "a": "兩者都有：Shotstack、Kapwing、Eddie 提供遠端 MCP；FFmpeg MCP、Kinocut 與 Resolve MCP 於本機執行。" }
+    ]
+  },
+  "agent-skills": {
+    "title": "Claude Code、Codex 與 Cursor 影片技能",
+    "keyword": "Claude Code 影片剪輯技能",
+    "intro": "可安裝的技能套件與 CLI 工具組，教導程式 Agent 在本機完成語音轉文字、剪接、上字幕與算圖。",
+    "faq": [
+      { "q": "影片技能能做什麼？", "a": "提供指令與腳本（多基於 FFmpeg + Whisper），無需圖形介面就能將素材資料夾剪成影片。" },
+      { "q": "需要 API 金鑰嗎？", "a": "多數可完全在本機執行，部分可選擇呼叫雲端模型 API。" }
+    ]
+  },
+  "code-frameworks": {
+    "title": "程式化影片框架",
+    "keyword": "程式化影片框架",
+    "intro": "以 React、HTML、TypeScript、Python 或 JSON 撰寫影片的函式庫，是程式 Agent 最自然的輸出格式。",
+    "faq": [
+      { "q": "Remotion 還是 HyperFrames？", "a": "Remotion 採用 React（原始碼可見授權）；HyperFrames 採用 HTML 與 Apache-2.0 授權並附官方 Agent 技能。" },
+      { "q": "可以剪輯既有素材嗎？", "a": "MoviePy 與 Editly 適合剪接與上字幕；Remotion 與 HyperFrames 更擅長圍繞素材合成動態圖像。" }
+    ]
+  },
+  "video-apis": {
+    "title": "影片編輯 API 與 SDK",
+    "keyword": "影片編輯 API",
+    "intro": "雲端算圖 API、可嵌入編輯器 SDK 與影片理解 API，供後端或 Agent 大規模自動化剪輯。",
+    "faq": [
+      { "q": "哪些影片 API 提供 MCP 伺服器？", "a": "Shotstack、JSON2Video、Creatomate、Rendley 與 Twelve Labs 官網明列 MCP。" },
+      { "q": "為何許多 API 價格留白？", "a": "多數定價頁以 JavaScript 動態載入，我們僅顯示官網文字明確確認的計費模式。" }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Premiere、Resolve 與 FCP AI 外掛",
+    "keyword": "Premiere Pro AI 外掛",
+    "intro": "在專業剪輯軟體內自動去靜音、多機位、上字幕與選素材的外掛工具，或將 AI 粗剪以 XML 交回剪輯軟體。",
+    "faq": [
+      { "q": "哪些 AI 工具可匯出到 Premiere Pro？", "a": "Gling、TimeBolt、Recut、Cardboard、OpusClip 與 auto-editor 均於官網確認支援 Premiere 匯出。" },
+      { "q": "支援 DaVinci Resolve 嗎？", "a": "AutoCut、FireCut 與 Simon Says 提供 Resolve 外掛；其餘工具則匯出可匯入的時間軸。" }
+    ]
+  },
+  "silence-cutters": {
+    "title": "去靜音與自動粗剪",
+    "keyword": "自動去除影片靜音",
+    "intro": "自動偵測靜音、贅字與 NG 片段，數秒內產出跳剪粗剪並常可匯出為可編輯的 NLE 工程檔。",
+    "faq": [
+      { "q": "有免費方案嗎？", "a": "auto-editor 完全免費開源 (Unlicense)，並支援匯出至 Premiere、Resolve 與 Final Cut。" },
+      { "q": "Agent 能直接執行嗎？", "a": "auto-editor 提供 CLI 與 Agent 技能；TimeBolt 則支援 MCP。" }
+    ]
+  },
+  "captions-shorts": {
+    "title": "自動字幕、短片切片與畫幅重構",
+    "keyword": "AI 長影片轉短影音",
+    "intro": "自動將長片、Podcast 或直播切成帶字幕的直式短片，多數現已支援 API 與 MCP。",
+    "faq": [
+      { "q": "哪些切片工具提供 API？", "a": "OpusClip、Vizard、Submagic、Klap、Reap、Choppity 與 Wisecut 皆於官網列出 API。" },
+      { "q": "哪些有免費方案？", "a": "使用「免費方案」篩選器，僅顯示價格頁明文提供免費方案的工具。" }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "提示詞成片 Agent（B-roll + 旁白）",
+    "keyword": "腳本生成影片 Agent",
+    "intro": "輸入提示詞、腳本、網址或簡報，自動組裝畫面、B-roll、旁白與字幕並開放後續細修。",
+    "faq": [
+      { "q": "這些屬於剪輯器還是生成器？", "a": "兩者兼具：先產出初剪，再透過編輯器或對話微調。鏡頭畫面改寫請見「生成式影片編輯」。" }
+    ]
+  },
+  "generative-edit": {
+    "title": "生成式影片編輯（畫面內修改）",
+    "keyword": "用提示詞修改影片畫面",
+    "intro": "免遮罩、免關鍵影格，直接用文字指令移除物件、重新打光、切換視角或延長片段的模型與應用。",
+    "faq": [
+      { "q": "哪些支援 API 或 MCP？", "a": "Runway Aleph 與 Pika 提供 API；Pika 與 Kling 提供面向 Agent 的 MCP 伺服器。" }
+    ]
+  }
+}

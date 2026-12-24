@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "对话式/文稿式 AI 剪辑",
+    "keyword": "用对话剪视频",
+    "intro": "输入你想要的修改（如“去掉口头禅”“改成竖屏”），AI 直接在时间线或文稿上执行，你仍可手动微调。",
+    "faq": [
+      { "q": "什么是对话式视频剪辑器？", "a": "用自然语言下指令，由 AI 转成剪切、字幕、画幅重构等时间线操作的剪辑器。" },
+      { "q": "对话剪辑的时间线能导出到 Premiere 或达芬奇吗？", "a": "部分可以。用下方“导出”筛选；只显示官网确认过的格式。" },
+      { "q": "哪些能被外部 Agent 调用？", "a": "看 MCP 或 API 标记。Descript、Kapwing、Cardboard、Eddie 官网写明支持 MCP。" }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "Agent 原生剪辑器",
+    "keyword": "给 Agent 用的视频剪辑器",
+    "intro": "专为 Claude Code、Codex、Cursor 等 Agent 直接读写时间线而设计的剪辑器，通常通过 MCP，并保留可视化界面供人审阅。",
+    "faq": [
+      { "q": "和对话式剪辑器有何区别？", "a": "对话式剪辑器内置自家助手；Agent 原生剪辑器把时间线开放给你自己的 Agent，同一个 Agent 还能写代码、取素材、跑渲染。" },
+      { "q": "有开源的吗？", "a": "有，OpenCut、WeftCut、Palmier Pro、Diffusion Studio 等在 GitHub 开源，可用“开源”筛选。" }
+    ]
+  },
+  "mcp-servers": {
+    "title": "剪辑 MCP 服务器",
+    "keyword": "视频剪辑 MCP 服务器",
+    "intro": "让 AI Agent 通过 MCP 工具调用操作 Premiere、达芬奇、剪映/CapCut、FFmpeg 或云端剪辑 API 的服务器。",
+    "faq": [
+      { "q": "Premiere 有 MCP 服务器吗？", "a": "有。社区项目 adb-mcp（MIT）通过 UXP 插件控制 Premiere；Jumper、Eddie 也列出相关 MCP。均非 Adobe 官方。" },
+      { "q": "达芬奇呢？", "a": "davinci-resolve-mcp（MIT）基于 Resolve Studio 官方脚本接口。" },
+      { "q": "云端还是本地？", "a": "两种都有：Shotstack、Kapwing、Eddie 提供远程 MCP；FFmpeg MCP、Kinocut、达芬奇 MCP 在本地运行。" }
+    ]
+  },
+  "agent-skills": {
+    "title": "编程 Agent 视频技能",
+    "keyword": "Claude Code 视频剪辑技能",
+    "intro": "可安装的技能包与命令行工具，让编程 Agent 在本机完成转写、剪切、字幕和渲染。",
+    "faq": [
+      { "q": "视频技能能做什么？", "a": "为 Agent 提供说明和辅助脚本（多基于 FFmpeg + Whisper），无需图形界面即可把素材剪成片。" },
+      { "q": "需要 API 密钥吗？", "a": "部分完全本地运行，部分可选调用模型 API，详见工具页。" }
+    ]
+  },
+  "code-frameworks": {
+    "title": "程序化视频框架",
+    "keyword": "程序化视频框架",
+    "intro": "用 React、HTML、TypeScript、Python 或 JSON 写视频的框架，天然适合会写代码的 Agent。",
+    "faq": [
+      { "q": "Remotion 还是 HyperFrames？", "a": "Remotion 基于 React，源码可见许可；HyperFrames 基于 HTML，Apache-2.0，自带官方 Agent 技能。可在对比页查看。" },
+      { "q": "能剪现有素材吗？", "a": "MoviePy、Editly 可以（剪切、拼接、字幕）；Remotion、HyperFrames 更擅长围绕素材合成动效。" }
+    ]
+  },
+  "video-apis": {
+    "title": "视频编辑 API 与 SDK",
+    "keyword": "视频编辑 API",
+    "intro": "云端渲染 API、可嵌入的编辑器 SDK 和视频理解 API，供后端或 Agent 规模化生成剪辑。",
+    "faq": [
+      { "q": "哪些视频 API 有 MCP？", "a": "Shotstack、JSON2Video、Creatomate、Rendley、Twelve Labs 官网列出 MCP。" },
+      { "q": "为什么 API 价格常为空？", "a": "多数价格页用 JavaScript 渲染；只有官网文本确认时才显示。" }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Premiere/达芬奇/FCP AI 插件",
+    "keyword": "Premiere AI 插件",
+    "intro": "在专业剪辑软件中自动化去静音、多机位、字幕、选素材的插件与配套应用，或把 AI 粗剪以 XML 交回剪辑软件。",
+    "faq": [
+      { "q": "哪些 AI 工具能导出到 Premiere？", "a": "在“导出”里选 Premiere XML 或写入 Premiere。Gling、TimeBolt、Recut、Cardboard、OpusClip、auto-editor 官网确认支持。" },
+      { "q": "支持达芬奇吗？", "a": "AutoCut、FireCut、Simon Says 提供达芬奇插件，其他工具导出达芬奇可导入的时间线。" }
+    ]
+  },
+  "silence-cutters": {
+    "title": "去静音与自动粗剪",
+    "keyword": "自动去除视频静音",
+    "intro": "自动识别静音、口头禅和废镜头，几秒生成跳剪粗剪，常可导出为可编辑的剪辑工程。",
+    "faq": [
+      { "q": "有免费的吗？", "a": "auto-editor 免费开源（Unlicense），可导出到 Premiere、达芬奇、Final Cut。" },
+      { "q": "Agent 能调用吗？", "a": "auto-editor 是命令行并提供 Agent 技能；TimeBolt 列出 MCP；其余以图形界面为主。" }
+    ]
+  },
+  "captions-shorts": {
+    "title": "自动字幕·切片·横转竖",
+    "keyword": "AI 长视频切短视频",
+    "intro": "把长视频、播客、直播自动切成带字幕的竖屏短片的工具，很多已提供 API 和 MCP。",
+    "faq": [
+      { "q": "哪些切片工具有 API？", "a": "OpusClip、Vizard、Submagic、Klap、Reap、Choppity、Wisecut 官网列出 API。" },
+      { "q": "哪些有免费档？", "a": "用“免费档”筛选，只包含价格页明确写有免费方案的工具。" }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "提示词成片 Agent",
+    "keyword": "脚本生成视频 Agent",
+    "intro": "输入提示词、脚本、链接或幻灯片，自动组装镜头、B-roll、旁白和字幕的成片 Agent。",
+    "faq": [
+      { "q": "这些是剪辑器还是生成器？", "a": "兼有：先生成初剪，再用编辑器或对话细修。画面内修改请看“生成式视频编辑”。" }
+    ]
+  },
+  "generative-edit": {
+    "title": "生成式视频编辑",
+    "keyword": "用提示词修改视频画面",
+    "intro": "用文字提示修改镜头内容——移除物体、重打光、换机位、延长片段——无需蒙版或关键帧。",
+    "faq": [
+      { "q": "哪些提供 API？", "a": "Runway Aleph、Pika 提供 API；Pika 与可灵列出面向 Agent 的 MCP。" }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "Editor video AI berbasis chat & transkrip",
+    "keyword": "edit video dengan chat AI",
+    "intro": "Editor tempat Anda mengetik perintah (“hapus jeda”, “ubah ke vertikal”) dan AI menerapkannya pada timeline atau transkrip yang tetap bisa diatur manual.",
+    "faq": [
+      { "q": "Apa itu editor video chat?", "a": "Editor yang mengubah instruksi bahasa alami menjadi potongan, subtitle, dan reframe di timeline." },
+      { "q": "Bisakah mengekspor timeline ke Premiere atau Resolve?", "a": "Sebagian bisa. Filter format ekspor di bawah hanya menampilkan format yang terkonfirmasi resmi." },
+      { "q": "Mana yang bisa dikendalikan agent eksternal?", "a": "Cari lencana MCP atau API. Descript, Kapwing, Cardboard, dan Eddie mencantumkan MCP resmi." }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "Editor video agent-native",
+    "keyword": "editor video AI untuk agent",
+    "intro": "Editor yang dirancang agar Claude Code, Codex, atau Cursor membaca dan mengubah timeline langsung via MCP dengan tampilan visual untuk peninjauan.",
+    "faq": [
+      { "q": "Apa bedanya dengan editor chat?", "a": "Editor chat memakai asisten bawaan; editor agent-native membuka timeline untuk agent pilihan Anda." },
+      { "q": "Apakah ada versi open source?", "a": "Ya — OpenCut, WeftCut, Palmier Pro, dan Diffusion Studio tersedia open source di GitHub." }
+    ]
+  },
+  "mcp-servers": {
+    "title": "Server MCP untuk editing video",
+    "keyword": "server MCP editing video",
+    "intro": "Server MCP yang memungkinkan AI agent mengoperasikan Premiere Pro, DaVinci Resolve, CapCut, FFmpeg, atau API cloud melalui pemanggilan terstruktur.",
+    "faq": [
+      { "q": "Apakah ada server MCP untuk Premiere Pro?", "a": "Ya. Proyek komunitas adb-mcp (MIT) mengontrol Premiere via plugin UXP; Jumper dan Eddie juga mencantumkan MCP." },
+      { "q": "Bagaimana dengan DaVinci Resolve?", "a": "davinci-resolve-mcp (MIT) memakai Scripting API resmi Resolve Studio." },
+      { "q": "Cloud atau lokal?", "a": "Keduanya ada: Shotstack, Kapwing, dan Eddie menawarkan MCP remote; FFmpeg MCP dan Resolve MCP berjalan lokal." }
+    ]
+  },
+  "agent-skills": {
+    "title": "Skill video untuk Claude Code, Codex & Cursor",
+    "keyword": "skill edit video Claude Code",
+    "intro": "Skill yang dapat dipasang dan toolkit CLI agar coding agent bisa mentranskrip, memotong, memberi subtitle, dan merender secara lokal.",
+    "faq": [
+      { "q": "Apa fungsi skill video?", "a": "Memberi agent instruksi dan skrip (umumnya FFmpeg + Whisper) untuk mengedit folder klip tanpa GUI." },
+      { "q": "Apakah perlu kunci API?", "a": "Banyak yang berjalan sepenuhnya lokal; sebagian opsional memanggil API model." }
+    ]
+  },
+  "code-frameworks": {
+    "title": "Framework video programatik",
+    "keyword": "framework video dengan kode",
+    "intro": "Pustaka tempat video ditulis sebagai kode — React, HTML, TypeScript, Python, atau JSON — format ideal bagi agent pemrogram.",
+    "faq": [
+      { "q": "Remotion atau HyperFrames?", "a": "Remotion berbasis React (lisensi source-available); HyperFrames berbasis HTML (Apache-2.0) dengan skill agent resmi." },
+      { "q": "Bisa mengedit rekaman yang sudah ada?", "a": "MoviePy dan Editly cocok untuk memotong dan menggabung; Remotion dan HyperFrames unggul pada motion graphics." }
+    ]
+  },
+  "video-apis": {
+    "title": "API & SDK editing video",
+    "keyword": "API editing video",
+    "intro": "API render cloud, SDK editor tertanam, dan API pemahaman video untuk otomatisasi produksi video berskala besar.",
+    "faq": [
+      { "q": "Video API mana yang punya server MCP?", "a": "Shotstack, JSON2Video, Creatomate, Rendley, dan Twelve Labs mencantumkan MCP di halaman resminya." },
+      { "q": "Mengapa harga API sering kosong?", "a": "Banyak halaman harga dimuat via JavaScript; kami hanya menampilkan model yang tertulis jelas di situs resmi." }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Plugin AI untuk Premiere, Resolve & Final Cut",
+    "keyword": "plugin AI Premiere Pro",
+    "intro": "Plugin dan aplikasi pendamping untuk otomatis menghapus jeda, multicam, subtitle, dan seleksi klip di dalam NLE atau ekspor XML.",
+    "faq": [
+      { "q": "Alat AI mana yang ekspor ke Premiere Pro?", "a": "Gling, TimeBolt, Recut, Cardboard, OpusClip, dan auto-editor mengonfirmasi ekspor Premiere." },
+      { "q": "Mendukung DaVinci Resolve?", "a": "AutoCut, FireCut, dan Simon Says menyediakan plugin Resolve; lainnya mengekspor timeline yang kompatibel." }
+    ]
+  },
+  "silence-cutters": {
+    "title": "Hapus jeda & kata pengisi / potong kasar otomatis",
+    "keyword": "hapus jeda hening video otomatis",
+    "intro": "Alat pendeteksi jeda hening, kata pengisi, dan take gagal untuk menghasilkan potongan kasar dan timeline NLE dalam hitungan detik.",
+    "faq": [
+      { "q": "Ada opsi gratis?", "a": "auto-editor gratis dan open source (Unlicense) dengan ekspor ke Premiere, Resolve, dan Final Cut." },
+      { "q": "Bisa dijalankan agent?", "a": "auto-editor memiliki CLI dan skill agent; TimeBolt mencantumkan MCP." }
+    ]
+  },
+  "captions-shorts": {
+    "title": "Subtitle otomatis, klip Shorts & reframe",
+    "keyword": "AI ubah video panjang ke shorts",
+    "intro": "Alat otomatis yang mengubah video panjang dan podcast menjadi klip vertikal bersubtitle, banyak dilengkapi API dan MCP.",
+    "faq": [
+      { "q": "Alat klip mana yang punya API?", "a": "OpusClip, Vizard, Submagic, Klap, Reap, Choppity, dan Wisecut mendokumentasikan API resmi." },
+      { "q": "Mana yang punya paket gratis?", "a": "Filter «Paket gratis» hanya menampilkan alat dengan tier gratis terkonfirmasi di halaman harga." }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "Agent prompt-ke-video (B-roll + sulih suara)",
+    "keyword": "agent AI video dari naskah",
+    "intro": "Agent yang merangkai adegan, B-roll, voice-over, dan subtitle dari prompt atau skrip, lalu membuka editor untuk penyempurnaan.",
+    "faq": [
+      { "q": "Ini editor atau generator?", "a": "Keduanya: menghasilkan draf pertama lalu memberi editor atau chat untuk penyempurnaan." }
+    ]
+  },
+  "generative-edit": {
+    "title": "Editing video generatif (edit dalam adegan)",
+    "keyword": "edit video dengan prompt AI",
+    "intro": "Model dan aplikasi yang mengubah isi bidikan — hapus objek, ubah pencahayaan, ganti sudut kamera — dari teks tanpa masker.",
+    "faq": [
+      { "q": "Mana yang tersedia via API atau MCP?", "a": "Runway Aleph dan Pika menawarkan API; Pika dan Kling menyediakan server MCP untuk agent." }
+    ]
+  }
+}

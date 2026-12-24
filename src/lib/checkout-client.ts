@@ -1,6 +1,7 @@
 "use client";
 
 import { siteConfig } from "@/config/site";
+import { getStripeLocale, isSupportedLocale } from "@/i18n/config";
 import { formatUsd, getPlan, type PlanId } from "@/lib/plans";
 import type { Locale } from "@/lib/types";
 
@@ -43,8 +44,8 @@ export function buildOrderFallbackMailto(
   input: PrepareOrderInput,
   orderId?: string,
 ): { mailto: string; summary: string } {
-  const locale: Locale = input.locale === "zh" ? "zh" : "en";
-  const zh = locale === "zh";
+  const locale: Locale = isSupportedLocale(input.locale) ? input.locale : "en";
+  const zh = locale === "zh" || locale === "zh-Hant";
   const plan = getPlan(input.sku);
   const priceCents = input.oto && plan?.otoAmount ? plan.otoAmount : plan?.amount;
   const planTitle = plan ? (zh ? plan.nameZh : plan.name) : input.sku;
@@ -87,7 +88,7 @@ export async function startPreparedCheckout(
   input: PrepareOrderInput,
   paymentLinks?: Record<string, string | null>,
 ): Promise<CheckoutFlowResult> {
-  const locale: Locale = input.locale === "zh" ? "zh" : "en";
+  const locale: Locale = isSupportedLocale(input.locale) ? input.locale : "en";
   let orderId: string | undefined;
 
   // Step 1: Prepare order metadata before payment
@@ -158,6 +159,10 @@ export async function startPreparedCheckout(
     }
     if (orderId && !url.searchParams.has("client_reference_id")) {
       url.searchParams.set("client_reference_id", orderId);
+    }
+    const stripeLoc = getStripeLocale(locale);
+    if (stripeLoc !== "auto" && !url.searchParams.has("locale")) {
+      url.searchParams.set("locale", stripeLoc);
     }
     return { status: "fallback-link", url: url.toString(), orderId };
   }

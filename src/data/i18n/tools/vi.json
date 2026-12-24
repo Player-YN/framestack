@@ -1,0 +1,272 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere là phần mềm NLE chuyên nghiệp tích hợp Generative Extend, phụ đề giọng nói và tìm kiếm cảnh quay AI.",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool cung cấp video AI, avatar, lồng tiếng và dịch thuật kèm máy chủ MCP, OpenAPI và plugin Claude Code/Codex.",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor là công cụ CLI mã nguồn mở miễn phí tự cắt khoảng lặng và xuất sang Premiere, Resolve và Final Cut Pro.",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut là plugin AI ngay trong Premiere Pro và DaVinci Resolve để cắt im lặng, thêm phụ đề, B-roll và zoom.",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI là API và máy chủ MCP mã nguồn mở giúp Agent tự tạo bản nháp CapCut, phụ đề và hiệu ứng.",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions (Mirage) kết hợp tạo video AI, phụ đề động và dựng nhanh cho mạng xã hội.",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard cắt, thêm phụ đề, đổi khung hình và ghép video từ mô tả văn bản trên trình duyệt hoặc Mac.",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill biến Claude Code và Claude Desktop thành trình dựng đồ họa chuyển động Remotion (MIT).",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI là plugin C++ OpenFX 1.4 cho DaVinci Resolve tự động theo dõi và làm mờ khuôn mặt người qua đường.",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate là API tự động tạo video tương thích Zapier, Make, n8n, Node.js và Python.",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "Máy chủ MCP mã nguồn mở (MIT) cho DaVinci Resolve Studio điều khiển timeline, media pool, màu và render qua scripting API.",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript giúp dựng video và âm thanh dễ như sửa văn bản, tích hợp ghi hình, chép lời, MCP và xuất bản.",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio là trình dựng video trình duyệt dùng TypeScript và WebCodecs dành cho AI Agent.",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI nhập cảnh phỏng vấn và tạo bản dựng thô trong vài giây qua chat hoặc kết nối MCP với Claude và ChatGPT.",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut chạy trong Premiere Pro và DaVinci Resolve giúp tự động cắt khoảng lặng, phụ đề, zoom và chia chương.",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling tối ưu dựng video YouTube bằng cách tự cắt cảnh hỏng, khoảng lặng và tạp âm kèm xuất NLE.",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen tạo video chuyên nghiệp với avatar cá nhân cùng lồng tiếng đa ngôn ngữ mà không cần quay lại nhiều lần.",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames là trình dựng video HTML mã nguồn mở (Apache-2.0) dành cho Agent kèm kỹ năng chính thức.",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP là máy chủ OAuth MCP kết nối Claude, ChatGPT, Cursor và VS Code để tạo video, ảnh và giọng nói.",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK nhúng trình dựng video tùy biến có timeline, mẫu dựng và AI vào ứng dụng web và di động.",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI tạo và chỉnh sửa video hoàn chỉnh từ prompt hoặc kịch bản gồm cảnh quay, B-roll và lời thuyết minh.",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video tự động hóa sản xuất video quảng cáo và sản phẩm hàng loạt bằng mẫu JSON và biến số.",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing tạo dự án video từ một prompt kèm chỉnh sửa nhóm, phụ đề, mẫu sẵn và hỗ trợ MCP.",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut là máy chủ MCP và CLI cục bộ miễn phí cho AI Agent dựa trên FFmpeg, HyperFrames và Python.",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap chuyển video dài, podcast và webinar thành TikTok, Reels và Shorts sẵn đăng chỉ với một cú nhấp kèm phụ đề AI.",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI hỗ trợ quy trình video, hình ảnh và âm thanh qua máy chủ MCP chính thức, gói CLI và plugin cho Claude/Cursor.",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP là máy chủ MCP chính thức (MIT) gọi tạo video Hailuo, TTS và nhân bản giọng nói từ Claude Desktop và Cursor.",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip tách clip ngắn lan truyền từ video dài với xuất NLE, đăng mạng xã hội và API.",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio biến coding agent thành phòng dựng: chỉ cần mô tả, agent sẽ viết timeline và xuất video.",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika là ứng dụng video tạo sinh hỗ trợ chỉnh sửa qua prompt (Pikadditions/Pikaswaps), có API và máy chủ MCP.",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP (adb-mcp) là máy chủ MCP MIT cho phép AI Agent điều khiển Adobe Premiere Pro qua plugin UXP.",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap biến video dài thành clip ngắn, phụ đề động và bản lồng tiếng với khả năng tự động hóa toàn diện qua API, CLI và MCP.",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut tự động xóa khoảng lặng trên Mac, Windows và Linux giúp dựng nhanh và xuất thẳng sang NLE.",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion là framework dựng video bằng mã React và TypeScript để xuất MP4, đi kèm Agent Skills chính thức và MCP.",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway (Gen-4.5 & Aleph) cung cấp chỉnh sửa tạo sinh trong cảnh (xóa vật thể, đổi sáng, chuyển máy) qua web, API và MCP.",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack là API dựng và render video đám mây giúp backend và AI Agent ghép timeline đa lớp qua JSON hoặc MCP.",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says cung cấp chép lời, phụ đề và dịch chính xác tích hợp trực tiếp Premiere, FCPX, Avid và Resolve.",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu là trình dựng thô video du lịch cục bộ trên Mac Apple Silicon giúp chia chương và cắt khớp nhịp nhạc.",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic làm nổi bật video ngắn với phụ đề động AI, chèn B-roll tự động và API tích hợp.",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia biến kịch bản và slide thành video đào tạo đa ngôn ngữ bằng avatar AI qua web studio và API.",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt loại bỏ khoảng lặng, từ thừa và cảnh hỏng trong vài giây với kiểm soát dạng sóng và hỗ trợ MCP.",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs cung cấp AI video đa phương thức doanh nghiệp để tìm kiếm, phân tích và hiểu video qua API và MCP.",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard biến video dài thành các clip ngắn thu hút bằng AI và cung cấp API cho lập trình viên.",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan (Wan2.2 MoE) là dòng mô hình mở (Apache-2.0) tạo video từ văn bản/ảnh với điều khiển ánh sáng điện ảnh.",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut là trình dựng video AI mã nguồn mở miễn phí (macOS, Windows, Linux) điều khiển trọn timeline từ mọi MCP client.",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

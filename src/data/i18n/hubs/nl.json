@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "Chat- & transcript-AI-video-editors",
+    "keyword": "video bewerken met chat",
+    "intro": "Editors waarin je typt wat je wilt (“verwijder stopwoorden”, “maak verticaal”) en de AI de montage uitvoert op een echte bewerkbare tijdlijn.",
+    "faq": [
+      { "q": "Wat is een chat-video-editor?", "a": "Een editor die instructies in natuurlijke taal omzet in tijdlijnbewerkingen zoals knippen, ondertitels en reframing." },
+      { "q": "Kan ik de tijdlijn exporteren naar Premiere of Resolve?", "a": "Bij sommige tools wel. Gebruik het exportfilter hieronder; alleen officieel bevestigde formaten worden getoond." },
+      { "q": "Welke kan een externe agent aansturen?", "a": "Let op de MCP- of API-badge. Descript, Kapwing, Cardboard en Eddie vermelden MCP officieel." }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "Agent-native video-editors",
+    "keyword": "AI-video-editor voor agents",
+    "intro": "Editors gebouwd zodat Claude Code, Codex of Cursor de tijdlijn direct via MCP lezen en aanpassen, met een visuele editor voor menselijke controle.",
+    "faq": [
+      { "q": "Wat is het verschil met een chat-editor?", "a": "Chat-editors gebruiken een ingebouwde assistent; agent-native editors stellen de tijdlijn open voor je eigen agent." },
+      { "q": "Zijn er open-source opties?", "a": "Ja: OpenCut, WeftCut, Palmier Pro en Diffusion Studio staan open source op GitHub." }
+    ]
+  },
+  "mcp-servers": {
+    "title": "MCP-servers voor videobewerking",
+    "keyword": "videobewerking MCP-server",
+    "intro": "MCP-servers waarmee een AI-agent Premiere Pro, DaVinci Resolve, CapCut, FFmpeg of een cloud-API bestuurt via getypeerde tool-calls.",
+    "faq": [
+      { "q": "Bestaat er een MCP-server voor Premiere Pro?", "a": "Ja. Het communityproject adb-mcp (MIT) stuurt Premiere aan via een UXP-plugin; ook Jumper en Eddie vermelden Premiere-MCP." },
+      { "q": "En voor DaVinci Resolve?", "a": "davinci-resolve-mcp (MIT) gebruikt de officiële scripting-API van Resolve Studio." },
+      { "q": "Cloud of lokaal?", "a": "Beide: Shotstack, Kapwing en Eddie hosten externe MCP-servers; FFmpeg MCP en Resolve MCP draaien lokaal." }
+    ]
+  },
+  "agent-skills": {
+    "title": "Videoskills voor Claude Code, Codex & Cursor",
+    "keyword": "Claude Code video editing skill",
+    "intro": "Installeerbare skills en CLI-toolkits waarmee een code-agent lokaal kan transcriberen, knippen, ondertitelen en renderen.",
+    "faq": [
+      { "q": "Wat doet een videoskill?", "a": "Die geeft de agent instructies en scripts (meestal FFmpeg + Whisper) om ruw materiaal zonder GUI te monteren." },
+      { "q": "Zijn API-sleutels nodig?", "a": "Verschillende draaien volledig lokaal; sommige roepen optioneel model-API's aan." }
+    ]
+  },
+  "code-frameworks": {
+    "title": "Programmatische video-frameworks",
+    "keyword": "programmatisch video framework",
+    "intro": "Bibliotheken waarin video code is — React, HTML, TypeScript, Python of JSON — het ideale formaat voor code-schrijvende agents.",
+    "faq": [
+      { "q": "Remotion of HyperFrames?", "a": "Remotion gebruikt React (source-available licentie); HyperFrames gebruikt HTML onder Apache-2.0 met een officiële agent-skill." },
+      { "q": "Kunnen ze bestaand beeldmateriaal knippen?", "a": "MoviePy en Editly zijn sterk in knippen en samenvoegen; Remotion en HyperFrames blinken uit in motion graphics." }
+    ]
+  },
+  "video-apis": {
+    "title": "Video-editing API's & SDK's",
+    "keyword": "video editing API",
+    "intro": "Cloud render-API's, inbedbare editor-SDK's en video-analyse-API's waarmee backends of agents op schaal monteren.",
+    "faq": [
+      { "q": "Welke video-API's hebben een MCP-server?", "a": "Shotstack, JSON2Video, Creatomate, Rendley en Twelve Labs vermelden MCP officieel." },
+      { "q": "Waarom ontbreken API-prijzen vaak?", "a": "Veel prijzenpagina's laden via JavaScript; we tonen alleen modellen die in officiële tekst bevestigd zijn." }
+    ]
+  },
+  "nle-plugins": {
+    "title": "AI-plugins voor Premiere, Resolve & Final Cut",
+    "keyword": "AI-plugin Premiere Pro",
+    "intro": "Plugins en companion-apps die stiltes, multicam, ondertitels en selecties automatiseren in een NLE of een XML-tijdlijn teruggeven.",
+    "faq": [
+      { "q": "Welke AI-tools exporteren naar Premiere Pro?", "a": "Gling, TimeBolt, Recut, Cardboard, OpusClip en auto-editor bevestigen Premiere-export op hun officiële pagina's." },
+      { "q": "Werken ze met DaVinci Resolve?", "a": "AutoCut, FireCut en Simon Says bieden Resolve-plugins; andere exporteren compatibele tijdlijnen." }
+    ]
+  },
+  "silence-cutters": {
+    "title": "Stiltes & stopwoorden verwijderen / ruwe montage",
+    "keyword": "stiltes automatisch uit video verwijderen",
+    "intro": "Tools die stiltes, stopwoorden en foute takes herkennen en binnen seconden een bewerkbare NLE-ruwe montage opleveren.",
+    "faq": [
+      { "q": "Is er een gratis optie?", "a": "auto-editor is gratis en open source (Unlicense) en exporteert naar Premiere, Resolve en Final Cut." },
+      { "q": "Kan een agent ze uitvoeren?", "a": "auto-editor heeft een CLI en agent-skill; TimeBolt vermeldt MCP." }
+    ]
+  },
+  "captions-shorts": {
+    "title": "Auto-ondertiteling, clipping & reframing",
+    "keyword": "AI lange video naar shorts",
+    "intro": "Autopilot-tools die lange video's en podcasts omzetten in verticale shorts met ondertitels, vaak met API en MCP.",
+    "faq": [
+      { "q": "Welke clipping-tools hebben een API?", "a": "OpusClip, Vizard, Submagic, Klap, Reap, Choppity en Wisecut vermelden officieel een API." },
+      { "q": "Welke hebben een gratis plan?", "a": "Gebruik het filter «Gratis plan» voor tools die dit expliciet op hun prijzenpagina bevestigen." }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "Prompt-to-video agents (B-roll + voice-over)",
+    "keyword": "AI-video-agent vanuit script",
+    "intro": "Agents die van een prompt, script of URL een eerste montage bouwen met scènes, B-roll, voice-over en ondertitels.",
+    "faq": [
+      { "q": "Zijn dit editors of generators?", "a": "Allebei: ze bouwen een eerste versie die je daarna via editor of chat verfijnt." }
+    ]
+  },
+  "generative-edit": {
+    "title": "Generatieve videobewerking (in-shot)",
+    "keyword": "video bewerken met AI-prompt",
+    "intro": "Modellen en apps die elementen in een shot aanpassen — objecten verwijderen, herbelichten, nieuwe camerahoek — zonder maskers.",
+    "faq": [
+      { "q": "Welke zijn via API of MCP beschikbaar?", "a": "Runway Aleph en Pika bieden API's; Pika en Kling bieden MCP-servers voor agents." }
+    ]
+  }
+}

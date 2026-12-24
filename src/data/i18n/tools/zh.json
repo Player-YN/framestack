@@ -1,0 +1,908 @@
+{
+  "24fps": {
+    "summary": "面向编程 Agent 的动态图形提示词库、远程 MCP 服务（24fps.dev/mcp）与可安装视频技能，助力生成 Remotion 与程序化视频动画。",
+    "sourceHash": "ff95e0de292d399f",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "adobe-premiere": {
+    "summary": "专业非线性视频剪辑软件，支持文稿剪辑、AI 扩展与第三方 UXP / MCP 插件自动化生态。",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "after-effects-mcp": {
+    "summary": "开源 MIT 的 Adobe After Effects MCP 服务器（1,000+ Star），允许 AI 助手通过标准 MCP 协议远程创建合成、操控文字与形状图层、关键帧及动画属性。",
+    "sourceHash": "362862a3ab0409bd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "agentreel": {
+    "summary": "AgentReel 是 AI B-roll 智能混剪与对话式剪辑工具：上传脚本与海量原始素材后自动筛选画面、匹配台词、配音加字幕并生成 MP4，同时支持导出 Premiere Pro、DaVinci Resolve 与 Final Cut Pro 可编辑时间线（提供免费试用及 $19.99 永久积分包）。",
+    "sourceHash": "d19694f05d5f2a4a",
+    "updatedAt": "2026-12-21",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool 是一站式 AI 视频、数字人、配音翻译与换脸平台，提供官方托管的远程 Streamable HTTP MCP 服务器（https://openapi.akool.com/mcp/v1）、OpenAPI 以及开源 MIT 的 Claude Code / Codex 插件（github.com/AKOOL-Official/skills）。Agent 可直接查询积分、询价并异步调用 Seedance、Kling、Veo、Wan、GPT Image、Seedream、Nano Banana 等多模型生成视频与图像，还可制作口播数字人、语音旁白与换脸内容。",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "animgen": {
+    "summary": "AnimGen 提供面向开发者的动画生成公开测试版 REST API（OpenAPI 3.1）与 OAuth 远程 MCP 服务，支持 AI Agent 根据角色图与动作提示词生成可循环片段、调整帧率切分与导出精灵图（Sprite Sheet）及 MP4 / WebM / GIF。",
+    "sourceHash": "2b5d4d0208170e28",
+    "updatedAt": "2026-12-21",
+    "status": "curated"
+  },
+  "anything2explainer": {
+    "summary": "Claude Code / Codex 解说视频技能：输入任意主题即可用 Remotion（React + TypeScript）逐帧绘制黑底动效科普视频，自带中英文 TTS 旁白、字幕与章节进度条。",
+    "sourceHash": "baf4a0e7924f4ca4",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "artokun-comfyui-mcp": {
+    "summary": "开源 MIT 的本地优先 ComfyUI Agent 控制平面，集 MCP 服务器与侧边栏 Agent 于一体，自动读取本机已装模型、连线搭建节点图、释放显存并渲染视频与图像。",
+    "sourceHash": "72ed8ce86927bd3f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "免费开源命令行自动剪辑工具，按音量与画面自动去静音跳剪，支持导出至 Premiere、达芬奇与 Final Cut Pro。",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "autoclip": {
+    "summary": "开源 MIT 的本地优先 OpusClip 替代方案，支持播客、访谈与直播视频自动切片、智能横转竖构图、字幕与封面生成，并内置 MCP 服务器供 AI Agent 调用，零订阅费。",
+    "sourceHash": "57a5848198f4deeb",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "Premiere Pro 与达芬奇插件套件，自动化完成去静音、动态字幕、多机位切换与自动缩放。",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "ave-online": {
+    "summary": "AVE Online 是一款浏览器端与 Mac 端同步的 AI 视频剪辑器，支持通过文字指令或删除逐字稿文本来剪切停顿、添加字幕与重定画幅，并在时间线上精细调整；支持免注册无水印免费手动剪辑导出 1080p MP4，AI 剪辑按积分收费（暂不提供网页 MCP 或 CLI）。",
+    "sourceHash": "94a3909bdf75c7b0",
+    "updatedAt": "2026-12-16",
+    "status": "curated"
+  },
+  "banuba": {
+    "summary": "可嵌入的移动端与 Web 视频编辑 SDK，提供 AI 字幕、滤镜、AR 特效与时间线裁剪，支持 iOS、Android、Flutter 与 React Native。",
+    "sourceHash": "17a9b632257f4931",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "bibigpt-skill": {
+    "summary": "BibiGPT 开源 MIT 的视频总结 MCP 服务器、CLI 与 Agent 技能包，支持从 YouTube、B 站、小红书、抖音、播客及本地视频提取带时间戳摘要、SRT/VTT 字幕与思维导图。",
+    "sourceHash": "423a566df27d930b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "开源剪映/CapCut API 与 MCP 服务器（VectCutAPI），支持 AI Agent 程序化创建剪辑草稿、字幕与多轨效果。",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "对话式与 Agent 驱动的 AI 视频剪辑平台，支持自然语言粗剪、MCP 接入及导出至 Premiere 等专业剪辑软件。",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "chatcut-agent-plugin": {
+    "summary": "ChatCut 开源 Apache-2.0 的 Agent 插件与 MCP 服务器，让 Claude Code、Codex、ChatGPT、Cursor 与 Antigravity 直接剪辑素材、加字幕、去静音与生成动态图形。",
+    "sourceHash": "3fd3d4c04d426686",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-animated-shorts": {
+    "summary": "免费开源 MIT 的 Claude 视频技能，基于 Three.js 与 Remotion 渲染 55-70 秒竖屏故事动画短片，支持 2D 角色与 3D 场景融合、运镜和音效合成。",
+    "sourceHash": "e961c27167f81903",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-code-video-toolkit": {
+    "summary": "面向 Claude Code 等编程 Agent 的开源视频剪辑工具集与技能包，支持命令行转写、剪切与渲染。",
+    "sourceHash": "48fa09356f3a92a2",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "claude-motion-design": {
+    "summary": "开源 MIT 的纯代码动态图形 Claude Code 技能，利用 HTML + Playwright + FFmpeg 逐帧计算动态模糊并按音乐节拍和峰值对齐音效，无需 After Effects 或 Remotion 许可。",
+    "sourceHash": "51b2fc4eaa117734",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "开源 MIT 的 Remotion 专项 Claude 技能，将 Claude Code 与 Claude Desktop 变成动效剪辑师，掌握弹簧曲线、分步编排、胶片颗粒与逐词同步字幕。",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-shorts": {
+    "summary": "开源 MIT 的长视频转短视频交互式 Claude Code 技能，通过 10 步编排流程自动挑选高光片段并用 Remotion 渲染动态字幕竖屏成片。",
+    "sourceHash": "2ac8435e25008cc1",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "Valer Labs 开发的纯 C++ OpenFX 1.4 插件，适配 DaVinci Resolve 免费版与 Studio（支持 Windows 64 位与 Apple Silicon macOS）。100% 纯本地离线零联网运行，在调色页单节点实现多行人自动人脸追踪与光学无光晕隐私模糊、主体保护及 32 位线性处理。提供不限时无注册 4K 水印试用版，早鸟买断 $59（常规永久许可 $89）。",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "code-video-showcase": {
+    "summary": "开源 MIT 的纯代码卡点展示片 Agent 技能，用 HTML / Canvas / SVG / Three.js 逐帧绘制画面、Python 合成音频并由 FFmpeg 拼装，完全无需生成式视频或音乐模型。",
+    "sourceHash": "c6978f247c7e73ec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "comecut": {
+    "summary": "「来剪」ComeCut 是一款开源 AGPL-3.0 轻量级网页与桌面视频剪辑器，功能参考 CapCut，支持 MCP 协议调用与一键 AI 视频翻译。",
+    "sourceHash": "78081e67eaad4ee8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "comfyui-agent-kit": {
+    "summary": "Apache-2.0 开源本地 ComfyUI Agent 技能套件，支持 Claude Code、Codex、Gemini CLI 与 Qwen Code 直接调度本机 GPU 编排并运行视频、图像和音频工作流。",
+    "sourceHash": "17d0b35426884083",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "comfyui-mcp": {
+    "summary": "开源节点式生成视频与图像工作流引擎（支持 Wan、Hunyuan、LTX-Video 等模型），可通过本地与云端 MCP 控制面供 Agent 编排流水线。",
+    "sourceHash": "538d7250c1259fc5",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "contentskills": {
+    "summary": "Blotato 开源 MIT 的内容创作 Agent 技能集，让 AI Agent 生成分镜并在网页端发起实时预览审片、收集修改意见、应用特效并输出竖屏短视频。",
+    "sourceHash": "832447fc4c9cbcb7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "面向开发者的云端模板视频生成 API 与编辑器，支持通过 REST API、JSON 模板与 MCP 批量渲染短视频。",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "cutback": {
+    "summary": "Cutback Selects（tryselects.com）是 Cutback 推出的独立 AI 多轨与对话式视频编辑器，提供 Selects MCP（https://tryselects.com/mcp/，支持 Claude、Codex、OpenClaw）与开源 Agent 插件，支持将剪辑工程交接至 Premiere Pro、Final Cut Pro、DaVinci Resolve 与 Avid（与独立的 Premiere Assistant 插件区分）。",
+    "sourceHash": "3614fd1bd4196aeb",
+    "updatedAt": "2026-12-19",
+    "status": "curated"
+  },
+  "davinci-resolve-ai-bridge-mcp": {
+    "summary": "开源 MIT 的 DaVinci Resolve 免费版与 Studio 双适配 MCP 服务器，支持 Claude、Cursor、Codex 与 Antigravity 读取时间线、放置素材、缩放关键帧、调色并在副本时间线安全试剪。",
+    "sourceHash": "64427d6ba5c13fe6",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "MIT 开源达芬奇（DaVinci Resolve Studio）MCP 服务器，通过官方脚本接口向 AI Agent 暴露时间线剪辑与媒体池操作。",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "文稿式与对话式 AI 视频剪辑工具，内置 Underlord 副驾与官方远程 OAuth MCP（api.descript.com/v2/mcp），支持去口头禅、字幕与多轨精修。",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "diffio": {
+    "summary": "Diffio 提供面向视频人声净化的 REST API 与官方 Python / Node.js SDK，可直接输入 MP4、MOV 或 WebM 视频去除背景噪音与混响，输出原画质同步 MP4 或人声 MP3；按秒计费（Flash $5.00/小时、Pro $10.00/小时），注册即赠 $5 免卡起步额度。",
+    "sourceHash": "582008820c38f46a",
+    "updatedAt": "2026-12-16",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "面向 Agent 与开发者的浏览器端 TypeScript 视频编辑器，基于 WebCodecs 渲染并支持程序化时间线控制。",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "director-videodb": {
+    "summary": "VideoDB 开源 MIT 的 AI 视频智能体框架，基于 Video-as-Data 底层架构让推理 Agent 通过自然语言完成视频检索、剪辑、混剪汇编、生成并即时流式输出。",
+    "sourceHash": "4d58e47afce76e71",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "easyclippers": {
+    "summary": "EasyClippers 是实时直播 AI 切片与短视频剪辑平台，提供远程 Streamable HTTP MCP 服务器（https://easyclippers.com/mcp），让 Claude、Claude Code 与 ChatGPT 直接录制直播流、截取高光瞬间、生成带字幕竖屏 MP4 并在确认后分发（免费档每周 30 分钟）。",
+    "sourceHash": "0d0a6de3c638a2ea",
+    "updatedAt": "2026-12-21",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "面向访谈与纪录片的 AI 粗剪编辑器，支持对话指令与 Claude/ChatGPT MCP 接入，并可导出至 Premiere、达芬奇与 Final Cut Pro。",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "eggapi": {
+    "summary": "EggAPI 提供按量预付费统一 REST API 与远程 Streamable HTTP MCP 服务（https://api.eggapi.ai/mcp），单密钥与单余额即可调用 Seedance、Wan、Kling、MAGI、PixVerse 等主流视频与图像模型，无月费订阅且失败任务全额退款。",
+    "sourceHash": "83b4c2d92b562a02",
+    "updatedAt": "2026-12-16",
+    "status": "curated"
+  },
+  "elevenlabs": {
+    "summary": "AI 旁白、音效、配乐与多语言视频配音平台，提供 REST API、SDK 及官方远程与开源本地 MCP 服务器（elevenlabs-mcp）。",
+    "sourceHash": "7165d32d931ab0f9",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "exemplary-ai": {
+    "summary": "Exemplary AI 是面向长视频二次剪辑的 AI 工作室，并提供远程 MCP 服务器（https://exemplary.ai/mcp），支持在浏览器或 Claude、ChatGPT、Cursor、VS Code 内一键剪出带动态字幕与重构画幅的 MP4 短片，并生成 100+ 语言字幕与文案。",
+    "sourceHash": "f6e7f2aefebfdd88",
+    "updatedAt": "2026-12-16",
+    "status": "curated"
+  },
+  "explainer-video-skill": {
+    "summary": "纯代码驱动的 YouTube 解说视频 Agent 技能，内置 132 套 Three.js / WebGL / Canvas 确定性模板，零视频模型成本复刻 Vox、Kurzgesagt、3Blue1Brown 等 100+ 热门频道视觉风格。",
+    "sourceHash": "2948b6f2e150423d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "fal-ai": {
+    "summary": "Serverless 生成式媒体推理平台，统一路由 Kling、Veo、Wan、Luma 等视频与图像模型，支持按量计费、多语言 SDK 与官方 MCP。",
+    "sourceHash": "707118945344a10f",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "内置于 Premiere Pro 与达芬奇的 AI 剪辑插件，一键完成去静音、B-roll 匹配、章节切分与字幕。",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "firefly-video": {
+    "summary": "Adobe Firefly 生成式视频模型，与 Premiere Pro 生态衔接，支持文生视频、图生视频与镜头延展。",
+    "sourceHash": "6ef7339a519584b6",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "firstcut-studio": {
+    "summary": "FirstCut Studio 是一款对话式云端视频编辑器：上传个人长素材后自动索引画面与台词，可用自然语言搜索片段、修改分镜故事板并导出高清 MP4；新账号免费赠 1,000 积分（免绑卡），后续按需购买 €19.90 / 2,000 积分包。",
+    "sourceHash": "f5165b83c4b5a04d",
+    "updatedAt": "2026-12-19",
+    "status": "curated"
+  },
+  "framecompose": {
+    "summary": "FrameCompose 是面向终端与 AI Agent 的多轨视频编辑器，提供免费 npm CLI（npm install -g framecompose）与一键式 Claude Code / Codex MCP 接入；可用 JSON 配方组装音视频与字幕，并同步在浏览器时间线手动精修与免费导出 MP4。",
+    "sourceHash": "00bac092ed155a8f",
+    "updatedAt": "2026-12-16",
+    "status": "curated"
+  },
+  "genmedia-mcp": {
+    "summary": "开源 MIT 的本地优先多模型生成 MCP 服务器，为 Claude Code 与 Cursor 统一封装 85 个强类型视频与图像模型接口（覆盖 Seedance 2.5、Kling 3.0、Wan 3 等 Higgsfield API 模型）。",
+    "sourceHash": "99ff0915b58669eb",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gflow-cli": {
+    "summary": "开源 MIT 的 Google Flow MCP 服务器与 CLI 工具，让 Claude Code、Cursor、Codex 与 VS Code 直接自动化调用 Google Veo 3.1 与 Omni 生成视频与图像。",
+    "sourceHash": "beb2d02a94f812f1",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "ghost-editor": {
+    "summary": "开源 MIT 的 Claude Code 口播短视频剪辑技能，自动清理手机原片中的停顿与口误，内置 21 套视觉风格，在 Mac 本机直接输出 1080x1920 成片。",
+    "sourceHash": "7913426a4e9d84cd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "面向 YouTube 与口播创作者的 AI 自动去静音与废镜头粗剪工具，支持导出 Premiere / 达芬奇 / FCP 时间线。",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "google-veo": {
+    "summary": "Google DeepMind 旗舰视频生成模型（Veo 3.1），支持原生音频同步与最高 4K 输出，可通过 Vertex AI、Gemini API 与 Google Flow 调用。",
+    "sourceHash": "24f5fc695c254f11",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "hailuo-ai": {
+    "summary": "MiniMax 海螺 AI 视频与音频生成平台，配套官方开源 MiniMax-MCP 服务器，支持 Claude、Cursor 等 Agent 直接调用视频与语音生成。",
+    "sourceHash": "a10c371d451a2a19",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "hedra": {
+    "summary": "高表现力角色与口型同步视频生成平台，提供网页工作室与开发者 API，支持脚本驱动的角色叙事视频。",
+    "sourceHash": "d1a11c0f6dd70e65",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "herk-edit-kit": {
+    "summary": "基于 HyperFrames 与 GSAP 的 Codex / Claude Code 视频剪辑技能套件，包含 15 个可组合技能，自动切除静音、筛选废片、梳理故事线并生成竖屏短视频与动效片头。",
+    "sourceHash": "3b79d0baac0ae641",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "AI 数字人视频生成、多语言配音口型同步与营销视频平台，提供企业级 API 与 MCP 集成。",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "hunyuan-video": {
+    "summary": "腾讯混元开源大参数视频生成基础模型框架（12.9k+ Star），公开 PyTorch 模型定义、预训练权重与推理脚本，支持高质量文生视频本地部署。",
+    "sourceHash": "44e72f6ced829692",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "基于 HTML/CSS 的 Apache-2.0 开源程序化视频框架，原生配套官方 Agent 技能与命令行渲染。",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera 官方托管的远程 OAuth MCP 服务器（https://mcp.imagera.ai/mcp），支持 Claude、ChatGPT、Claude Code、Cursor 与 VS Code 浏览器登录直连（无需粘贴 API Key），在对话中直接调用多模型生成视频、图像、配音与音乐，使用工作室统一积分（月付 $19.99 起或一次性积分包）。",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "提示词成片 AI 视频 Agent，输入脚本或主题即可自动组装镜头、B-roll、旁白与字幕。",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "jumper": {
+    "summary": "面向 Premiere Pro、达芬奇与 Final Cut Pro 的本地语义素材检索插件，支持通过自然语言与 MCP 快速定位画面。",
+    "sourceHash": "a4fce5e3a3bb0a71",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "在线协同 AI 视频编辑器，支持对话式剪辑、自动字幕、远程 MCP 端点与团队模板协作。",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "可灵 AI（含 O1、Kling 4.0、Image 4.0 与 Audio 1.0）支持图片、视频、音频及主体复用，提供官方远程 MCP、CLI 工具包与 Claude/Cursor 插件；国际区与中国区账号及 OAuth 独立。",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-13",
+    "status": "curated"
+  },
+  "kopi-video": {
+    "summary": "Kopi Video 是 AI 电商 UGC 广告重制与人物/商品替换工作室，提供免密钥零积分消耗的只读 Streamable HTTP MCP 服务（https://kopi.video/mcp），帮助 Agent 查询结构化广告模板、实时估算积分、校验合规并在人类批准后交由 Studio 渲染 MP4。",
+    "sourceHash": "38caaffc5e2fefb1",
+    "updatedAt": "2026-12-21",
+    "status": "curated"
+  },
+  "kunavo-claude-plugin": {
+    "summary": "Kunavo for Claude Code 是基于 MIT 协议开源的 Claude Code 插件，整合 `kunavo` 技能与 `kunavo-mcp` 服务器，支持先查询价格再调用 Veo 3.1、Seedance、Wan 2.7 等异步视频生成 API 并轮询任务状态，采用按量预付计费。",
+    "sourceHash": "c88326e0211eb20b",
+    "updatedAt": "2026-12-12",
+    "status": "curated"
+  },
+  "losslesscut": {
+    "summary": "跨平台开源 GPL-2.0 的无损视频/音频剪辑瑞士军刀（47k+ Star），基于 FFmpeg 实现秒级无重编码剪切、静音与镜头切换检测、批量分段导出与多轨混流。",
+    "sourceHash": "5c7aa2041ce9066a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "ltx-studio": {
+    "summary": "LTX Studio AI 影视制作平台，将剧本与提示词转化为分镜、镜头控制与多场景视频成片。",
+    "sourceHash": "4f98332571a7d8e1",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "ltx-video": {
+    "summary": "Lightricks 官方开源 Apache-2.0 视频生成模型仓库（含 LTX-Video 与 LTX-2.5），支持原生多镜头生成、音画同步与本地高效推理。",
+    "sourceHash": "5a6e061f9ba9e1c7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "luma-ray": {
+    "summary": "Luma AI Dream Machine 与 Ray 系列视频生成模型，支持首尾关键帧插值、运镜控制、HDR 输出及开发者 REST API。",
+    "sourceHash": "b0065a20aad112a3",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "lyricfast": {
+    "summary": "LyricFast 是一款专用的网页端 AI 歌词视频编辑器，支持上传歌曲自动逐字对轨或粘贴歌词、在浏览器免费完整预览全部动画样式，并导出 SRT/VTT/LRC/TXT 字幕及 1080p 横竖屏/方形 MP4（预览免费，导出视频按积分或月付套餐计费）。",
+    "sourceHash": "551ab3e262d43236",
+    "updatedAt": "2026-12-16",
+    "status": "curated"
+  },
+  "makemyclip-editor": {
+    "summary": "开源 MIT 的本地 AI 视频剪辑器与 MCP 服务器，支持 Claude Code 及任意 MCP 客户端去除静音与重拍片段、文稿剪辑、添加字幕，并导出至 Final Cut Pro、达芬奇与 Premiere Pro。",
+    "sourceHash": "162596fdd83105f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "manim": {
+    "summary": "社区维护的开源 MIT Python 程序化动画引擎（GitHub 44k+ Star），广泛用于编写数学推导、技术原理与数据可视化解说视频，天然适配编程 Agent 代码生成。",
+    "sourceHash": "91c6456693ad9053",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "manim-mcp": {
+    "summary": "开源 Manim MCP 服务器，让 AI 编程 Agent 直接编写、执行并渲染 Manim 数学、图表与技术原理动画视频。",
+    "sourceHash": "722f89f4044fd3ec",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "manim-skill": {
+    "summary": "开源 MIT 的 Manim Agent 技能库，汇总 Manim Community 与 ManimGL（3Blue1Brown 同款）最佳实践与代码范式，帮助编程 Agent 稳定生成高质量数学动画。",
+    "sourceHash": "663dadff1c494d28",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "mcp-aftereffects": {
+    "summary": "支持 Windows 与 macOS 的 TypeScript 开源 MIT Adobe After Effects MCP 服务器，可实时读取工程、合成与图层结构并执行原子编辑与渲染。",
+    "sourceHash": "334e9d8f92bcc4a9",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "mcp-for-blender": {
+    "summary": "开源 Blender MCP 服务器，通过插件将 Claude 与 Cursor 接入 Blender，实现自然语言 3D 场景构建、镜头动画与视频渲染。",
+    "sourceHash": "05fb0f21bbf48af5",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "mcp-server-youtube-transcript": {
+    "summary": "高星开源 MIT 的 YouTube 字幕转写 MCP 服务器，让 Claude 等 LLM 直接抓取视频字幕与文稿，用于内容摘要、切片选题与脚本二次编辑。",
+    "sourceHash": "44973960485046bc",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "mcp-video-analyzer": {
+    "summary": "开源 MIT 的全平台视频理解 MCP 服务器，将 YouTube、TikTok、Instagram、Loom、Vimeo 及本地视频一键提取为文稿、关键帧、OCR 文字与元数据供 Agent 分析。",
+    "sourceHash": "9aa01bb62d6055c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "mcp-youtube-transcript": {
+    "summary": "开源 MIT 的 YouTube 字幕与元数据 MCP 服务器，针对长视频提供自动分页与代理支持，方便 AI Agent 稳定读取长视频文稿。",
+    "sourceHash": "7c8e7fa770f52a0d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax 官方开源 MIT 的 MCP 服务器，让 Claude Desktop、Cursor、Windsurf 等客户端直接调用海螺视频生成、语音合成、声音克隆与图像生成 API。",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "moneyprinter-turbo": {
+    "summary": "开源 MIT 的一站式 AI 短视频自动生成神器（150k+ Star），提供 WebUI 与 REST API，输入主题或关键词即可全自动写脚本、匹配高清素材、生成配音字幕与背景音乐并合成成片。",
+    "sourceHash": "cb9b90d9bfe95ebc",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "motion-skills": {
+    "summary": "开源 MIT 的 56 套动效与视频 Agent 技能合集，让编程 Agent 用代码制作动态字体、数据图表、透明字幕条、Remotion 影片与 Canvas 解说动画。",
+    "sourceHash": "ebb0f84d495cd103",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "moviepy": {
+    "summary": "开源 Python 视频编辑库，支持以脚本完成剪辑、拼接、合成、标题叠加与音频处理，天然适合编程 Agent 调用。",
+    "sourceHash": "d7ed58c743979881",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "munch": {
+    "summary": "AI 长视频切片与短视频再创作平台，自动提取高光片段、生成字幕并适配竖屏发布。",
+    "sourceHash": "f7b6bf2c4cb330dc",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "mux-mcp": {
+    "summary": "面向开发者的视频基础设施 API（转码、流媒体、切片、字幕与监控），配套官方 @mux/mcp 服务器供 AI Agent 管理点播与直播流程。",
+    "sourceHash": "ecfde4576ee223aa",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "nitro-clips": {
+    "summary": "Nitro Clips 是长视频转竖屏爆款剪辑平台，所有套餐均内置托管 OAuth MCP 服务（https://mcp.nitroclips.io/mcp），支持在 Claude、Codex、ChatGPT、Cursor 与 VS Code 中切分高光、加字幕、重定画幅、配音及导出 MP4。",
+    "sourceHash": "03f4f8355ebbee57",
+    "updatedAt": "2026-12-19",
+    "status": "curated"
+  },
+  "obs-mcp": {
+    "summary": "开源 GPL-2.0 的 OBS Studio MCP 服务器，通过 OBS WebSocket 协议让 AI Agent 远程控制场景切换、源管理、转场、推流与本地录屏录制。",
+    "sourceHash": "1d12767aa3e822b4",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "oh-my-cassette": {
+    "summary": "开源 MIT 的随身 AI 剪辑搭档插件与 MCP 服务器，将 Cassette 桌面剪辑工具与技能接入 Claude Code、Codex 与 OpenCode 实现对话式蒙太奇剪辑。",
+    "sourceHash": "a2c86c325b8829a9",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opencreator": {
+    "summary": "原 KrillinAI 升级而来的开源 Apache-2.0 创作者 AI 工作台与 Agent 技能系统（15k+ Star），支持 120+ 语种视频翻译配音，并整合脚本、画面、配音与剪辑 Agent。",
+    "sourceHash": "1602b3c0677e3821",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opencut": {
+    "summary": "开源隐私优先的 Web 视频剪辑器，定位为开源 CapCut 替代方案，支持本地时间线剪辑与 Agent 扩展。",
+    "sourceHash": "21adbc1037ce04a3",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "openmontage": {
+    "summary": "开源 Agent 视频制作系统，内置 12 条生产流水线与上百个剪辑技能，让 AI 编程助手完成端到端视频制作。",
+    "sourceHash": "a9a0a8a11c4644b7",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "openmotion": {
+    "summary": "开源 Apache-2.0 的 Claude Motion 与 CapCut 替代品（20k+ Star），将参考视频拆解为可编辑动态图形，套用品牌套件后在浏览器或本地导出成片。",
+    "sourceHash": "3e81b8bafdc95462",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "openshorts": {
+    "summary": "开源 MIT 的 OpusClip 替代品（10k+ Star），通过 AI 爆点识别、人脸追踪与动态字幕将长视频切为 9:16 短视频，支持 Docker 免费无水印自托管、API 与 MCP 服务器。",
+    "sourceHash": "7808262883389963",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "openvfx": {
+    "summary": "OpenVFX 是基于 Zlib 开源协议的 6,623+ 可逐帧定位 2D/3D 视觉特效库，适配 WebGL2、Canvas 2D、Three.js、Phaser 与 PixiJS；支持通过 Streamable HTTP MCP（https://openvfx.ai/mcp）、自然语言检索 API 与独立 JS 模块直接让编码 Agent 调用特效代码。",
+    "sourceHash": "b47130fad40d95e9",
+    "updatedAt": "2026-12-21",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "AI 长视频自动切片与竖屏重构工具，支持高光识别、动态字幕、Premiere XML 导出及 API 接入。",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "palmier": {
+    "summary": "面向 AI 协同剪辑的原生 macOS 视频编辑器，兼顾高速本地回放与 Agent 辅助剪辑流程。",
+    "sourceHash": "7383a103e226dad9",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "piapi-mcp-server": {
+    "summary": "PiAPI 官方 TypeScript 开源 MIT MCP 服务器，让 Claude 等 MCP 客户端统一调用 Kling、Luma、Flux、Midjourney、Udio 等多模型 API 生成视频、图像与配乐。",
+    "sourceHash": "1caba1f59652ab41",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "生成式视频与画面内编辑模型（含 Pika 2.2），支持提示词修改镜头元素并提供 API 与 MCP 接入。",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "pixverse": {
+    "summary": "PixVerse AI 视频创作平台与开发者套件（含 PixVerse V6/V7、PixVerse Agent、Plugin 与 CLI），支持文/图生视频、镜头运镜控制、物体替换、口型同步与视频延展。",
+    "sourceHash": "095a8ffef9326394",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "podcli": {
+    "summary": "开源 AGPL-3.0 的 AI 播客切片工具，提供 CLI、网页工作室与 MCP 服务器，一条命令即可自动转写长播客、筛选高光片段、人脸追踪竖屏裁切并烧录字幕。",
+    "sourceHash": "1cd67027d6508b58",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "MIT 开源 Premiere Pro MCP 服务器（adb-mcp），通过 UXP 插件桥接让 AI Agent 直接操作 Premiere 时间线与片段。",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "product-launch-motion": {
+    "summary": "开源 MIT 的产品发布动效片 Claude Code 技能，粘贴官网网址即可自动制作 Dribbble 风格的连续弹簧动效产品发布视频。",
+    "sourceHash": "4a0ca54f1a41128e",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reelpeat": {
+    "summary": "面向电商卖家的独立中文界面 AI 商品视频工作台，支持从商品链接或图片起步，在视频生成前审阅和调整脚本与分镜，按积分预估并在生成成功后结算。",
+    "sourceHash": "067ef21840629891",
+    "updatedAt": "2026-12-11",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "基于 React 与 TypeScript 的程序化视频框架，用代码渲染 MP4 与动态图形，提供官方 Agent Skills（npx remotion skills add）与账户/授权 MCP。",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "replicate": {
+    "summary": "旗舰云端 AI 模型推理 API 平台，通过一行 Node、Python 或 HTTP 代码按秒/按量调用 Kling、Wan、Veo、LTX、Hunyuan 等开源与闭源视频生成和编辑模型。",
+    "sourceHash": "cb01d6c6a3d1fffe",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "resolve": {
+    "summary": "DaVinci Resolve 专业剪辑、调色与音频后期套件，Studio 版内置 Neural Engine AI 并开放官方脚本接口供 MCP 驱动。",
+    "sourceHash": "84fe877be74f0766",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "resolve-claude-mcp": {
+    "summary": "开源 MIT 的 DaVinci Resolve Studio MCP 桥接服务器，让 Claude AI 通过自然语言控制达芬奇时间线剪辑、调色与 Fusion 合成。",
+    "sourceHash": "2b2b140cd0e512df",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "revideo": {
+    "summary": "开源 TypeScript 程序化视频框架，支持用代码编排动画并在服务端无头批量渲染视频。",
+    "sourceHash": "ca108567044ed25c",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "riverside": {
+    "summary": "高码率远程录播与 AI 文稿剪辑工作室，支持多轨录制、自动高光切片与字幕导出。",
+    "sourceHash": "eeb2fc7b923338d4",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway 生成式视频套件（含 Gen-4.5 与 Aleph 镜头内编辑），支持提示词移除物体、重打光、镜头控制与成片生成，提供网页工作室、API 与官方托管 MCP。",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "scenario-blender-mcp": {
+    "summary": "Scenario 开源 GPL-3.0 的 Blender 插件与本地 MCP 服务器，将 AI 视频、图像、3D 网格、PBR 材质、音频与镜头运镜直接接入 Blender 视口供 Agent 调用。",
+    "sourceHash": "d18dd4fc172cfc33",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "scenario-skills": {
+    "summary": "Scenario 官方开源 MIT 的 Agent 技能库，教 Claude Code、Cursor、Codex 等通过 Scenario MCP 服务器自动选型并生成商用级视频、图像、音频与 3D 资产。",
+    "sourceHash": "2a606a9f139c9dfe",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "seedance": {
+    "summary": "字节跳动 Seed 团队多模态视频生成模型，支持多镜头一致性、多图/视频参考与音画同步生成，可通过云端 API 接入。",
+    "sourceHash": "2d1f72c373aed981",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "seedance2-skill": {
+    "summary": "面向 Claude Code、Cursor、Cline 的字节跳动即梦 Seedance 2.0 提示词工程 Agent 技能，内置 @ 参考语法规范、镜头运镜词典与多模态视频分镜模板。",
+    "sourceHash": "ca622ad07177f14d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shorts-studio-skills": {
+    "summary": "开源 MIT 的竖屏短视频四合一 Agent 技能包，支持 Claude Code、Codex 与 Gemini CLI 在本地制作 3D 故事短片、逐词同步字幕与脚本动画。",
+    "sourceHash": "bb1fa7d0fede888b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "云端视频编辑与渲染 API，支持后端与 AI Agent 通过 JSON 描述或托管 MCP 批量合成多轨时间线、字幕与模板视频。",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "shuffle": {
+    "summary": "Shuffle 提供基于托管远程 MCP（https://app.addshuffle.com/api/v1/mcp）的视频高光切分与社媒内容工作流，向 Claude、ChatGPT、Cursor 与 Codex 开放 shuffle_make_clips 与 shuffle_make_content 工具以剪出带字幕竖屏短片并协同排期发布。",
+    "sourceHash": "b74acc319051393d",
+    "updatedAt": "2026-12-19",
+    "status": "curated"
+  },
+  "silencecut-caption": {
+    "summary": "miyabix 开发的 Windows 11 本地桌面工具，通过离线 Whisper.cpp 自动检测静音与生成字幕，支持导出 Premiere Pro 与达芬奇可编辑 FCP7 XML / CMX3600 EDL 时间线及同步 SRT 字幕，一次性买断无订阅。",
+    "sourceHash": "b5606f8d768e584e",
+    "updatedAt": "2026-12-10",
+    "status": "curated"
+  },
+  "sonic-match-mcp": {
+    "summary": "开源 MIT 的视频原生配乐 MCP 服务器，直接「观看」视频画面而非仅读文案，返回无版权背景音乐候选、12-20 秒高潮窗口与 FFmpeg 自动闪避混音参数。",
+    "sourceHash": "0832428525878dbf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "stickman-video-director": {
+    "summary": "开源 MIT 的 Claude Code / Codex 视频导演技能，输入一句话或脚本即可全自动生成包含配音、字幕与音效的火柴人动画短视频，内置 20 种爆款风格。",
+    "sourceHash": "527107273f7fe8c0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "短视频 AI 动态字幕、B-roll 与缩放特效平台，支持创作者批量制作与 API 调用。",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "sum-video-to-text": {
+    "summary": "Sum Video to Text Converter 支持直接上传 MP4、MOV 或 WebM 视频提取可编辑逐字稿与时间戳回听校对，导出 SRT / VTT 字幕及摘要，并配备 MCP 服务器接入；免注册每天免费转写 1 个最高 30 分钟文件。",
+    "sourceHash": "8f1f4aea2b0964af",
+    "updatedAt": "2026-12-21",
+    "status": "curated"
+  },
+  "sync-labs": {
+    "summary": "电影级 AI 口型同步与视觉配音平台（Sync-3 / Lipsync-2-Pro），支持 4K ProRes 多人对话与侧脸暗光场景，提供网页 Studio、批量 API、Premiere Pro 插件、达芬奇插件及 ComfyUI 节点。",
+    "sourceHash": "7d5fd88585b867ac",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "企业级 AI 数字人与视频制作平台，将脚本与幻灯片转化为多语言培训及产品视频，支持网页工作室与视频 API。",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "tago-movie": {
+    "summary": "Tago Movie 是面向 AI 短剧与叙事短片的网页工作室，提供故事大纲、分集剧本、角色/音色/场景资产跨集复用、六步 Agent 引导流程、画布单镜头精修以及字幕与高清处理。免费注册提示赠送 300 积分，暂无公开独立定价页与导出格式说明。",
+    "sourceHash": "d80b9b171587a79b",
+    "updatedAt": "2026-12-12",
+    "status": "curated"
+  },
+  "talkpix": {
+    "summary": "TalkPix 是云端 AI 口播与商品广告视频工具，提供托管 MCP 接口（`https://www.talkpix.ai/api/mcp`），可在 Claude/ChatGPT 对话中根据商品图自动写脚本、报积分预估并生成 720p/1080p MP4 成片，采用无订阅按积分预付制。",
+    "sourceHash": "459cf2e965c6a6ab",
+    "updatedAt": "2026-12-12",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "高速音频静音检测与自动跳剪工具，支持本地极速粗剪、MCP 控制及 Premiere / 达芬奇 XML 导出。",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "topaz-video": {
+    "summary": "Topaz Labs 旗舰本地 AI 视频画质增强软件与 NLE 插件套件，采用时序感知神经网络模型执行 4K/8K 超分放大、降噪、去交错、防抖与高帧率补帧。",
+    "sourceHash": "a3dd8a72d6943244",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "tuoyuan-ai-plugin": {
+    "summary": "拓元 AI Plugin 是基于 MIT 开源协议发布的 Codex、Claude Code 与 Agent Skills 插件，通过远程 HTTP MCP（https://tuoyuanai.com/mcp）与浏览器授权连接拓元 AI 创作平台，支持分镜故事板规划、素材上传、视频生成任务及打包 HTML 导演提案。",
+    "sourceHash": "3a794b7bb85881f4",
+    "updatedAt": "2026-12-19",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "多模态视频理解与语义检索 API，支持素材搜索、片段分析与官方 MCP 接入。",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "veed": {
+    "summary": "浏览器端 AI 视频剪辑与字幕平台，涵盖自动字幕、配音、剪裁与企业视频协作。",
+    "sourceHash": "98295b18fa068de4",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "video-delivery-brief": {
+    "summary": "Video Delivery Brief 是一款免费离线运行的视频交付质检 Agent Skill（支持 Codex / Claude Code）与独立 Python CLI：在无需上传或解码视频文件的前提下，自动比对剪辑清单、成品文件名及 SRT/VTT 字幕文件，输出 CSV 与 JSON 差异报告。",
+    "sourceHash": "9c3a6e97a377ccac",
+    "updatedAt": "2026-12-19",
+    "status": "curated"
+  },
+  "video-shotcraft": {
+    "summary": "面向 Claude Code 与 Codex 的 Remotion 产品宣传片 Agent 技能，内置 124+ 动效配方卡，可自动抓取产品真实页面、规划分镜并按节拍渲染可编辑宣传视频。",
+    "sourceHash": "891cbe721ed74444",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "video-talkcraft": {
+    "summary": "面向口播解说视频的 Claude Code / Codex 动效 Agent 技能，支持本机字级人声时间戳对齐、108 张动效配方卡、SHOTBOOK 分镜与 Remotion 渲染。",
+    "sourceHash": "477a2fafd0764b0e",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "video-use": {
+    "summary": "开源工具包，让编程 Agent 直接通过命令行分析、剪辑、加字幕并渲染本地视频文件。",
+    "sourceHash": "e98d6447aa1294be",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "videolingo": {
+    "summary": "开源 Apache-2.0 的一站式视频翻译、Netflix 级断句字幕对齐与 AI 配音工具（19k+ Star），结合 Whisper 语音识别与大模型翻译实现全自动多语种成片。",
+    "sourceHash": "778d6f30a523927c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "videoventure": {
+    "summary": "VideoVenture 是协作式 AI 视频剪辑工作室，并提供 Streamable HTTP OAuth 远程 MCP 服务器（https://mcp.videoventure.ai/mcp），支持 Codex、Claude 与 Cursor 检索素材、组装时间线初剪并免费无水印导出 720p MP4。",
+    "sourceHash": "1de4d82dcd7113a6",
+    "updatedAt": "2026-12-19",
+    "status": "curated"
+  },
+  "vidu": {
+    "summary": "生数科技自研旗舰多模态 AI 视频生成平台与 API（Vidu Q3/Q4 与 Vidu Agent），主打参考生视频多主体一致性、图生视频、文生视频与实时交互创作。",
+    "sourceHash": "9ce7ba51f3f5b9f7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vimezzo-studio": {
+    "summary": "Vimezzo Studio 是一款运行于 Mac（Apple Silicon）与 Windows 本地的播客/直播切片软件：将大纲匹配至逐字稿后智能推荐片段，支持本地微调起止点与字幕时间轴并导出竖屏 MP4；提供 3 天免费试用（最多 10 次导出），Founder 买断版限时 $9.90（原价 $19）。",
+    "sourceHash": "b8ce695759e498f4",
+    "updatedAt": "2026-12-19",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "AI 长视频转短视频切片与自动字幕平台，支持竖屏重构与 API 自动化工作流。",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "vox-director": {
+    "summary": "开源 MIT 的 Vox 风格纸艺拼贴解说视频 Agent 技能，支持 Claude Code 与 Codex 一句话触发脚本、拼贴关键帧、动效、旁白、配乐与本地 FFmpeg 成片。",
+    "sourceHash": "bd0a7fe5257304eb",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "阿里巴巴通义万相（Wan）旗舰 AI 视频生成平台与开源大模型家族（含 Apache-2.0 开源 MoE 架构 Wan2.2），支持文生视频、图生视频、电影级光影控制与本地部署。",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wavespeed-ai": {
+    "summary": "高速多模态视频与图像推理 API 平台，同时提供 MCP 服务器、CLI 与桌面端，让 AI Agent 极速调用主流视频生成与编辑模型，透明按量计费且支持免费开始。",
+    "sourceHash": "01a46dadacec9e05",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "开源 Agent 原生视频编辑器，支持通过任意 MCP 客户端直接读写时间线并保留人工可视化审阅界面。",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-09",
+    "status": "curated"
+  },
+  "whisperx": {
+    "summary": "开源 BSD-2-Clause 高精度语音转写引擎（27k+ Star），提供高速批处理 Whisper 转写、音素级逐词时间戳对齐与说话人分离，是各类 AI 视频剪辑与字幕管线的核心组件。",
+    "sourceHash": "3266b6b40673c500",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wm-ai-editor": {
+    "summary": "WM AI Editor 是一款本地优先运行的 Windows / macOS 桌面 AI 视频编辑器：导入多段原始素材并用自然语言描述需求，即可自动生成可编辑的逐字稿时间线初剪、字幕与构图，支持本地导出 9:16 或 16:9 MP4，采用 $50 一次性买断制（无订阅）。",
+    "sourceHash": "21c5a815b198f64d",
+    "updatedAt": "2026-12-16",
+    "status": "curated"
+  },
+  "wordcut": {
+    "summary": "WordCut 是一款基于 MIT 开源协议、完全本地运行的逐字稿音视频剪辑工具，内置端侧 Whisper 识别，并提供本地 stdio MCP 服务器（wordcut-mcp）、CLI 与 JS/TS SDK，支持输出 MP4、SRT、WebVTT、Premiere XML 与 FCPXML。",
+    "sourceHash": "3b282aa99ffcabd4",
+    "updatedAt": "2026-12-16",
+    "status": "curated"
+  },
+  "youtube-clipper-skill": {
+    "summary": "开源 MIT 的 Claude Code YouTube 切片技能，自动下载视频、AI 语义分章、截取精华片段、翻译双语字幕并烧录导出。",
+    "sourceHash": "e970fbded83b1ea8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "youtube-mcp-server": {
+    "summary": "开源 MIT 的 YouTube Data API MCP 服务器，提供 10 个标准化 MCP 工具用于视频管理、Shorts 创作流程、字幕与频道数据分析。",
+    "sourceHash": "a799763c92cab17b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "yutu": {
+    "summary": "Apache-2.0 开源 YouTube 自动化命令行、MCP 服务器与 Agent 技能，支持通过 AI Agent 自动上传视频、优化元数据、管理字幕、播放列表与频道内容。",
+    "sourceHash": "28bfd1425ae3c3a8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "zsky-ai": {
+    "summary": "ZSky AI 提供托管远程 MCP 服务器（https://zsky.ai/mcp）与 ChatGPT/Claude 对话应用，支持在对话内生成图片与带音轨高清视频。免费档支持不限次排队生成（每次限排 1 条 5 秒 Fast HD 视频片段）；Pro（$19/月）与 Max（$99/月）套餐解锁 5–10 秒视频与免排队优先加速。",
+    "sourceHash": "18d28aca1fe55a7b",
+    "updatedAt": "2026-12-13",
+    "status": "curated"
+  }
+}

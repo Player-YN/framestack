@@ -1,0 +1,272 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere är branschstandard-NLE med AI-funktioner som Generative Extend, tal-till-text och mediasökning.",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool samlar AI-video, avatarer, röst och översättning med hostad MCP-server, OpenAPI och Claude Code/Codex-plugins.",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor är en kostnadsfri öppen CLI-redigerare för tystnadsborttagning med export till Premiere, Resolve och Final Cut Pro.",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut är en AI-plugin i Premiere Pro och DaVinci Resolve för tystnadsborttagning, undertexter, B-roll och zoom.",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI är ett öppet API och MCP-server där agenter skapar CapCut-utkast, undertexter och effekter.",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions (Mirage) förenar AI-videogenerering, dynamiska undertexter och snabb social redigering.",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard klipper, textar, ramar om och sätter ihop videor från textbeskrivningar i webbläsaren eller på Mac.",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill gör Claude Code och Claude Desktop till en öppen Remotion motion-graphics-redigerare (MIT).",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI är en C++ OpenFX 1.4-plugin för DaVinci Resolve som automatiskt spårar och suddar förbipasserandes ansikten.",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate är ett video-API för automatiserad videoproduktion med Zapier, Make, n8n, Node.js och Python.",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "Öppen MIT MCP-server för DaVinci Resolve Studio som styr tidslinje, media pool, färg och render via skript-API.",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript gör video- och ljudredigering lika enkelt som textredigering med inspelning, transkribering, MCP och publicering.",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio är en agentredo webbläsar- och TypeScript-videoredigerare med WebCodecs-rendering.",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI importerar intervjuer och skapar grovklipp på sekunder via chatt eller MCP kopplat till Claude och ChatGPT.",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut kör inuti Premiere Pro och DaVinci Resolve och automatiserar tystnader, undertexter, zoomklipp och kapitel.",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling automatiserar YouTube-klippning genom att ta bort omtagningar, pauser och brus med NLE-export.",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen skapar proffsiga AI-videor med personliga avatarer och flerspråkig dubbning utan ny inspelning.",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames är en HTML-baserad öppen videoredigerare (Apache-2.0) byggd för agenter med officiell skill.",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP är en hostad OAuth MCP-server som kopplar Claude, ChatGPT, Cursor och VS Code till video-, bild- och röstgenerering.",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK bäddar in en anpassningsbar videoredigerare med tidslinje, mallar och AI i webb- och mobilappar.",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI skapar och redigerar kompletta videor från prompt eller manus med scener, B-roll och berättarröst.",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video automatiserar videoannonser och produktvideor i stor skala med JSON-mallar och variabler.",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing genererar kompletta videoprojekt från en prompt med samarbete, undertexter, mallar och MCP.",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut är en snabb, gratis och lokal MCP-server samt CLI för AI-agenter med FFmpeg, HyperFrames och Python.",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap förvandlar långa videor, poddar och webbinarier till TikToks, Reels och Shorts med AI-undertexter och ominramning.",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI driver video-, bild- och ljudflöden via officiella MCP-servrar, CLI-paket samt plugins för Claude och Cursor.",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP är den officiella MIT MCP-servern för Hailuo Video, TTS och röstkloning i Claude Desktop och Cursor.",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip skapar virala kortklipp ur långa videor med NLE-export, social publicering och API.",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio gör din kodagent till en videostudio: beskriv videon så bygger agenten tidslinjen.",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika är en generativ videoapp med promptredigering (Pikadditions/Pikaswaps), API och MCP-server.",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP (adb-mcp) är en MIT MCP-server som låter AI-agenter styra Adobe Premiere Pro via UXP-plugin.",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap förvandlar långa videor och intervjuer till klipp, animerade undertexter och dubbade versioner med automatisering via API, CLI och MCP.",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut tar automatiskt bort tystnad på Mac, Windows och Linux med snabb NLE-export.",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion är ett React-baserat programmatiskt videoramverk för MP4 från TypeScript med officiella Agent Skills och MCP.",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway (Gen-4.5 & Aleph) erbjuder generativ in-shot-redigering (objektborttagning, ljus, kamera) via webb, API och MCP.",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack är ett molnbaserat video-API där backend och AI-agenter bygger flerspårs-tidslinjer via JSON eller MCP.",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says levererar exakt transkribering, undertexter och översättning integrerat i Premiere, FCPX, Avid och Resolve.",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu är en lokal Apple Silicon Mac-redigerare för resevideor med kapitelindelning och klippning i takt med musiken.",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic lyfter kortformat med dynamiska AI-undertexter, automatisk B-roll och API-stöd.",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia omvandlar manus och bilder till flerspråkiga utbildningsvideor med AI-avatarer via studio och API.",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt tar bort tystnad, utfyllnadsord och omtagningar på sekunder med exakt vågforms kontroll och MCP-stöd.",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs erbjuder multimodal video-AI för företag för sökning, analys och förståelse via API och MCP.",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard klipper automatiskt långa videor till korta sociala klipp och erbjuder utvecklar-API.",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan (Wan2.2 MoE) är en öppen modellfamilj (Apache-2.0) för text/bild-till-video med ljuskontroll.",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut är en gratis öppen AI-videoredigerare (macOS, Windows, Linux) vars hela tidslinje kan styras via MCP.",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

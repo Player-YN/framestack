@@ -19,6 +19,7 @@ import { CheckoutIntakeModal, type HubOption } from "@/components/checkout-intak
 import { CopyButton } from "@/components/copy-button";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { siteConfig } from "@/config/site";
+import { localePrefix } from "@/i18n/config";
 import {
   bundlePlans,
   formatUsd,
@@ -30,7 +31,7 @@ import {
   SPONSOR_INQUIRY_CLICK,
   SPONSOR_INQUIRY_EMAIL,
   SPONSOR_OFFER_VIEW,
-  sponsorInquiryTerms,
+  getSponsorInquiryTerms,
   sponsorOfferAnalytics,
 } from "@/lib/sponsor-inquiry";
 import type { SlotAvailabilityInfo } from "@/lib/sponsors";
@@ -53,6 +54,7 @@ export function SponsorView({
   hubs,
   paymentLinks,
   availability,
+  heroCopy,
   faq,
 }: {
   locale: Locale;
@@ -60,11 +62,12 @@ export function SponsorView({
   hubs: readonly HubOption[];
   paymentLinks: Record<string, string | null>;
   availability: AvailabilityMap;
+  heroCopy?: { eyebrow: string; title: string; subtitle: string; usdBillingNote: string };
   faq: ReactNode;
 }) {
   const zh = locale === "zh";
-  const prefix = zh ? "/zh" : "";
-  const terms = sponsorInquiryTerms[locale];
+  const prefix = localePrefix(locale);
+  const terms = getSponsorInquiryTerms(locale);
   const isSandboxLinks = Object.values(paymentLinks).some((u) => Boolean(u && /buy\.stripe\.com\/test_/i.test(u)));
   const [checkoutSuccess, setCheckoutSuccess] = useState<{ sessionId?: string; testMode: boolean } | null>(null);
   const [segment, setSegment] = useState<SegmentTab>("all");
@@ -199,19 +202,21 @@ export function SponsorView({
       ) : null}
 
       <Hero20
-        eyebrow={zh ? "一次性买断 · 不自动续费 · 5 分钟自助交付" : "One-time transparent pricing · Zero auto-renew · <5 min delivery"}
-        title={zh ? "发布收录、永久 Dofollow 与高意向原生赞助" : "Launch Your AI Video Tool, MCP, or Render API"}
+        eyebrow={heroCopy?.eyebrow ?? (zh ? "一次性买断 · 不自动续费 · 5 分钟自助交付" : "One-time transparent pricing · Zero auto-renew · <5 min delivery")}
+        title={heroCopy?.title ?? (zh ? "发布收录、永久 Dofollow 与高意向原生赞助" : "Launch Your AI Video Tool, MCP, or Render API")}
         description={
           <div className="flex max-w-3xl flex-col gap-3">
             <p className="text-lg text-muted-foreground">
-              {zh
-                ? "把你的产品精准呈现给正在对比 MCP 服务器、渲染 API 与剪辑工作流的开发团队与 AI 搜索引擎。所有付费位明确标注「Sponsored」，绝不改变自然排名或官网原文证据。"
-                : "Put your AI video editor, MCP server, or rendering API in front of builders actively comparing stacks — plus structured llms.txt & framestack-mcp GEO citation. Every sponsor slot is labeled “Sponsored” and never alters organic rank or evidence."}
+              {heroCopy?.subtitle ??
+                (zh
+                  ? "把你的产品精准呈现给正在对比 MCP 服务器、渲染 API 与剪辑工作流的开发团队与 AI 搜索引擎。所有付费位明确标注「Sponsored」，绝不改变自然排名或官网原文证据。"
+                  : "Put your AI video editor, MCP server, or rendering API in front of builders actively comparing stacks — plus structured llms.txt & framestack-mcp GEO citation. Every sponsor slot is labeled “Sponsored” and never alters organic rank or evidence.")}
             </p>
             <p className="font-mono text-xs text-primary">
-              {zh
-                ? "全部方案均为一次性付费，绝不自动扣费；不符合准入或未上线 100% 原路退款。"
-                : "Every SKU is one-time payment with zero auto-renew. 100% full refund if ineligible or pre-launch creative is rejected."}
+              {heroCopy?.usdBillingNote ??
+                (zh
+                  ? "全部方案均为一次性付费，绝不自动扣费；不符合准入或未上线 100% 原路退款。"
+                  : "Every SKU is one-time payment with zero auto-renew. 100% full refund if ineligible or pre-launch creative is rejected.")}
             </p>
           </div>
         }
@@ -736,7 +741,7 @@ export function SponsorView({
       {/* Rules & Refund Policy */}
       <section className="panel flex flex-col gap-2 rounded-2xl p-6 text-sm text-muted-foreground">
         <h2 className="h3 text-lg text-foreground">{zh ? "规则与退款保障" : "Rules & refund policy"}</h2>
-        <ul id="sponsor-inquiry-terms" className="list-disc space-y-1.5 pl-5">
+        <ul id="sponsor-inquiry-terms" className="list-disc space-y-1.5 ps-5">
           <li>{zh ? "所有赞助位标注「Sponsored」，链接使用 rel=\"sponsored noopener\"。" : "Every paid slot is labeled “Sponsored”; links use rel=\"sponsored noopener\"."}</li>
           <li>{zh ? "付费内容最多占首屏 30%；未售出的位置显示自然结果。" : "Paid entries take at most 30% of the first screen; unsold slots show organic results."}</li>
           <li>{zh ? "赞助与快速收录均不改变工具页官网证据、自然排序或 MCP/API 输出。" : "Paid plans never change official evidence checkmarks, organic ranking, or MCP/API output."}</li>

@@ -1,4 +1,4 @@
-import { vl } from "@/lib/labels";
+import { fl, uiText, vl } from "@/lib/labels";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -34,13 +34,22 @@ export function AttrBadge({
   kind?: InfoKind;
   raw?: boolean;
 }) {
+  const verifiedLabel = uiText("verified", locale);
   return (
     <span
-      title={evidence ? `${locale === "zh" ? "官网证据" : "Official page"}: “…${evidence}…”` : verified ? (locale === "zh" ? "官网有原文证据，详见工具页" : "Quoted on the vendor's page; see the tool page") : undefined}
+      title={
+        evidence
+          ? `${locale === "zh" ? "官网证据" : "Official page"}: “…${evidence}…”`
+          : verified
+            ? locale === "zh"
+              ? "官网有原文证据，详见工具页"
+              : "Quoted on the vendor's page; see the tool page"
+            : undefined
+      }
       className={cn("chip", `chip-${kind}`)}
     >
       {evidence || verified ? (
-        <span aria-label={locale === "zh" ? "已核验" : "verified"} className="tick">
+        <span aria-label={verifiedLabel} className="tick">
           ✓
         </span>
       ) : null}
@@ -50,7 +59,7 @@ export function AttrBadge({
 }
 
 export function NotVerified({ locale }: { locale: Locale }) {
-  return <span className="chip chip-unverified">{locale === "zh" ? "未核验" : "Not verified"}</span>;
+  return <span className="chip chip-unverified">{uiText("notVerified", locale)}</span>;
 }
 
 export function KindDot({ kind }: { kind: InfoKind }) {
@@ -68,12 +77,12 @@ export function KindDot({ kind }: { kind: InfoKind }) {
 export function Legend({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
   const items: Array<[InfoKind | "verified", string]> = [
-    ["control", zh ? "控制方式" : "Control surface"],
-    ["autonomy", zh ? "自主程度" : "Autonomy"],
-    ["export", zh ? "导出格式" : "Exports"],
-    ["price", zh ? "价格/免费档" : "Pricing / free"],
-    ["ops", zh ? "剪辑能力" : "Edit ops"],
-    ["verified", zh ? "✓ 官网核验" : "✓ verified on official page"],
+    ["control", fl("controlSurface", locale)],
+    ["autonomy", fl("autonomy", locale)],
+    ["export", zh ? "导出格式" : locale === "en" ? "Exports" : fl("exports", locale)],
+    ["price", zh ? "价格/免费档" : locale === "en" ? "Pricing / free" : `${fl("pricingModel", locale)} / ${fl("freeTier", locale)}`],
+    ["ops", fl("editOps", locale)],
+    ["verified", zh ? "✓ 官网核验" : locale === "en" ? "✓ verified on official page" : `✓ ${uiText("verified", locale)}`],
   ];
   return (
     <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">

@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Check, Copy, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { HotlinkImage } from "@/components/hotlink-image";
+import { useOptionalI18n } from "@/components/i18n-context";
 import type { Sponsor } from "@/lib/sponsors";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,7 @@ function faviconFor(host: string): string {
 }
 
 function PromoPill({ code, locale }: { code: string; locale: Locale }) {
+  const i18n = useOptionalI18n();
   const [copied, setCopied] = useState(false);
   const zh = locale === "zh";
 
@@ -54,7 +56,7 @@ function PromoPill({ code, locale }: { code: string; locale: Locale }) {
       aria-label={zh ? `复制优惠码 ${code}` : `Copy promo code ${code}`}
     >
       {copied ? <Check className="size-3 text-info-verified" aria-hidden /> : <Copy className="size-3" aria-hidden />}
-      <span>{copied ? (zh ? "已复制" : "Copied") : code}</span>
+      <span dir="ltr" className="[unicode-bidi:isolate]">{copied ? (i18n?.dict.ui.copied ?? (zh ? "已复制" : "Copied")) : code}</span>
     </button>
   );
 }
@@ -81,7 +83,9 @@ export function SponsorCard({
   houseCta?: HouseSponsorCta | null;
   className?: string;
 }) {
+  const i18n = useOptionalI18n();
   const zh = locale === "zh";
+  const sponsoredLabel = i18n?.dict.nav.sponsored ?? (zh ? "赞助" : "Sponsored");
 
   if (!sponsor) {
     if (!houseCta) return null;
@@ -111,7 +115,7 @@ export function SponsorCard({
             className="btn-primary mt-1 min-h-9 w-full rounded-full px-3 py-1.5 text-xs"
           >
             {houseCta.ctaLabel}
-            <ArrowRight className="size-3.5" aria-hidden />
+            <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
           </Link>
         </aside>
       );
@@ -188,9 +192,9 @@ export function SponsorCard({
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full border border-primary/60 bg-primary/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">
-                {zh ? "赞助" : "Sponsored"}
+                {sponsoredLabel}
               </span>
-              <span className="truncate font-mono text-xs text-muted-foreground">{host}</span>
+              <span dir="ltr" className="truncate font-mono text-xs text-muted-foreground [unicode-bidi:isolate]">{host}</span>
               {sponsor.promoCode ? <PromoPill code={sponsor.promoCode} locale={locale} /> : null}
             </div>
             <p className="font-heading text-lg font-semibold leading-snug text-foreground">{sponsor.name}</p>
@@ -225,9 +229,9 @@ export function SponsorCard({
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
           <span className="w-fit rounded-full border border-primary/60 bg-primary/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">
-            {zh ? "赞助" : "Sponsored"}
+            {sponsoredLabel}
           </span>
-          <span className="truncate font-mono text-xs text-muted-foreground">{host}</span>
+          <span dir="ltr" className="truncate font-mono text-xs text-muted-foreground [unicode-bidi:isolate]">{host}</span>
         </div>
         <div className="flex items-center gap-2.5">
           <div className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/15 bg-surface-2 p-1">

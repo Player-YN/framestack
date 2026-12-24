@@ -1,5 +1,6 @@
 import { Faq1 } from "@/components/blocks/faq-1";
 import { PricingView } from "@/components/views/pricing-view";
+import { getDictionary } from "@/i18n/get-dictionary";
 import { getTool, tools } from "@/lib/catalog";
 import { pricingPageFaq } from "@/lib/page-faq";
 import { plans } from "@/lib/plans";
@@ -9,7 +10,7 @@ import type { Locale } from "@/lib/types";
 
 /** Shared by /pricing and /zh/pricing. FAQ & schema preview stay server-computed. */
 export function PricingWithFaq({ locale }: { locale: Locale }) {
-  const zh = locale === "zh";
+  const dict = getDictionary(locale);
   const paymentLinks = Object.fromEntries(
     plans.map((plan) => [plan.id, stripePaymentLink(plan.paymentLinkEnv)]),
   );
@@ -42,10 +43,16 @@ export function PricingWithFaq({ locale }: { locale: Locale }) {
       evidenceCount={evidenceTotal}
       sampleJson={sampleJson}
       paymentLinks={paymentLinks}
+      heroCopy={{
+        eyebrow: dict.data.eyebrow,
+        title: dict.data.title,
+        subtitle: dict.data.subtitle,
+        usdBillingNote: dict.data.usdBillingNote,
+      }}
       faq={
         <>
           <JsonLd data={faqSchema(faq)} />
-          <Faq1 id="faq" title={zh ? "常见问题" : "FAQ"} items={faq} />
+          <Faq1 id="faq" title={dict.sponsor.faqTitle} items={faq} />
         </>
       }
     />

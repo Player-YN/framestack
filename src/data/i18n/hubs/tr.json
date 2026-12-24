@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "Sohbet & metin tabanlı AI video editörleri",
+    "keyword": "sohbet ile video kurgulama",
+    "intro": "İstediğiniz değişikliği yazdığınız (“dolgu kelimeleri kes”, “dikey yap”) ve yapay zekânın bunu elle düzenlenebilir gerçek zaman çizelgesine uyguladığı editörler.",
+    "faq": [
+      { "q": "Sohbet video editörü nedir?", "a": "Doğal dil komutlarını kesme, altyazı ve kadraj değişikliği gibi zaman çizelgesi işlemlerine çeviren editördür." },
+      { "q": "Zaman çizelgesi Premiere veya Resolve'a aktarılabilir mi?", "a": "Bazılarında evet. Aşağıdaki dışa aktarma filtresi yalnızca resmi olarak doğrulanan biçimleri gösterir." },
+      { "q": "Hangilerini harici bir ajan kontrol edebilir?", "a": "MCP veya API rozetlerine bakın. Descript, Kapwing, Cardboard ve Eddie resmi olarak MCP destekler." }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "Ajan odaklı (Agent-native) video editörleri",
+    "keyword": "AI ajanları için video editörü",
+    "intro": "Claude Code, Codex veya Cursor gibi ajanların genellikle MCP üzerinden zaman çizelgesini doğrudan okuyup düzenleyebildiği görsel editörler.",
+    "faq": [
+      { "q": "Sohbet editörlerinden farkı nedir?", "a": "Sohbet editörleri kendi asistanını kullanır; ajan odaklı editörler zaman çizelgesini sizin ajana açar." },
+      { "q": "Açık kaynak seçenekler var mı?", "a": "Evet — OpenCut, WeftCut, Palmier Pro ve Diffusion Studio GitHub'da açık kaynaklıdır." }
+    ]
+  },
+  "mcp-servers": {
+    "title": "Video kurgu MCP sunucuları",
+    "keyword": "video kurgu MCP sunucusu",
+    "intro": "Bir AI ajanının Premiere Pro, DaVinci Resolve, CapCut, FFmpeg veya bulut kurgu API'lerini tipli araç çağrılarıyla yönetmesini sağlayan MCP sunucuları.",
+    "faq": [
+      { "q": "Premiere Pro için MCP sunucusu var mı?", "a": "Evet. Topluluk projesi adb-mcp (MIT) UXP eklentisiyle Premiere'i kontrol eder; Jumper ve Eddie de ilgili MCP sunar." },
+      { "q": "DaVinci Resolve için var mı?", "a": "davinci-resolve-mcp (MIT), Resolve Studio'nun resmi betik API'sini kullanır." },
+      { "q": "Bulut mu yerel mi?", "a": "İkisi de var: Shotstack, Kapwing ve Eddie uzak MCP barındırır; FFmpeg MCP ve Resolve MCP yerel çalışır." }
+    ]
+  },
+  "agent-skills": {
+    "title": "Claude Code, Codex & Cursor video becerileri",
+    "keyword": "Claude Code video kurgu becerisi",
+    "intro": "Kodlama ajanlarına bilgisayarınızda deşifre, kesim, altyazı ve render işlemlerini öğreten kurulabilir beceri ve CLI paketleri.",
+    "faq": [
+      { "q": "Video becerisi ne işe yarar?", "a": "Ajana (çoğunlukla FFmpeg + Whisper tabanlı) talimat ve betikler vererek arayüzsüz kurgu yapılmasını sağlar." },
+      { "q": "API anahtarı gerekir mi?", "a": "Birçoğu tamamen yerel çalışır; bazıları isteğe bağlı model API'si kullanır." }
+    ]
+  },
+  "code-frameworks": {
+    "title": "Programatik video çerçeveleri",
+    "keyword": "kod ile video oluşturma çerçevesi",
+    "intro": "Videonun kodla — React, HTML, TypeScript, Python veya JSON — tanımlandığı, kod yazan ajanlar için en doğal kütüphaneler.",
+    "faq": [
+      { "q": "Remotion mu HyperFrames mi?", "a": "Remotion React tabanlıdır (kaynak erişimli lisans); HyperFrames HTML tabanlıdır (Apache-2.0) ve resmi ajan becerisi içerir." },
+      { "q": "Mevcut çekimleri kurgulayabilirler mi?", "a": "MoviePy ve Editly kesme ve birleştirmede iyidir; Remotion ve HyperFrames hareketli grafiklerde öne çıkar." }
+    ]
+  },
+  "video-apis": {
+    "title": "Video kurgu API ve SDK'ları",
+    "keyword": "video kurgu API",
+    "intro": "Arka uç veya ajanların ölçekli video üretmesi için bulut render API'leri, gömülebilir editör SDK'ları ve video anlama API'leri.",
+    "faq": [
+      { "q": "Hangi video API'lerinde MCP sunucusu var?", "a": "Shotstack, JSON2Video, Creatomate, Rendley ve Twelve Labs resmi sayfalarında MCP listeler." },
+      { "q": "API fiyatları neden sıkça boş?", "a": "Çoğu fiyat sayfası JavaScript ile yüklenir; yalnızca resmi metinde doğrulanan modeller gösterilir." }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Premiere, Resolve & Final Cut AI eklentileri",
+    "keyword": "Premiere Pro AI eklentisi",
+    "intro": "Profesyonel NLE içinde sessizlik temizleme, çoklu kamera, altyazı ve seçimi otomatikleştiren veya XML olarak aktaran eklentiler.",
+    "faq": [
+      { "q": "Hangi AI araçları Premiere Pro'ya aktarır?", "a": "Gling, TimeBolt, Recut, Cardboard, OpusClip ve auto-editor resmi sayfalarında Premiere aktarımını doğrular." },
+      { "q": "DaVinci Resolve destekleniyor mu?", "a": "AutoCut, FireCut ve Simon Says Resolve eklentisi sunar; diğerleri uyumlu zaman çizelgeleri dışa aktarır." }
+    ]
+  },
+  "silence-cutters": {
+    "title": "Sessizlik & dolgu temizleme / kaba kurgu",
+    "keyword": "videodaki sessizlikleri otomatik kesme",
+    "intro": "Sessizlikleri, dolgu sözcüklerini ve hatalı çekimleri algılayıp saniyeler içinde NLE uyumlu kaba kurgu oluşturan araçlar.",
+    "faq": [
+      { "q": "Ücretsiz seçenek var mı?", "a": "auto-editor ücretsiz ve açık kaynaklıdır (Unlicense); Premiere, Resolve ve Final Cut'a dışa aktarır." },
+      { "q": "Ajanlar bunları çalıştırabilir mi?", "a": "auto-editor CLI ve ajan becerisi sunar; TimeBolt MCP listeler." }
+    ]
+  },
+  "captions-shorts": {
+    "title": "Otomatik altyazı, Shorts kesme & kadraj",
+    "keyword": "uzun videoyu AI ile shorts yapma",
+    "intro": "Uzun videoları ve podcast'leri altyazılı dikey kısa kliplere dönüştüren otomatik araçlar — çoğu API ve MCP destekli.",
+    "faq": [
+      { "q": "Hangi klip araçlarında API var?", "a": "OpusClip, Vizard, Submagic, Klap, Reap, Choppity ve Wisecut resmi sayfalarında API belirtir." },
+      { "q": "Ücretsiz planı olanlar hangileri?", "a": "«Ücretsiz plan» filtresi yalnızca fiyat sayfasında ücretsiz paket belirten araçları listeler." }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "İstemden videoya ajanlar (B-roll + seslendirme)",
+    "keyword": "senaryodan AI video ajanı",
+    "intro": "İstem, senaryo veya bağlantıdan sahne, B-roll, seslendirme ve altyazılı ilk kurguyu oluşturan düzenlenebilir ajanlar.",
+    "faq": [
+      { "q": "Bunlar editör mü üretici mi?", "a": "İkisi de: ilk kurguyu üretir, ardından editör veya sohbetle ince ayar yapmanıza imkân verir." }
+    ]
+  },
+  "generative-edit": {
+    "title": "Üretken video kurgusu (çekim içi düzenleme)",
+    "keyword": "AI istemiyle video düzenleme",
+    "intro": "Maske veya anahtar kare olmadan metinle nesne kaldırma, yeniden ışıklandırma ve açı değiştirme yapan modeller.",
+    "faq": [
+      { "q": "Hangileri API veya MCP ile kullanılır?", "a": "Runway Aleph ve Pika API sunar; Pika ve Kling ajanlar için MCP sunucusu listeler." }
+    ]
+  }
+}

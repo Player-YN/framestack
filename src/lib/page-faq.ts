@@ -3,9 +3,9 @@ import { agentAccessInquiry } from "@/lib/agent-inquiry";
 import { cardAutonomyValue, cardControlValues, cardExportValues, cardFreeTierCopy, cardOpenSourceLabel, type CardFactTool } from "@/lib/card-facts";
 import { compareIndexSections, compareSlug, facets, getTool, hubs, tools, toolsInHub } from "@/lib/catalog";
 import { countFacet, type FacetKey } from "@/lib/filter-core";
-import { fl, ui, vl } from "@/lib/labels";
+import { fl, uiText, vl } from "@/lib/labels";
 import { bundlePlans, launchPlans, plans, sponsorPlans } from "@/lib/plans";
-import { sponsorInquiryTerms } from "@/lib/sponsor-inquiry";
+import { getSponsorInquiryTerms } from "@/lib/sponsor-inquiry";
 import type { Locale, Tool } from "@/lib/types";
 
 export type { CardFactTool };
@@ -165,7 +165,7 @@ export function attributeEvidence(tool: Tool, field: string, value: string, evid
 }
 
 export function formatToolAttributeRow(tool: Tool, row: ToolAttributeRow, locale: Locale, evidence: EvidenceLookup): string {
-  if (!row.values.length) return ui.notVerified[locale];
+  if (!row.values.length) return uiText("notVerified", locale);
   const sep = locale === "zh" ? "、" : ", ";
   return row.values
     .map((value) => {
@@ -181,7 +181,7 @@ export function toolFreeTierValue(locale: Locale): string {
 }
 
 export function toolFreeTierText(tool: Pick<Tool, "freeTier">, locale: Locale, evidence?: string): string {
-  if (tool.freeTier !== true) return ui.notVerified[locale];
+  if (tool.freeTier !== true) return uiText("notVerified", locale);
   const label = toolFreeTierValue(locale);
   return evidence ? `✓ ${label}` : label;
 }
@@ -206,7 +206,7 @@ export function formatToolCardFacts(card: ToolPageCard, locale: Locale): string 
   const zh = locale === "zh";
   const parts: string[] = [];
   const control = cardControlValues(card, locale);
-  parts.push(zh ? `控制方式：${control.length ? markedList(control, locale) : ui.notVerified[locale]}` : `Control surface: ${control.length ? markedList(control, locale) : ui.notVerified[locale]}`);
+  parts.push(zh ? `控制方式：${control.length ? markedList(control, locale) : uiText("notVerified", locale)}` : `Control surface: ${control.length ? markedList(control, locale) : uiText("notVerified", locale)}`);
   const autonomy = cardAutonomyValue(card, locale);
   if (autonomy) parts.push(zh ? `自主程度：${autonomy.verified ? `✓ ${autonomy.label}` : autonomy.label}` : `Autonomy: ${autonomy.verified ? `✓ ${autonomy.label}` : autonomy.label}`);
   const exportsShown = cardExportValues(card, locale);
@@ -248,7 +248,7 @@ export function toolPageFaq(input: {
     },
     { q: rowQuestion(fl("freeTier", locale)), a: toolFreeTierText(tool, locale, evidence(tool, "freeTier")) },
     { q: rowQuestion(fl("openSource", locale)), a: toolOpenSourceText(tool, locale) },
-    { q: rowQuestion(fl("agent_features_since", locale)), a: tool.agent_features_since ?? ui.notVerified[locale] },
+    { q: rowQuestion(fl("agent_features_since", locale)), a: tool.agent_features_since ?? uiText("notVerified", locale) },
     { q: rowQuestion(fl("verified_at", locale)), a: tool.verified_at },
   ];
   for (const group of toolAttributeGroups(tool)) {
@@ -658,7 +658,7 @@ function sponsorRulesAnswer(locale: Locale) {
     zh ? "所有赞助位标注「Sponsored」，链接使用 rel=\"sponsored noopener\"。" : "Every paid slot is labeled “Sponsored”; links use rel=\"sponsored noopener\".",
     zh ? "付费内容最多占首屏 30%；未售出的位置显示自然结果。" : "Paid entries take at most 30% of the first screen; unsold slots show organic results.",
     zh ? "赞助与快速收录均不改变工具页官网证据、自然排序或 MCP/API 输出。" : "Paid plans never change official evidence checkmarks, organic ranking, or MCP/API output.",
-    ...sponsorInquiryTerms[locale],
+    ...getSponsorInquiryTerms(locale),
     zh ? "投放或审核前如不符合准入主题，3 个工作日内 100% 原路退款。" : "Creative or tool eligibility is reviewed before launch; ineligible submissions receive a 100% refund within 3 business days.",
   ];
   return `${zh ? "规则与退款保障" : "Rules & refund policy"}. ${lines.join(" ")}`;

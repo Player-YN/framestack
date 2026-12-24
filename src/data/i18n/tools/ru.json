@@ -1,0 +1,272 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere — профессиональный NLE с ИИ-инструментами Generative Extend, автосубтитрами и поиском по материалам.",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool объединяет AI-видео, аватары, озвучку и перевод с облачным MCP-сервером, OpenAPI и плагинами Claude Code/Codex.",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor — бесплатный open-source CLI-редактор для удаления пауз с экспортом в Premiere, Resolve и Final Cut Pro.",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut — AI-плагин для Premiere Pro и DaVinci Resolve для вырезки пауз, субтитров, B-roll и зумов.",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI — открытый API и MCP-сервер для программного создания черновиков CapCut, субтитров и эффектов.",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions (Mirage) сочетает генерацию AI-видео, динамичные субтитры и быстрый монтаж для соцсетей.",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard режет, субтитрирует, рефреймит и монтирует видео по текстовому описанию в браузере или на Mac.",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill превращает Claude Code и Claude Desktop в MIT open-source редактор моушн-графики Remotion.",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI — нативный C++ OpenFX 1.4 плагин для DaVinci Resolve, автоматически отслеживающий и размывающий лица прохожих.",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate — видео-API для автоматизации производства роликов через Zapier, Make, n8n, Node.js и Python.",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "Open-source MCP-сервер (MIT) для DaVinci Resolve Studio, управляющий таймлайном, медиапулом, цветом и рендером через API.",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript делает монтаж видео и аудио таким же простым, как правку текста: запись, транскрибация, MCP и публикация.",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio — браузерный TypeScript-видеоредактор для агентов с рендерингом WebCodecs и программной автоматизацией.",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI собирает черновой монтаж интервью за секунды через чат или подключение к Claude и ChatGPT по MCP.",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut работает внутри Premiere Pro и DaVinci Resolve, автоматизируя паузы, субтитры, зумы и главы.",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling ускоряет монтаж для YouTube, удаляя неудачные дубли, тишину и шум с экспортом в NLE.",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen создаёт профессиональные видео с персональным аватаром и многоязычным дубляжом без пересъёмок.",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames — открытый HTML-видеоредактор (Apache-2.0) для агентов с официальным навыком.",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP — облачный OAuth MCP-сервер, подключающий Claude, ChatGPT, Cursor и VS Code к генерации видео, фото и голоса.",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK встраивает настраиваемый видеоредактор с таймлайном, шаблонами и ИИ в веб- и мобильные приложения.",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI создаёт и редактирует полноценные ролики по промпту или сценарию со сценами, B-roll и озвучкой.",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video автоматизирует выпуск видеорекламы и продуктовых роликов в масштабе на базе JSON-шаблонов.",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing создаёт видеопроекты из одного промпта с совместным монтажом, субтитрами, шаблонами и MCP.",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut — быстрый бесплатный локальный MCP-сервер и CLI для ИИ-агентов на базе FFmpeg, HyperFrames и Python.",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap превращает длинные видео, подкасты и вебинары в готовые TikTok, Reels и Shorts с ИИ-субтитрами и рефреймом.",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI автоматизирует работу с видео, изображениями и аудио через официальные MCP-серверы, CLI-пакеты и плагины для Claude/Cursor.",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP — официальный MIT MCP-сервер для вызова видео Hailuo, TTS и клонирования голоса из Claude Desktop и Cursor.",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip нарезает длинные видео на короткие клипы с экспортом в NLE, публикацией в соцсети и API.",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio превращает кодинг-агента в видеостудию: опишите ролик, и агент соберёт таймлайн и файл.",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika — генеративное видеоприложение с правками по промпту (Pikadditions/Pikaswaps), API и MCP-сервером.",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP (adb-mcp) — MIT MCP-сервер, позволяющий ИИ-агентам управлять Adobe Premiere Pro через UXP-плагин.",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap превращает длинные видео и интервью в клипы, анимированные субтитры и дубляж с полной автоматизацией через API, CLI и MCP.",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut автоматически удаляет тишину на Mac, Windows и Linux с быстрым экспортом в NLE.",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion — программный React/TypeScript видео-фреймворк для рендера MP4 и моушн-графики с официальными Agent Skills и MCP.",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway (Gen-4.5 и Aleph) предлагает генеративный монтаж в кадре (удаление объектов, свет, камера) через веб, API и MCP.",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack — облачное API видеомонтажа и рендеринга для сборки многодорожечных таймлайнов через JSON или MCP.",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says обеспечивает точную транскрибацию, субтитры и перевод с интеграцией в Premiere, FCPX, Avid и Resolve.",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu — локальный редактор чернового монтажа тревел-видео на Mac Apple Silicon с главами и нарезкой в бит музыки.",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic усиливает короткие видео динамичными ИИ-субтитрами, автоматическим B-roll и API.",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia превращает сценарии и слайды в многоязычные обучающие видео с ИИ-аватарами через веб-студию и API.",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt за секунды вырезает тишину, слова-паразиты и брак с точным контролем звуковой волны и поддержкой MCP.",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs предоставляет корпоративный мультимодальный видео-ИИ для поиска, анализа и понимания видео через API и MCP.",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard автоматически нарезает длинные ролики на вирусные клипы и предоставляет API для разработчиков.",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan (Wan2.2 MoE) — открытое семейство моделей (Apache-2.0) для генерации видео из текста и фото с контролем света.",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut — бесплатный open-source AI-видеоредактор (macOS, Windows, Linux), полностью управляемый по MCP.",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

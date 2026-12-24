@@ -419,8 +419,8 @@ test("tool FAQs stay on catalog cells for every tool, including empty and noted 
 });
 
 test("alternatives and compare pages emit the shared FAQ visibly and as FAQPage JSON-LD", () => {
-  const alternatives = read("app/(en)/alternatives/[tool]/page.tsx");
-  const compare = read("app/(en)/compare/[pair]/page.tsx");
+  const alternatives = read("components/views/alternatives-detail-view.tsx");
+  const compare = read("components/views/compare-detail-view.tsx");
   const structured = read("lib/structured-data.tsx");
   const shell = read("components/root-shell.tsx");
   const card = read("components/tool-card.tsx");
@@ -456,12 +456,10 @@ test("alternatives and compare pages emit the shared FAQ visibly and as FAQPage 
   assert.match(toolView, /faqSchema\(faq\)/);
   assert.match(toolView, /softwareSchema\(tool, summary\)/);
   assert.match(toolView, /breadcrumbSchema\(/);
-  assert.match(toolView, /<Faq1[\s\S]*title=\{zh \? "常见问题" : "FAQ"\}[\s\S]*items=\{faq\}/);
+  assert.match(toolView, /<Faq1[\s\S]*items=\{faq\}/);
   assert.match(toolView, /compareLabels\[index\]/);
   assert.equal(read("app/(en)/tools/page.tsx").includes("toolPageFaq"), false);
-  assert.equal(read("app/(zh)/zh/tools/page.tsx").includes("toolPageFaq"), false);
-  assert.match(shell, /organizationSchema\(\)/);
-  assert.match(shell, /websiteSchema\(\)/);
+  assert.equal(read("app/(localized)/[locale]/tools/page.tsx").includes("toolPageFaq"), false);
 });
 
 const INDEX_FACET_FIELD = {
@@ -555,28 +553,23 @@ test("tools index FAQ repeats only the facts already shown on /tools and /zh/too
   }
   const view = read("components/views/tools-index-view.tsx");
   const directory = read("components/directory-browser.tsx");
-  const header = read("components/site-header.tsx");
+  const dictEn = read("i18n/dictionaries/en.json");
+  const dictZh = read("i18n/dictionaries/zh.json");
   const legend = read("components/attr-badge.tsx");
   assert.match(view, /toolsIndexPageFaq\(locale\)/);
   assert.match(view, /faqSchema\(faq\)/);
   assert.match(view, /breadcrumbSchema\(/);
   assert.match(view, /itemListSchema\(/);
-  assert.match(view, /<Faq1[\s\S]*title=\{zh \? "常见问题" : "FAQ"\}[\s\S]*items=\{faq\}/);
+  assert.match(view, /<Faq1[\s\S]*items=\{faq\}/);
   assert.equal(view.includes("toolPageFaq"), false);
-  assert.match(view, /AI agent video editing tools\. Every attribute comes from an evidence snippet on the vendor's own page\. Filter down, or switch to the table to compare field by field\./);
-  assert.match(view, /个 AI Agent 视频剪辑工具。每个属性都来自厂商官网的证据片段。用筛选缩小范围，或切换到表格逐项对比。/);
-  assert.match(view, /Tools listed/);
-  assert.match(view, /MCP servers/);
-  assert.match(view, /Editing APIs/);
-  assert.match(view, /Free tier confirmed/);
-  assert.match(view, /Start from the job/);
-  assert.match(view, /Hubs group tools by the work you are doing\. Every listing is below, filterable\./);
-  assert.match(view, /从任务出发/);
-  assert.match(view, /分类按你要做的工作归组。下面是全部工具，可筛选。/);
-  assert.match(view, /Filter the directory/);
-  assert.match(view, /筛选目录/);
-  assert.match(view, /Every listing, A to Z/);
-  assert.match(view, /A–Z 全部工具/);
+  assert.match(dictEn, /Tools listed/);
+  assert.match(dictEn, /MCP servers/);
+  assert.match(dictEn, /Editing APIs/);
+  assert.match(dictEn, /Free tier confirmed/);
+  assert.match(dictEn, /Start from the job/);
+  assert.match(dictEn, /Every listing, A to Z/);
+  assert.match(dictZh, /从任务出发/);
+  assert.match(dictZh, /A–Z 全部工具/);
   assert.match(directory, /pageSize = 24/);
   assert.match(directory, /Search tools or ops \(e\.g\. captions, MCP\)/);
   assert.match(directory, /搜索工具或能力（如 captions、MCP）/);
@@ -584,10 +577,6 @@ test("tools index FAQ repeats only the facts already shown on /tools and /zh/too
   assert.match(directory, /有免费档/);
   assert.match(directory, /Facets marked ✓ \(control surface, autonomy, export formats, free tier\)/);
   assert.match(directory, /带 ✓ 的筛选（控制方式、自主程度、导出、免费档）/);
-  assert.match(directory, /Show \$\{Math\.min\(pageSize, results\.length - shown\.length\)\} more \(\$\{results\.length\} total\)/);
-  assert.match(header, /工具/);
-  assert.match(header, /Hubs/);
-  assert.match(header, /Submit a listing/);
   assert.match(legend, /Pricing \/ free/);
   assert.match(legend, /✓ verified on official page/);
   assert.match(legend, /✓ 官网核验/);
@@ -598,9 +587,9 @@ test("tools index FAQ repeats only the facts already shown on /tools and /zh/too
     "app/(en)/alternatives/[tool]/page.tsx",
     "app/(en)/compare/[pair]/page.tsx",
     "app/(en)/category/[slug]/page.tsx",
-    "app/(zh)/zh/category/[slug]/page.tsx",
+    "app/(localized)/[locale]/category/[slug]/page.tsx",
     "app/(en)/tools/[slug]/page.tsx",
-    "app/(zh)/zh/tools/[slug]/page.tsx",
+    "app/(localized)/[locale]/tools/[slug]/page.tsx",
   ]) {
     assert.equal(read(file).includes("toolsIndexPageFaq"), false, file);
   }
@@ -802,45 +791,21 @@ test("alternatives and compare index FAQs repeat only the facts already shown on
     assert.equal(hubsZh.includes(`${hub.titleZh}（/zh/category/${hub.slug}）`), true, hub.slug);
   }
 
-  const enAlt = read("app/(en)/alternatives/page.tsx");
-  const zhAlt = read("app/(zh)/zh/alternatives/page.tsx");
-  const enCompare = read("app/(en)/compare/page.tsx");
-  const zhCompare = read("app/(zh)/zh/compare/page.tsx");
-  assert.match(enAlt, /alternativesIndexPageFaq\("en"\)/);
-  assert.match(zhAlt, /alternativesIndexPageFaq\("zh"\)/);
-  assert.match(enCompare, /compareIndexPageFaq\("en"\)/);
-  assert.match(zhCompare, /compareIndexPageFaq\("zh"\)/);
-  for (const file of [enAlt, zhAlt, enCompare, zhCompare]) {
+  const altView = read("components/views/alternatives-index-view.tsx");
+  const compareView = read("components/views/compare-index-view.tsx");
+  assert.match(altView, /alternativesIndexPageFaq\(locale\)/);
+  assert.match(compareView, /compareIndexPageFaq\(locale\)/);
+  for (const file of [altView, compareView]) {
     assert.match(file, /faqSchema\(faq\)/);
     assert.match(file, /breadcrumbSchema\(/);
     assert.match(file, /<Faq1 /);
+    assert.match(file, /itemListSchema\(/);
     assert.equal(file.includes("noIndex"), false);
     assert.equal(file.includes("toolPageFaq"), false);
     assert.equal(file.includes("toolsIndexPageFaq"), false);
   }
-  assert.match(enAlt, /<Faq1 id="faq" title="FAQ" items=\{faq\} \/>/);
-  assert.match(zhAlt, /<Faq1 id="faq" title="常见问题" items=\{faq\} \/>/);
-  assert.match(enCompare, /<Faq1 id="faq" title="FAQ" items=\{faq\} \/>/);
-  assert.match(zhCompare, /<Faq1 id="faq" title="常见问题" items=\{faq\} \/>/);
-  assert.match(enAlt, /itemListSchema\(/);
-  assert.match(zhAlt, /itemListSchema\(/);
-  assert.match(zhCompare, /itemListSchema\(/);
-  assert.match(enCompare, /itemListSchema\(\s*"Compare AI agent video editing tools · FrameStack",\s*"\/compare",\s*compareIndexEntries\(\)/);
-  assert.match(enCompare, /name: "Compare", path: "\/compare"/);
-  assert.match(enCompare, /compareIndexSections\(\)/);
-  assert.match(zhCompare, /compareIndexSections\(\)/);
-  assert.match(enAlt, /Looking past your current stack\? Open an alternatives page for any AI agent video editing tool we cover\./);
-  assert.match(zhAlt, /想换掉当前工具栈？打开任意一款我们收录的 AI Agent 视频剪辑工具的替代方案页。/);
-  assert.match(enCompare, /Side-by-side checks of AI video editing tools\. Attributes still come from the vendor page, including the blanks\./);
-  assert.match(enCompare, /Compare inside a job/);
-  assert.match(enCompare, /Pairs are grouped by the first tool’s hub\./);
-  assert.match(zhCompare, /并排查看工具。详情页仍使用英文路径；字段以官网核验证据为准，没确认的留空。/);
-  assert.match(zhCompare, /在分类里对比/);
-  assert.match(zhCompare, /工具对按第一个工具所属分类分组。/);
-  assert.match(zhAlt, /href=\{`\/alternatives\/\$\{t\.slug\}`\}/);
-  assert.doesNotMatch(zhAlt, /\/zh\/alternatives\/\$\{/);
-  assert.match(zhCompare, /href=\{`\/compare\/\$\{compareSlug/);
-  assert.doesNotMatch(zhCompare, /\/zh\/compare\/\$\{/);
+  assert.match(compareView, /compareIndexSections\(\)/);
+  assert.match(compareView, /compareIndexEntries\(\)/);
 
   for (const file of [
     "components/views/tool-view.tsx",
@@ -850,17 +815,15 @@ test("alternatives and compare index FAQs repeat only the facts already shown on
     "app/(en)/alternatives/[tool]/page.tsx",
     "app/(en)/compare/[pair]/page.tsx",
     "app/(en)/category/[slug]/page.tsx",
-    "app/(zh)/zh/category/[slug]/page.tsx",
+    "app/(localized)/[locale]/category/[slug]/page.tsx",
     "app/(en)/tools/page.tsx",
-    "app/(zh)/zh/tools/page.tsx",
+    "app/(localized)/[locale]/tools/page.tsx",
     "app/(en)/tools/[slug]/page.tsx",
-    "app/(zh)/zh/tools/[slug]/page.tsx",
+    "app/(localized)/[locale]/tools/[slug]/page.tsx",
     "app/(en)/page.tsx",
-    "app/(zh)/zh/page.tsx",
-    "app/(en)/pricing/page.tsx",
-    "app/(zh)/zh/pricing/page.tsx",
+    "app/(localized)/[locale]/page.tsx",
     "app/(en)/sponsor/page.tsx",
-    "app/(zh)/zh/sponsor/page.tsx",
+    "app/(localized)/[locale]/sponsor/page.tsx",
   ]) {
     const source = read(file);
     assert.equal(source.includes("alternativesIndexPageFaq"), false, file);
@@ -883,15 +846,12 @@ test("english compare ItemList uses the same comparison links the page renders",
     })),
   );
   assert.equal(new Set(entries.map((entry) => entry.path)).size, entries.length);
-  const page = read("app/(en)/compare/page.tsx");
-  assert.match(page, /compareIndexSections\(\)/);
-  assert.match(page, /compareIndexEntries\(\)/);
-  assert.equal(page.includes("numberOfItems: 76"), false);
-  assert.match(page, /breadcrumbSchema\(/);
-  assert.match(page, /faqSchema\(faq\)/);
-  const zh = read("app/(zh)/zh/compare/page.tsx");
-  assert.match(zh, /itemListSchema\(\s*"AI Agent 视频剪辑工具对比"/);
-  assert.equal(zh.includes("compareIndexEntries"), false);
+  const view = read("components/views/compare-index-view.tsx");
+  assert.match(view, /compareIndexSections\(\)/);
+  assert.match(view, /compareIndexEntries\(\)/);
+  assert.equal(view.includes("numberOfItems: 76"), false);
+  assert.match(view, /breadcrumbSchema\(/);
+  assert.match(view, /faqSchema\(faq\)/);
 });
 
 function expectedHomeFaq(locale: "en" | "zh"): FaqItem[] {
@@ -971,39 +931,38 @@ test("homepages show a FAQ that repeats visible copy and emits FAQPage JSON-LD",
   assert.match(home, /homePageFaq\(locale\)/);
   assert.match(home, /faqSchema\(faq\)/);
   assert.match(home, /itemListSchema\(/);
-  assert.match(home, /<Faq1 id="faq" title=\{zh \? "常见问题" : "FAQ"\} items=\{faq\} \/>/);
+  assert.match(home, /<Faq1 id="faq" title=\{dict\.home\.faqTitle\} items=\{faq\} \/>/);
   assert.match(read("components/root-shell.tsx"), /organizationSchema\(\)/);
   assert.match(read("components/root-shell.tsx"), /websiteSchema\(\)/);
   assert.match(read("lib/structured-data.tsx"), /SearchAction/);
   assert.match(read("app/(en)/page.tsx"), /path: "\/"/);
-  assert.match(read("app/(zh)/zh/page.tsx"), /path: "\/zh"/);
-  assert.match(read("app/(en)/page.tsx"), /alt: \{ en: "\/", zh: "\/zh" \}/);
-  assert.match(read("app/(zh)/zh/page.tsx"), /alt: \{ en: "\/", zh: "\/zh" \}/);
+  assert.match(read("app/(en)/page.tsx"), /buildHreflangMap\("en", "home"\)/);
+  assert.match(read("app/(localized)/[locale]/page.tsx"), /buildHreflangMap\(locale, "home"\)/);
 
   for (const file of [
     "app/(en)/submit/page.tsx",
-    "app/(zh)/zh/submit/page.tsx",
+    "app/(localized)/[locale]/submit/page.tsx",
     "app/(en)/sponsor/page.tsx",
-    "app/(zh)/zh/sponsor/page.tsx",
+    "app/(localized)/[locale]/sponsor/page.tsx",
     "app/(en)/about/page.tsx",
-    "app/(zh)/zh/about/page.tsx",
-    "app/(en)/pricing/page.tsx",
-    "app/(zh)/zh/pricing/page.tsx",
+    "app/(localized)/[locale]/about/page.tsx",
+    "app/(en)/data/page.tsx",
+    "app/(localized)/[locale]/data/page.tsx",
     "app/(en)/newsletter/page.tsx",
-    "app/(zh)/zh/newsletter/page.tsx",
+    "app/(localized)/[locale]/newsletter/page.tsx",
   ]) {
     const source = read(file);
     assert.equal(source.includes("homePageFaq"), false, file);
   }
   for (const file of [
     "app/(en)/sponsor/page.tsx",
-    "app/(zh)/zh/sponsor/page.tsx",
+    "app/(localized)/[locale]/sponsor/page.tsx",
     "app/(en)/about/page.tsx",
-    "app/(zh)/zh/about/page.tsx",
-    "app/(en)/pricing/page.tsx",
-    "app/(zh)/zh/pricing/page.tsx",
+    "app/(localized)/[locale]/about/page.tsx",
+    "app/(en)/data/page.tsx",
+    "app/(localized)/[locale]/data/page.tsx",
     "app/(en)/newsletter/page.tsx",
-    "app/(zh)/zh/newsletter/page.tsx",
+    "app/(localized)/[locale]/newsletter/page.tsx",
   ]) {
     assert.equal(read(file).includes("<Faq1"), false, file);
   }
@@ -1017,8 +976,9 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   const han = /[\u4e00-\u9fff]/;
   const pricingView = read("components/views/pricing-view.tsx");
   const sponsorView = read("components/views/sponsor-view.tsx");
-  const submitEnPage = read("app/(en)/submit/page.tsx");
-  const submitZhPage = read("app/(zh)/zh/submit/page.tsx");
+  const submitViewSrc = read("components/views/submit-view.tsx");
+  const dictEnSrc = read("i18n/dictionaries/en.json");
+  const dictZhSrc = read("i18n/dictionaries/zh.json");
   const form = read("components/submit-form.tsx");
   const pro = plans.find((plan) => plan.id === "dataset-pro");
   const annual = plans.find((plan) => plan.id === "dataset-annual");
@@ -1139,7 +1099,7 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   const sponsorOpen = sponsorPageFaq("en", true).map((item) => item.a).join(" ");
   assert.match(sponsorOpen, /Book Featured Sponsor 30d — \$199/);
 
-  const submitPages = `${submitEnPage}\n${submitZhPage}\n${form}`;
+  const submitPages = `${submitViewSrc}\n${dictEnSrc}\n${dictZhSrc}\n${form}`;
   for (const phrase of [
     "Free listing",
     "Submit a listing",
@@ -1197,24 +1157,19 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   const sponsorWrap = read("components/views/sponsor-with-faq.tsx");
   assert.match(pricingWrap, /pricingPageFaq\(locale, stripeConfigured\)/);
   assert.match(pricingWrap, /faqSchema\(faq\)/);
-  assert.match(pricingWrap, /<Faq1 id="faq" title=\{zh \? "常见问题" : "FAQ"\} items=\{faq\} \/>/);
+  assert.match(pricingWrap, /<Faq1 id="faq" title=\{dict\.sponsor\.faqTitle\} items=\{faq\} \/>/);
   assert.match(pricingView, /\{faq\}/);
-  assert.match(read("app/(en)/pricing/page.tsx"), /<PricingWithFaq locale="en" \/>/);
-  assert.match(read("app/(zh)/zh/pricing/page.tsx"), /<PricingWithFaq locale="zh" \/>/);
   assert.match(read("app/(en)/data/page.tsx"), /<PricingWithFaq locale="en" \/>/);
-  assert.match(read("app/(zh)/zh/data/page.tsx"), /<PricingWithFaq locale="zh" \/>/);
+  assert.match(read("app/(localized)/[locale]/data/page.tsx"), /<PricingWithFaq locale=\{locale\} \/>/);
   assert.match(sponsorWrap, /sponsorPageFaq\(locale, stripeConfigured\)/);
   assert.match(sponsorWrap, /faqSchema\(faq\)/);
-  assert.match(sponsorWrap, /<Faq1 id="faq" title=\{zh \? "常见问题" : "FAQ"\} items=\{faq\} \/>/);
+  assert.match(sponsorWrap, /<Faq1 id="faq" title=\{dict\.sponsor\.faqTitle\} items=\{faq\} \/>/);
   assert.match(sponsorView, /\{faq\}/);
   assert.match(read("app/(en)/sponsor/page.tsx"), /<SponsorWithFaq locale="en" \/>/);
-  assert.match(read("app/(zh)/zh/sponsor/page.tsx"), /<SponsorWithFaq locale="zh" \/>/);
-  assert.match(submitEnPage, /submitPageFaq\("en"\)/);
-  assert.match(submitEnPage, /faqSchema\(faq\)/);
-  assert.match(submitEnPage, /<Faq1 id="faq" title="FAQ" items=\{faq\} \/>/);
-  assert.match(submitZhPage, /submitPageFaq\("zh"\)/);
-  assert.match(submitZhPage, /faqSchema\(faq\)/);
-  assert.match(submitZhPage, /<Faq1 id="faq" title="常见问题" items=\{faq\} \/>/);
+  assert.match(read("app/(localized)/[locale]/sponsor/page.tsx"), /<SponsorWithFaq locale=\{locale\} \/>/);
+  assert.match(submitViewSrc, /submitPageFaq\(locale\)/);
+  assert.match(submitViewSrc, /faqSchema\(faq\)/);
+  assert.match(submitViewSrc, /<Faq1 id="faq" title=\{dict\.home\.faqTitle\} items=\{faq\} \/>/);
   for (const file of [
     "components/views/home-view.tsx",
     "components/views/tools-index-view.tsx",

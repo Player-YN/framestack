@@ -1,6 +1,7 @@
 import toolsJson from "@/data/tools.json" with { type: "json" };
 import compareConfig from "@/data/compare-config.json" with { type: "json" };
 import { hubs } from "@/data/hubs";
+import { getToolTranslation } from "@/i18n/tool-overlays";
 import { isAffiliateTool } from "@/lib/affiliates";
 import { marketIndexablePaths } from "@/lib/markets";
 import type { ComparePair, Hub, Locale, Tool } from "@/lib/types";
@@ -149,28 +150,10 @@ export function toCompact(tool: Tool, locale: Locale): CompactTool {
   if (hasEvidence(tool, "autonomy")) ev.push("autonomy");
   if (hasEvidence(tool, "freeTier")) ev.push("freeTier");
   const thumb = thumbUrl(tool);
-  const searchHay = [
-    tool.name,
-    tool.slug,
-    tool.summary,
-    tool.summaryZh ?? "",
-    hostOf(tool.url),
-    ...tool.categories,
-    ...tool.controlSurface,
-    ...tool.editOps,
-    ...tool.exports,
-    ...tool.hosting,
-    ...tool.pricingModel,
-    tool.freeTier === true ? "free free tier" : "",
-    tool.openSource ? `open source oss ${tool.license ?? ""}` : "",
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .slice(0, 700);
   return {
     slug: tool.slug,
     name: tool.name,
-    search: searchHay,
+    categories: tool.categories,
     controlSurface: tool.controlSurface,
     autonomy: tool.autonomy,
     editOps: tool.editOps,
@@ -230,7 +213,25 @@ export function enSummary(tool: Tool): string {
 }
 
 export function summaryFor(tool: Tool, locale: Locale): string {
-  return clampWords(locale === "zh" ? zhSummary(tool) : enSummary(tool), 200);
+  if (locale !== "en") {
+    const translated = getToolTranslation(tool.slug, locale)?.summary?.trim();
+    if (translated) return clampWords(translated, 200);
+    if (locale === "zh") return clampWords(zhSummary(tool), 200);
+  }
+  return clampWords(enSummary(tool), 200);
+}
+
+/** Deterministic priority ranking for SSG prebuild & tier-capped indexation. */
+export function topPriorityToolSlugs(limit?: number): string[] {
+  const ranked = tools
+    .toSorted(
+      (a, b) =>
+        comparePriorityRank(b) - comparePriorityRank(a) ||
+        score(b) - score(a) ||
+        a.slug.localeCompare(b.slug),
+    )
+    .map((t) => t.slug);
+  return typeof limit === "number" ? ranked.slice(0, limit) : ranked;
 }
 
 /* ---------- compare / alternatives ---------- */

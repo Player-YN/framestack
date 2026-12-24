@@ -29,7 +29,7 @@ const BRAND_PROFILES: Record<string, BrandProfile> = {
     knowledge: [
       "Site: FrameStack (https://framestack.tools) — evidence-verified directory of AI video editing tools, MCP servers, APIs, CLI workflows, and agent skills.",
       "Submit a tool: https://framestack.tools/submit (Free editorial queue with rel='nofollow ugc', monthly batches; adding the optional badge at https://framestack.tools/badge moves eligible free submissions to the weekly/daily fast lane).",
-      "Paid tiers (all one-time, zero auto-renew): Express Dofollow ($29), Launch & GEO Pack ($49 — <5 min automated publish, permanent dofollow, bilingual EN+ZH card, framestack-mcp sync, IndexNow ping), Category Sponsor ($89/30d), Featured Sponsor ($149-$199/30d, max 2 site-wide), Launch Surge Bundle ($299), Quarterly Pass ($499/90d), Agency 5-Pack ($179), Pro Dataset ($49) / Annual ($129).",
+      "Paid tiers (all one-time, zero auto-renew): Express Dofollow ($29, or $19 claim/OTO), Launch & GEO Pack ($49 — <5 min automated publish, permanent dofollow, multilingual rich card, framestack-mcp sync, IndexNow ping), Category Sponsor ($89/30d), Featured Sponsor ($199/30d, max 2 site-wide), Launch Surge Bundle ($299), Quarterly Pass ($499/90d), Agency 5-Pack ($179), Pro Dataset ($49) / Annual ($129).",
       "Sponsor & pricing details: https://framestack.tools/sponsor and https://framestack.tools/data.",
       "Refund policy: https://framestack.tools/terms#review-policy (100% refund if ineligible or SLA missed; NEVER promise or issue a refund automatically — escalate to human).",
     ].join("\n"),

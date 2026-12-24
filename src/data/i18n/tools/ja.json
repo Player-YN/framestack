@@ -1,0 +1,272 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere は Generative Extend、音声文字起こし字幕、メディア検索、音声強調などの AI 機能を備えたプロ標準 NLE です。",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool は AI 動画・アバター・吹き替え・翻訳プラットフォームで、ホスト型 MCP サーバー（openapi.akool.com/mcp/v1）と OpenAPI を提供します。",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor は無音カットや音声ベースの自動ラフカットを行う無料オープンソース CLI エディタで、Premiere・Resolve・Final Cut へ直接書き出せます。",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut は Premiere Pro と DaVinci Resolve 内で無音カット、自動字幕、B-roll、ズームを自動実行できる AI プラグインです。",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI は AI エージェントが CapCut・剪映のドラフト生成、字幕、エフェクト、マルチトラック編集を自動実行できるオープンソース API & MCP です。",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions（Mirage）は企画から撮影・AI 編集・ダイナミック字幕まで一貫してSNS向け動画を作成できる AI 動画エディタです。",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard は編集内容を文章で指示するだけでカット、字幕、リフレーム、合成をブラウザや Mac 上で行う AI 動画エディタです。",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill は Claude Code や Claude Desktop を Remotion モーショングラフィックス編集環境に変える MIT オープンソーススキルです。",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI は DaVinci Resolve（Win64/Apple Silicon）上で通行人の顔を自動追跡・ぼかし処理する純 C++ OpenFX 1.4 プラグインです。",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate は Zapier・Make・n8n や Node.js・Python などのコードからテンプレート動画を自動生成できる動画 API です。",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "DaVinci Resolve Studio 向けのオープンソース（MIT）MCP サーバー。公式スクリプト API 経由でタイムライン編集、メディアプール、カラー/レンダリングを操作できます。",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript は文字起こしテキストを編集する感覚で動画・音声をカットできる AI エディタ。収録・文字起こし・編集・公開を一気通貫で行えます。",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio は WebCodecs レンダリングと TypeScript によるプログラマティック編集を備えた、エージェント対応ブラウザ動画エディタです。",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI はインタビュー素材を読み込んでチャットまたは MCP（Claude/ChatGPT 連携）で数秒のラフカットを生成できるプロ向け AI 動画エディタです。",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut は Premiere Pro と DaVinci Resolve 上で動作し、無音除去・字幕・ズームカット・チャプター作成を自動化する AI プラグインです。",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling は YouTube クリエイター向けに NG テイク・無音・フィラー・背景ノイズを自動カットし NLE へ書き出せる AI 編集ソフトです。",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen はパーソナルアバターと多言語音声・動画翻訳でプレゼン動画やマーケティング動画を撮影なしで制作できる AI 動画プラットフォームです。",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames は HTML ベースで Apache-2.0 オープンソース、公式 Agent Skill（npx skills add heygen-com/hyperframes）を備えたエージェント向け動画エディタです。",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP は Claude・ChatGPT・Cursor・VS Code から動画・画像・音声生成ツールを呼び出せるホスト型 OAuth MCP サーバーです。",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK は Web・モバイルアプリにタイムライン編集・テンプレート・AI 自動化機能を組み込めるクロスプラットフォーム動画エディタ SDK です。",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI はテキスト指示や台本からシーン・B-roll・ナレーション付き動画を自動作成・編集できる AI 動画エージェントです。",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video はテンプレートと変数で動画広告や SNS ストーリーを大量自動生成できるクラウド動画 API & MCP 対応サービスです。",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing は 1 つのプロンプトから動画プロジェクトを生成し、共同編集・字幕・テンプレート・MCP 連携を行えるクラウド動画エディタです。",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut は FFmpeg と HyperFrames を安全に扱えるローカル高速・無料の AI エージェント向け動画編集 MCP サーバー＆CLI です。",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap は長尺動画・ポッドキャスト・ウェビナーから AI 字幕とスマートリフレーム付きの TikTok・Reels・YouTube Shorts をワンクリック生成します。",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI は公式 MCP サーバー、CLI パッケージ、Claude/Cursor プラグイン経由で画像・動画・音声・Element 編集を提供するグローバル/中国対応プラットフォームです。",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP は Claude Desktop・Cursor・Windsurf から MiniMax Hailuo 動画生成、TTS、音声クローンを呼び出せる公式 MIT MCP サーバーです。",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip は長尺動画からバイラル性の高いショートクリップを AI 抽出し、複数 SNS への公開と API 連携に対応します。",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio は自然言語の指示からコーディングエージェントがタイムラインを記述し動画を書き出せるエージェント向け動画スタジオです。",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika は Pikadditions・Pikaswaps によるプロンプト編集に加え、開発者向け API と MCP サーバーを提供する生成 AI 動画アプリです。",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP（adb-mcp）は UXP プラグイン経由で AI エージェントが Adobe Premiere Pro のタイムラインやクリップを操作できる MIT ライセンスの MCP サーバーです。",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap は長尺動画やウェビナーからショートクリップ、アニメーション字幕、多言語吹き替えを自動生成し、API・CLI・MCP で全工程を自動化できる AI 動画エディタです。",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut は Mac・Windows・Linux で動画の無音区間を自動カットし、NLE タイムラインへ高速に引き継げるデスクトップツールです。",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion は TypeScript と React コードで MP4 動画やモーショングラフィックスを生成するプログラマティック動画フレームワークで、公式 Agent Skills と MCP を備えます。",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway（Gen-4.5 & Aleph）はプロンプト指示による物体除去・リライト・カメラワーク変更と生成動画制作を Web・API・ホスト型 MCP で提供します。",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack は JSON ペイロードまたはホスト型 MCP を通じてマルチトラック編集・字幕・テンプレート合成を自動化するクラウド動画 API です。",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says は高精度な文字起こし・字幕・翻訳を提供し、Premiere Pro・Final Cut Pro・Avid・DaVinci Resolve と連携するプロ向けツールです。",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu は Apple Silicon Mac 向けの旅行動画ラフカットエディタ。ローカル処理で章立て・ビート同期カット・対話修正を行います。",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic はダイナミック AI 字幕、自動 B-roll 挿入、スマートカットでショート動画の完成度を高める編集ツールです。",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia は台本やスライドから多言語アバター動画を生成するエンタープライズ向け AI 動画プラットフォーム＆API です。",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt は無音・フィラー・NG テイクを自動検出し、1 時間の動画を十数秒でジャンプカット編集できるツール。MCP 連携にも対応します。",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs は映像・音声・言語を横断して動画検索・分析・理解を行うエンタープライズ向けマルチモーダル動画 AI API です。",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard は長尺動画を AI で SNS 向けショート動画へ自動変換し、開発者向け API でもワークフロー連携できます。",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan（Wan2.2 MoE）はテキスト/画像からの動画生成とシネマティック照明制御を提供する Apache-2.0 オープンウェイト動画モデル群です。",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut は macOS・Windows・Linux 向けの無料オープンソース AI 動画エディタで、任意の MCP クライアントからタイムライン全体を操作できます。",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

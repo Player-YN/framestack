@@ -1,0 +1,272 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere, Generative Extend, sesten altyazı ve medya araması gibi AI özelliklerine sahip profesyonel NLE'dir.",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool AI video, avatar ve çeviri platformudur; barındırılan MCP sunucusu, OpenAPI ve Claude Code/Codex eklentileri içerir.",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor ücretsiz açık kaynaklı CLI editörüdür; sessizlikleri otomatik keser ve Premiere, Resolve, Final Cut'a aktarır.",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut, Premiere Pro ve DaVinci Resolve içinde sessizlik kesme, altyazı, B-roll ve yakınlaştırma yapan AI eklentisidir.",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI, ajanların programatik olarak CapCut taslağı, altyazı ve efekt üretmesini sağlayan açık kaynak API & MCP'dir.",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions (Mirage) AI video üretimi, dinamik altyazılar ve hızlı sosyal medya kurgusunu tek uygulamada birleştirir.",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard tarayıcıda veya Mac'te metin talimatlarıyla kesme, altyazı, kadraj ve birleştirme işlemlerini otomatik yapar.",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill, Claude Code ve Claude Desktop'ı MIT lisanslı Remotion hareketli grafik editörüne dönüştürür.",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI, DaVinci Resolve'da yoldan geçenlerin yüzlerini otomatik takip edip bulanıklaştıran saf C++ OpenFX 1.4 eklentisidir.",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate, Zapier, Make, n8n, Node.js ve Python ile otomatik video üretimi sağlayan bulut video API'sidir.",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "DaVinci Resolve Studio için MIT açık kaynaklı MCP sunucusu; betik API'siyle zaman çizelgesi, medya ve render yönetir.",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript video ve ses kurgusunu metin düzenlemek kadar kolaylaştırır; kayıt, deşifre, MCP ve yayınlamayı birleştirir.",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio, WebCodecs render ve TypeScript zaman çizelgesi otomasyonu sunan ajan uyumlu tarayıcı video editörüdür.",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI röportajları içeri alıp sohbet veya Claude/ChatGPT MCP bağlantısıyla saniyeler içinde kaba kurgu çıkarır.",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut, Premiere Pro ve DaVinci Resolve içinde sessizlik temizleme, altyazı, yakınlaştırma ve bölümleme işlemlerini otomatikleştirir.",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling YouTube üreticileri için hatalı çekimleri, sessizlikleri ve arka plan gürültüsünü kesip NLE'ye dışa aktarır.",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen kişisel avatarlar ve çok dilli dublajla yeniden çekim yapmadan profesyonel AI videolar üretir.",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames, resmi ajan becerisi sunan HTML tabanlı Apache-2.0 açık kaynaklı ajan video editörüdür.",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP, Claude, ChatGPT, Cursor ve VS Code'u video, görsel ve ses üretimine bağlayan barındırılan OAuth MCP sunucusudur.",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK web ve mobil uygulamalara zaman çizelgesi, şablon ve AI otomasyonu içeren özelleştirilebilir video editörü gömer.",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI metin istemi veya senaryodan sahne, B-roll, seslendirme ve altyazılı tam videolar üretir.",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video, JSON şablonları ve değişkenlerle video reklamları ve ürün videolarını ölçekli biçimde otomatik üretir.",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing tek istemden tam video projeleri oluşturur; ekip kurgusu, altyazı, şablon ve MCP desteği sunar.",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut, FFmpeg, HyperFrames ve Python tabanlı hızlı, ücretsiz ve yerel AI video kurgu MCP sunucusu ve CLI'sidir.",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap uzun videoları, podcast'leri ve webinarları tek tıkla AI altyazı ve akıllı kadrajla TikTok, Reels ve Shorts'a çevirir.",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI, resmi MCP sunucuları, CLI paketleri ve Claude/Cursor eklentileriyle video, görsel ve ses iş akışları sunar.",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP, Claude Desktop ve Cursor'dan Hailuo video üretimi, TTS ve ses klonlamayı çağıran resmi MIT MCP sunucusudur.",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip uzun videolardan viral kısa klipler çıkarır; NLE dışa aktarma, sosyal paylaşım ve API sunar.",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio kodlama ajanınızı video stüdyosuna dönüştürür: videoyu tarif edin, ajan zaman çizelgesini oluştursun.",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika, istem tabanlı düzenleme (Pikadditions/Pikaswaps), API ve MCP sunucusu sunan üretken video uygulamasıdır.",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP (adb-mcp), AI ajanlarının UXP eklentisiyle Adobe Premiere Pro'yu yönetmesini sağlayan MIT MCP sunucusudur.",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap uzun videoları kliplere, animasyonlu altyazılara ve dublajlı sürümlere dönüştürür; API, CLI ve MCP ile tamamen otomatikleşir.",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut Mac, Windows ve Linux'ta sessizlikleri otomatik kaldırıp NLE zaman çizelgesine hızla aktarır.",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion, TypeScript ve React koduyla MP4 ve hareketli grafik üreten, resmi Agent Skills ve MCP destekli video çerçevesidir.",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway (Gen-4.5 & Aleph) web stüdyosu, API ve barındırılan MCP üzerinden nesne silme, yeniden ışıklandırma ve video üretimi sunar.",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack, arka uçların ve AI ajanlarının JSON veya MCP ile çok kanallı video oluşturmasını sağlayan bulut API'sidir.",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says yüksek doğruluklu deşifre, altyazı ve çeviri sunar; Premiere, FCPX, Avid ve Resolve ile doğrudan çalışır.",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu, Apple Silicon Mac için gezi videolarını yerel olarak bölümlere ayıran ve müzik ritmine göre kesen kaba kurgu editörüdür.",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic dinamik AI altyazılar, otomatik B-roll ve API desteğiyle kısa videoları hızla öne çıkarır.",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia senaryo ve sunumları web stüdyosu ve API ile çok dilli avatar eğitim videolarına dönüştürür.",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt sessizlikleri, dolgu sözcüklerini ve hatalı çekimleri saniyeler içinde keser; MCP desteği de sunar.",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs, API ve MCP üzerinden görüntü, ses ve dil genelinde video arama ve analiz sunan kurumsal çok modlu video AI'sıdır.",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard uzun videoları yapay zekâyla kısa sosyal kliplere dönüştürür ve geliştirici API'si sağlar.",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan (Wan2.2 MoE), sinematik ışık kontrollü açık ağırlıklı (Apache-2.0) metin/görselden video model ailesidir.",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut, macOS, Windows ve Linux için tüm zaman çizelgesi herhangi bir MCP istemcisinden yönetilebilen ücretsiz açık kaynak editördür.",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

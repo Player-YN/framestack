@@ -1,0 +1,272 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere ialah NLE profesional dengan ciri AI seperti Generative Extend, sari kata pertuturan dan carian media.",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool menggabungkan video AI, avatar, suara latar dan terjemahan dengan pelayan MCP, OpenAPI serta pemalam Claude Code/Codex.",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor ialah editor CLI sumber terbuka percuma untuk pembuangan senyap automatik dengan eksport ke Premiere, Resolve dan Final Cut Pro.",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut ialah pemalam AI dalam Premiere Pro dan DaVinci Resolve untuk buang senyap, sari kata, B-roll dan zum.",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI ialah API dan pelayan MCP sumber terbuka untuk ejen menjana draf CapCut, sari kata dan kesan khas.",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions (Mirage) menggabungkan penjanaan video AI, sari kata dinamik dan suntingan pantas untuk media sosial.",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard memotong, menyari kata, membingkai semula dan menggubah video melalui arahan teks dalam pelayar atau Mac.",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill menukar Claude Code dan Claude Desktop kepada editor grafik gerakan Remotion (MIT).",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI ialah pemalam C++ OpenFX 1.4 untuk DaVinci Resolve yang menjejak dan mengaburkan wajah pejalan kaki secara automatik.",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate ialah API automasi penjanaan video yang serasi dengan Zapier, Make, n8n, Node.js dan Python.",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "Pelayan MCP sumber terbuka (MIT) untuk DaVinci Resolve Studio bagi mengawal garis masa, media, warna dan render melalui API.",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript menjadikan suntingan video dan audio semudah menyunting teks dengan rakaman, transkripsi, MCP dan penerbitan.",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio ialah editor video pelayar berasaskan TypeScript dan WebCodecs yang sedia untuk ejen AI.",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI mengimport temu bual dan menjana potongan kasar dalam beberapa saat melalui sembang atau MCP bersama Claude dan ChatGPT.",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut berjalan dalam Premiere Pro dan DaVinci Resolve bagi mengautomasikan senyap, sari kata, potongan zum dan bab.",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling mempercepat suntingan YouTube dengan memotong rakaman gagal, senyap dan hingar latar secara automatik plus eksport NLE.",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen mencipta video profesional dengan avatar peribadi serta alih suara berbilang bahasa tanpa rakaman berulang.",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames ialah editor video HTML sumber terbuka (Apache-2.0) untuk ejen dengan kemahiran rasmi.",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP ialah pelayan OAuth MCP yang menghubungkan Claude, ChatGPT, Cursor dan VS Code untuk menjana video, imej dan suara.",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK membenamkan editor video boleh suai dengan garis masa, templat dan automasi AI ke dalam aplikasi web dan mudah alih.",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI mencipta dan menyunting video penuh daripada prom atau skrip termasuk babak, B-roll dan suara latar.",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video mengautomasikan penghasilan iklan video dan video produk berskala besar melalui templat JSON dan pemboleh ubah.",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing menjana projek video penuh daripada satu prom dengan suntingan kolaboratif, sari kata, templat dan sokongan MCP.",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut ialah pelayan MCP dan CLI setempat percuma yang pantas untuk ejen AI berasaskan FFmpeg, HyperFrames dan Python.",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap menukar video panjang, audio siar dan webinar kepada TikTok, Reels dan Shorts dengan sari kata AI dan bingkai semula.",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI memacu aliran kerja video, imej dan audio melalui pelayan MCP rasmi, pakej CLI serta pemalam Claude/Cursor.",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP ialah pelayan MCP rasmi (MIT) untuk memanggil video Hailuo, TTS dan pengklonan suara daripada Claude Desktop dan Cursor.",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip mengekstrak klip tular daripada video panjang lengkap dengan eksport NLE, penerbitan sosial dan API.",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio menukar ejen kod anda kepada studio video: terangkan video dan ejen akan membina garis masa.",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika ialah aplikasi video generatif dengan suntingan prom (Pikadditions/Pikaswaps), API dan pelayan MCP.",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP (adb-mcp) ialah pelayan MCP MIT yang membolehkan ejen AI mengawal Adobe Premiere Pro melalui pemalam UXP.",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap menukar video panjang kepada klip, sari kata beranimasi dan versi alih suara yang boleh diautomasikan sepenuhnya melalui API, CLI dan MCP.",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut membuang senyap secara automatik pada Mac, Windows dan Linux dengan eksport pantas ke NLE.",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion ialah rangka kerja video programatik berasaskan React dan TypeScript dengan Agent Skills rasmi dan MCP.",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway (Gen-4.5 & Aleph) menawarkan suntingan generatif dalam babak (buang objek, pencahayaan, kamera) melalui web, API dan MCP.",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack ialah API suntingan dan render awan untuk backend dan ejen AI menyusun garis masa melalui JSON atau MCP.",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says menyediakan transkripsi, sari kata dan terjemahan tepat yang bersepadu dengan Premiere, FCPX, Avid dan Resolve.",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu ialah editor potongan kasar setempat pada Mac Apple Silicon untuk video perjalanan dengan bab dan potongan mengikut rentak muzik.",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic memperindah video pendek dengan sari kata dinamik AI, B-roll automatik dan sokongan API.",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia menukar skrip dan slaid kepada video latihan berbilang bahasa dengan avatar AI melalui studio web dan API.",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt membuang senyap, kata pengisi dan rakaman gagal dalam beberapa saat dengan kawalan gelombang dan sokongan MCP.",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs menawarkan AI video multimodal perusahaan untuk carian, analisis dan pemahaman video melalui API dan MCP.",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard memotong video panjang kepada klip pendek tular secara automatik serta menyediakan API pembangun.",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan (Wan2.2 MoE) ialah keluarga model terbuka (Apache-2.0) untuk penjanaan teks/imej ke video dengan kawalan pencahayaan.",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut ialah editor video AI sumber terbuka percuma (macOS, Windows, Linux) yang keseluruhan garis masanya boleh dikawal melalui MCP.",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

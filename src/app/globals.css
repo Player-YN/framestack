@@ -791,3 +791,26 @@
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 480px;
 }
+
+/* ---------- 22-locale script typography & RTL adjustments ---------- */
+:lang(ar) {
+  font-family: "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, var(--font-body), sans-serif;
+}
+:lang(hi) {
+  font-family: "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", var(--font-body), sans-serif;
+}
+:lang(th) {
+  font-family: "Thonburi", "Noto Sans Thai", "Leelawadee UI", var(--font-body), sans-serif;
+}
+:lang(ja) {
+  font-family: var(--font-body), "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+:lang(ko) {
+  font-family: var(--font-body), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+:lang(zh-TW) {
+  font-family: var(--font-body), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+[dir="rtl"] .tv-progress-fill {
+  transform-origin: right center;
+}

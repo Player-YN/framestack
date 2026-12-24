@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { siteConfig } from "@/config/site";
 import facetValues from "@/data/facet-values.json";
+import { localePrefix } from "@/i18n/config";
 import { startPreparedCheckout, type CheckoutFlowResult } from "@/lib/checkout-client";
 import { vl } from "@/lib/labels";
 import type { PlanId } from "@/lib/plans";
@@ -43,7 +44,7 @@ export function SubmitForm({
   paymentLinks?: Record<string, string | null>;
 }) {
   const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const p = localePrefix(locale);
   const [tier, setTier] = useState<SubmitTier>("free");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -473,7 +474,7 @@ export function SubmitForm({
                   setCheckoutFallback(null);
                 }}
                 className={cn(
-                  "flex flex-col justify-between gap-3 rounded-2xl border p-4 text-left transition-all",
+                  "flex flex-col justify-between gap-3 rounded-2xl border p-4 text-start transition-all",
                   active
                     ? "border-primary bg-card shadow-[0_14px_34px_-22px_hsl(40_79%_35%)] ring-1 ring-primary/60"
                     : "border-border/70 bg-surface-1/70 hover:border-primary/50",
@@ -656,7 +657,7 @@ export function SubmitForm({
       <Button type="submit" disabled={pending} aria-describedby="apply-disabled-reason" className="h-11 rounded-full text-sm font-semibold">
         {pending ? (
           <>
-            <Loader2 className="mr-2 size-4 animate-spin" aria-hidden />
+            <Loader2 className="me-2 size-4 animate-spin" aria-hidden />
             {tier === "free"
               ? zh
                 ? "正在保存…"

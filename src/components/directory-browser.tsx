@@ -1,20 +1,14 @@
 "use client";
 
-/**
- * Faceted directory: URL <-> state two-way sync, live counts, Grid/Table toggle, paging.
- * Table view adapts React Bits Pro comparison-8 ("Capability matrix with status chips").
- *
- * The page stays static: the server prerenders the Suspense fallback (unfiltered state),
- * and the live component reads the query string on the client. Navigation uses
- * history.pushState, which Next.js syncs into useSearchParams without a server round trip.
- */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { Check, LayoutGrid, Minus, Rows3, Search, X } from "lucide-react";
 import { AdSenseUnit } from "@/components/adsense-unit";
 import { AttrBadge, KindDot, Legend, NotVerified, type InfoKind } from "@/components/attr-badge";
+import { interpolate, useOptionalI18n } from "@/components/i18n-context";
 import { SponsorCard } from "@/components/sponsor-card";
 import { ToolCard } from "@/components/tool-card";
+import { localePrefix } from "@/i18n/config";
 import { outboundLink } from "@/lib/affiliates";
 import {
   buildFilterHref,
@@ -28,20 +22,20 @@ import {
   type FacetDef,
   type FilterState,
 } from "@/lib/filter-core";
-import { vl } from "@/lib/labels";
+import { fl, uiText, vl } from "@/lib/labels";
 import type { Sponsor } from "@/lib/sponsors";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const facetTitle: Record<string, { en: string; zh: string }> = {
-  control: { en: "Control surface", zh: "控制方式" },
-  autonomy: { en: "Autonomy", zh: "自主程度" },
-  ops: { en: "Edit ops", zh: "剪辑能力" },
-  export: { en: "Export formats", zh: "导出" },
-  hosting: { en: "Hosting", zh: "部署方式" },
-  pricing: { en: "Pricing model", zh: "计费模式" },
-  free: { en: "Free tier", zh: "免费档" },
-  oss: { en: "Open source", zh: "开源" },
+const facetField: Record<string, string> = {
+  control: "controlSurface",
+  autonomy: "autonomy",
+  ops: "editOps",
+  export: "exports",
+  hosting: "hosting",
+  pricing: "pricingModel",
+  free: "freeTier",
+  oss: "openSource",
 };
 
 const facetKind: Record<string, InfoKind> = {
@@ -82,7 +76,6 @@ function isPlainClick(e: MouseEvent) {
   return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 }
 
-/** A crawlable-but-nofollow link that becomes a client-side URL update when JS is live. */
 function NavLink({ href, nav, className, children, ...rest }: { href: string; nav?: Nav; className?: string; children: React.ReactNode } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   return (
     <a
@@ -107,46 +100,58 @@ function FacetGroups({ items, facets, state, view, basePath, locale, nav }: { it
   const extra = { view: view === "table" ? "table" : undefined };
   return (
     <div className="flex flex-col gap-3">
-      {facets.map((facet) => (
-        <fieldset key={facet.key} className="flex flex-col gap-2 rounded-xl border border-border/60 bg-surface-2/60 p-3">
-          <legend className="sr-only">{facetTitle[facet.key][locale]}</legend>
-          <p aria-hidden className="flex items-center gap-1.5 text-base font-semibold text-foreground">
-            <KindDot kind={facetKind[facet.key]} />
-            {facetTitle[facet.key][locale]}
-            {facet.verified ? (
-              <span className="ml-auto font-mono text-sm font-normal text-info-verified" title={zh ? "逐项官网核验" : "Checked value by value on official pages"}>
-                ✓ {zh ? "核验" : "verified"}
-              </span>
-            ) : null}
-          </p>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label={facetTitle[facet.key][locale]}>
-            {facet.values.map((value) => {
-              const selected = state[facet.key]?.includes(value) ?? false;
-              const count = countFacet(items, state, facets, facet, value);
-              const label = facet.key === "free" ? (zh ? "有免费档" : "Has free tier") : facet.key === "oss" ? (zh ? "开源" : "Open source") : vl(value, locale);
-              const disabled = count === 0 && !selected;
-              return (
-                <NavLink
-                  key={value}
-                  href={buildFilterHref(basePath, toggleState(state, facet.key, value), facets, extra)}
-                  nav={nav}
-                  aria-pressed={selected}
-                  aria-disabled={disabled || undefined}
-                  tabIndex={disabled ? -1 : undefined}
-                  className={cn(
-                    "facet-chip rounded-full",
-                    selected ? selectedClass[facetKind[facet.key]] : "border-border/70 bg-background/40 text-muted-foreground hover:border-primary/60 hover:text-foreground",
-                    disabled && "pointer-events-none opacity-35",
-                  )}
-                >
-                  {selected ? <span aria-hidden>✓</span> : null}
-                  {label} <span className={cn("tabular-nums", selected ? "opacity-80" : "text-muted-foreground/80")}>{count}</span>
-                </NavLink>
-              );
-            })}
-          </div>
-        </fieldset>
-      ))}
+      {facets.map((facet) => {
+        const title = fl(facetField[facet.key] ?? facet.field, locale);
+        return (
+          <fieldset key={facet.key} className="flex flex-col gap-2 rounded-xl border border-border/60 bg-surface-2/60 p-3">
+            <legend className="sr-only">{title}</legend>
+            <p aria-hidden className="flex items-center gap-1.5 text-base font-semibold text-foreground">
+              <KindDot kind={facetKind[facet.key]} />
+              {title}
+              {facet.verified ? (
+                <span className="ms-auto font-mono text-sm font-normal text-info-verified" title={zh ? "逐项官网核验" : "Checked value by value on official pages"}>
+                  ✓ {zh ? "核验" : uiText("verified", locale)}
+                </span>
+              ) : null}
+            </p>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={title}>
+              {facet.values.map((value) => {
+                const selected = state[facet.key]?.includes(value) ?? false;
+                const count = countFacet(items, state, facets, facet, value);
+                const label =
+                  facet.key === "free"
+                    ? zh
+                      ? "有免费档"
+                      : locale === "en"
+                        ? "Has free tier"
+                        : fl("freeTier", locale)
+                    : facet.key === "oss"
+                      ? fl("openSource", locale)
+                      : vl(value, locale);
+                const disabled = count === 0 && !selected;
+                return (
+                  <NavLink
+                    key={value}
+                    href={buildFilterHref(basePath, toggleState(state, facet.key, value), facets, extra)}
+                    nav={nav}
+                    aria-pressed={selected}
+                    aria-disabled={disabled || undefined}
+                    tabIndex={disabled ? -1 : undefined}
+                    className={cn(
+                      "facet-chip rounded-full",
+                      selected ? selectedClass[facetKind[facet.key]] : "border-border/70 bg-background/40 text-muted-foreground hover:border-primary/60 hover:text-foreground",
+                      disabled && "pointer-events-none opacity-35",
+                    )}
+                  >
+                    {selected ? <span aria-hidden>✓</span> : null}
+                    {label} <span className={cn("tabular-nums", selected ? "opacity-80" : "text-muted-foreground/80")}>{count}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+          </fieldset>
+        );
+      })}
     </div>
   );
 }
@@ -170,22 +175,27 @@ function Status({ on, label }: { on: boolean; label: string }) {
 }
 
 function ToolTable({ rows, locale }: { rows: CompactTool[]; locale: Locale }) {
-  const zh = locale === "zh";
-  const p = zh ? "/zh" : "";
+  const i18n = useOptionalI18n();
+  const p = localePrefix(locale);
+  const yesLabel = uiText("yes", locale);
+  const notVerLabel = uiText("notVerified", locale);
+  const ossNoLabel = i18n?.dict.tool.openSourceNo ?? (locale === "zh" ? "否/未声明" : "No / not stated");
+  const siteLabel = uiText("officialSite", locale);
+
   return (
     <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_24px_60px_-40px_rgba(0,0,0,0.9)]">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[820px] border-collapse text-left">
-          <caption className="sr-only">{zh ? "工具能力矩阵" : "Tool capability matrix"}</caption>
+        <table className="w-full min-w-[820px] border-collapse text-start">
+          <caption className="sr-only">{locale === "zh" ? "工具能力矩阵" : "Tool capability matrix"}</caption>
           <thead>
             <tr className="border-b border-border/70 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-              <th scope="col" className="sticky left-0 z-10 bg-card px-5 py-4">{zh ? "工具" : "Tool"}</th>
-              <th scope="col" className="px-4 py-4">{zh ? "控制方式" : "Control surface"}</th>
-              <th scope="col" className="px-4 py-4">{zh ? "自主程度" : "Autonomy"}</th>
-              <th scope="col" className="px-4 py-4">{zh ? "导出" : "Exports"}</th>
-              <th scope="col" className="px-4 py-4">{zh ? "免费档" : "Free tier"}</th>
-              <th scope="col" className="px-4 py-4">{zh ? "开源" : "Open source"}</th>
-              <th scope="col" className="px-4 py-4"><span className="sr-only">{zh ? "官网" : "Official site"}</span></th>
+              <th scope="col" className="sticky start-0 z-10 bg-card px-5 py-4">{locale === "zh" ? "工具" : "Tool"}</th>
+              <th scope="col" className="px-4 py-4">{fl("controlSurface", locale)}</th>
+              <th scope="col" className="px-4 py-4">{fl("autonomy", locale)}</th>
+              <th scope="col" className="px-4 py-4">{fl("exports", locale)}</th>
+              <th scope="col" className="px-4 py-4">{fl("freeTier", locale)}</th>
+              <th scope="col" className="px-4 py-4">{fl("openSource", locale)}</th>
+              <th scope="col" className="px-4 py-4"><span className="sr-only">{siteLabel}</span></th>
             </tr>
           </thead>
           <tbody>
@@ -194,9 +204,9 @@ function ToolTable({ rows, locale }: { rows: CompactTool[]; locale: Locale }) {
               const out = outboundLink(t, "site", "table");
               return (
                 <tr key={t.slug} className="border-b border-border/50 align-top last:border-0 hover:bg-surface-2/50">
-                  <th scope="row" className="sticky left-0 z-10 bg-card px-5 py-4 font-normal">
+                  <th scope="row" className="sticky start-0 z-10 bg-card px-5 py-4 text-start font-normal">
                     <a href={`${p}/tools/${t.slug}`} className="font-heading text-base font-semibold hover:text-primary">{t.name}</a>
-                    <p className="font-mono text-sm text-muted-foreground">{t.host}</p>
+                    <p dir="ltr" className="font-mono text-sm text-muted-foreground [unicode-bidi:isolate]">{t.host}</p>
                   </th>
                   <td className="px-4 py-4">
                     <div className="flex max-w-56 flex-wrap gap-1">
@@ -220,11 +230,11 @@ function ToolTable({ rows, locale }: { rows: CompactTool[]; locale: Locale }) {
                       )}
                     </div>
                   </td>
-                  <td className="px-4 py-4"><Status on={t.freeTier === true} label={t.freeTier === true ? (zh ? "有" : "Yes") : zh ? "未核验" : "Not verified"} /></td>
-                  <td className="px-4 py-4"><Status on={t.openSource} label={t.openSource ? (t.license ?? (zh ? "是" : "Yes")) : zh ? "否/未声明" : "No / not stated"} /></td>
+                  <td className="px-4 py-4"><Status on={t.freeTier === true} label={t.freeTier === true ? yesLabel : notVerLabel} /></td>
+                  <td className="px-4 py-4"><Status on={t.openSource} label={t.openSource ? (t.license ?? yesLabel) : ossNoLabel} /></td>
                   <td className="px-4 py-4">
                     <a href={out.href} target="_blank" rel={out.rel} className="whitespace-nowrap text-sm text-primary underline-offset-2 hover:underline">
-                      {zh ? "官网" : "Site"} ↗
+                      {siteLabel} ↗
                     </a>
                   </td>
                 </tr>
@@ -251,8 +261,9 @@ function DirectoryView({
   nav,
   onQuery,
 }: Props & { pageSize: number; state: FilterState; view: View; page: number; nav?: Nav; onQuery?: (q: string) => void }) {
+  const i18n = useOptionalI18n();
   const zh = locale === "zh";
-  const prefix = zh ? "/zh" : "";
+  const prefix = localePrefix(locale);
   const [sort, setSort] = useState<SortMode>("evidence");
   const filtered = useMemo(() => filterList(items, state, facets), [items, state, facets]);
   const results = useMemo(() => {
@@ -270,42 +281,53 @@ function DirectoryView({
   const viewExtra = (v: View) => ({ view: v === "table" ? "table" : undefined });
   const hidden = facets.flatMap((f) => (state[f.key]?.length ? [[f.key, state[f.key]!.join(",")]] : []));
   const [q, setQ] = useState(state.q ?? "");
-  // Re-sync the input when the URL query changes (back/forward, Clear) without an effect.
   const [syncedQ, setSyncedQ] = useState(state.q ?? "");
   if ((state.q ?? "") !== syncedQ) {
     setSyncedQ(state.q ?? "");
     setQ(state.q ?? "");
   }
 
+  const ti = i18n?.dict.toolsIndex;
+  const filtersLabel = uiText("filters", locale);
+  const clearLabel = uiText("clear", locale);
+  const toolsWord = uiText("tools", locale);
+  const remainingCount = Math.min(pageSize, results.length - shown.length);
+  const showMoreText = ti?.showMore
+    ? interpolate(ti.showMore, { more: remainingCount, total: results.length })
+    : zh
+      ? `再显示 ${remainingCount} 个（共 ${results.length}）`
+      : `Show ${remainingCount} more (${results.length} total)`;
+
   return (
     <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
-      <aside className="hidden lg:block" aria-label={zh ? "筛选" : "Filters"}>
+      <aside className="hidden lg:block" aria-label={filtersLabel}>
         <div className="sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col gap-3 overflow-y-auto">
           <div className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-surface-1 p-3">
             <div className="flex items-center justify-between px-1">
-              <p className="h3">{zh ? "筛选" : "Filters"}</p>
+              <p className="h3">{filtersLabel}</p>
               {active ? (
                 <NavLink href={buildFilterHref(basePath, {}, facets, viewExtra(view))} nav={nav} className="text-base text-primary hover:underline">
-                  {zh ? "清除" : "Clear"} ({active})
+                  {clearLabel} ({active})
                 </NavLink>
               ) : null}
             </div>
             <FacetGroups items={items} facets={facets} state={state} view={view} basePath={basePath} locale={locale} nav={nav} />
           </div>
-          {/* D1: Sticky left-rail native SponsorCard */}
           <SponsorCard
             variant="sidebar"
             sponsor={sidebarSponsor ?? null}
             locale={locale}
             slotLabel="directory-rail"
             houseCta={{
-              badge: zh ? "推广席位 · 限 2 席" : "Featured Slot · Max 2",
+              badge: ti?.railBadge ?? (zh ? "推广席位 · 限 2 席" : "Featured Slot · Max 2"),
               priceTag: "$199 / 30d",
-              title: zh ? "把你的 AI 视频工具置顶到筛选侧栏" : "Pin your tool in this directory rail",
-              body: zh
-                ? "锁定首页巨幅轮播 + 目录悬浮侧栏 + 分类页赞助，一次性 30 天不自动续费。"
-                : "Get pinned in the Hero Carousel, Directory sidebar, and your target hub — one-time 30d pass.",
-              ctaLabel: zh ? "查看推广方案" : "Book sponsor slot",
+              title: ti?.railTitle ?? (zh ? "把你的 AI 视频工具置顶到筛选侧栏" : "Pin your tool in this directory rail"),
+              body:
+                ti?.railBody ??
+                (zh
+                  ? "锁定首页巨幅轮播 + 目录悬浮侧栏 + 分类页赞助，一次性 30 天不自动续费。"
+                  : "Get pinned in the Hero Carousel, Directory sidebar, and your target hub — one-time 30d pass."),
+              ctaLabel: ti?.railCta ?? (zh ? "查看推广方案" : "Book sponsor slot"),
               href: `${prefix}/sponsor#featured`,
             }}
           />
@@ -327,8 +349,8 @@ function DirectoryView({
             <input key={k} type="hidden" name={k} value={v} />
           ))}
           <label className="relative flex min-w-0 flex-1 items-center">
-            <span className="sr-only">{zh ? "搜索工具" : "Search tools"}</span>
-            <Search className="pointer-events-none absolute left-3.5 size-5 text-primary" aria-hidden />
+            <span className="sr-only">{uiText("search", locale)}</span>
+            <Search className="pointer-events-none absolute start-3.5 size-5 text-primary" aria-hidden />
             <input
               name="q"
               type="search"
@@ -337,22 +359,25 @@ function DirectoryView({
                 setQ(e.target.value);
                 onQuery?.(e.target.value);
               }}
-              placeholder={zh ? "搜索工具或能力（如 captions、MCP）" : "Search tools or ops (e.g. captions, MCP)"}
-              className="h-12 w-full min-w-0 rounded-full border border-border/70 bg-surface-1 pl-11 pr-10 text-base focus:border-primary focus:outline-hidden"
+              placeholder={
+                ti?.searchPlaceholder ??
+                (zh ? "搜索工具或能力（如 captions、MCP）" : "Search tools or ops (e.g. captions, MCP)")
+              }
+              className="h-12 w-full min-w-0 rounded-full border border-border/70 bg-surface-1 ps-11 pe-10 text-base focus:border-primary focus:outline-hidden"
             />
             {q ? (
-              <button type="button" onClick={() => { setQ(""); onQuery?.(""); }} aria-label={zh ? "清空搜索" : "Clear search"} className="absolute right-2 grid size-8 place-items-center rounded-full text-muted-foreground hover:text-foreground">
+              <button type="button" onClick={() => { setQ(""); onQuery?.(""); }} aria-label={clearLabel} className="absolute end-2 grid size-8 place-items-center rounded-full text-muted-foreground hover:text-foreground">
                 <X className="size-4" aria-hidden />
               </button>
             ) : null}
           </label>
           <button type="submit" className="btn-secondary h-12 rounded-full">
-            {zh ? "搜索" : "Search"}
+            {ti?.searchButton ?? (zh ? "搜索" : "Search")}
           </button>
         </form>
         <details className="rounded-2xl border border-border/70 bg-surface-1 p-3 lg:hidden" open={active > 0}>
           <summary className="cursor-pointer font-heading text-lg font-semibold">
-            {zh ? "筛选" : "Filters"} {active ? `(${active})` : ""}
+            {filtersLabel} {active ? `(${active})` : ""}
           </summary>
           <div className="mt-3">
             <FacetGroups items={items} facets={facets} state={state} view={view} basePath={basePath} locale={locale} nav={nav} />
@@ -361,27 +386,27 @@ function DirectoryView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-base" aria-live="polite">
             <span className="font-heading text-2xl font-semibold tabular-nums">{results.length}</span>
-            <span className="text-muted-foreground"> / {items.length} {zh ? "个工具" : "tools"}</span>
+            <span className="text-muted-foreground"> / {items.length} {toolsWord}</span>
           </p>
           <div className="flex flex-wrap items-center gap-3">
             {active ? (
               <NavLink href={buildFilterHref(basePath, {}, facets, viewExtra(view))} nav={nav} className="text-base text-primary hover:underline">
-                {zh ? "清除筛选" : "Clear filters"}
+                {ti?.clearFilters ?? (zh ? "清除筛选" : "Clear filters")}
               </NavLink>
             ) : null}
             <label className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-              <span className="sr-only">{zh ? "排序方式" : "Sort by"}</span>
+              <span className="sr-only">{ti?.sortEvidence ?? "Sort"}</span>
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortMode)}
                 className="h-10 rounded-full border border-border/70 bg-surface-1 px-3.5 font-mono text-xs text-foreground focus:border-primary focus:outline-hidden"
               >
-                <option value="evidence">{zh ? "排序：证据优先" : "Sort: Evidence"}</option>
-                <option value="recent">{zh ? "排序：最近核验" : "Sort: Recently verified"}</option>
-                <option value="name">{zh ? "排序：名称 A–Z" : "Sort: Name A–Z"}</option>
+                <option value="evidence">{ti?.sortEvidence ?? (zh ? "排序：证据优先" : "Sort: Evidence")}</option>
+                <option value="recent">{ti?.sortRecent ?? (zh ? "排序：最近核验" : "Sort: Recently verified")}</option>
+                <option value="name">{ti?.sortName ?? (zh ? "排序：名称 A–Z" : "Sort: Name A–Z")}</option>
               </select>
             </label>
-            <div role="group" aria-label={zh ? "视图" : "View"} className="inline-flex rounded-full border border-border/70 bg-surface-1 p-1">
+            <div role="group" aria-label="View" className="inline-flex rounded-full border border-border/70 bg-surface-1 p-1">
               {(["grid", "table"] as const).map((v) => (
                 <NavLink
                   key={v}
@@ -394,7 +419,7 @@ function DirectoryView({
                   )}
                 >
                   {v === "grid" ? <LayoutGrid className="size-4" aria-hidden /> : <Rows3 className="size-4" aria-hidden />}
-                  {v === "grid" ? (zh ? "网格" : "Grid") : zh ? "表格" : "Table"}
+                  {v === "grid" ? (ti?.grid ?? (zh ? "网格" : "Grid")) : ti?.table ?? (zh ? "表格" : "Table")}
                 </NavLink>
               ))}
             </div>
@@ -416,16 +441,15 @@ function DirectoryView({
         ) : (
           <p className="rounded-2xl border border-dashed border-border p-6 text-base text-muted-foreground">
             {facetOnly
-              ? zh
-                ? "没有工具同时满足这些条件。试试去掉一个筛选。"
-                : "No tools match these filters. Remove a filter to widen the results."
+              ? ti?.noMatchesFilters ??
+                (zh ? "没有工具同时满足这些条件。试试去掉一个筛选。" : "No tools match these filters. Remove a filter to widen the results.")
               : state.q
-                ? zh
-                  ? `没有工具匹配「${state.q}」。试试别的关键词，或浏览分类。`
-                  : `No tools match “${state.q}”. Try another keyword, or browse the hubs.`
-                : zh
-                  ? "没有工具可显示。"
-                  : "No tools match."}
+                ? ti?.noMatchesQuery
+                  ? interpolate(ti.noMatchesQuery, { query: state.q })
+                  : zh
+                    ? `没有工具匹配「${state.q}」。试试别的关键词，或浏览分类。`
+                    : `No tools match “${state.q}”. Try another keyword, or browse the hubs.`
+                : ti?.noMatches ?? (zh ? "没有工具可显示。" : "No tools match.")}
           </p>
         )}
         {results.length > shown.length ? (
@@ -435,16 +459,16 @@ function DirectoryView({
               nav={nav}
               className="btn-secondary rounded-full"
             >
-              {zh ? `再显示 ${Math.min(pageSize, results.length - shown.length)} 个（共 ${results.length}）` : `Show ${Math.min(pageSize, results.length - shown.length)} more (${results.length} total)`}
+              {showMoreText}
             </NavLink>
           </div>
         ) : null}
         <p className="text-base leading-relaxed text-muted-foreground">
-          {zh
-            ? "带 ✓ 的筛选（控制方式、自主程度、导出、免费档）已逐项对照官网核验；其余来自官网扫描，尚未逐项核验。"
-            : "Facets marked ✓ (control surface, autonomy, export formats, free tier) were checked value by value against official pages. The others come from an official-page scan and are not yet checked field by field."}
+          {ti?.facetsFootnote ??
+            (zh
+              ? "带 ✓ 的筛选（控制方式、自主程度、导出、免费档）已逐项对照官网核验；其余来自官网扫描，尚未逐项核验。"
+              : "Facets marked ✓ (control surface, autonomy, export formats, free tier) were checked value by value against official pages. The others come from an official-page scan and are not yet checked field by field.")}
         </p>
-        {/* D4: Conditional lower-fold AdSense unit (suppressed when directory sponsor active or slots unconfigured) */}
         {showLowerAd ? (
           <AdSenseUnit slotKey="directory" suppressed={Boolean(sidebarSponsor)} locale={locale} />
         ) : null}

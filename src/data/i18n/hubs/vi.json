@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "Trình dựng video AI qua chat & bản chép lời",
+    "keyword": "dựng video bằng chat AI",
+    "intro": "Trình dựng cho phép nhập lệnh tự nhiên (“cắt từ thừa”, “đổi khung dọc”) để AI thực thi ngay trên timeline hoặc bản chép lời vẫn chỉnh tay được.",
+    "faq": [
+      { "q": "Trình dựng video bằng chat là gì?", "a": "Là công cụ biến chỉ dẫn ngôn ngữ tự nhiên thành thao tác cắt, phụ đề và đổi khung hình trên timeline." },
+      { "q": "Có xuất sang Premiere hoặc Resolve được không?", "a": "Một số công cụ hỗ trợ. Hãy dùng bộ lọc định dạng xuất bên dưới để xem định dạng đã được xác minh." },
+      { "q": "Công cụ nào để AI Agent bên ngoài điều khiển?", "a": "Tìm nhãn MCP hoặc API. Descript, Kapwing, Cardboard và Eddie công bố hỗ trợ MCP." }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "Trình dựng video thiết kế riêng cho AI Agent",
+    "keyword": "trình dựng video cho AI Agent",
+    "intro": "Trình dựng cho phép Claude Code, Codex hoặc Cursor đọc và chỉnh timeline trực tiếp qua MCP, đi kèm giao diện trực quan để con người rà soát.",
+    "faq": [
+      { "q": "Khác gì trình dựng qua chat?", "a": "Trình dựng chat dùng trợ lý tích hợp sẵn; trình dựng Agent-native mở timeline cho chính Agent của bạn." },
+      { "q": "Có lựa chọn mã nguồn mở không?", "a": "Có — OpenCut, WeftCut, Palmier Pro và Diffusion Studio công khai mã nguồn trên GitHub." }
+    ]
+  },
+  "mcp-servers": {
+    "title": "Máy chủ MCP dựng video",
+    "keyword": "máy chủ MCP dựng video",
+    "intro": "Máy chủ MCP giúp AI Agent điều khiển Premiere Pro, DaVinci Resolve, CapCut, FFmpeg hoặc API đám mây qua các lời gọi công cụ chuẩn hóa.",
+    "faq": [
+      { "q": "Có máy chủ MCP cho Premiere Pro không?", "a": "Có. Dự án cộng đồng adb-mcp (MIT) điều khiển Premiere qua plugin UXP; Jumper và Eddie cũng liệt kê MCP." },
+      { "q": "Còn DaVinci Resolve thì sao?", "a": "davinci-resolve-mcp (MIT) sử dụng Scripting API chính thức của Resolve Studio." },
+      { "q": "Chạy đám mây hay cục bộ?", "a": "Có cả hai: Shotstack, Kapwing, Eddie cung cấp MCP từ xa; FFmpeg MCP và Resolve MCP chạy cục bộ." }
+    ]
+  },
+  "agent-skills": {
+    "title": "Kỹ năng video cho Claude Code, Codex & Cursor",
+    "keyword": "kỹ năng dựng video Claude Code",
+    "intro": "Các gói kỹ năng cài đặt được và bộ CLI giúp coding agent tự chuyển giọng nói, cắt ghép, chèn phụ đề và xuất video ngay trên máy.",
+    "faq": [
+      { "q": "Kỹ năng video làm được gì?", "a": "Cung cấp hướng dẫn và script (thường dựa trên FFmpeg + Whisper) để biến thư mục cảnh quay thành bản dựng không cần GUI." },
+      { "q": "Có cần khóa API không?", "a": "Nhiều kỹ năng chạy hoàn toàn cục bộ; một số gọi API mô hình khi tùy chọn." }
+    ]
+  },
+  "code-frameworks": {
+    "title": "Framework dựng video bằng mã nguồn",
+    "keyword": "framework dựng video lập trình",
+    "intro": "Thư viện biến video thành code — React, HTML, TypeScript, Python hoặc JSON — định dạng tự nhiên nhất cho Agent lập trình.",
+    "faq": [
+      { "q": "Nên chọn Remotion hay HyperFrames?", "a": "Remotion dùng React (giấy phép mở nguồn); HyperFrames dùng HTML (Apache-2.0) kèm kỹ năng Agent chính thức." },
+      { "q": "Có dựng được cảnh quay sẵn có không?", "a": "MoviePy và Editly mạnh về cắt ghép và phụ đề; Remotion và HyperFrames vượt trội về đồ họa chuyển động." }
+    ]
+  },
+  "video-apis": {
+    "title": "API & SDK dựng video",
+    "keyword": "API dựng video",
+    "intro": "API render đám mây, SDK trình dựng nhúng và API hiểu nội dung video giúp backend hoặc Agent dựng video hàng loạt.",
+    "faq": [
+      { "q": "Những Video API nào có máy chủ MCP?", "a": "Shotstack, JSON2Video, Creatomate, Rendley và Twelve Labs công bố MCP trên trang chính thức." },
+      { "q": "Vì sao giá API thường để trống?", "a": "Nhiều trang giá tải bằng JavaScript; chúng tôi chỉ hiển thị thông tin xác nhận rõ bằng văn bản." }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Plugin AI cho Premiere, Resolve & Final Cut",
+    "keyword": "plugin AI Premiere Pro",
+    "intro": "Plugin tự động cắt khoảng lặng, đa góc máy, phụ đề và chọn cảnh ngay trong NLE chuyên nghiệp hoặc xuất XML quay lại timeline.",
+    "faq": [
+      { "q": "Công cụ AI nào xuất sang Premiere Pro?", "a": "Gling, TimeBolt, Recut, Cardboard, OpusClip và auto-editor xác nhận hỗ trợ xuất Premiere." },
+      { "q": "Có hỗ trợ DaVinci Resolve không?", "a": "AutoCut, FireCut và Simon Says có plugin Resolve; các công cụ khác xuất timeline tương thích." }
+    ]
+  },
+  "silence-cutters": {
+    "title": "Cắt khoảng lặng & dựng thô tự động",
+    "keyword": "tự động cắt khoảng lặng video",
+    "intro": "Công cụ tự nhận diện khoảng lặng, từ thừa và cảnh hỏng để tạo bản dựng thô trong vài giây, thường xuất được sang NLE.",
+    "faq": [
+      { "q": "Có lựa chọn miễn phí không?", "a": "auto-editor miễn phí, mã nguồn mở (Unlicense) và xuất sang Premiere, Resolve, Final Cut." },
+      { "q": "Agent có chạy được không?", "a": "auto-editor có CLI và kỹ năng Agent; TimeBolt liệt kê hỗ trợ MCP." }
+    ]
+  },
+  "captions-shorts": {
+    "title": "Phụ đề tự động, cắt Shorts & đổi khung dọc",
+    "keyword": "AI cắt video dài thành shorts",
+    "intro": "Công cụ tự động biến video dài và podcast thành clip dọc có phụ đề, nhiều sản phẩm đã hỗ trợ API và MCP.",
+    "faq": [
+      { "q": "Công cụ cắt clip nào có API?", "a": "OpusClip, Vizard, Submagic, Klap, Reap, Choppity và Wisecut công bố API chính thức." },
+      { "q": "Làm sao lọc công cụ có gói miễn phí?", "a": "Bộ lọc «Gói miễn phí» chỉ chọn công cụ ghi rõ gói miễn phí trên bảng giá." }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "Agent tạo video từ prompt (B-roll + thuyết minh)",
+    "keyword": "AI tạo video từ kịch bản",
+    "intro": "Agent nhận prompt, kịch bản hoặc đường dẫn để tự ghép cảnh, B-roll, giọng đọc và phụ đề rồi cho phép chỉnh tinh lại.",
+    "faq": [
+      { "q": "Đây là trình dựng hay trình tạo video?", "a": "Cả hai: tự tạo bản dựng đầu tiên rồi mở trình dựng hoặc chat để chỉnh chi tiết." }
+    ]
+  },
+  "generative-edit": {
+    "title": "Chỉnh sửa video tạo sinh (sửa trực tiếp trong cảnh)",
+    "keyword": "chỉnh sửa video bằng prompt AI",
+    "intro": "Mô hình và ứng dụng thay đổi chi tiết trong khung hình — xóa vật thể, đổi ánh sáng, đổi góc máy — không cần mask hay keyframe.",
+    "faq": [
+      { "q": "Công cụ nào có API hoặc MCP?", "a": "Runway Aleph và Pika có API; Pika và Kling cung cấp máy chủ MCP cho Agent." }
+    ]
+  }
+}

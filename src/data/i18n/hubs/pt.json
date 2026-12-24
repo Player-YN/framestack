@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "Editores de vídeo IA por chat e transcrição",
+    "keyword": "editar vídeo com chat IA",
+    "intro": "Editores em que você descreve o que quer (“cortar pausas”, “deixar na vertical”) e a IA aplica na timeline ou transcrição para ajuste manual.",
+    "faq": [
+      { "q": "O que é um editor de vídeo por chat?", "a": "Um editor que traduz instruções em linguagem natural para cortes, legendas e reenquadramentos reais na timeline." },
+      { "q": "Posso exportar a timeline para Premiere ou Resolve?", "a": "Alguns permitem. Use o filtro de exportação abaixo; exibimos apenas formatos confirmados oficialmente." },
+      { "q": "Quais podem ser controlados por um agente externo?", "a": "Procure os selos MCP ou API. Descript, Kapwing, Cardboard e Eddie confirmam suporte MCP." }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "Editores de vídeo nativos para agentes IA",
+    "keyword": "editor de vídeo para agentes IA",
+    "intro": "Editores criados para que Claude Code, Codex ou Cursor leiam e alterem a timeline diretamente via MCP, mantendo interface visual para revisão.",
+    "faq": [
+      { "q": "Qual a diferença para um editor por chat?", "a": "O editor por chat usa seu assistente interno; o editor nativo expõe a timeline ao seu próprio agente." },
+      { "q": "Há opções open source?", "a": "Sim: OpenCut, WeftCut, Palmier Pro e Diffusion Studio têm código aberto no GitHub." }
+    ]
+  },
+  "mcp-servers": {
+    "title": "Servidores MCP de edição de vídeo",
+    "keyword": "servidor MCP edição de vídeo",
+    "intro": "Servidores MCP que permitem a um agente IA operar Premiere Pro, DaVinci Resolve, CapCut, FFmpeg ou uma API na nuvem via chamadas tipadas.",
+    "faq": [
+      { "q": "Existe servidor MCP para Premiere Pro?", "a": "Sim. O projeto comunitário adb-mcp (MIT) controla o Premiere via plugin UXP; Jumper e Eddie também listam MCPs (não oficiais da Adobe)." },
+      { "q": "E para DaVinci Resolve?", "a": "O davinci-resolve-mcp (MIT) usa a API oficial de scripting do Resolve Studio." },
+      { "q": "Na nuvem ou local?", "a": "Ambos: Shotstack, Kapwing e Eddie hospedam MCPs remotos; FFmpeg MCP, Kinocut e Resolve MCP rodam localmente." }
+    ]
+  },
+  "agent-skills": {
+    "title": "Skills de vídeo para Claude Code, Codex e Cursor",
+    "keyword": "skill edição vídeo Claude Code",
+    "intro": "Skills instaláveis e CLIs que ensinam agentes de código a transcrever, cortar, legendar e renderizar vídeos na sua máquina.",
+    "faq": [
+      { "q": "O que faz um skill de vídeo?", "a": "Fornece instruções e scripts (normalmente FFmpeg + Whisper) para transformar uma pasta de arquivos em um vídeo editado sem GUI." },
+      { "q": "Precisa de chaves de API?", "a": "Vários rodam 100% locais; alguns chamam APIs de modelos opcionalmente." }
+    ]
+  },
+  "code-frameworks": {
+    "title": "Frameworks de vídeo programático",
+    "keyword": "framework de vídeo programático",
+    "intro": "Bibliotecas em que o vídeo é código — React, HTML, TypeScript, Python ou JSON — formato ideal para agentes que escrevem software.",
+    "faq": [
+      { "q": "Remotion ou HyperFrames?", "a": "Remotion usa React (licença source-available); HyperFrames usa HTML (Apache-2.0) com skill oficial para agentes." },
+      { "q": "Editam filmagens existentes?", "a": "MoviePy e Editly lidam bem com cortes e legendas; Remotion e HyperFrames brilham em motion graphics." }
+    ]
+  },
+  "video-apis": {
+    "title": "APIs e SDKs de edição de vídeo",
+    "keyword": "API de edição de vídeo",
+    "intro": "APIs de renderização em nuvem, SDKs de editores embarcáveis e APIs de análise de vídeo para automação em escala.",
+    "faq": [
+      { "q": "Quais APIs de vídeo têm servidor MCP?", "a": "Shotstack, JSON2Video, Creatomate, Rendley e Twelve Labs listam MCP oficialmente." },
+      { "q": "Por que o preço da API às vezes está em branco?", "a": "Muitas páginas de preço carregam valores em JavaScript; exibimos apenas o confirmado em texto oficial." }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Plugins IA para Premiere, Resolve e Final Cut",
+    "keyword": "plugin IA Premiere Pro",
+    "intro": "Plugins e painéis que automatizam silêncios, multicâmera, legendas e seleção dentro do NLE ou devolvem o corte em XML.",
+    "faq": [
+      { "q": "Quais ferramentas IA exportam para o Premiere Pro?", "a": "Gling, TimeBolt, Recut, Cardboard, OpusClip e auto-editor confirmam exportação para Premiere em suas páginas." },
+      { "q": "Funcionam no DaVinci Resolve?", "a": "AutoCut, FireCut e Simon Says oferecem plugins para Resolve; outras exportam timelines compatíveis." }
+    ]
+  },
+  "silence-cutters": {
+    "title": "Remoção de silêncio e corte bruto automático",
+    "keyword": "remover silêncio de vídeo automaticamente",
+    "intro": "Ferramentas que detectam pausas, vícios de fala e erros de gravação, gerando um corte bruto em segundos pronto para NLE.",
+    "faq": [
+      { "q": "Existe opção gratuita?", "a": "O auto-editor é gratuito e open source (Unlicense) com exportação para Premiere, Resolve e Final Cut." },
+      { "q": "Agentes podem executá-los?", "a": "auto-editor tem CLI e skill de agente; TimeBolt lista MCP." }
+    ]
+  },
+  "captions-shorts": {
+    "title": "Legendas automáticas, cortes e reenquadramento",
+    "keyword": "IA transformar vídeo longo em shorts",
+    "intro": "Ferramentas automáticas que transformam vídeos longos e podcasts em clipes verticais legendados, muitas com API e MCP.",
+    "faq": [
+      { "q": "Quais ferramentas de cortes têm API?", "a": "OpusClip, Vizard, Submagic, Klap, Reap, Choppity e Wisecut listam API oficialmente." },
+      { "q": "Quais têm plano gratuito?", "a": "O filtro «Plano gratuito» inclui apenas ferramentas que confirmam plano grátis na página de preços." }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "Agentes de prompt para vídeo (B-roll + narração)",
+    "keyword": "agente IA vídeo a partir de roteiro",
+    "intro": "Agentes que pegam prompt, roteiro ou URL e montam cenas, B-roll, narração e legendas para você refinar depois.",
+    "faq": [
+      { "q": "São editores ou geradores?", "a": "Ambos: geram o primeiro corte e oferecem editor ou chat para ajustes finais." }
+    ]
+  },
+  "generative-edit": {
+    "title": "Edição de vídeo generativa (dentro da cena)",
+    "keyword": "editar vídeo com prompt IA",
+    "intro": "Modelos e apps que alteram elementos dentro do plano — remover objetos, reiluminar, mudar ângulo — por texto, sem máscaras.",
+    "faq": [
+      { "q": "Quais têm API ou MCP?", "a": "Runway Aleph e Pika oferecem API; Pika e Kling listam servidores MCP para agentes." }
+    ]
+  }
+}

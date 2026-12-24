@@ -117,10 +117,18 @@ test("Stripe locale normalizer handles all 22 locales and maps ar/uk/unknown to 
   assert.equal(normalizeStripeLocale("ru"), "ru");
 });
 
-test("returnPrefixForLocale maps zh to /zh and others cleanly to empty prefix", () => {
+test("returnPrefixForLocale maps all 22 locales cleanly to their route prefix", () => {
+  assert.equal(returnPrefixForLocale("en"), "");
   assert.equal(returnPrefixForLocale("zh"), "/zh");
   assert.equal(returnPrefixForLocale("zh-CN"), "/zh");
-  assert.equal(returnPrefixForLocale("en"), "");
-  assert.equal(returnPrefixForLocale("ja"), "");
+  assert.equal(returnPrefixForLocale("zh-Hant"), "/zh-Hant");
+  assert.equal(returnPrefixForLocale("zh-TW"), "/zh-Hant");
+  assert.equal(returnPrefixForLocale("ja"), "/ja");
+  assert.equal(returnPrefixForLocale("de"), "/de");
+  assert.equal(returnPrefixForLocale("ar"), "/ar");
+  assert.equal(returnPrefixForLocale("uk"), "/uk");
+  assert.equal(returnPrefixForLocale("pt-BR"), "/pt");
+  assert.equal(returnPrefixForLocale("hi-IN"), "/hi");
   assert.equal(returnPrefixForLocale(undefined), "");
+  assert.equal(returnPrefixForLocale("xx-invalid"), "");
 });

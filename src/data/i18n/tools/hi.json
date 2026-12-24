@@ -1,0 +1,273 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere पेशेवर NLE है जिसमें Generative Extend, वॉइस कैप्शन और मीडिया सर्च जैसे AI टूल हैं।",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool AI वीडियो, अवतार और ट्रांसलेशन प्लेटफ़ॉर्म है जिसमें होस्टेड MCP सर्वर, OpenAPI और Claude Code/Codex प्लगइन हैं।",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor मुफ़्त ओपन-सोर्स CLI एडिटर है जो सन्नाटा काटकर Premiere, Resolve और Final Cut Pro में एक्सपोर्ट करता है।",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut Premiere Pro और DaVinci Resolve के भीतर सन्नाटा हटाने, कैप्शन, B-roll और ज़ूम के लिए AI प्लगइन है।",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI ओपन-सोर्स API और MCP सर्वर है जिससे एजेंट प्रोग्रामेटिक रूप से CapCut ड्राफ़्ट और कैप्शन बनाते हैं।",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions (Mirage) AI वीडियो जनरेशन, डायनामिक कैप्शन और तेज़ सोशल एडिटिंग को एक ऐप में जोड़ता है।",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard ब्राउज़र या Mac पर टेक्स्ट निर्देश से वीडियो कट, कैप्शन, रीफ़्रेम और कम्पोज़ करता है।",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill Claude Code और Claude Desktop को MIT ओपन-सोर्स Remotion मोशन-ग्राफ़िक्स एडिटर बनाता है।",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI DaVinci Resolve के लिए C++ OpenFX 1.4 प्लगइन है जो राहगीरों के चेहरे ऑटो ट्रैक व ब्लर करता है।",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate Zapier, Make, n8n, Node.js और Python के साथ वीडियो ऑटोमेशन के लिए क्लाउड API है।",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "DaVinci Resolve Studio के लिए ओपन-सोर्स (MIT) MCP सर्वर जो स्क्रिप्टिंग API से टाइमलाइन, मीडिया और रेंडर नियंत्रित करता है।",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript वीडियो और ऑडियो एडिटिंग को टेक्स्ट एडिट करने जितना आसान बनाता है — रिकॉर्डिंग, ट्रांसक्रिप्शन, MCP और पब्लिशिंग एक साथ।",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio WebCodecs रेंडरिंग और TypeScript टाइमलाइन ऑटोमेशन वाला एजेंट-रेडी ब्राउज़र वीडियो एडिटर है।",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI इंटरव्यू फ़ुटेज को चैट या Claude/ChatGPT MCP के ज़रिए सेकंडों में रफ़ कट में बदल देता है।",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut Premiere Pro और DaVinci Resolve के अंदर सन्नाटा हटाना, कैप्शन, ज़ूम कट और चैप्टर्स ऑटोमेट करता है।",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling YouTube क्रिएटर्स के लिए ख़राब टेक, सन्नाटा, फ़िलर और बैकग्राउंड शोर ऑटो हटाकर NLE में एक्सपोर्ट करता है।",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen पर्सनल अवतार और बहुभाषी डबिंग के साथ बिना बार-बार शूट किए प्रोफ़ेशनल AI वीडियो बनाता है।",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames HTML आधारित Apache-2.0 ओपन-सोर्स एजेंट वीडियो एडिटर है जिसमें आधिकारिक एजेंट स्किल है।",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP होस्टेड OAuth MCP सर्वर है जो Claude, ChatGPT, Cursor और VS Code से वीडियो, इमेज व वॉइस बनाता है।",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK आपके वेब और मोबाइल ऐप में टाइमलाइन, टेम्पलेट व AI ऑटोमेशन वाला कस्टमाइज़ेबल वीडियो एडिटर जोड़ता है।",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI टेक्स्ट प्रॉम्प्ट या स्क्रिप्ट से दृश्य, B-roll, वॉइसओवर और कैप्शन सहित पूरे वीडियो बनाता है।",
+    "localizedNote": "invideo का अंग्रेज़ी पृष्ठ वीडियो अनुवाद को 50 से अधिक भाषाओं में बताता है और हिंदी को डबिंग की उदाहरण भाषाओं में गिनता है। वही पृष्ठ MCP से चैट में अनुवाद का विज्ञापन भी करता है। हमने वह कनेक्शन चलाकर नहीं देखा।",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video टेम्पलेट और वेरिएबल्स से बड़े पैमाने पर वीडियो विज्ञापन और सोशल स्टोरीज़ ऑटो-जनरेट करता है।",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing एक प्रॉम्प्ट से वीडियो प्रोजेक्ट बनाता है और टीम एडिटिंग, कैप्शन, टेम्पलेट व MCP सपोर्ट देता है।",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut FFmpeg, HyperFrames और Python पर आधारित तेज़, मुफ़्त व लोकल AI वीडियो एडिटिंग MCP सर्वर और CLI है।",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap लंबे वीडियो, पॉडकास्ट और वेबिनार को एक क्लिक में AI कैप्शन और रीफ़्रेम के साथ TikTok, Reels व Shorts में बदलता है।",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI आधिकारिक MCP सर्वर, CLI पैकेज और Claude/Cursor प्लगइन के ज़रिए वीडियो, इमेज और ऑडियो वर्कफ़्लो चलाता है।",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP आधिकारिक MIT MCP सर्वर है जिससे Claude Desktop और Cursor से Hailuo वीडियो व TTS चला सकते हैं।",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip लंबे वीडियो को उच्च-गुणवत्ता शॉर्ट्स में बदलता है और NLE एक्सपोर्ट व API सपोर्ट देता है।",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio कोडिंग एजेंट को वीडियो स्टूडियो में बदलता है — सामान्य भाषा में बताएं और एजेंट टाइमलाइन बना देता है।",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika प्रॉम्प्ट एडिट्स (Pikadditions/Pikaswaps), API और MCP सर्वर वाला जनरेटिव वीडियो ऐप है।",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP (adb-mcp) एक MIT ओपन-सोर्स MCP सर्वर है जो UXP प्लगइन से Adobe Premiere Pro को नियंत्रित करता है।",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap लंबे वीडियो और इंटरव्यू को क्लिप्स, एनिमेटेड कैप्शन व डब संस्करणों में बदलकर API, CLI और MCP से पूरी तरह ऑटोमेट करता है।",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut Mac, Windows और Linux पर वीडियो से सन्नाटा ऑटो हटाता है और NLE एक्सपोर्ट तेज़ करता है।",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion React व TypeScript कोड से MP4 और मोशन ग्राफ़िक्स रेंडर करने वाला फ़्रेमवर्क है, जिसमें आधिकारिक Agent Skills और MCP हैं।",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway (Gen-4.5 व Aleph) वेब स्टूडियो, API और होस्टेड MCP से प्रॉम्प्ट-आधारित ऑब्जेक्ट हटाना, रीलाइट और वीडियो जनरेशन देता है।",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack क्लाउड वीडियो एडिटिंग व रेंडर API है जिससे बैकएंड और AI एजेंट JSON या MCP द्वारा मल्टी-ट्रैक वीडियो बनाते हैं।",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says सटीक ट्रांसक्रिप्शन, सबटाइटल और अनुवाद देता है और Premiere, FCPX, Avid व Resolve से जुड़ता है।",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu Apple Silicon Mac के लिए लोकल ट्रैवल रफ़-कट एडिटर है जो म्यूज़िक बीट पर कट और संवाद से सुधार करता है।",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic डायनामिक AI कैप्शन, ऑटो B-roll और स्मार्ट कट्स के साथ शॉर्ट वीडियो एडिटिंग तेज़ करता है और API देता है।",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia वेब स्टूडियो और API के ज़रिए स्क्रिप्ट व स्लाइड को बहुभाषी अवतार ट्रेनिंग वीडियो में बदलता है।",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt सन्नाटा, फ़िलर शब्द और ख़राब टेक सेकंडों में हटाकर सटीक जंप-कट देता है और MCP सपोर्ट करता है।",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs API और MCP के ज़रिए वीडियो खोज, विश्लेषण और मल्टीमॉडल समझ के लिए एंटरप्राइज़ वीडियो AI देता है।",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard लंबे वीडियो को AI से वायरल शॉर्ट क्लिप्स में बदलता है और डेवलपर API भी प्रदान करता है।",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan (Wan2.2 MoE) टेक्स्ट/इमेज-टू-वीडियो और सिनेमैटिक लाइटिंग कंट्रोल वाला Apache-2.0 ओपन-वेट मॉडल परिवार है।",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut macOS, Windows और Linux के लिए मुफ़्त ओपन-सोर्स AI वीडियो एडिटर है जिसे किसी भी MCP क्लाइंट से चलाया जा सकता है।",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

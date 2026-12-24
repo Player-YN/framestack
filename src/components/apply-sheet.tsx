@@ -1,7 +1,9 @@
 "use client";
 
+import { useOptionalI18n } from "@/components/i18n-context";
 import { SubmitForm } from "@/components/submit-form";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import type { Locale } from "@/lib/types";
 
 /** Loaded the first time someone opens the listing form, not with the layout. */
 export function ApplySheet({
@@ -13,16 +15,16 @@ export function ApplySheet({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   categories: Array<{ slug: string; name: string }>;
-  locale: "en" | "zh";
+  locale: Locale;
 }) {
-  const zh = locale === "zh";
+  const i18n = useOptionalI18n();
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
         <SheetHeader>
-          <SheetTitle className="font-heading">{zh ? "提交收录" : "Submit a listing"}</SheetTitle>
+          <SheetTitle className="font-heading">{i18n?.dict.submit.formTitle ?? "Submit a listing"}</SheetTitle>
           <SheetDescription>
-            {zh ? "工具收录免费，所有属性按官网证据审核。" : "Vendor listings are free. Attributes are reviewed against official sources."}
+            {i18n?.dict.submit.formDesc ?? "Vendor listings are free. Attributes are reviewed against official sources."}
           </SheetDescription>
         </SheetHeader>
         <div className="mt-6">

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { localePrefix } from "@/i18n/config";
 import { getStripe } from "@/lib/stripe";
 import type { Locale } from "@/lib/types";
 
 export async function PricingSuccessView({ locale, sessionId }: { locale: Locale; sessionId?: string }) {
   const zh = locale === "zh";
-  const prefix = zh ? "/zh" : "";
+  const prefix = localePrefix(locale);
   const validSessionShape = Boolean(
     sessionId && (sessionId.startsWith("cs_live_") || sessionId.startsWith("cs_test_")) && sessionId.length <= 255,
   );
@@ -88,8 +89,8 @@ export async function PricingSuccessView({ locale, sessionId }: { locale: Locale
         </p>
       )}
       <div className="flex flex-wrap gap-3">
-        <Link href={`${prefix}/pricing`} className="btn-secondary rounded-full">
-          {zh ? "返回方案页" : "Back to pricing"}
+        <Link href={`${prefix}/sponsor`} className="btn-secondary rounded-full">
+          {zh ? "返回推广方案" : "Back to promote"}
         </Link>
         <Link href={`${prefix}/terms`} className="btn-secondary rounded-full">
           {zh ? "查看退款与售后政策" : "Refund & support policy"}

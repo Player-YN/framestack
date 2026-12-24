@@ -1,6 +1,7 @@
 import { BookOpen, ExternalLink, Globe, Package, Puzzle, ShieldAlert } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { SectionHeader } from "@/components/section-header";
+import { getDictionary } from "@/i18n/get-dictionary";
 import type { Locale, OfficialResourceLink, Tool } from "@/lib/types";
 
 function cleanHost(url: string): string {
@@ -52,6 +53,7 @@ function kindIcon(kind: OfficialResourceLink["kind"]) {
 export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Locale }) {
   const resources = tool.officialResources;
   if (!resources || !resources.links.length) return null;
+  const dict = getDictionary(locale);
   const zh = locale === "zh";
   const isRegional = Boolean(resources.chinaEndpoint);
   const linkRel = tool.freeNofollow ? "nofollow ugc noopener noreferrer" : "noopener noreferrer";
@@ -115,12 +117,12 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
                       <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-info-control">
                         {primaryEndpointLabel}
                       </p>
-                      <p className="truncate font-mono text-xs text-foreground">{resources.globalEndpoint}</p>
+                      <p dir="ltr" lang="en" className="truncate font-mono text-xs text-foreground [unicode-bidi:isolate]">{resources.globalEndpoint}</p>
                     </div>
                     <CopyButton
                       text={resources.globalEndpoint}
-                      label={zh ? "复制" : "Copy"}
-                      copiedLabel={zh ? "已复制" : "Copied"}
+                      label={dict.ui.copy}
+                      copiedLabel={dict.ui.copied}
                     />
                   </div>
                 ) : null}
@@ -130,12 +132,12 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
                       <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-info-export">
                         {zh ? "中国区 MCP 端点 (China)" : "China MCP endpoint"}
                       </p>
-                      <p className="truncate font-mono text-xs text-foreground">{resources.chinaEndpoint}</p>
+                      <p dir="ltr" lang="en" className="truncate font-mono text-xs text-foreground [unicode-bidi:isolate]">{resources.chinaEndpoint}</p>
                     </div>
                     <CopyButton
                       text={resources.chinaEndpoint}
-                      label={zh ? "复制" : "Copy"}
-                      copiedLabel={zh ? "已复制" : "Copied"}
+                      label={dict.ui.copy}
+                      copiedLabel={dict.ui.copied}
                     />
                   </div>
                 ) : null}
@@ -182,13 +184,13 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
                 </div>
                 {item.command ? (
                   <div className="flex items-start justify-between gap-2 rounded-xl border border-border/60 bg-background/60 px-3 py-2.5">
-                    <code className="min-w-0 flex-1 break-words font-mono text-[11px] leading-relaxed text-foreground/90">
+                    <code dir="ltr" lang="en" className="min-w-0 flex-1 break-words font-mono text-[11px] leading-relaxed text-foreground/90 [unicode-bidi:isolate]">
                       {item.command}
                     </code>
                     <CopyButton
                       text={item.command}
-                      label={zh ? "复制" : "Copy"}
-                      copiedLabel={zh ? "已复制" : "Copied"}
+                      label={dict.ui.copy}
+                      copiedLabel={dict.ui.copied}
                       className="shrink-0"
                     />
                   </div>
@@ -201,7 +203,7 @@ export function ToolOfficialResources({ tool, locale }: { tool: Tool; locale: Lo
                   rel={linkRel}
                   className="inline-flex items-center gap-1.5 font-mono text-xs text-primary underline-offset-4 hover:underline"
                 >
-                  <span className="truncate">{item.url.replace(/^https?:\/\//, "")}</span>
+                  <span dir="ltr" lang="en" className="truncate [unicode-bidi:isolate]">{item.url.replace(/^https?:\/\//, "")}</span>
                   <ExternalLink className="size-3 shrink-0" aria-hidden />
                 </a>
               </div>

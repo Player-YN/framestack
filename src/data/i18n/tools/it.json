@@ -1,0 +1,277 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere è il NLE professionale con funzioni IA come Generative Extend, sottotitoli vocali e ricerca media.",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool offre video IA, avatar, doppiaggio e traduzione con server MCP ospitato, OpenAPI e plugin Claude Code/Codex.",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor è un editor CLI open source gratuito per rimuovere silenzi ed esportare in Premiere, Resolve e Final Cut Pro.",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut è un plugin IA dentro Premiere Pro e DaVinci Resolve per silenzi, sottotitoli, B-roll e zoom.",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI è un server API e MCP open source per generare bozze CapCut, sottotitoli ed effetti da codice.",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions (Mirage) combina generazione video IA, sottotitoli dinamici e montaggio rapido per i social.",
+    "localizedNote": "Captions (Mirage) combina generazione video da prompt ed editing conversazionale su girato esistente: permette di aggiungere sottotitoli, B-roll, reframing e pulizia audio tramite chat su browser, App Store, Google Play o Mirage API.",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard taglia, sottotitola, ricadra e compone video da istruzioni scritte nel browser o su Mac.",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill trasforma Claude Code e Claude Desktop in un editor di motion graphics Remotion (MIT).",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI è un plugin C++ OpenFX 1.4 per DaVinci Resolve che traccia e sfoca automaticamente i volti dei passanti.",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate è un'API per automatizzare la generazione video con Zapier, Make, n8n, Node.js e Python.",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "Server MCP open source (MIT) per DaVinci Resolve Studio per gestire timeline, media pool, colore e render via scripting API.",
+    "localizedNote": "DaVinci Resolve MCP è un server open source con licenza MIT che collega agenti AI compatibili con il Model Context Protocol direttamente a DaVinci Resolve Studio tramite la scripting API locale.",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript rende il montaggio video e audio semplice come modificare un testo, con registrazione, trascrizione, MCP e pubblicazione.",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio è un editor video browser e TypeScript progettato per agenti con rendering WebCodecs.",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI importa interviste e genera premontaggi in pochi secondi via chat o MCP collegato a Claude e ChatGPT.",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut lavora in Premiere Pro e DaVinci Resolve automatizzando rimozione silenzi, sottotitoli, zoom e capitoli.",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling velocizza il montaggio YouTube tagliando take errati, silenzi e rumori di fondo con esportazione NLE.",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen crea video professionali con avatar personali e traduzione multilingue senza dover filmare ogni volta.",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames è un editor video HTML open source (Apache-2.0) pensato per agenti con skill ufficiale.",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP è un server MCP OAuth ospitato che collega Claude, ChatGPT, Cursor e VS Code a generazione video, immagini e voce.",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK integra un editor video personalizzabile con timeline, modelli e automazione IA in app web e mobile.",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI crea e modifica video completi da prompt o script con scene, B-roll, voce narrante e sottotitoli.",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video automatizza la produzione video su scala tramite modelli JSON e variabili per annunci e storie social.",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing genera progetti video completi da un prompt con montaggio collaborativo, sottotitoli, modelli e MCP.",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut è un server MCP e CLI locale, gratuito e veloce per agenti IA basato su FFmpeg, HyperFrames e Python.",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap trasforma video lunghi, podcast e webinar in TikTok, Reels e Shorts pronti con sottotitoli IA e reframe intelligente.",
+    "localizedNote": "Klap trasforma video lunghi, podcast e webinar in clip pronte per TikTok, Instagram Reels e YouTube Shorts, combinando sottotitoli automatici, reframing intelligente e un punteggio predittivo di viralità.",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI alimenta flussi video, immagine e audio tramite server MCP ufficiali, pacchetti CLI e plugin per Claude e Cursor.",
+    "localizedNote": "Kling AI unisce i modelli O1, Kling 4.0, Image 4.0 e Audio 1.0 in uno studio cloud affiancato da un server MCP remoto ufficiale con OAuth, pacchetti CLI su npm e plugin per Claude e Cursor.",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP è il server MCP ufficiale (MIT) per invocare Hailuo Video, TTS e voice cloning da Claude Desktop e Cursor.",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip estrae clip virali da video lunghi con esportazione NLE, pubblicazione social e API.",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio trasforma il tuo agente di codice in uno studio video: descrivi il video e l'agente crea la timeline.",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika è un'app video generativa con modifiche via prompt (Pikadditions/Pikaswaps), API e server MCP.",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP (adb-mcp) è un server MCP MIT che consente agli agenti IA di pilotare Adobe Premiere Pro tramite plugin UXP.",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap trasforma video lunghi e interviste in clip, sottotitoli animati e versioni doppiate con automazione end-to-end via API, CLI e MCP.",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut rimuove automaticamente i silenzi su Mac, Windows e Linux con esportazione rapida verso NLE.",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion è un framework video programmatico in React e TypeScript per renderizzare MP4 con Agent Skills ufficiali e MCP.",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway (Gen-4.5 e Aleph) offre montaggio generativo in-shot (rimozione oggetti, luce, camera) via studio web, API e MCP.",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack è un'API cloud di montaggio e rendering per comporre timeline multitraccia e modelli via JSON o MCP.",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says fornisce trascrizione, sottotitoli e traduzione precisi integrati in Premiere, FCPX, Avid e Resolve.",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu è un editor locale per Mac Apple Silicon dedicato ai video di viaggio con capitoli e tagli a tempo di musica.",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic valorizza i video brevi con sottotitoli dinamici IA, B-roll automatico e API dedicata.",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia trasforma script e slide in video aziendali multilingue con avatar IA tramite studio web e API.",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt rimuove silenzi, intercalari e take errati in secondi con controllo preciso della forma d'onda e supporto MCP.",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs offre IA video multimodale enterprise per cercare, analizzare e comprendere video tramite API e MCP.",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard trasforma video lunghi in clip virali con pochi clic e include un'API per sviluppatori.",
+    "localizedNote": "Vizard analizza video lunghi o URL per generare decine di clip verticali pronte per i social con sottotitoli automatici e reframing, offrendo anche un'API e un template n8n già pronto.",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan (Wan2.2 MoE) è una famiglia open-weight (Apache-2.0) per generazione testo/immagine-video con controllo luci.",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut è un editor video IA open source gratuito (macOS, Windows, Linux) pilotabile interamente da qualsiasi client MCP.",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "チャット・テキストベース AI 動画エディタ",
+    "keyword": "チャットで動画編集",
+    "intro": "「えーを消して」「縦動画にして」と自然言語で指示すると、AI が実際のタイムラインや文字起こしに編集を適用し、あとから手動で微調整できるエディタ群です。",
+    "faq": [
+      { "q": "チャット動画エディタとは何ですか？", "a": "自然言語の指示からカット、字幕、リフレームなどのタイムライン操作を実行する編集ツールです。" },
+      { "q": "Premiere や DaVinci Resolve にタイムラインを書き出せますか？", "a": "一部ツールは対応しています。下の「書き出し形式」フィルターでは公式ページで確認された形式のみ表示します。" },
+      { "q": "外部エージェントから操作できるツールは？", "a": "MCP または API バッジを確認してください。Descript、Kapwing、Cardboard、Eddie は公式ページで MCP 対応を明記しています。" }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "エージェントネイティブ動画エディタ",
+    "keyword": "AI エージェント向け動画エディタ",
+    "intro": "Claude Code、Codex、Cursor などの AI エージェントが主に MCP 経由でタイムラインを直接読み書きでき、人間が GUI で確認できる動画エディタです。",
+    "faq": [
+      { "q": "チャット動画エディタとの違いは？", "a": "チャット型は独自アシスタント内蔵ですが、エージェントネイティブ型は任意の外部エージェントにタイムラインを開放します。" },
+      { "q": "オープンソースの選択肢はありますか？", "a": "はい。OpenCut、WeftCut、Palmier Pro、Diffusion Studio などが GitHub で公開されています。" }
+    ]
+  },
+  "mcp-servers": {
+    "title": "動画編集 MCP サーバー",
+    "keyword": "動画編集 MCP サーバー",
+    "intro": "AI エージェントが型付きツール呼び出しで Premiere Pro、DaVinci Resolve、CapCut、FFmpeg、またはクラウド動画 API を操作するための MCP サーバーです。",
+    "faq": [
+      { "q": "Premiere Pro 用の MCP サーバーはありますか？", "a": "はい。コミュニティ製の adb-mcp (MIT) が UXP プラグイン経由で制御します。Jumper や Eddie も関連 MCP を提供しています（Adobe 公式ではありません）。" },
+      { "q": "DaVinci Resolve 用はありますか？", "a": "davinci-resolve-mcp (MIT) が Resolve Studio 公式スクリプト API を利用します。" },
+      { "q": "クラウド型とローカル型のどちらがありますか？", "a": "両方あります。Shotstack、Kapwing、Eddie はリモート MCP、FFmpeg MCP や Resolve サーバーはローカル実行です。" }
+    ]
+  },
+  "agent-skills": {
+    "title": "Claude Code・Codex・Cursor 向け動画スキル",
+    "keyword": "Claude Code 動画編集スキル",
+    "intro": "コーディングエージェントがローカル環境で文字起こし、カット、字幕付け、レンダリングを行うためのインストール可能なスキルと CLI ツールキットです。",
+    "faq": [
+      { "q": "動画スキルは何ができますか？", "a": "FFmpeg や Whisper ベースの手順・スクリプトをエージェントに与え、GUI なしで素材フォルダから編集済み動画を生成します。" },
+      { "q": "API キーは必要ですか？", "a": "完全ローカルで動くものも多く、一部は任意でモデル API を利用します。" }
+    ]
+  },
+  "code-frameworks": {
+    "title": "プログラマティック動画フレームワーク",
+    "keyword": "コードで動画生成",
+    "intro": "React、HTML、TypeScript、Python、JSON で動画をコードとして記述できるライブラリ群。コードを書ける AI エージェントに最適です。",
+    "faq": [
+      { "q": "Remotion と HyperFrames の違いは？", "a": "Remotion は React ベース（ソース公開ライセンス）、HyperFrames は HTML ベース（Apache-2.0）で公式エージェントスキルを備えています。" },
+      { "q": "既存の撮影素材も編集できますか？", "a": "MoviePy や Editly はカットや結合に強く、Remotion と HyperFrames は素材に合わせたモーショングラフィックス合成に適しています。" }
+    ]
+  },
+  "video-apis": {
+    "title": "動画編集 API & SDK",
+    "keyword": "動画編集 API",
+    "intro": "バックエンドやエージェントが大規模に動画を自動編集・レンダリングできるクラウド API、埋め込みエディタ SDK、動画理解 API です。",
+    "faq": [
+      { "q": "MCP サーバーを持つ動画 API は？", "a": "Shotstack、JSON2Video、Creatomate、Rendley、Twelve Labs が公式ページで MCP を案内しています。" },
+      { "q": "API 料金が空欄のツールが多い理由は？", "a": "JavaScript 動的表示の料金ページが多いため、公式テキストで確認できた項目のみ掲載しています。" }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Premiere・Resolve・FCP 向け AI プラグイン",
+    "keyword": "Premiere Pro AI プラグイン",
+    "intro": "プロ向け NLE 内で無音カット、マルチカム、字幕、素材選定を自動化するプラグインや、XML で編集工程に戻せる連携ツールです。",
+    "faq": [
+      { "q": "Premiere Pro へ書き出せる AI ツールは？", "a": "Gling、TimeBolt、Recut、Cardboard、OpusClip、auto-editor が公式ページで Premiere 書き出しを確認しています。" },
+      { "q": "DaVinci Resolve にも対応していますか？", "a": "AutoCut、FireCut、Simon Says が Resolve プラグインを提供し、他ツールもインポート可能なタイムラインを出力します。" }
+    ]
+  },
+  "silence-cutters": {
+    "title": "無音・フィラー除去 & 自動ラフカット",
+    "keyword": "動画 無音カット 自動",
+    "intro": "無音区間・フィラー・NG テイクを自動検出し、数秒でジャンプカットのラフ編集（編集可能な NLE タイムライン形式含む）を作成します。",
+    "faq": [
+      { "q": "無料の選択肢はありますか？", "a": "auto-editor は無料オープンソース (Unlicense) で Premiere、Resolve、Final Cut 書き出しに対応します。" },
+      { "q": "エージェントから実行できますか？", "a": "auto-editor は CLI とエージェントスキルを提供し、TimeBolt は MCP 対応を明記しています。" }
+    ]
+  },
+  "captions-shorts": {
+    "title": "自動字幕・切り抜き・縦動画リフレーム",
+    "keyword": "AI ショート動画 切り抜き",
+    "intro": "長尺動画やポッドキャストから字幕付き縦型ショート動画を自動生成するツール群。多くが API や MCP も提供しています。",
+    "faq": [
+      { "q": "API を提供する切り抜きツールは？", "a": "OpusClip、Vizard、Submagic、Klap、Reap、Choppity、Wisecut が公式ページで API を記載しています。" },
+      { "q": "無料プランがあるツールはどう探せますか？", "a": "「無料プラン」フィルターは公式料金ページで無料枠が明記されたツールのみを表示します。" }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "プロンプト成片エージェント (B-roll + ナレーション)",
+    "keyword": "台本から動画生成 AI",
+    "intro": "プロンプト、台本、URL、スライドからシーン・B-roll・ナレーション・字幕まで自動で初稿を組み立て、後から編集できるエージェントです。",
+    "faq": [
+      { "q": "編集ツールですか、生成ツールですか？", "a": "両方です。初稿を自動生成したあとエディタやチャットで調整できます。映像内の直接改変は「生成 AI 動画編集」をご覧ください。" }
+    ]
+  },
+  "generative-edit": {
+    "title": "生成 AI 動画編集（ショット内編集）",
+    "keyword": "プロンプトで動画を編集",
+    "intro": "マスクやキーフレームなしで、テキスト指示から物体除去、リライト、アングル変更、クリップ延長を行えるモデルとアプリです。",
+    "faq": [
+      { "q": "API や MCP で使えるものは？", "a": "Runway Aleph と Pika が API を提供し、Pika と Kling はエージェント向け MCP サーバーを案内しています。" }
+    ]
+  }
+}

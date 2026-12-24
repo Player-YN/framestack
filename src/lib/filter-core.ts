@@ -1,3 +1,5 @@
+import { isLocalizedLocale } from "@/i18n/config";
+
 /**
  * Client-safe filtering core. No dataset imports here, so client components can
  * filter a compact tool list without bundling src/data/tools.json.
@@ -19,7 +21,11 @@ export interface Filterable {
   slug: string;
   name: string;
   summary?: string;
+  summaryText?: string;
   search?: string;
+  host?: string;
+  license?: string | null;
+  categories?: string[];
   controlSurface: string[];
   autonomy: string | null;
   editOps: string[];
@@ -120,10 +126,12 @@ export function canonicalToolsHref(
 }
 
 export function redirectHomeFilters(url: URL, facets: readonly { key: string; values: readonly string[] }[]): URL | null {
-  if (url.pathname !== "/" && url.pathname !== "/zh") return null;
+  const bareSeg = url.pathname.startsWith("/") ? url.pathname.slice(1) : url.pathname;
+  const isHome = url.pathname === "/" || (bareSeg.length > 0 && !bareSeg.includes("/") && isLocalizedLocale(bareSeg));
+  if (!isHome) return null;
   if (!HOME_FILTER_PARAMS.some((key) => url.searchParams.has(key))) return null;
   const next = new URL(url.href);
-  next.pathname = url.pathname === "/zh" ? "/zh/tools" : "/tools";
+  next.pathname = url.pathname === "/" ? "/tools" : `/${bareSeg}/tools`;
   next.searchParams.delete("catalog");
   canonicalizeFacetSearchParams(next.searchParams, facets);
   next.hash = "directory";
@@ -167,7 +175,7 @@ export function filterList<T extends Filterable>(list: T[], state: FilterState, 
     if (tokens.length) {
       const hay = (
         tool.search ??
-        `${tool.name} ${tool.summary ?? ""} ${tool.slug} ${tool.controlSurface.join(" ")} ${tool.editOps.join(" ")} ${tool.exports.join(" ")} ${tool.hosting.join(" ")} ${tool.pricingModel.join(" ")} ${tool.freeTier === true ? "free free tier" : ""} ${tool.openSource ? "open source oss" : ""}`
+        `${tool.name} ${tool.slug} ${tool.summary ?? tool.summaryText ?? ""} ${tool.host ?? ""} ${(tool.categories ?? []).join(" ")} ${tool.controlSurface.join(" ")} ${tool.editOps.join(" ")} ${tool.exports.join(" ")} ${tool.hosting.join(" ")} ${tool.pricingModel.join(" ")} ${tool.freeTier === true ? "free free tier" : ""} ${tool.openSource ? `open source oss ${tool.license ?? ""}` : ""}`
       ).toLowerCase();
       if (!tokens.every((token) => hay.includes(token))) return false;
     }

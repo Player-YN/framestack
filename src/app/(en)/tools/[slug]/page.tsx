@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ToolView } from "@/components/views/tool-view";
 import { clampWords, enSummary, getTool, tools } from "@/lib/catalog";
+import { buildHreflangMap } from "@/lib/i18n-indexation";
 import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
@@ -17,7 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${tool.name}: agent editing features, exports & pricing`,
     description: clampWords(enSummary(tool), 180) + " Attributes checked against official pages.",
     path: `/tools/${slug}`,
-    alt: { en: `/tools/${slug}`, zh: `/zh/tools/${slug}` },
+    locale: "en",
+    languages: buildHreflangMap("en", "tool", slug),
     useRouteOgImage: true,
   });
 }

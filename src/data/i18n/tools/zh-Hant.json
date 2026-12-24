@@ -1,0 +1,272 @@
+{
+  "adobe-premiere": {
+    "summary": "Adobe Premiere 是專業非線性剪輯軟體，內建 Generative Extend、語音字幕、素材搜尋與人聲增強。",
+    "sourceHash": "4b9d1c6d544edf31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "akool": {
+    "summary": "Akool 整合 AI 影片、虛擬人像、旁白與翻譯，並提供託管 MCP 伺服器、OpenAPI 與 Claude Code/Codex 外掛。",
+    "sourceHash": "f312222088f9df1f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "auto-editor": {
+    "summary": "auto-editor 是免費開源 CLI 工具，自動去除靜音並原生匯出至 Premiere、DaVinci Resolve 與 Final Cut Pro。",
+    "sourceHash": "1b9dcf0eb06b909b",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "autocut": {
+    "summary": "AutoCut 是內建於 Premiere Pro 與 DaVinci Resolve 的 AI 外掛，自動處理去靜音、字幕、B-roll 與縮放。",
+    "sourceHash": "f082dff139670b10",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "capcut-mcp": {
+    "summary": "CapCutAPI / VectCutAPI 是開源 CapCut／剪映 API 與 MCP 伺服器，讓 Agent 程式化生成草稿、字幕與特效。",
+    "sourceHash": "c265347251d007cf",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "captions": {
+    "summary": "Captions（Mirage）結合 AI 影片生成、動態字幕與社群快剪，協助快速產出可發布內容。",
+    "sourceHash": "5232bae984e86b9d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cardboard": {
+    "summary": "Cardboard 讓你用文字描述剪輯需求，在瀏覽器或 Mac 上自動完成剪切、字幕、畫幅重構與合成。",
+    "sourceHash": "5da0c331e9dabe81",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "claude-remotion-skill": {
+    "summary": "Claude Remotion Skill 將 Claude Code 與 Claude Desktop 化為 Remotion 動態圖像編輯器（MIT 開源）。",
+    "sourceHash": "bf9b7523e5d66c16",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "cleanplate-ai": {
+    "summary": "CleanPlate AI 是 DaVinci Resolve 專用的純 C++ OpenFX 1.4 外掛，自動追蹤並自然模糊路人臉部。",
+    "sourceHash": "6e8fac2f231a5e7c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "creatomate": {
+    "summary": "Creatomate 是支援 Zapier、Make、n8n、Node.js 與 Python 的雲端影片自動生成 API。",
+    "sourceHash": "2f0de5d29c11806d",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "davinci-resolve-mcp": {
+    "summary": "MIT 開源的 DaVinci Resolve Studio MCP 伺服器，透過官方腳本 API 控制時間軸、媒體池、調色與算圖。",
+    "sourceHash": "c6a7e22dc3e3f847",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "descript": {
+    "summary": "Descript 讓剪輯影片與音訊如同編輯文字稿般直覺，整合錄製、轉寫、MCP 與發布流程。",
+    "sourceHash": "2265397da4f16ffa",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "diffusion-studio": {
+    "summary": "Diffusion Studio 是面向 Agent 的瀏覽器與 TypeScript 影片編輯器，支援 WebCodecs 算圖與程式化時間軸。",
+    "sourceHash": "83b9322094c606d8",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "eddie": {
+    "summary": "Eddie AI 匯入訪談素材後即可透過對話或 MCP（連結 Claude/ChatGPT）在數秒內產出專業粗剪。",
+    "sourceHash": "59dc033cd8792e92",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "firecut": {
+    "summary": "FireCut 直接在 Premiere Pro 與 DaVinci Resolve 中運行，自動化去靜音、字幕、縮放剪接與章節。",
+    "sourceHash": "418fde5a4b008e31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "gling": {
+    "summary": "Gling 專為 YouTube 創作者設計，自動剪除 NG、靜音、贅字與背景雜音並匯出至 NLE。",
+    "sourceHash": "a72db61796039b87",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "heygen": {
+    "summary": "HeyGen 透過個人虛擬人像與多語配音翻譯，無須反覆拍攝即可製作專業簡報與行銷影片。",
+    "sourceHash": "b6f2faaf980a1256",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "hyperframes": {
+    "summary": "HyperFrames 是採 HTML 與 Apache-2.0 開源的 Agent 專用影片編輯器，提供官方 Agent Skill。",
+    "sourceHash": "994729e586968181",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imagera-mcp": {
+    "summary": "Imagera MCP 是託管 OAuth MCP 伺服器，讓 Claude、ChatGPT、Cursor 與 VS Code 呼叫影片、圖片與語音生成。",
+    "sourceHash": "4ef662104fbe5685",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "imgly": {
+    "summary": "IMG.LY CE.SDK 提供可嵌入網頁與行動應用的跨平台影片編輯器 SDK，涵蓋時間軸、範本與 AI 自動化。",
+    "sourceHash": "1224433e08b911ab",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "invideo": {
+    "summary": "invideo AI 依文字指令與腳本自動組裝場景、B-roll、旁白與字幕並提供線上細修。",
+    "sourceHash": "851f1f1d0773af78",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "json2video": {
+    "summary": "JSON2Video 透過 JSON 範本與變數大規模自動生成廣告、社群限動與產品影片。",
+    "sourceHash": "1ed92efbc360dc1a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kapwing": {
+    "summary": "Kapwing 透過單一提示詞生成完整影片專案，支援協作剪輯、字幕、範本與 MCP 接入。",
+    "sourceHash": "a3aefe740f32c593",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kinocut": {
+    "summary": "Kinocut 是免費高速的本機影片剪輯 MCP 伺服器與 CLI，結合 FFmpeg、HyperFrames 與 Python 客戶端。",
+    "sourceHash": "92605daed94783ae",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "klap": {
+    "summary": "Klap 一鍵將長片、Podcast 與研討會轉為附 AI 字幕與智慧畫幅重構的 TikTok、Reels 與 YouTube Shorts。",
+    "sourceHash": "af391f24d52403fd",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "kling-o1": {
+    "summary": "Kling AI 透過官方 MCP 伺服器、CLI 套件與 Claude/Cursor 外掛支援全球與中國區影像、影片與音訊工作流。",
+    "sourceHash": "da6829cba99cee2f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "minimax-mcp": {
+    "summary": "MiniMax MCP 是官方 MIT MCP 伺服器，讓 Claude Desktop 與 Cursor 呼叫 Hailuo 影片生成、TTS 與語音複製。",
+    "sourceHash": "5bb189ae4c9cc022",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "opus-clip": {
+    "summary": "OpusClip 自動從長片擷取高傳播短影音，支援社群發布、NLE 匯出與 API 呼叫。",
+    "sourceHash": "c0cdbf6304415c30",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "orkas": {
+    "summary": "Orkas VideoStudio 讓程式 Agent 變身影片工作室：描述需求即可由 Agent 撰寫時間軸並輸出成片。",
+    "sourceHash": "0f28315d5a553016",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "pika": {
+    "summary": "Pika 是生成式影片應用，支援提示詞改片（Pikadditions/Pikaswaps）並提供 API 與 MCP 伺服器。",
+    "sourceHash": "9a7c161510330dec",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "premiere-mcp": {
+    "summary": "Premiere Pro MCP（adb-mcp）是 MIT 開源伺服器，讓 AI Agent 透過 UXP 外掛操作 Adobe Premiere Pro 時間軸。",
+    "sourceHash": "316108b0bfced006",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "reap": {
+    "summary": "Reap 將長片與訪談轉為短片、動態字幕與多語配音，並可透過 API、CLI 與 MCP 自動化整體流程。",
+    "sourceHash": "739b9a4f827dc371",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "recut": {
+    "summary": "Recut 在 Mac、Windows 與 Linux 上自動偵測並移除靜音，快速匯出 NLE 時間軸。",
+    "sourceHash": "29605c2d5f1c9382",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "remotion": {
+    "summary": "Remotion 是以 React 與 TypeScript 程式碼算圖 MP4 與動態圖像的程式化影片框架，內建官方 Agent Skills 與 MCP。",
+    "sourceHash": "8093d54bcdecad6f",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "runway-aleph": {
+    "summary": "Runway（Gen-4.5 與 Aleph）提供提示詞物件移除、重打光與運鏡等生成式修片，支援網頁、API 與託管 MCP。",
+    "sourceHash": "7341d1187e30bc43",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "shotstack": {
+    "summary": "Shotstack 是雲端影片編輯與算圖 API，讓後端與 AI Agent 透過 JSON 或託管 MCP 合成多軌時間軸。",
+    "sourceHash": "88428fd5697fd185",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "simonsays": {
+    "summary": "Simon Says 提供精準轉寫、字幕與翻譯，原生整合 Premiere Pro、Final Cut Pro、Avid 與 DaVinci Resolve。",
+    "sourceHash": "4e648e2e9bdd11c5",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "siu": {
+    "summary": "Siu 是 Apple Silicon Mac 旅遊影片本機粗剪工具，可依故事分章、卡點剪接並以對話反覆微調。",
+    "sourceHash": "ad5a57aabbca00f0",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "submagic": {
+    "summary": "Submagic 專注於動態 AI 字幕、自動 B-roll 補充畫面與智慧剪接，並支援 API 整合。",
+    "sourceHash": "e31dad4c284c0c04",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "synthesia": {
+    "summary": "Synthesia 企業級 AI 虛擬主播影片平台，透過網頁工作室與 API 將腳本與簡報轉為多語培訓影片。",
+    "sourceHash": "c2386d849cf5e2f3",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "timebolt": {
+    "summary": "TimeBolt 自動去除靜音、贅字與 NG 片段，數秒內完成長片跳剪並支援波形微調與 MCP。",
+    "sourceHash": "004d3f758dff4419",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "twelvelabs": {
+    "summary": "Twelve Labs 提供企業級多模態影片 AI，透過 API 與 MCP 跨畫面、音訊與語言檢索分析影片。",
+    "sourceHash": "2364002095036a31",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "vizard": {
+    "summary": "Vizard 以 AI 將長影片自動剪成社群短片，並提供開發者 API 整合自動化流程。",
+    "sourceHash": "7d1a640e539a5d8c",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "wan-video": {
+    "summary": "Alibaba Wan（Wan2.2 MoE）提供文生與圖生影片與電影級光影控制，並釋出 Apache-2.0 開源權重。",
+    "sourceHash": "cd4821a2805e44e7",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  },
+  "weftcut": {
+    "summary": "WeftCut 是支援 macOS、Windows 與 Linux 的免費開源 AI 影片編輯器，可由任何 MCP 客戶端操控時間軸。",
+    "sourceHash": "a964f2d4cd75eb8a",
+    "updatedAt": "2026-12-24",
+    "status": "curated"
+  }
+}

@@ -10,8 +10,9 @@ assert.equal(keyFiles.length, 1, `expected one IndexNow key file in public/, fou
 const keyFile = keyFiles[0];
 const key = keyFile.slice(0, -4);
 assert.equal(read(`public/${keyFile}`).replace(/^\uFEFF/, "").trim(), key);
-assert.equal(existsSync(new URL("../src/app/(zh)/zh/alternatives/[tool]/page.tsx", import.meta.url)), false);
-assert.equal(existsSync(new URL("../src/app/(zh)/zh/compare/[pair]/page.tsx", import.meta.url)), false);
+assert.equal(existsSync(new URL("../src/app/(zh)", import.meta.url)), false);
+assert.equal(existsSync(new URL("../src/app/(en)/[...missing]/page.tsx", import.meta.url)), false);
+assert.equal(existsSync(new URL("../src/app/(localized)/[locale]/layout.tsx", import.meta.url)), true);
 
 const pkg = JSON.parse(read("package.json"));
 assert.equal(pkg.scripts.build, "next build");
@@ -75,17 +76,28 @@ assert.match(cli.stderr, /No request was sent to IndexNow/);
 assert.match(cli.stderr, /Indexing status is unknown/);
 assert.doesNotMatch(`${cli.stdout}\n${cli.stderr}`, /indexed/i);
 
-const alternatives = read("src/app/(en)/alternatives/[tool]/page.tsx");
-assert.match(alternatives, /relatedPairs\(/);
-assert.match(alternatives, /href=\{`\/tools\/\$\{slug\}`\}/);
-assert.match(alternatives, /href=\{`\/compare\/\$\{compareSlug\(pair\.a, pair\.b\)\}`\}/);
-assert.doesNotMatch(alternatives, /hreflang|alt:\s*\{/);
+const alternativesView = read("src/components/views/alternatives-detail-view.tsx");
+assert.match(alternativesView, /relatedPairs\(/);
+assert.match(alternativesView, /href=\{`\$\{p\}\/tools\/\$\{slug\}`\}/);
+assert.match(alternativesView, /href=\{`\$\{p\}\/compare\/\$\{compareSlug\(pair\.a, pair\.b\)\}`\}/);
 
-const compare = read("src/app/(en)/compare/[pair]/page.tsx");
-assert.match(compare, /href=\{`\/tools\/\$\{a\.slug\}`\}/);
-assert.match(compare, /href=\{`\/tools\/\$\{b\.slug\}`\}/);
-assert.match(compare, /href=\{`\/alternatives\/\$\{a\.slug\}`\}/);
-assert.match(compare, /href=\{`\/alternatives\/\$\{b\.slug\}`\}/);
-assert.doesNotMatch(compare, /hreflang|alt:\s*\{/);
+const compareView = read("src/components/views/compare-detail-view.tsx");
+assert.match(compareView, /href=\{`\$\{p\}\/tools\/\$\{a\.slug\}`\}/);
+assert.match(compareView, /href=\{`\$\{p\}\/tools\/\$\{b\.slug\}`\}/);
+assert.match(compareView, /href=\{`\$\{p\}\/alternatives\/\$\{a\.slug\}`\}/);
+assert.match(compareView, /href=\{`\$\{p\}\/alternatives\/\$\{b\.slug\}`\}/);
 
-console.log("PASS seo-p0: IndexNow key, dry-run submit helper, and alternatives/compare links.");
+// Ensure EN routes use reciprocal buildHreflangMap (never hardcoded 2-locale alt pointing to noindex pages)
+for (const route of [
+  "src/app/(en)/tools/[slug]/page.tsx",
+  "src/app/(en)/compare/[pair]/page.tsx",
+  "src/app/(en)/alternatives/[tool]/page.tsx",
+  "src/app/(localized)/[locale]/tools/[slug]/page.tsx",
+  "src/app/(localized)/[locale]/compare/[pair]/page.tsx",
+  "src/app/(localized)/[locale]/alternatives/[tool]/page.tsx",
+]) {
+  assert.match(read(route), /buildHreflangMap\(/, `${route} must use buildHreflangMap`);
+  assert.doesNotMatch(read(route), /alt:\s*\{/, `${route} must not use legacy hardcoded alt`);
+}
+
+console.log("PASS seo-p0: IndexNow key, dry-run submit helper, unified [locale] tree, and reciprocal hreflang guards.");

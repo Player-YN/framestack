@@ -184,6 +184,9 @@ test("market tool and compare paths strip the same glued suffix", () => {
   assert.equal(dirtyPathRedirect("/hi/tools/buttercut%23frag"), "/hi/tools/buttercut");
   assert.equal(dirtyPathRedirect("/es/tools/klap&ct=ga"), "/es/tools/klap");
   assert.equal(dirtyPathRedirect("/ar/compare/kling-o1-vs-runway-aleph%3Futm=1"), "/ar/compare/kling-o1-vs-runway-aleph");
+  assert.equal(dirtyPathRedirect("/nl/tools/remotion&utm=1"), "/nl/tools/remotion");
+  assert.equal(dirtyPathRedirect("/vi/category/mcp-servers%3Fref=1"), "/vi/category/mcp-servers");
+  assert.equal(dirtyPathRedirect("/uk/alternatives/klap%23frag"), "/uk/alternatives/klap");
   assert.equal(dirtyPathRedirect("/ja"), null);
   assert.equal(dirtyPathRedirect("/zh-Hant"), null);
   assert.equal(dirtyPathRedirect("/es"), null);
@@ -205,7 +208,7 @@ test("uppercase encodings and an unknown slug still strip only the glued suffix"
   );
 });
 
-test("reversed compare pairs redirect to canonical a-vs-b slug", () => {
+test("reversed compare pairs redirect to canonical a-vs-b slug while preserving legacy market pairs", () => {
   assert.equal(
     reversedCompareRedirect("/compare/hyperframes-vs-remotion"),
     "/compare/remotion-vs-hyperframes",
@@ -214,6 +217,11 @@ test("reversed compare pairs redirect to canonical a-vs-b slug", () => {
     reversedCompareRedirect("/zh/compare/hyperframes-vs-remotion/"),
     "/zh/compare/remotion-vs-hyperframes",
   );
+  assert.equal(
+    reversedCompareRedirect("/uk/compare/hyperframes-vs-remotion"),
+    "/uk/compare/remotion-vs-hyperframes",
+  );
+  assert.equal(reversedCompareRedirect("/ar/compare/kling-o1-vs-runway-aleph"), null);
   assert.equal(reversedCompareRedirect("/compare/remotion-vs-hyperframes"), null);
   assert.equal(reversedCompareRedirect("/compare/not-a-tool-vs-other"), null);
 });

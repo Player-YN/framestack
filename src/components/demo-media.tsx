@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useOptionalI18n } from "@/components/i18n-context";
 import type { Demo, Locale } from "@/lib/types";
 
 function youtubeId(url: string): string | null {
@@ -22,6 +23,7 @@ function markReady(img: HTMLImageElement | null, setReady: (ready: boolean) => v
 
 /** Click-to-load YouTube (no iframe until clicked) or a hotlinked official image preview. Never rehosted. */
 export function DemoMedia({ demo, name, locale }: { demo: Demo; name: string; locale: Locale }) {
+  const i18n = useOptionalI18n();
   const [play, setPlay] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -101,12 +103,13 @@ export function DemoMedia({ demo, name, locale }: { demo: Demo; name: string; lo
         )}
       </div>
       <figcaption className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
-        <span>{zh ? "官方预览" : "Official preview"}</span>
+        <span>{i18n?.dict.tool.officialPreview ?? (zh ? "官方预览" : "Official preview")}</span>
         <a
           href={demo.url}
           rel="noopener nofollow"
           target="_blank"
-          className="truncate underline-offset-4 hover:text-foreground hover:underline"
+          dir="ltr"
+          className="truncate underline-offset-4 [unicode-bidi:isolate] hover:text-foreground hover:underline"
         >
           {host} ↗
         </a>

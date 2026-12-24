@@ -1,0 +1,101 @@
+{
+  "chat-editors": {
+    "title": "Éditeurs vidéo IA par chat et transcription",
+    "keyword": "monter une vidéo par chat",
+    "intro": "Des éditeurs où vous écrivez ce que vous voulez (« coupe les hésitations », « passe en vertical ») et l'IA applique le montage sur une vraie timeline modifiable.",
+    "faq": [
+      { "q": "Qu'est-ce qu'un éditeur vidéo par chat ?", "a": "Un éditeur qui transforme des instructions en langage naturel en coupes, sous-titres et recadrages sur la timeline." },
+      { "q": "Peut-on exporter la timeline vers Premiere ou Resolve ?", "a": "Certains le permettent. Filtrez par format d'export ci-dessous ; seuls les formats confirmés officiellement apparaissent." },
+      { "q": "Lesquels peuvent être pilotés par un agent externe ?", "a": "Repérez les badges MCP ou API. Descript, Kapwing, Cardboard et Eddie indiquent un accès MCP officiel." }
+    ]
+  },
+  "agent-native-editors": {
+    "title": "Éditeurs vidéo natifs pour agents IA",
+    "keyword": "éditeur vidéo pour agents IA",
+    "intro": "Des éditeurs conçus pour que Claude Code, Codex ou Cursor lisent et modifient la timeline directement via MCP, avec une interface humaine pour réviser.",
+    "faq": [
+      { "q": "Quelle différence avec un éditeur par chat ?", "a": "L'éditeur par chat embarque son propre assistant ; l'éditeur natif agent expose la timeline à votre propre agent." },
+      { "q": "Existe-t-il des options open source ?", "a": "Oui : OpenCut, WeftCut, Palmier Pro et Diffusion Studio publient leur code sur GitHub." }
+    ]
+  },
+  "mcp-servers": {
+    "title": "Serveurs MCP de montage vidéo",
+    "keyword": "serveur MCP montage vidéo",
+    "intro": "Des serveurs MCP permettant à un agent IA de piloter Premiere Pro, DaVinci Resolve, CapCut, FFmpeg ou une API cloud par appels d'outils typés.",
+    "faq": [
+      { "q": "Existe-t-il un serveur MCP pour Premiere Pro ?", "a": "Oui. Le projet communautaire adb-mcp (MIT) pilote Premiere via un plugin UXP ; Jumper et Eddie mentionnent aussi un MCP Premiere (non officiel Adobe)." },
+      { "q": "Et pour DaVinci Resolve ?", "a": "davinci-resolve-mcp (MIT) utilise l'API de scripting officielle de Resolve Studio." },
+      { "q": "Hébergé ou local ?", "a": "Les deux : Shotstack, Kapwing et Eddie proposent du MCP distant ; FFmpeg MCP, Kinocut et Resolve MCP tournent en local." }
+    ]
+  },
+  "agent-skills": {
+    "title": "Compétences vidéo pour Claude Code, Codex & Cursor",
+    "keyword": "skill montage vidéo Claude Code",
+    "intro": "Compétences installables et outils CLI qui apprennent à un agent de code à transcrire, couper, sous-titrer et exporter vos rushs localement.",
+    "faq": [
+      { "q": "À quoi sert une compétence vidéo ?", "a": "Elle fournit des instructions et scripts (souvent FFmpeg + Whisper) pour monter un dossier de rushs sans interface graphique." },
+      { "q": "Faut-il des clés API ?", "a": "Plusieurs fonctionnent 100 % en local ; d'autres appellent des API en option." }
+    ]
+  },
+  "code-frameworks": {
+    "title": "Frameworks vidéo programmatiques",
+    "keyword": "framework vidéo programmatique",
+    "intro": "Des bibliothèques où la vidéo est du code — React, HTML, TypeScript, Python ou JSON — format idéal pour un agent développeur.",
+    "faq": [
+      { "q": "Remotion ou HyperFrames ?", "a": "Remotion repose sur React (licence source-available) ; HyperFrames utilise HTML sous Apache-2.0 avec une compétence agent officielle." },
+      { "q": "Peut-on monter des rushs existants ?", "a": "MoviePy et Editly excellent pour couper et assembler ; Remotion et HyperFrames brillent pour composer du motion design." }
+    ]
+  },
+  "video-apis": {
+    "title": "API & SDK de montage vidéo",
+    "keyword": "API montage vidéo",
+    "intro": "API de rendu cloud, SDK d'éditeur embarquable et API de compréhension vidéo pour automatiser vos montages à grande échelle.",
+    "faq": [
+      { "q": "Quelles API vidéo disposent d'un serveur MCP ?", "a": "Shotstack, JSON2Video, Creatomate, Rendley et Twelve Labs listent MCP sur leurs pages officielles." },
+      { "q": "Pourquoi les tarifs API sont-ils souvent vides ?", "a": "Beaucoup de pages tarifs sont rendues en JavaScript ; nous n'affichons que les prix confirmés en texte officiel." }
+    ]
+  },
+  "nle-plugins": {
+    "title": "Plugins IA pour Premiere, Resolve & Final Cut",
+    "keyword": "plugin IA Premiere Pro",
+    "intro": "Plugins et panneaux qui automatisent silences, multicam, sous-titres et dérushage dans un NLE pro, ou renvoient un pré-montage IA en XML.",
+    "faq": [
+      { "q": "Quels outils IA exportent vers Premiere Pro ?", "a": "Gling, TimeBolt, Recut, Cardboard, OpusClip et auto-editor confirment l'export Premiere sur leurs pages officielles." },
+      { "q": "Sont-ils compatibles avec DaVinci Resolve ?", "a": "AutoCut, FireCut et Simon Says proposent des plugins Resolve ; d'autres exportent des timelines importables." }
+    ]
+  },
+  "silence-cutters": {
+    "title": "Suppression des silences & pré-montage auto",
+    "keyword": "supprimer les silences vidéo automatiquement",
+    "intro": "Outils détectant silences, tics de langage et mauvaises prises pour livrer un ours en quelques secondes, souvent exportable vers un NLE.",
+    "faq": [
+      { "q": "Une option gratuite ?", "a": "auto-editor est gratuit et open source (Unlicense), avec export vers Premiere, Resolve et Final Cut." },
+      { "q": "Un agent peut-il les lancer ?", "a": "auto-editor propose une CLI et une compétence agent ; TimeBolt indique un accès MCP." }
+    ]
+  },
+  "captions-shorts": {
+    "title": "Sous-titres auto, clipping & recadrage",
+    "keyword": "IA découper vidéo longue en shorts",
+    "intro": "Outils automatisés qui transforment vidéos longues et podcasts en clips verticaux sous-titrés, beaucoup offrant API et MCP.",
+    "faq": [
+      { "q": "Quels outils de clipping proposent une API ?", "a": "OpusClip, Vizard, Submagic, Klap, Reap, Choppity et Wisecut listent une API sur leurs pages officielles." },
+      { "q": "Lesquels offrent un plan gratuit ?", "a": "Le filtre « Offre gratuite » ne retient que les outils le confirmant explicitement sur leur page tarifs." }
+    ]
+  },
+  "prompt-to-video": {
+    "title": "Agents prompt-vers-vidéo (B-roll + voix off)",
+    "keyword": "agent IA vidéo depuis script",
+    "intro": "Agents qui assemblent scènes, B-roll, voix off et sous-titres depuis un prompt, script ou lien, puis laissent affiner dans un éditeur.",
+    "faq": [
+      { "q": "Éditeurs ou générateurs ?", "a": "Les deux : ils génèrent un premier montage puis ouvrent un éditeur ou un chat pour peaufiner." }
+    ]
+  },
+  "generative-edit": {
+    "title": "Montage vidéo génératif (édition dans le plan)",
+    "keyword": "modifier une vidéo par prompt IA",
+    "intro": "Modèles et apps capables de modifier l'intérieur d'un plan — retirer un objet, rééclairer, changer d'angle — par simple texte, sans masques.",
+    "faq": [
+      { "q": "Lesquels sont accessibles par API ou MCP ?", "a": "Runway Aleph et Pika offrent une API ; Pika et Kling listent des serveurs MCP pour agents." }
+    ]
+  }
+}
