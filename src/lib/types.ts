@@ -58,6 +58,8 @@ export interface Tool {
   officialResources?: OfficialResources | null;
   existingInCatalog?: boolean;
   freeNofollow?: boolean;
+  paidTier?: string;
+  adFree?: boolean;
 }
 
 export interface HubFaq {

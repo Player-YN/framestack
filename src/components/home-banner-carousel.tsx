@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { HotlinkImage } from "@/components/hotlink-image";
+import { selectCarouselSlides } from "@/lib/carousel-shuffle";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -27,24 +29,66 @@ export interface BannerSlide {
 const INTERVAL_MS = 5500;
 
 export function HomeBannerCarousel({
-  slides,
+  slides: legacySlides,
+  pinnedSlides,
+  organicPool,
+  slotCount = 5,
   locale,
 }: {
-  slides: BannerSlide[];
+  slides?: BannerSlide[];
+  pinnedSlides?: BannerSlide[];
+  organicPool?: BannerSlide[];
+  slotCount?: number;
   locale: Locale;
 }) {
   const zh = locale === "zh";
   const prefix = zh ? "/zh" : "";
+
+  const usesPool = pinnedSlides !== undefined || organicPool !== undefined;
+  const initialSlides = useMemo(
+    () =>
+      usesPool
+        ? selectCarouselSlides(pinnedSlides ?? [], organicPool ?? [], slotCount, { shuffle: false })
+        : (legacySlides ?? []).slice(0, slotCount),
+    [usesPool, pinnedSlides, organicPool, legacySlides, slotCount],
+  );
+
+  // SSR & initial hydration render deterministic `initialSlides` (ZERO hydration mismatch).
+  // Pinned paid sponsors stay strictly locked at indices `0..k-1` (ZERO LCP flash on paid slot 0).
+  const [slides, setSlides] = useState<BannerSlide[]>(initialSlides);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [hold, setHold] = useState(false);
   const [reduced, setReduced] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(0);
-  activeRef.current = active;
+
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+
+  // Client mount: Fisher-Yates shuffle the organic slots (k..slotCount-1) while keeping pinned locked.
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      if (!usesPool) {
+        setSlides(initialSlides);
+        return;
+      }
+      const pinned = pinnedSlides ?? [];
+      const pool = organicPool ?? [];
+      const organicSlots = Math.max(0, slotCount - pinned.length);
+      if (organicSlots > 0 && pool.length > 1) {
+        setSlides(selectCarouselSlides(pinned, pool, slotCount, { shuffle: true }));
+      } else {
+        setSlides(initialSlides);
+      }
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [usesPool, pinnedSlides, organicPool, slotCount, initialSlides]);
 
   const count = slides.length;
-  const current = slides[active] ?? slides[0];
+  const safeActive = active < count ? active : 0;
+  const current = slides[safeActive] ?? slides[0];
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -63,16 +107,16 @@ export function HomeBannerCarousel({
   }, []);
 
   const syncActiveFromScroll = useCallback(() => {
-    const track = trackRef.current;
-    if (!track || !track.clientWidth) return;
-    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    const trackNode = trackRef.current;
+    if (!trackNode || !trackNode.clientWidth) return;
+    const idx = Math.round(trackNode.scrollLeft / trackNode.clientWidth);
     const clamped = Math.max(0, Math.min(count - 1, idx));
     if (clamped !== activeRef.current) setActive(clamped);
   }, [count]);
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
+    const trackNode = trackRef.current;
+    if (!trackNode) return;
     let fallbackTimer = 0;
     const hasScrollEnd = "onscrollend" in window;
     const onScrollEnd = () => syncActiveFromScroll();
@@ -82,15 +126,15 @@ export function HomeBannerCarousel({
       fallbackTimer = window.setTimeout(syncActiveFromScroll, 120);
     };
     if (hasScrollEnd) {
-      track.addEventListener("scrollend", onScrollEnd);
+      trackNode.addEventListener("scrollend", onScrollEnd);
     } else {
-      track.addEventListener("scroll", onScroll, { passive: true });
+      trackNode.addEventListener("scroll", onScroll, { passive: true });
     }
     return () => {
       if (hasScrollEnd) {
-        track.removeEventListener("scrollend", onScrollEnd);
+        trackNode.removeEventListener("scrollend", onScrollEnd);
       } else {
-        track.removeEventListener("scroll", onScroll);
+        trackNode.removeEventListener("scroll", onScroll);
         window.clearTimeout(fallbackTimer);
       }
     };
@@ -101,10 +145,10 @@ export function HomeBannerCarousel({
       if (!count) return;
       const target = ((index % count) + count) % count;
       setActive(target);
-      const track = trackRef.current;
-      if (track && track.clientWidth) {
-        track.scrollTo({
-          left: target * track.clientWidth,
+      const trackNode = trackRef.current;
+      if (trackNode && trackNode.clientWidth) {
+        trackNode.scrollTo({
+          left: target * trackNode.clientWidth,
           behavior: reduced ? "auto" : "smooth",
         });
       }
@@ -144,23 +188,23 @@ export function HomeBannerCarousel({
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") {
           e.preventDefault();
-          go(active - 1);
+          go(safeActive - 1);
         } else if (e.key === "ArrowRight") {
           e.preventDefault();
-          go(active + 1);
+          go(safeActive + 1);
         }
       }}
       className="relative w-full overflow-hidden rounded-3xl border border-white/12 bg-surface-1 shadow-[0_28px_80px_-28px_rgba(0,0,0,0.92)]"
     >
       <p role="status" aria-live="polite" className="sr-only">
         {zh
-          ? `当前播报第 ${active + 1} / ${count} 档：${current.name}`
-          : `Spotlight slide ${active + 1} of ${count}: ${current.name}`}
+          ? `当前播报第 ${safeActive + 1} / ${count} 档：${current.name}`
+          : `Spotlight slide ${safeActive + 1} of ${count}: ${current.name}`}
       </p>
 
       {/* Top floating cinema HUD */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 p-3.5 sm:p-5">
-        <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 p-3 sm:p-5">
+        <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-2.5 py-1.5 backdrop-blur-md sm:px-3">
           <span
             aria-hidden
             className={cn(
@@ -168,39 +212,41 @@ export function HomeBannerCarousel({
               !isPaused ? "animate-pulse" : "opacity-65",
             )}
           />
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/95">
-            {zh ? `电视广告精选 · ${padded(active)} / ${padded(count - 1)}` : `ON AIR · ${padded(active)} / ${padded(count - 1)}`}
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 sm:text-[11px] sm:tracking-[0.14em]">
+            {zh ? `精选 · ${padded(safeActive)} / ${padded(count - 1)}` : `ON AIR · ${padded(safeActive)} / ${padded(count - 1)}`}
           </span>
         </div>
 
         <div className="pointer-events-auto flex items-center gap-1.5">
           <Link
             href={`${prefix}/sponsor#featured`}
-            className="hidden rounded-full border border-white/15 bg-black/55 px-3 py-1.5 font-mono text-[11px] font-medium text-primary/95 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-primary sm:inline-flex"
+            onClick={() => track("carousel_book_slot_click", { locale })}
+            className="inline-flex items-center rounded-full border border-primary/50 bg-black/65 px-2.5 py-1.5 font-mono text-[10px] font-medium text-primary backdrop-blur-md transition-colors hover:border-primary hover:bg-primary/15 sm:px-3 sm:text-[11px]"
           >
-            {zh ? "预订精选位 ($149) →" : "Sponsor slot ($149) →"}
+            <span className="sm:hidden">{zh ? "预订 $199 →" : "Sponsor · $199 →"}</span>
+            <span className="hidden sm:inline">{zh ? "预订精选位 ($199/30天) →" : "Book sponsor slot ($199) →"}</span>
           </Link>
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? (zh ? "暂停自动轮播" : "Pause auto-rotation") : zh ? "继续自动轮播" : "Resume auto-rotation"}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:size-9"
           >
             {playing ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
           </button>
           <button
             type="button"
-            onClick={() => go(active - 1)}
+            onClick={() => go(safeActive - 1)}
             aria-label={zh ? "上一档广告" : "Previous spotlight"}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:size-9"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
           </button>
           <button
             type="button"
-            onClick={() => go(active + 1)}
+            onClick={() => go(safeActive + 1)}
             aria-label={zh ? "下一档广告" : "Next spotlight"}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors hover:border-primary/70 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:size-9"
           >
             <ArrowRight className="size-3.5" aria-hidden />
           </button>
@@ -231,7 +277,7 @@ export function HomeBannerCarousel({
                     priority={priority}
                     className={cn(
                       "h-full w-full object-cover object-center",
-                      i === active && !reduced ? "tv-ken-burns-active" : "",
+                      i === safeActive && !reduced ? "tv-ken-burns-active" : "",
                     )}
                     fallback={<BannerStudioPoster slide={slide} />}
                   />
@@ -313,13 +359,19 @@ export function HomeBannerCarousel({
                         href={slide.href}
                         target="_blank"
                         rel={slide.sponsored ? "sponsored noopener" : "noopener"}
+                        data-sponsored={slide.sponsored ? "true" : undefined}
+                        onClick={() => track("carousel_cta_click", { id: slide.id, sponsored: Boolean(slide.sponsored) })}
                         className="btn-primary h-10 rounded-full px-5 text-sm shadow-lg"
                       >
                         {slide.ctaLabel}
                         <ArrowUpRight className="size-4" aria-hidden />
                       </a>
                     ) : (
-                      <Link href={slide.href} className="btn-primary h-10 rounded-full px-5 text-sm shadow-lg">
+                      <Link
+                        href={slide.href}
+                        onClick={() => track("carousel_cta_click", { id: slide.id, sponsored: false })}
+                        className="btn-primary h-10 rounded-full px-5 text-sm shadow-lg"
+                      >
                         {slide.ctaLabel}
                         <ArrowRight className="size-4" aria-hidden />
                       </Link>
@@ -348,7 +400,7 @@ export function HomeBannerCarousel({
         className="grid grid-cols-5 border-t border-white/10 bg-black/45 backdrop-blur-md"
       >
         {slides.map((slide, i) => {
-          const selected = i === active;
+          const selected = i === safeActive;
           return (
             <button
               key={slide.id}
@@ -365,7 +417,7 @@ export function HomeBannerCarousel({
               {selected ? (
                 <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-white/15">
                   <span
-                    key={`${slide.id}-${active}`}
+                    key={`${slide.id}-${safeActive}`}
                     className={cn(
                       "tv-progress-fill block size-full bg-primary",
                       isPaused ? "tv-progress-paused" : "",

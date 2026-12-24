@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { AdSenseUnit } from "@/components/adsense-unit";
 import { AttrBadge, fieldKind, KindDot, Legend, NotVerified } from "@/components/attr-badge";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { SectionHeader } from "@/components/section-header";
 import { Crumbs } from "@/components/crumbs";
 import { DemoMedia } from "@/components/demo-media";
+import { PromoCodePill } from "@/components/promo-code-pill";
+import { SponsorCard } from "@/components/sponsor-card";
 import { ToolCard } from "@/components/tool-card";
 import { ToolOfficialResources } from "@/components/tool-official-resources";
 import { Hero20 } from "@/components/blocks/hero-20";
@@ -12,6 +15,7 @@ import { outboundLink } from "@/lib/affiliates";
 import { alternativesFor, compareSlug, getHub, getTool, hasEvidence, hostOf, relatedPairs, score, summaryFor, toCompact } from "@/lib/catalog";
 import { fl, vl } from "@/lib/labels";
 import { attributeEvidence, toolAttributeGroups, toolFreeTierValue, toolOpenSourceText, toolPageFaq } from "@/lib/page-faq";
+import { activeAlternativesSponsor, isSponsoredToolSlug } from "@/lib/sponsors";
 import { breadcrumbSchema, faqSchema, JsonLd, softwareSchema } from "@/lib/structured-data";
 import type { Locale, Tool } from "@/lib/types";
 
@@ -35,6 +39,12 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
   const faq = toolPageFaq({ tool, locale, evidence: hasEvidence, hubLabels: hubsShown.map((h) => h.label), compareLabels, cards });
   const siteOut = outboundLink(tool, "site", "tool_hero");
   const pricingOut = tool.pricingUrl ? outboundLink(tool, "pricing", "tool_hero") : null;
+  const isPaid = Boolean(tool.paidTier || tool.adFree);
+  const isSponsored = isSponsoredToolSlug(tool.slug);
+  const suppressAds = isPaid || isSponsored || siteOut.isAffiliate;
+  const sponsoredAlt = !isPaid && !isSponsored ? activeAlternativesSponsor(hub?.slug, tool.slug) ?? null : null;
+  const showClaimBar = !isPaid && !isSponsored && (Boolean(tool.freeNofollow) || !siteOut.isAffiliate);
+  const claimHref = `${p}/sponsor?tool=${encodeURIComponent(tool.slug)}#launch-packs`;
   return (
     <article className="mx-auto flex max-w-content flex-col gap-12 px-4 py-8">
       <JsonLd
@@ -55,6 +65,31 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
           { name: tool.name },
         ]}
       />
+
+      {/* T1: Above-fold Founder Claim / Upgrade micro-bar for free/nofollow listings */}
+      {showClaimBar ? (
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-primary/35 bg-surface-1/90 px-4 py-2.5 text-xs sm:px-5">
+          <p className="flex items-center gap-2 text-foreground/90">
+            <Sparkles className="size-3.5 shrink-0 text-primary" aria-hidden />
+            <span>
+              {tool.freeNofollow
+                ? zh
+                  ? `这是你的工具？5 分钟自助升级永久无广告 + Dofollow 外链（$19 / $49）`
+                  : `Own ${tool.name}? Upgrade to Ad-Free + Permanent Dofollow in <5 min ($19 / $49)`
+                : zh
+                  ? `代表 ${tool.name} 团队？认领本页解锁永久无广告、MCP/GEO 优先收录（$19 / $49）`
+                  : `Own ${tool.name}? Upgrade to Ad-Free + Permanent Dofollow in <5 min ($19 / $49)`}
+            </span>
+          </p>
+          <Link
+            href={claimHref}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/50 bg-primary/12 px-3 py-1 font-mono text-[11px] font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          >
+            {zh ? "立即认领 / 升级" : "Claim / Upgrade"}
+            <ArrowRight className="size-3" aria-hidden />
+          </Link>
+        </div>
+      ) : null}
       <Hero20
         eyebrow={hostOf(tool.url)}
         title={tool.name}
@@ -82,10 +117,7 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
                 </a>
               ) : null}
               {siteOut.promoCode ? (
-                <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-3 font-mono text-xs text-primary">
-                  {zh ? "专属折扣码" : "Partner code"}:{" "}
-                  <code className="select-all font-semibold tracking-wider text-foreground">{siteOut.promoCode}</code>
-                </span>
+                <PromoCodePill code={siteOut.promoCode} slug={tool.slug} locale={locale} />
               ) : null}
             </div>
             <p className="font-mono text-[11px] text-muted-foreground">
@@ -274,12 +306,25 @@ export function ToolView({ tool, locale }: { tool: Tool; locale: Locale }) {
             <Link href={`${p}/badge?tool=${encodeURIComponent(tool.slug)}`} className="rounded-full border border-border bg-surface-2 px-3.5 py-2 text-foreground transition-colors hover:border-primary/70">
               {zh ? "获取核验徽章" : "Embed badge"}
             </Link>
-            <Link href={`${p}/sponsor#fast-track`} className="rounded-full bg-primary px-3.5 py-2 font-semibold text-primary-foreground transition-transform hover:-translate-y-px">
-              {zh ? "快速收录与配置 ($49)" : "Fast-Track Profile ($49)"}
+            <Link href={claimHref} className="rounded-full bg-primary px-3.5 py-2 font-semibold text-primary-foreground transition-transform hover:-translate-y-px">
+              {zh ? "5 分钟极速升级 ($29 / $49)" : "Launch & Ad-Free ($29 / $49)"}
             </Link>
           </div>
         </div>
       </section>
+
+      {/* T2: Hub-matched Sponsored Alternative (strictly suppressed on paid / adFree / sponsored tools) */}
+      {sponsoredAlt ? (
+        <SponsorCard
+          variant="inline"
+          sponsor={sponsoredAlt}
+          locale={locale}
+          slotLabel={`tool-alt:${hub?.slug ?? "global"}`}
+        />
+      ) : null}
+
+      {/* T4: Conditional AdSense unit (strictly suppressed on paid, adFree, sponsored & affiliate tools) */}
+      <AdSenseUnit slotKey="tool" suppressed={suppressAds} locale={locale} />
 
       {pairs.length ? (
         <section className="flex flex-col gap-3">

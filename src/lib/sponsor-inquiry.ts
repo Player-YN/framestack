@@ -6,10 +6,10 @@ export const SPONSOR_INQUIRY_CLICK = "sponsor_inquiry_click";
 
 export type SponsorInquiryPlan = {
   id: string;
-  slot: string;
+  slot?: string;
   name: string;
   nameZh: string;
-  interval: "30-day" | "week" | "month" | null;
+  interval: "30-day" | "90-day" | "year" | "week" | "month" | null;
 };
 
 export const sponsorInquiryTerms = {
@@ -31,6 +31,8 @@ function tierLabel(plan: SponsorInquiryPlan, locale: "en" | "zh") {
 
 function periodLabel(plan: SponsorInquiryPlan, locale: "en" | "zh") {
   if (plan.interval === "30-day") return locale === "zh" ? "30 天（一次性）" : "30 days (one-time)";
+  if (plan.interval === "90-day") return locale === "zh" ? "90 天（一次性）" : "90 days (one-time)";
+  if (plan.interval === "year") return locale === "zh" ? "年（一次性）" : "year (one-time)";
   if (plan.interval === "week") return locale === "zh" ? "周" : "week";
   if (plan.interval === "month") return locale === "zh" ? "月" : "month";
   return locale === "zh" ? "一次性" : "one-time";
@@ -71,7 +73,7 @@ export function sponsorInquiryCta(plan: SponsorInquiryPlan, locale: "en" | "zh")
 export function sponsorOfferAnalytics(plan: SponsorInquiryPlan) {
   return {
     site: SPONSOR_SITE_NAME,
-    slot: plan.slot,
+    slot: plan.slot ?? plan.id,
     tier: plan.id,
     period: plan.interval ?? "one-time",
   };

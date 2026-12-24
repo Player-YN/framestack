@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
+import { AdSenseUnit } from "@/components/adsense-unit";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { Crumbs } from "@/components/crumbs";
+import { SponsorCard } from "@/components/sponsor-card";
 import { ToolCard } from "@/components/tool-card";
-import { outboundLink } from "@/lib/affiliates";
+import { isAffiliateTool, outboundLink } from "@/lib/affiliates";
 import { alternativesFor, compareSlug, getTool, hasEvidence, hostOf, relatedPairs, summaryFor, toCompact, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { alternativesPageFaq } from "@/lib/page-faq";
+import { activeAlternativesSponsor } from "@/lib/sponsors";
 import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 
 export const dynamicParams = false;
@@ -45,6 +48,9 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
   const faq = alternativesPageFaq({ name: tool.name, alternatives: cards, relatedLabels });
   const siteOut = outboundLink(tool, "site", "alt_baseline");
   const pricingOut = tool.pricingUrl ? outboundLink(tool, "pricing", "alt_baseline") : null;
+  const primaryHub = tool.categories[0];
+  const altSponsor = activeAlternativesSponsor(primaryHub, tool.slug) ?? null;
+  const suppressAds = Boolean(altSponsor || isAffiliateTool(tool.slug) || tool.paidTier || tool.adFree);
   return (
     <div className="mx-auto flex max-w-content flex-col gap-6 px-4 py-8">
       <JsonLd
@@ -111,6 +117,22 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
         </div>
       </section>
 
+      {/* A1: Top Sponsored Alternative */}
+      <SponsorCard
+        variant="banner"
+        sponsor={altSponsor}
+        locale="en"
+        slotLabel={`alternatives:${primaryHub ?? "global"}`}
+        houseCta={{
+          badge: "Top Sponsored Alternative · Open",
+          priceTag: "$89 / 30d",
+          title: `Feature your ${tool.name} alternative at the top of this page`,
+          body: "Category Sponsors appear across matching /alternatives and /compare pages for 30 days (one-time pass, zero auto-renew).",
+          ctaLabel: "Sponsor this category ($89)",
+          href: "/sponsor#category-sponsor",
+        }}
+      />
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map((t) => (
           <ToolCard key={t.slug} tool={t} />
@@ -145,6 +167,9 @@ export default async function AlternativesPage({ params }: { params: Promise<{ t
           <Link href="/sponsor" className="btn-primary rounded-full px-4 py-2 text-sm">See sponsor slots</Link>
         </div>
       </section>
+      {/* A2: Conditional lower-fold AdSense unit */}
+      <AdSenseUnit slotKey="alternatives" suppressed={suppressAds} locale="en" />
+
       <Faq1 id="faq" title="FAQ" description="Answers repeat the alternatives, card values, and related links already listed on this page." items={faq} />
     </div>
   );

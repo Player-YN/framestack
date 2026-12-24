@@ -24,7 +24,7 @@ function parsed(href: string) {
 
 test("every sponsor plan has an inquiry mailto using RFC 6068 %20 encoding, not checkout", () => {
   assert.ok(featured);
-  assert.equal(sponsorPlans.length, 1);
+  assert.equal(sponsorPlans.length, 2);
   for (const plan of sponsorPlans) {
     for (const locale of ["en", "zh"] as const) {
       const cta = sponsorInquiryCta(plan, locale);

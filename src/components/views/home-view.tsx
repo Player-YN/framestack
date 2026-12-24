@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Check, Cpu, Globe2, ShieldCheck, Zap } from "lucide-react";
 import { Cta12 } from "@/components/blocks/cta-12";
 import { Cta14 } from "@/components/blocks/cta-14";
 import { Faq1 } from "@/components/blocks/faq-1";
@@ -8,21 +9,59 @@ import { Hero18 } from "@/components/blocks/hero-18";
 import { HomeBannerCarousel, type BannerSlide } from "@/components/home-banner-carousel";
 import { Showcase8, type TrendItem } from "@/components/blocks/showcase-8";
 import { EnterpriseAdvisoryCard, MethodologySummary } from "@/components/editorial-methodology-band";
+import { SponsorCard } from "@/components/sponsor-card";
 import { ToolCard } from "@/components/tool-card";
 import { WorkflowTracks } from "@/components/workflow-tracks";
 import { siteConfig } from "@/config/site";
+import { getActiveAffiliate } from "@/lib/affiliates";
 import { facets, getHub, getTool, hostOf, hubs, score, summaryFor, thumbUrl, toCompact, tools, toolsInHub, clampWords } from "@/lib/catalog";
 import { vl } from "@/lib/labels";
 import { homePageFaq } from "@/lib/page-faq";
-import { activeSponsors, firstScreen, type Entry } from "@/lib/sponsors";
+import { activeCarouselSponsors, firstScreen, type Entry } from "@/lib/sponsors";
 import { faqSchema, JsonLd, itemListSchema } from "@/lib/structured-data";
 import type { Locale, Tool } from "@/lib/types";
 
 const shortKeys = ["control", "autonomy", "free"] as const;
 
-const CURATED_BANNER_SLUGS = ["kling-o1", "klap", "vizard", "submagic", "remotion"] as const;
+/**
+ * Curated priority pool of 28–30 verified high-craft tools with confirmed thumbnails
+ * and active affiliates. First 5 render deterministically on SSR; all remaining slots
+ * shuffle cleanly via Fisher-Yates on client mount while pinned paid sponsors stay locked.
+ */
+const ORGANIC_POOL_SLUGS = [
+  "kling-o1",
+  "klap",
+  "vizard",
+  "submagic",
+  "remotion",
+  "opus-clip",
+  "eddie",
+  "runway-aleph",
+  "davinci-resolve-mcp",
+  "shotstack",
+  "descript",
+  "heygen",
+  "premiere-mcp",
+  "capcut-mcp",
+  "timebolt",
+  "akool",
+  "imgly",
+  "json2video",
+  "diffusion-studio",
+  "auto-editor",
+  "simonsays",
+  "reap",
+  "kinocut",
+  "orkas",
+  "recut",
+  "autocut",
+  "firecut",
+  "gling",
+  "captions",
+  "adobe-premiere",
+] as const;
 
-const BANNER_TAGLINES: Record<(typeof CURATED_BANNER_SLUGS)[number], { en: string; zh: string }> = {
+const BANNER_TAGLINES: Record<string, { en: string; zh: string }> = {
   "kling-o1": { en: "Official MCP & plugins — Global & China", zh: "官方 MCP 与多端插件 · 全球与国内双区" },
   klap: { en: "Long-to-short clipping via API & MCP", zh: "长视频自动切片 · 官方 API 与 MCP" },
   vizard: { en: "Podcast & meeting clips with developer API", zh: "播客会议自动拆条与开发者 API" },
@@ -34,52 +73,71 @@ function faviconFor(host: string, size = 128): string {
   return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=${size}`;
 }
 
-function bannerSlides(locale: Locale): BannerSlide[] {
+function toOrganicSlide(tool: Tool, locale: Locale): BannerSlide {
   const zh = locale === "zh";
   const p = zh ? "/zh" : "";
-  const slides: BannerSlide[] = [];
+  const hub = getHub(tool.categories[0]);
+  const domain = hostOf(tool.url);
+  const affiliate = getActiveAffiliate(tool.slug);
+  const customTagline = BANNER_TAGLINES[tool.slug]?.[locale];
+  return {
+    id: tool.slug,
+    badge: hub ? (zh ? hub.titleZh : hub.title) : zh ? "已核验工具" : "Verified tool",
+    name: tool.name,
+    tagline: customTagline ?? clampWords(summaryFor(tool, locale), 76),
+    href: `${p}/tools/${tool.slug}`,
+    ctaLabel: zh ? `查看 ${tool.name}` : `Inspect ${tool.name}`,
+    domain,
+    logoUrl: faviconFor(domain),
+    tags: tool.controlSurface.slice(0, 3).map((v) => vl(v, locale)),
+    evidenceCount: score(tool),
+    promoCode: affiliate?.promoCode || undefined,
+    thumb: thumbUrl(tool),
+  };
+}
 
-  for (const sponsor of activeSponsors().filter((s) => s.slot === "carousel").slice(0, 2)) {
+function buildCarouselPools(locale: Locale): { pinnedSlides: BannerSlide[]; organicPool: BannerSlide[] } {
+  const zh = locale === "zh";
+  const pinnedSlides: BannerSlide[] = activeCarouselSponsors().map((sponsor, idx) => {
     const domain = hostOf(sponsor.url);
-    slides.push({
-      id: `sponsor-${sponsor.name}`,
-      badge: zh ? "赞助" : "Sponsored",
+    return {
+      id: `sponsor-${idx}-${sponsor.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      badge: zh ? "赞助精选" : "Sponsored",
       name: sponsor.name,
-      tagline: clampWords(zh ? sponsor.taglineZh || sponsor.tagline : sponsor.tagline, 64),
+      tagline: clampWords(zh ? sponsor.taglineZh || sponsor.tagline : sponsor.tagline, 72),
       href: sponsor.url,
       external: true,
       sponsored: true,
-      ctaLabel: zh ? `访问 ${sponsor.name}` : `Visit ${sponsor.name}`,
+      ctaLabel: zh ? sponsor.ctaLabelZh || `访问 ${sponsor.name}` : sponsor.ctaLabel || `Visit ${sponsor.name}`,
       domain,
-      logoUrl: faviconFor(domain),
+      logoUrl: sponsor.logoUrl || faviconFor(domain),
       tags: [zh ? "赞助精选" : "Featured Sponsor"],
+      promoCode: sponsor.promoCode || undefined,
       thumb: null,
-    });
-  }
+    };
+  });
 
-  for (const slug of CURATED_BANNER_SLUGS) {
-    if (slides.length >= 5) break;
+  const organicPool: BannerSlide[] = [];
+  const seen = new Set<string>();
+
+  for (const slug of ORGANIC_POOL_SLUGS) {
     const tool = getTool(slug);
-    if (!tool) continue;
-    const hub = getHub(tool.categories[0]);
-    const domain = hostOf(tool.url);
-    slides.push({
-      id: tool.slug,
-      badge: hub ? (zh ? hub.titleZh : hub.title) : zh ? "已核验工具" : "Verified tool",
-      name: tool.name,
-      tagline: BANNER_TAGLINES[slug][locale],
-      href: `${p}/tools/${tool.slug}`,
-      ctaLabel: zh ? `查看 ${tool.name}` : `Inspect ${tool.name}`,
-      domain,
-      logoUrl: faviconFor(domain),
-      tags: tool.controlSurface.slice(0, 3).map((v) => vl(v, locale)),
-      evidenceCount: score(tool),
-      promoCode: slug === "klap" ? "GROWTHFRAMESTACK" : undefined,
-      thumb: thumbUrl(tool),
-    });
+    if (!tool || !thumbUrl(tool) || seen.has(tool.slug)) continue;
+    seen.add(tool.slug);
+    organicPool.push(toOrganicSlide(tool, locale));
   }
 
-  return slides.slice(0, 5);
+  // Top up to 28 verified high-craft tools with thumbnails if any curated slug was retired.
+  if (organicPool.length < 28) {
+    for (const tool of tools) {
+      if (organicPool.length >= 28) break;
+      if (seen.has(tool.slug) || !thumbUrl(tool) || score(tool) < 4) continue;
+      seen.add(tool.slug);
+      organicPool.push(toOrganicSlide(tool, locale));
+    }
+  }
+
+  return { pinnedSlides, organicPool };
 }
 
 const questions: Record<(typeof shortKeys)[number], { en: string; zh: string }> = {
@@ -129,44 +187,83 @@ function trendItems(locale: Locale): TrendItem[] {
   return items;
 }
 
+function ProofBar({ locale }: { locale: Locale }) {
+  const zh = locale === "zh";
+  const mcpApiCount = tools.filter((t) => t.controlSurface.includes("mcp") || t.controlSurface.includes("api")).length;
+  const items = [
+    {
+      icon: ShieldCheck,
+      value: `${tools.length}+`,
+      label: zh ? "官网逐项核验工具" : "Verified video tools",
+      tone: "text-info-verified",
+    },
+    {
+      icon: Cpu,
+      value: `${mcpApiCount}+`,
+      label: zh ? "MCP 服务器与剪辑 API" : "MCP servers & APIs",
+      tone: "text-info-control",
+    },
+    {
+      icon: Globe2,
+      value: zh ? "12 语种 · AI 搜索引用" : "12 locales · AI GEO",
+      label: zh ? "llms.txt + framestack-mcp" : "llms.txt + framestack-mcp",
+      tone: "text-info-autonomy",
+    },
+    {
+      icon: Zap,
+      value: zh ? "<5 分钟自助交付" : "<5 min delivery",
+      label: zh ? "极速收录与永久 Dofollow" : "Automated Launch & Dofollow",
+      tone: "text-primary",
+    },
+  ];
+
+  return (
+    <div
+      aria-label={zh ? "目录核验与分发实力" : "Directory proof metrics"}
+      className="grid grid-cols-2 gap-2.5 rounded-2xl border border-white/10 bg-surface-1/85 p-3 text-left backdrop-blur sm:grid-cols-4 sm:gap-3 sm:p-4"
+    >
+      {items.map((item) => {
+        const Icon = item.icon;
+        return (
+          <div key={item.label} className="flex items-start gap-2.5 rounded-xl bg-background/45 px-3 py-2.5">
+            <Icon className={`mt-0.5 size-4 shrink-0 ${item.tone}`} aria-hidden />
+            <div className="min-w-0">
+              <p className="truncate font-heading text-sm font-semibold text-foreground sm:text-base">{item.value}</p>
+              <p className="truncate font-mono text-[11px] text-muted-foreground">{item.label}</p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function FeaturedRow({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
+  const p = zh ? "/zh" : "";
   const { carousel } = firstScreen();
   return (
     <section aria-labelledby="featured-title" className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 id="featured-title" className="h2">{zh ? "精选" : "Featured"}</h2>
-        <Link href={zh ? "/zh/sponsor" : "/sponsor"} className="text-base text-muted-foreground underline-offset-2 hover:text-primary hover:underline">
-          {zh ? "赞助位明确标注，不影响排序" : "Sponsored slots are labeled and never change ranking"}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="space-y-1">
+          <h2 id="featured-title" className="h2">{zh ? "精选" : "Featured"}</h2>
+          <p className="text-sm text-muted-foreground">
+            {zh ? "赞助位明确标注，不影响自然排序或官网核验。" : "Sponsored slots are labeled and never change ranking."}
+          </p>
+        </div>
+        <Link
+          href={`${p}/sponsor#featured`}
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary/55 bg-primary/10 px-4 py-1.5 font-mono text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+        >
+          {zh ? "预订精选赞助位 ($199/30天 · 限 2 席)" : "Book Featured Slot ($199/30d · max 2)"}
+          <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       </div>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {carousel.map((entry, i) =>
           entry.kind === "sponsored" ? (
             <li key={`s-${i}`} className="min-w-0">
-              <a
-                href={entry.sponsor.url}
-                target="_blank"
-                rel="sponsored noopener"
-                data-sponsored="true"
-                className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-primary/50 bg-card p-5 shadow-[0_12px_32px_-20px_hsl(40_79%_35%)] transition-colors hover:border-primary"
-              >
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="w-fit rounded-full border border-primary/60 bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
-                      {zh ? "赞助" : "Sponsored"}
-                    </span>
-                    <span className="truncate font-mono text-xs text-muted-foreground">{hostOf(entry.sponsor.url)}</span>
-                  </div>
-                  <span className="font-heading text-lg font-semibold text-foreground">{entry.sponsor.name}</span>
-                  <span className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                    {zh ? entry.sponsor.taglineZh || entry.sponsor.tagline : entry.sponsor.tagline}
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1 border-t border-border/60 pt-3 font-mono text-xs font-semibold text-primary">
-                  {zh ? `访问 ${entry.sponsor.name} ↗` : `Visit ${entry.sponsor.name} ↗`}
-                </span>
-              </a>
+              <SponsorCard variant="grid" sponsor={entry.sponsor} locale={locale} slotLabel="home-featured" />
             </li>
           ) : (
             <li key={entry.tool.slug} className="min-w-0">
@@ -175,6 +272,110 @@ function FeaturedRow({ locale }: { locale: Locale }) {
           ),
         )}
       </ul>
+    </section>
+  );
+}
+
+/** H5: Elevated Free vs Launch comparison strip placed above Category Hubs. */
+function LaunchComparisonBand({ locale }: { locale: Locale }) {
+  const zh = locale === "zh";
+  const p = zh ? "/zh" : "";
+  const tiers = [
+    {
+      name: zh ? "免费收录队列" : "Free Queue",
+      price: "$0",
+      sub: zh ? "按月批量审核" : "Monthly batch review",
+      bullets: zh
+        ? ["基础英文目录卡片", "rel=\"nofollow ugc\" 外链", "标准广告支持页面"]
+        : ["Basic English listing card", "rel=\"nofollow ugc\" outbound link", "Standard ad-supported profile"],
+      href: `${p}/submit`,
+      cta: zh ? "免费提交" : "Submit free",
+      primary: false,
+    },
+    {
+      name: zh ? "Launch & GEO 增长包" : "Launch & GEO Pack",
+      price: "$49",
+      anchor: "$79",
+      sub: zh ? "一次性 · 5 分钟极速上线" : "One-time · <5 min publish",
+      bullets: zh
+        ? ["永久 dofollow 外链 + 永久零广告主页", "中英双语富媒体详情页 + MCP 配置块", "优先写入 llms.txt 与 framestack-mcp"]
+        : ["Permanent dofollow + Ad-Free profile forever", "Bilingual EN+ZH card + MCP/CLI setup block", "Priority llms.txt & framestack-mcp GEO sync"],
+      href: `${p}/sponsor#launch-packs`,
+      cta: zh ? "5 分钟极速上架 ($49)" : "Launch in <5 min ($49)",
+      primary: true,
+    },
+    {
+      name: zh ? "Launch Surge 爆发全案" : "Launch Surge Bundle",
+      price: "$299",
+      anchor: "$436",
+      sub: zh ? "省 $137 · 30 天全站霸屏" : "Save $137 · 30d full takeover",
+      bullets: zh
+        ? ["含完整 Launch & GEO 增长包 ($49)", "30 天全站精选轮播 + 分类独占赞助", "加赠 7 天全站顶部公告栏霸屏 ($99 价值)"]
+        : ["Full Launch & GEO Pack ($49 value)", "30d Featured Carousel + Category Sponsor", "Bonus 7d Global Top Ribbon ($99 value)"],
+      href: `${p}/sponsor#bundles`,
+      cta: zh ? "预订新品全案 ($299)" : "Book Launch Surge ($299)",
+      primary: false,
+    },
+  ];
+
+  return (
+    <section
+      aria-labelledby="launch-compare-title"
+      className="rounded-3xl border border-border/70 bg-surface-1/90 p-5 sm:p-7"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="max-w-2xl space-y-1">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            {zh ? "推广你的 AI 视频工具或 MCP" : "Ship a video tool, API, or MCP?"}
+          </p>
+          <h2 id="launch-compare-title" className="h2">
+            {zh ? "免费排队，或 5 分钟极速上线并锁定全站曝光" : "Compare Free listing vs. <5 min Launch & Sponsorships"}
+          </h2>
+        </div>
+        <Link href={`${p}/sponsor`} className="font-mono text-xs text-primary underline underline-offset-4">
+          {zh ? "查看全部 8 档透明方案 →" : "See all 8 transparent plans →"}
+        </Link>
+      </div>
+      <div className="mt-5 grid gap-4 lg:grid-cols-3">
+        {tiers.map((tier) => (
+          <div
+            key={tier.name}
+            className={
+              tier.primary
+                ? "flex flex-col justify-between gap-4 rounded-2xl border border-primary bg-card p-5 shadow-[0_16px_42px_-26px_hsl(40_79%_35%)]"
+                : "flex flex-col justify-between gap-4 rounded-2xl border border-border/70 bg-background/50 p-5"
+            }
+          >
+            <div className="space-y-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="font-heading text-lg font-semibold text-foreground">{tier.name}</h3>
+                <span className="font-mono text-[11px] text-muted-foreground">{tier.sub}</span>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="font-heading text-3xl font-semibold text-foreground">{tier.price}</span>
+                {tier.anchor ? (
+                  <span className="font-mono text-xs text-muted-foreground line-through">{tier.anchor}</span>
+                ) : null}
+              </div>
+              <ul className="space-y-1.5 text-sm text-foreground/85">
+                {tier.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Link
+              href={tier.href}
+              className={tier.primary ? "btn-primary w-full rounded-full text-sm" : "btn-secondary w-full rounded-full text-sm"}
+            >
+              {tier.cta}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -191,6 +392,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   });
   const tags = [...new Set(hubs.map((h) => (zh ? h.keywordZh : h.keyword)).concat(facets.find((f) => f.key === "ops")?.values.slice(0, 8).map((v) => vl(v, locale)) ?? []))];
   const faq = homePageFaq(locale);
+  const { pinnedSlides, organicPool } = buildCarouselPools(locale);
 
   return (
     <div className="flex min-w-0 flex-col">
@@ -224,12 +426,14 @@ export function HomeView({ locale }: { locale: Locale }) {
             ? "对话式剪辑、Premiere/达芬奇/剪映 MCP、剪辑 API、自动粗剪、字幕与切片。没确认的字段就留空。"
             : "Chat editors, MCP servers for Premiere, Resolve and CapCut, editing APIs, auto rough cut, captions and clipping. If the vendor's page doesn't say it, we leave it blank."
         }
-        spotlight={<HomeBannerCarousel slides={bannerSlides(locale)} locale={locale} />}
+        spotlight={<HomeBannerCarousel pinnedSlides={pinnedSlides} organicPool={organicPool} slotCount={5} locale={locale} />}
+        proofBar={<ProofBar locale={locale} />}
         chips={chips}
         results={results}
         allHref={toolsHref}
         allLabel={zh ? `浏览全部 ${tools.length} 个工具` : `Browse all ${tools.length} tools`}
         submitHref={`${p}/submit`}
+        submitLabel={zh ? "发布你的工具" : "Launch Your Tool"}
       />
 
       <div className="mx-auto flex w-full min-w-0 max-w-content flex-col gap-20 px-4 pb-6 [&>*]:min-w-0">
@@ -256,6 +460,9 @@ export function HomeView({ locale }: { locale: Locale }) {
             of: zh ? "第 {n} / {total} 个" : "{n} of {total}",
           }}
         />
+
+        {/* H5: Free vs Launch comparison elevated above Category Hubs */}
+        <LaunchComparisonBand locale={locale} />
 
         <div className="mwg-defer-section">
           <Features5
@@ -325,16 +532,16 @@ export function HomeView({ locale }: { locale: Locale }) {
         <div className="mwg-defer-section">
           <Cta14
             eyebrow={zh ? "收录你的工具" : "List your tool"}
-            title={zh ? "免费提交，按官网证据审核。" : "Submit for free. We check it against your own pages."}
+            title={zh ? "免费提交，或 5 分钟极速上线。" : "Submit free, or launch live in <5 min."}
             description={
               zh
-                ? "填写官网与价格页链接。每个属性都要在官网找到原文才会标为已核验；找不到就显示“未核验”。"
-                : "Send the official site and pricing page. An attribute shows as verified only when your own page says it; otherwise it reads Not verified."
+                ? "填写官网与价格页链接。每个属性都要在官网找到原文才会标为已核验；需要永久 dofollow、双语富媒体页与 AI 搜索引用可直接选择 Launch & GEO 包。"
+                : "Send the official site and pricing page. Attributes show as verified only when backed by your own page; need <5 min publish, permanent dofollow, and MCP/GEO citation? Choose Launch & GEO Pack."
             }
             primary={{ href: `${p}/submit`, label: zh ? "提交收录" : "Submit a listing" }}
             secondary={{ href: `${p}/badge`, label: zh ? "获取收录徽章" : "Get the listing badge" }}
             points={[
-              { title: zh ? "免费收录" : "Free listing", body: zh ? "提交不收费，按队列人工审核。" : "No fee to be listed; submissions are reviewed in order." },
+              { title: zh ? "免费或 5 分钟极速" : "Free or <5 min Launch", body: zh ? "免费队列按月核验，Launch 包 5 分钟自助上线。" : "Free queue reviewed monthly, or <5 min automated Launch Pack." },
               { title: zh ? "证据优先" : "Evidence first", body: zh ? "控制方式、导出格式、免费档逐项对照官网。" : "Control surface, exports and free tier are checked value by value." },
               { title: zh ? "赞助与收录分开" : "Sponsorship is separate", body: zh ? "赞助位单独标注，不改变自然排序或数据。" : "Sponsored slots are labeled and never change organic order or data." },
             ]}
@@ -344,15 +551,15 @@ export function HomeView({ locale }: { locale: Locale }) {
 
         <div className="mwg-defer-section">
           <Cta12
-            eyebrow={zh ? "赞助" : "Sponsor"}
+            eyebrow={zh ? "赞助与推广" : "Promote"}
             title={zh ? "把你的工具放在正在挑选的人面前。" : "Put your tool in front of people choosing one."}
             description={
               zh
-                ? "首页精选卡片与热门第 2、3 位可赞助，明确标注 Sponsored，首屏付费占比不超过 30%。"
-                : "A Featured card and Trending #2/#3 are available. Each is labeled Sponsored, and paid entries never exceed 30% of the first screen."
+                ? "全站精选轮播与分类独占位均明确标注 Sponsored，首屏付费占比严格不超过 30%，一次性买断不自动续费。"
+                : "Pinned Hero Carousel, Featured cards, and exclusive Category Hubs are clearly labeled Sponsored, capped at ≤30% of the first screen, with zero auto-renew."
             }
-            primary={{ href: `${p}/sponsor`, label: zh ? "查看赞助位" : "See sponsor slots" }}
-            secondary={{ href: `${p}/contact`, label: zh ? "联系我们" : "Contact" }}
+            primary={{ href: `${p}/sponsor`, label: zh ? "查看推广方案" : "See sponsor slots" }}
+            secondary={{ href: `${p}/data`, label: zh ? "开发者数据集" : "Developer datasets" }}
             terminal={zh ? "#1 永不出售 · rel=sponsored · 不影响排名" : "#1 is never for sale · rel=sponsored · no ranking change"}
           />
         </div>

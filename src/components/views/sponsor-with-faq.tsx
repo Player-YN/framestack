@@ -1,26 +1,32 @@
 import { Faq1 } from "@/components/blocks/faq-1";
 import { SponsorView } from "@/components/views/sponsor-view";
+import { hubs, tools } from "@/lib/catalog";
 import { sponsorPageFaq } from "@/lib/page-faq";
-import { sponsorPlans, verificationPlans } from "@/lib/plans";
 import { slotAvailability } from "@/lib/sponsors";
-import { stripePaymentLink } from "@/lib/stripe";
+import { resolveAllPaymentLinks } from "@/lib/stripe";
 import { faqSchema, JsonLd } from "@/lib/structured-data";
 import type { Locale } from "@/lib/types";
 
 /** Shared by /sponsor and /zh/sponsor. FAQ, live availability, and Stripe Payment Links resolved on server. */
 export function SponsorWithFaq({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
-  const paymentLinks = Object.fromEntries(
-    [...sponsorPlans, ...verificationPlans].map((plan) => [plan.id, stripePaymentLink(plan.paymentLinkEnv)]),
-  );
+  const paymentLinks = resolveAllPaymentLinks();
   const availability = {
     featured: slotAvailability("featured"),
+    ribbon: slotAvailability("ribbon"),
+    category: slotAvailability("category"),
   };
+  const hubOptions = hubs.map((h) => ({
+    slug: h.slug,
+    label: zh ? h.titleZh : h.title,
+  }));
   const stripeConfigured = Object.values(paymentLinks).some(Boolean);
   const faq = sponsorPageFaq(locale, stripeConfigured);
   return (
     <SponsorView
       locale={locale}
+      toolCount={tools.length}
+      hubs={hubOptions}
       paymentLinks={paymentLinks}
       availability={availability}
       faq={

@@ -25,7 +25,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "zh" }) {
     {
       title: "FrameStack",
       links: [
-        { href: zh ? "/zh/sponsor" : "/sponsor", label: zh ? "赞助与快速收录" : "Sponsor & Fast-Track" },
+        { href: zh ? "/zh/sponsor" : "/sponsor", label: zh ? "推广与极速收录" : "Promote & Launch" },
+        { href: zh ? "/zh/data" : "/data", label: zh ? "数据集与本地 MCP" : "Datasets & Local MCP" },
         { href: zh ? "/zh/compare" : "/compare", label: zh ? "工具对比" : "Comparisons" },
         { href: zh ? "/zh/alternatives" : "/alternatives", label: zh ? "替代方案" : "Alternatives" },
         { href: zh ? "/zh/about" : "/about", label: zh ? "关于与评测方法" : "About & methodology" },

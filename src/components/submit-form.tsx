@@ -1,51 +1,201 @@
 "use client";
 
+import { track } from "@vercel/analytics";
+import { ArrowRight, Check, ExternalLink, Loader2, Mail, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { useState } from "react";
 import { applyForListing } from "@/app/actions/submissions";
 import { CopyButton } from "@/components/copy-button";
-import { siteConfig } from "@/config/site";
-import facetValues from "@/data/facet-values.json";
-import type { Locale } from "@/lib/types";
-import { vl } from "@/lib/labels";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { siteConfig } from "@/config/site";
+import facetValues from "@/data/facet-values.json";
+import { startPreparedCheckout, type CheckoutFlowResult } from "@/lib/checkout-client";
+import { vl } from "@/lib/labels";
+import type { PlanId } from "@/lib/plans";
+import type { Locale } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 const fieldClass =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
+type SubmitTier = "free" | "launch-geo-pack" | "launch-surge-bundle";
+
+interface SubmittedBrief {
+  submissionId?: string;
+  name: string;
+  website: string;
+  category: string;
+  pricingUrl: string;
+  demoUrl: string;
+  pitch: string;
+  email: string;
+}
+
 export function SubmitForm({
   categories,
   locale = "en",
+  paymentLinks = {},
 }: {
   categories: Array<{ slug: string; name: string }>;
   locale?: Locale;
+  paymentLinks?: Record<string, string | null>;
 }) {
   const zh = locale === "zh";
+  const p = zh ? "/zh" : "";
+  const [tier, setTier] = useState<SubmitTier>("free");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [done, setDone] = useState<{ fallback?: boolean; mailto?: string; summaryText?: string } | null>(null);
+  const [otoPending, setOtoPending] = useState<PlanId | null>(null);
+  const [checkoutFallback, setCheckoutFallback] = useState<
+    Extract<CheckoutFlowResult, { status: "fallback-mailto" }> | null
+  >(null);
+  const [done, setDone] = useState<{
+    fallback?: boolean;
+    mailto?: string;
+    summaryText?: string;
+    brief: SubmittedBrief;
+  } | null>(null);
+
+  const tierOptions: Array<{
+    id: SubmitTier;
+    badge: string;
+    title: string;
+    price: string;
+    anchor?: string;
+    sub: string;
+    points: string[];
+    featured?: boolean;
+  }> = [
+    {
+      id: "free",
+      badge: zh ? "标准通道" : "Standard",
+      title: zh ? "免费收录" : "Free Listing",
+      price: "$0",
+      sub: zh ? "按月批次审核" : "Monthly batch review",
+      points: zh
+        ? ["基础英文档案", "rel=\"nofollow ugc\" 外链", "标准广告支持页面"]
+        : ["Basic English card", "rel=\"nofollow ugc\" link", "Standard ad-supported page"],
+    },
+    {
+      id: "launch-geo-pack",
+      badge: zh ? "推荐 · 5 分钟上线" : "Most Popular · <5 min",
+      title: zh ? "Launch & GEO 包" : "Launch & GEO Pack",
+      price: "$49",
+      anchor: "$79",
+      sub: zh ? "一次性买断" : "One-time payment",
+      points: zh
+        ? ["5 分钟极速上线 + 永久 Dofollow", "永久零广告主页 + 双语富媒体页", "优先同步 llms.txt 与 framestack-mcp"]
+        : ["<5 min publish + Permanent Dofollow", "Ad-Free forever + EN/ZH rich card", "Priority llms.txt & framestack-mcp GEO"],
+      featured: true,
+    },
+    {
+      id: "launch-surge-bundle",
+      badge: zh ? "省 $137 · 霸屏全案" : "Save $137 · Full Surge",
+      title: zh ? "Launch Surge 全案" : "Launch Surge Bundle",
+      price: "$299",
+      anchor: "$436",
+      sub: zh ? "含 30 天全站精选" : "Launch + 30d Sponsors",
+      points: zh
+        ? ["含完整 Launch & GEO 包 ($49)", "30 天首页轮播精选 + 分类独占赞助", "加赠 7 天全站顶部公告栏 ($99 价值)"]
+        : ["Full Launch & GEO Pack ($49 value)", "30d Featured Carousel + Category Hub", "Bonus 7d Top Ribbon ($99 value)"],
+    },
+  ];
+
+  async function triggerOneClickCheckout(sku: PlanId, brief: SubmittedBrief, oto: boolean) {
+    setOtoPending(sku);
+    setCheckoutFallback(null);
+    track("submit_checkout_trigger", { sku, oto, locale });
+
+    const res = await startPreparedCheckout(
+      {
+        sku,
+        oto,
+        locale,
+        submissionId: brief.submissionId,
+        toolName: brief.name,
+        website: brief.website,
+        pricingUrl: brief.pricingUrl || undefined,
+        category: brief.category,
+        targetHub: brief.category,
+        email: brief.email,
+        demoUrl: brief.demoUrl || undefined,
+        tagline: brief.pitch,
+      },
+      paymentLinks,
+    );
+
+    setOtoPending(null);
+
+    if (res.status === "redirecting" || res.status === "fallback-link") {
+      window.location.assign(res.url);
+      return;
+    }
+
+    setCheckoutFallback(res);
+  }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+    setCheckoutFallback(null);
     const form = new FormData(event.currentTarget);
     const payload = {
-      name: String(form.get("name") ?? ""),
-      website: String(form.get("website") ?? ""),
-      category: String(form.get("category") ?? ""),
-      pricingUrl: String(form.get("pricingUrl") ?? ""),
-      demoUrl: String(form.get("demoUrl") ?? ""),
+      name: String(form.get("name") ?? "").trim(),
+      website: String(form.get("website") ?? "").trim(),
+      category: String(form.get("category") ?? "").trim(),
+      pricingUrl: String(form.get("pricingUrl") ?? "").trim(),
+      demoUrl: String(form.get("demoUrl") ?? "").trim(),
       controlSurface: form.getAll("controlSurface").map(String),
       exports: form.getAll("exports").map(String),
       hosting: form.getAll("hosting").map(String),
       pricingModel: String(form.get("pricingModel") ?? ""),
       freeTier: String(form.get("freeTier") ?? "unknown"),
-      pitch: String(form.get("pitch") ?? ""),
-      email: String(form.get("email") ?? ""),
+      pitch: String(form.get("pitch") ?? "").trim(),
+      email: String(form.get("email") ?? "").trim(),
       tier: "free",
     };
+
+    const brief: SubmittedBrief = {
+      name: payload.name,
+      website: payload.website,
+      category: payload.category,
+      pricingUrl: payload.pricingUrl,
+      demoUrl: payload.demoUrl,
+      pitch: payload.pitch,
+      email: payload.email,
+    };
+
+    // Paid tier selected -> invoke /api/orders/prepare -> /api/checkout directly!
+    if (tier !== "free") {
+      if (payload.name.length < 2) {
+        setError(zh ? "请填写工具名称。" : "Enter the tool name.");
+        return;
+      }
+      if (!/^https?:\/\//i.test(payload.website)) {
+        setError(zh ? "请输入以 https:// 开头的官网链接。" : "Enter a website starting with https://.");
+        return;
+      }
+      if (!payload.category) {
+        setError(zh ? "请选择所属分类。" : "Choose a category hub.");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+        setError(zh ? "请输入有效的联系邮箱。" : "Enter a valid contact email.");
+        return;
+      }
+      if (payload.pitch.length < 12) {
+        setError(zh ? "请用一句话简要介绍你的工具能力。" : "Pitch should be at least a short sentence.");
+        return;
+      }
+      setPending(true);
+      await triggerOneClickCheckout(tier, brief, false);
+      setPending(false);
+      return;
+    }
+
+    // Free tier -> store submission via existing Server Action
     setPending(true);
     const result = await applyForListing(payload);
     setPending(false);
@@ -53,6 +203,9 @@ export function SubmitForm({
       setError(result.error);
       return;
     }
+
+    const enrichedBrief: SubmittedBrief = { ...brief, submissionId: result.id };
+
     if (result.stored === "mailto-fallback") {
       const lines = [
         `Tool: ${payload.name}`,
@@ -72,81 +225,305 @@ export function SubmitForm({
       const body = lines.join("\n");
       const subject = zh ? `FrameStack 工具收录提交：${payload.name}` : `FrameStack listing submission: ${payload.name}`;
       const mailto = `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setDone({ fallback: true, mailto, summaryText: body });
+      setDone({ fallback: true, mailto, summaryText: body, brief: enrichedBrief });
       return;
     }
-    setDone({ fallback: false });
+
+    setDone({ fallback: false, brief: enrichedBrief });
   }
 
-  if (done?.fallback && done.mailto && done.summaryText) {
-    return (
-      <div className="flex flex-col gap-4 rounded-2xl border border-primary/50 bg-card p-6" role="status">
-        <h2 className="font-heading text-2xl">{zh ? "表单已校验 — 请点击下方直发邮件完成提交" : "Submission formatted — send via email to complete"}</h2>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {zh
-            ? `自动收件 Webhook 暂未开启；为确保你的收录申请不会丢失，请点击按钮直发至 ${siteConfig.operator.email}，或一键复制下方结构化内容发送给我们。`
-            : `Automated webhook storage is currently offline on this environment. To guarantee your listing is never dropped, click below to send the prefilled email to ${siteConfig.operator.email} or copy the structured brief.`}
-        </p>
-        <div className="flex flex-wrap items-center gap-2">
-          <a href={done.mailto} className="btn-primary rounded-full px-5 text-sm">
-            {zh ? `打开邮件发送至 ${siteConfig.operator.email}` : `Send via email (${siteConfig.operator.email})`}
-          </a>
-          <CopyButton text={done.summaryText} label={zh ? "复制申请内容" : "Copy submission"} copiedLabel={zh ? "已复制" : "Copied"} className="rounded-full" />
-        </div>
-        <pre className="overflow-x-auto rounded-xl border border-border/60 bg-background/60 p-4 font-mono text-xs text-foreground/85">{done.summaryText}</pre>
-      </div>
-    );
-  }
-
+  // Post-submit screen (BOTH stored & mailto-fallback show the 1-Click OTO Funnel with zero re-typing!)
   if (done) {
-    const p = zh ? "/zh" : "";
+    const { brief } = done;
     return (
-      <div className="flex flex-col gap-5" role="status">
-        <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-6">
-          <h2 className="font-heading text-2xl">{zh ? "已收到申请，等待人工审核。" : "Application received for review."}</h2>
-          <p className="text-sm text-muted-foreground">{zh ? "工具收录免费，属性将依据官网核验。" : "Vendor listings are free. Attributes are checked against official sources."}</p>
-        </div>
-
-        <div className="flex flex-col gap-4 rounded-2xl border border-primary/50 bg-surface-1/90 p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-              {zh ? "跳过 2–3 周免费排队 · 48 小时优先上架 ($49)" : "Skip the 2–3 week queue · Publish in 48h ($49)"}
+      <div className="flex flex-col gap-6" role="status">
+        {done.fallback && done.mailto && done.summaryText ? (
+          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6">
+            <h2 className="font-heading text-2xl">
+              {zh ? "免费申请已校验 — 可直发邮件，或直接一键极速上线" : "Listing details verified — email free queue, or go live in <5 min"}
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {zh
+                ? `若选择免费排队，请点击下方按钮发送至 ${siteConfig.operator.email}；或者直接点击下方限时特惠一键极速上线（无需重填任何信息）。`
+                : `For the free batch queue, click below to dispatch to ${siteConfig.operator.email} — or skip the queue right now with our one-click founder OTO below (zero re-typing).`}
             </p>
-            <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] text-primary">
-              {zh ? "一次性买断 · 不自动续费" : "One-time · Zero auto-renew"}
+            <div className="flex flex-wrap items-center gap-2">
+              <a href={done.mailto} className="btn-secondary rounded-full px-5 text-sm">
+                <Mail className="size-4" aria-hidden />
+                {zh ? `免费排队：发送至 ${siteConfig.operator.email}` : `Send free queue email (${siteConfig.operator.email})`}
+              </a>
+              <CopyButton
+                text={done.summaryText}
+                label={zh ? "复制申请内容" : "Copy submission"}
+                copiedLabel={zh ? "已复制" : "Copied"}
+                className="rounded-full"
+              />
+            </div>
+            <details className="rounded-xl border border-border/60 bg-background/60 p-3 text-xs">
+              <summary className="cursor-pointer font-mono text-muted-foreground">
+                {zh ? "查看已整理好的提交内容" : "Preview formatted submission"}
+              </summary>
+              <pre className="mt-2 overflow-x-auto font-mono text-xs text-foreground/85">{done.summaryText}</pre>
+            </details>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2 rounded-2xl border border-info-verified/40 bg-info-verified/10 p-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-info-verified">
+              {zh ? "✓ 免费申请已进入队列" : "✓ Free submission received"}
+            </p>
+            <h2 className="font-heading text-2xl text-foreground">
+              {zh ? `已收到 ${brief.name} 的收录申请` : `${brief.name} is in the review queue`}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {zh
+                ? "免费队列按月批量审核并使用 rel=\"nofollow ugc\"。你的工具资料已预填好，可在下方一键跳过等待："
+                : "Free listings are reviewed in monthly batches with rel=\"nofollow ugc\". Your details are already loaded below for instant 1-click upgrade:"}
+            </p>
+          </div>
+        )}
+
+        {/* High-Converting 1-Click Post-Submit OTO Screen (Zero re-typing!) */}
+        <section
+          aria-label={zh ? "限时一键极速上线特惠" : "One-time post-submit instant launch offer"}
+          className="flex flex-col gap-5 rounded-3xl border border-primary/60 bg-[linear-gradient(180deg,hsl(36_28%_13%),hsl(30_21%_11%))] p-6 shadow-[0_22px_56px_-30px_hsl(40_79%_35%)] sm:p-7"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/50 bg-primary/15 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              <Sparkles className="size-3.5" aria-hidden />
+              {zh ? "提交后专属限时特惠 · 无需重填表单" : "Post-Submit Founder OTO · Zero Re-Typing"}
+            </span>
+            <span className="inline-flex items-center gap-1 font-mono text-xs text-info-verified">
+              <ShieldCheck className="size-3.5" aria-hidden />
+              {zh ? "不符合准入 100% 全额退款" : "100% refund if ineligible"}
             </span>
           </div>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {zh
-              ? "免费申请按月度/双周批次审核且使用 rel=\"nofollow ugc\" 基础卡片。如果您正在发布窗口期，可升级快速收录详情包："
-              : "Free submissions enter our monthly editorial queue with a basic card and rel=\"nofollow ugc\". Launching now? Upgrade to Fast-Track & Rich SEO/GEO Profile:"}
-          </p>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-foreground/90">
-            <li>{zh ? "48 个工作小时内优先完成核验并上线（不通过全额退款）" : "48-business-hour verification & publish SLA (100% refund if ineligible)"}</li>
-            <li>{zh ? "永久 dofollow 外链、中英双语富媒体详情页与 MCP/CLI 配置栏" : "Permanent dofollow link, bilingual EN+ZH card, and MCP/CLI setup block"}</li>
-            <li>{zh ? "优先纳入 A vs B 长尾对比页、framestack-mcp 与 IndexNow 秒推" : "Priority inclusion in A vs B comparisons, framestack-mcp & IndexNow ping"}</li>
-          </ul>
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href={`${p}/sponsor#fast-track`}
-              className="btn-primary rounded-full px-5 text-sm"
-            >
-              {zh ? "升级 48 小时快速收录 ($49) →" : "Upgrade to Fast-Track ($49) →"}
-            </a>
-            <a
-              href={`${p}/badge`}
-              className="font-mono text-xs text-muted-foreground underline underline-offset-4 hover:text-primary"
-            >
-              {zh ? "或挂载免费徽章进入周审队列" : "Or embed free badge for weekly queue"}
+
+          <div className="space-y-1.5">
+            <h3 className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
+              {zh
+                ? `跳过 2–3 周等待：让 ${brief.name} 在 5 分钟内上线`
+                : `Skip the 2–3 week queue: publish ${brief.name} in <5 min`}
+            </h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {zh
+                ? `所有已填信息（${brief.website} · ${brief.email}）将自动直传 Stripe 结账，即刻解锁永久 dofollow 与永久无广告主页。`
+                : `Your submitted details (${brief.website} · ${brief.email}) pass straight to Stripe Checkout — zero forms to fill again.`}
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {/* Primary OTO: $39 Instant Launch & GEO Pack (save $10) */}
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-primary bg-card p-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                    {zh ? "推荐 · 立省 $10" : "Best Value · Save $10"}
+                  </span>
+                  <span className="rounded-full bg-info-verified/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-info-verified">
+                    {zh ? "限时 $39" : "OTO $39"}
+                  </span>
+                </div>
+                <h4 className="font-heading text-xl font-semibold text-foreground">
+                  {zh ? "Instant Launch & GEO 增长包" : "Instant Launch & GEO Pack"}
+                </h4>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-heading text-3xl font-semibold text-foreground">$39</span>
+                  <span className="font-mono text-sm text-muted-foreground line-through">$49</span>
+                  <span className="text-xs text-muted-foreground">{zh ? "一次性" : "one-time"}</span>
+                </div>
+                <ul className="space-y-1.5 text-xs leading-relaxed text-foreground/90">
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
+                    <span>{zh ? "5 分钟自动化上线 + 永久 dofollow 外链" : "<5 min automated publish + permanent dofollow link"}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
+                    <span>{zh ? "永久无广告主页 + 中英双语富媒体详情页（含 MCP 块）" : "Ad-Free forever + bilingual EN/ZH rich card & MCP block"}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
+                    <span>{zh ? "优先同步 llms.txt、framestack-mcp 与 IndexNow 秒推" : "Priority llms.txt, framestack-mcp & IndexNow ping"}</span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                disabled={otoPending !== null}
+                onClick={() => triggerOneClickCheckout("launch-geo-pack", brief, true)}
+                className="btn-primary w-full rounded-full text-sm disabled:opacity-60"
+              >
+                {otoPending === "launch-geo-pack" ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" aria-hidden />
+                    {zh ? "正在跳转 Stripe…" : "Opening Stripe…"}
+                  </>
+                ) : (
+                  <>
+                    <Zap className="size-4" aria-hidden />
+                    {zh ? "一键升级 Launch & GEO ($39)" : "1-Click Upgrade — $39 (Save $10)"}
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* Downsell OTO: $19 Express Dofollow & Ad-Free Unlock */}
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border/80 bg-background/60 p-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {zh ? "轻量极速 · 立省 $10" : "Quick Unlock · Save $10"}
+                  </span>
+                  <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[11px] text-foreground/85">
+                    {zh ? "限时 $19" : "OTO $19"}
+                  </span>
+                </div>
+                <h4 className="font-heading text-xl font-semibold text-foreground">
+                  {zh ? "Express Dofollow + 零广告解锁" : "Express Dofollow & Ad-Free Unlock"}
+                </h4>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-heading text-3xl font-semibold text-foreground">$19</span>
+                  <span className="font-mono text-sm text-muted-foreground line-through">$29</span>
+                  <span className="text-xs text-muted-foreground">{zh ? "一次性" : "one-time"}</span>
+                </div>
+                <ul className="space-y-1.5 text-xs leading-relaxed text-foreground/90">
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
+                    <span>{zh ? "5 分钟自动化上线（告别按月等待）" : "<5 min automated publish (skip monthly queue)"}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
+                    <span>{zh ? "永久 dofollow 外链（替换 nofollow ugc）" : "Permanent dofollow backlink (replaces nofollow ugc)"}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
+                    <span>{zh ? "工具详情页永久零展示广告、零竞品赞助" : "Permanently Ad-Free tool profile (no rival sponsors)"}</span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                disabled={otoPending !== null}
+                onClick={() => triggerOneClickCheckout("express-dofollow", brief, true)}
+                className="btn-secondary w-full rounded-full border-primary/45 text-sm hover:border-primary disabled:opacity-60"
+              >
+                {otoPending === "express-dofollow" ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" aria-hidden />
+                    {zh ? "正在跳转 Stripe…" : "Opening Stripe…"}
+                  </>
+                ) : (
+                  <>
+                    {zh ? "一键解锁 Dofollow + 无广告 ($19)" : "1-Click Express Unlock — $19"}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {checkoutFallback ? (
+            <div className="flex flex-col gap-3 rounded-2xl border border-primary/45 bg-card p-4 text-xs">
+              <p className="font-semibold text-foreground">
+                {zh ? "订单信息已准备好 — 点击发送邮件立即锁定特惠价" : "OTO brief ready — click to lock your discounted rate via direct desk"}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <a href={checkoutFallback.mailto} className="btn-primary min-h-9 rounded-full px-4 text-xs">
+                  <Mail className="size-3.5" aria-hidden />
+                  {zh ? "发送特惠订单邮件" : "Send OTO Order Email"}
+                  <ExternalLink className="size-3.5" aria-hidden />
+                </a>
+                <CopyButton
+                  text={checkoutFallback.summary}
+                  label={zh ? "复制订单详情" : "Copy order details"}
+                  copiedLabel={zh ? "已复制" : "Copied"}
+                  className="rounded-full"
+                />
+              </div>
+            </div>
+          ) : null}
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-3 text-xs text-muted-foreground">
+            <span>{zh ? "只想保持免费队列？" : "Prefer to stay in the free monthly queue?"}</span>
+            <a href={`${p}/badge`} className="font-mono text-primary underline underline-offset-4">
+              {zh ? "挂载免费核验徽章进入周审队列 →" : "Embed our free badge for weekly queue →"}
             </a>
           </div>
-        </div>
+        </section>
       </div>
     );
   }
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-6">
+      {/* Interactive 3-Tier Selector */}
+      <fieldset id="tiers" className="flex scroll-mt-24 flex-col gap-3">
+        <legend className="text-sm font-semibold text-foreground">
+          {zh ? "1. 选择发布方式（随时可切换）" : "1. Choose your launch speed"}
+        </legend>
+        <div className="grid gap-3 md:grid-cols-3">
+          {tierOptions.map((opt) => {
+            const active = tier === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setTier(opt.id);
+                  setCheckoutFallback(null);
+                }}
+                className={cn(
+                  "flex flex-col justify-between gap-3 rounded-2xl border p-4 text-left transition-all",
+                  active
+                    ? "border-primary bg-card shadow-[0_14px_34px_-22px_hsl(40_79%_35%)] ring-1 ring-primary/60"
+                    : "border-border/70 bg-surface-1/70 hover:border-primary/50",
+                )}
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={cn(
+                        "rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider",
+                        opt.featured || active
+                          ? "bg-primary/15 text-primary"
+                          : "bg-surface-2 text-muted-foreground",
+                      )}
+                    >
+                      {opt.badge}
+                    </span>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "grid size-4 place-items-center rounded-full border",
+                        active ? "border-primary bg-primary text-primary-foreground" : "border-border",
+                      )}
+                    >
+                      {active ? <Check className="size-3" /> : null}
+                    </span>
+                  </div>
+                  <p className="font-heading text-lg font-semibold text-foreground">{opt.title}</p>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-heading text-2xl font-semibold text-foreground">{opt.price}</span>
+                    {opt.anchor ? (
+                      <span className="font-mono text-xs text-muted-foreground line-through">{opt.anchor}</span>
+                    ) : null}
+                    <span className="font-mono text-[11px] text-muted-foreground">{opt.sub}</span>
+                  </div>
+                </div>
+                <ul className="space-y-1 text-xs text-muted-foreground">
+                  {opt.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-1.5">
+                      <Check className="mt-0.5 size-3 shrink-0 text-info-verified" aria-hidden />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
       <div className="grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="tool-name">{zh ? "工具名称" : "Tool name"}</Label>
@@ -182,10 +559,22 @@ export function SubmitForm({
           <Input id="demo-url" name="demoUrl" type="url" placeholder="https://www.youtube.com/watch?v=" />
         </div>
       </div>
+
       {(["control", "export", "hosting"] as const).map((key) => {
         const facet = { values: facetValues[key] };
         const name = key === "control" ? "controlSurface" : key === "export" ? "exports" : "hosting";
-        const legend = key === "control" ? zh ? "控制方式" : "Control surface (how an agent or user drives it)" : key === "export" ? zh ? "导出格式" : "Export formats" : zh ? "部署方式" : "Hosting";
+        const legend =
+          key === "control"
+            ? zh
+              ? "控制方式"
+              : "Control surface (how an agent or user drives it)"
+            : key === "export"
+              ? zh
+                ? "导出格式"
+                : "Export formats"
+              : zh
+                ? "部署方式"
+                : "Hosting";
         return (
           <fieldset key={key} className="flex flex-col gap-2">
             <legend className="mb-1 text-sm font-medium">{legend}</legend>
@@ -200,6 +589,7 @@ export function SubmitForm({
           </fieldset>
         );
       })}
+
       <div className="grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="pricing-model">{zh ? "计费方式" : "Pricing model"}</Label>
@@ -219,6 +609,7 @@ export function SubmitForm({
           </select>
         </div>
       </div>
+
       <div className="flex flex-col gap-2">
         <Label htmlFor="pitch">{zh ? "简短介绍" : "Short pitch"}</Label>
         <Textarea
@@ -230,17 +621,59 @@ export function SubmitForm({
           placeholder={zh ? "说明 Agent 能执行的剪辑操作，并附上官网证据页面。" : "What the agent can do with it (cut, caption, reframe…), and the official page that says so."}
         />
       </div>
+
       <p className="text-sm text-muted-foreground">
         {zh ? "勾选的属性将根据官网原文逐项审核，确认后才标记为已核验。" : "Every attribute you select is checked against official pages before it appears as verified."}
       </p>
+
       {error ? (
         <p className="text-sm text-destructive" role="alert">
           {error}
         </p>
       ) : null}
-      <Button type="submit" disabled={pending} aria-describedby="apply-disabled-reason">
-        {pending ? zh ? "正在保存…" : "Saving application…" : zh ? "提交收录" : "Submit a listing"}
+
+      {checkoutFallback ? (
+        <div className="flex flex-col gap-3 rounded-2xl border border-primary/45 bg-card p-4 text-xs" role="status">
+          <p className="font-semibold text-foreground">
+            {zh ? "订单信息已整理好 — 点击发送邮件立即获取结账链接" : "Order brief ready — click below to dispatch and receive your direct checkout link"}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <a href={checkoutFallback.mailto} className="btn-primary min-h-9 rounded-full px-4 text-xs">
+              <Mail className="size-3.5" aria-hidden />
+              {zh ? "发送订单预约邮件" : "Send Order Brief"}
+              <ExternalLink className="size-3.5" aria-hidden />
+            </a>
+            <CopyButton
+              text={checkoutFallback.summary}
+              label={zh ? "复制订单详情" : "Copy brief"}
+              copiedLabel={zh ? "已复制" : "Copied"}
+              className="rounded-full"
+            />
+          </div>
+        </div>
+      ) : null}
+
+      <Button type="submit" disabled={pending} aria-describedby="apply-disabled-reason" className="h-11 rounded-full text-sm font-semibold">
+        {pending ? (
+          <>
+            <Loader2 className="mr-2 size-4 animate-spin" aria-hidden />
+            {tier === "free"
+              ? zh
+                ? "正在保存…"
+                : "Saving application…"
+              : zh
+                ? "正在准备 Stripe 安全结账…"
+                : "Preparing Stripe Checkout…"}
+          </>
+        ) : tier === "free" ? (
+          zh ? "免费提交收录" : "Submit a listing"
+        ) : tier === "launch-geo-pack" ? (
+          zh ? "继续 Stripe 结账 — Launch & GEO ($49)" : "Continue to Stripe Checkout — Launch Pack ($49)"
+        ) : (
+          zh ? "继续 Stripe 结账 — Launch Surge ($299)" : "Continue to Stripe Checkout — Launch Surge ($299)"
+        )}
       </Button>
+
       <p id="apply-disabled-reason" className="text-sm text-muted-foreground">
         {zh ? "必填：工具名称、官网、分类、联系邮箱和简介。" : "Required: tool name, website, hub, contact email, and pitch."}
       </p>

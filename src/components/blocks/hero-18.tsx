@@ -2,10 +2,10 @@
 
 /**
  * Home hero: crisp editorial heading + prominent 5-slide TV-commercial spotlight
- * banner in the hero viewport, with quick hub chips & primary CTAs below.
+ * banner in the hero viewport, Proof Bar (H2), quick hub chips & conversion-ready CTAs.
  */
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Rocket } from "lucide-react";
 
 export interface HeroChip {
   href: string;
@@ -25,24 +25,29 @@ export function Hero18({
   title,
   subtitle,
   spotlight,
+  proofBar,
   chips,
   allHref,
   allLabel,
   submitHref,
+  submitLabel,
 }: {
   locale: "en" | "zh";
   badge: string;
   title: React.ReactNode;
   subtitle: string;
   spotlight?: React.ReactNode;
+  proofBar?: React.ReactNode;
   placeholder?: string;
   chips: HeroChip[];
   results?: HeroResult[];
   allHref: string;
   allLabel: string;
   submitHref: string;
+  submitLabel?: string;
 }) {
   const zh = locale === "zh";
+  const launchLabel = submitLabel ?? (zh ? "发布你的工具" : "Launch Your Tool");
   return (
     <section className="relative w-full overflow-hidden px-4 pb-8 pt-6 sm:pb-10 sm:pt-8">
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -64,7 +69,20 @@ export function Hero18({
           {subtitle}
         </p>
 
+        <div className="mt-5 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+          <Link href={allHref} className="btn-primary w-full rounded-full px-7 sm:w-auto">
+            {allLabel}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+          <Link href={submitHref} className="btn-secondary w-full rounded-full border-primary/45 px-7 sm:w-auto">
+            <Rocket className="size-4 text-primary" aria-hidden />
+            {launchLabel}
+          </Link>
+        </div>
+
         {spotlight ? <div className="mt-6 w-full text-left">{spotlight}</div> : null}
+
+        {proofBar ? <div className="mt-5 w-full">{proofBar}</div> : null}
 
         <nav
           aria-label={zh ? "热门分类" : "Popular hubs"}
@@ -81,16 +99,6 @@ export function Hero18({
             </Link>
           ))}
         </nav>
-
-        <div className="mt-5 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
-          <Link href={allHref} className="btn-primary w-full rounded-full px-7 sm:w-auto">
-            {allLabel}
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
-          <Link href={submitHref} className="btn-secondary w-full rounded-full px-7 sm:w-auto">
-            {zh ? "免费提交收录" : "Submit a tool, free"}
-          </Link>
-        </div>
       </div>
     </section>
   );

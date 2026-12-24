@@ -2,12 +2,12 @@
 
 import { ArrowRight, Briefcase, Check, Code2, Database, FileCheck2, Filter, GitCommitHorizontal } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { CheckoutIntakeModal } from "@/components/checkout-intake-modal";
 import { CopyButton } from "@/components/copy-button";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { siteConfig } from "@/config/site";
-import { agentAccessInquiry } from "@/lib/agent-inquiry";
-import { plans } from "@/lib/plans";
+import { plans, type CommercialPlan } from "@/lib/plans";
 import type { Locale } from "@/lib/types";
 
 export function PricingView({
@@ -73,10 +73,7 @@ export function PricingView({
 
   const proPlan = plans[0];
   const annualPlan = plans[1];
-  const proLink = paymentLinks[proPlan.id];
-  const annualLink = paymentLinks[annualPlan.id];
-  const proInquiry = agentAccessInquiry(proPlan, locale);
-  const annualInquiry = agentAccessInquiry(annualPlan, locale);
+  const [modalPlan, setModalPlan] = useState<CommercialPlan | null>(null);
   const isSandboxLinks = Object.values(paymentLinks).some((u) => Boolean(u && /buy\.stripe\.com\/test_/i.test(u)));
 
   return (
@@ -168,17 +165,14 @@ export function PricingView({
             <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "开箱即用的本地 framestack-mcp (stdio) 包，适配 Claude Code 与 Cursor" : "Ready-to-run local framestack-mcp stdio pack for Claude Code & Cursor"}</span></li>
             <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "无 API 限流、无订阅扣费、含完整 Schema 文档" : "Zero rate limits, zero recurring billing, full schema docs"}</span></li>
           </ul>
-          {proLink ? (
-            <a href={proLink} target="_blank" rel="noopener noreferrer" className="btn-primary mt-auto rounded-full text-center text-sm">
-              {zh ? "立即购买 — $49" : "Get instant access — $49"}
-              <ArrowRight className="size-4" aria-hidden />
-            </a>
-          ) : (
-            <a href={proInquiry.href} className="btn-primary mt-auto rounded-full text-center text-sm">
-              {proInquiry.label} — $49
-              <ArrowRight className="size-4" aria-hidden />
-            </a>
-          )}
+          <button
+            type="button"
+            onClick={() => setModalPlan(proPlan)}
+            className="btn-primary mt-auto rounded-full text-center text-sm"
+          >
+            {zh ? "立即购买 — $49" : "Get instant access — $49"}
+            <ArrowRight className="size-4" aria-hidden />
+          </button>
           <p className="text-xs text-muted-foreground">
             {zh ? "一次性买断，无自动续费；7 天 Schema 不符退款保障。" : "One-time purchase, no renewal; 7-day schema-match refund."}
           </p>
@@ -204,17 +198,14 @@ export function PricingView({
             <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "含未来 4 次季度核验快照与变更 Diff 日志" : "4 quarterly verified catalog drops + structured diff changelogs"}</span></li>
             <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "团队内部研发与选型商业使用许可" : "Internal commercial team license (no auto-renew)"}</span></li>
           </ul>
-          {annualLink ? (
-            <a href={annualLink} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-auto rounded-full text-center text-sm">
-              {zh ? "购买年度通行证 — $129" : "Buy annual pass — $129"}
-              <ArrowRight className="size-4" aria-hidden />
-            </a>
-          ) : (
-            <a href={annualInquiry.href} className="btn-secondary mt-auto rounded-full text-center text-sm">
-              {annualInquiry.label} — $129
-              <ArrowRight className="size-4" aria-hidden />
-            </a>
-          )}
+          <button
+            type="button"
+            onClick={() => setModalPlan(annualPlan)}
+            className="btn-secondary mt-auto rounded-full text-center text-sm hover:border-primary"
+          >
+            {zh ? "购买年度通行证 — $129" : "Buy annual pass — $129"}
+            <ArrowRight className="size-4" aria-hidden />
+          </button>
           <p className="text-xs text-muted-foreground">
             {zh ? "单次年度付费，不会自动扣款续订。" : "One-time annual pass; never auto-renews."}
           </p>
@@ -328,6 +319,16 @@ export function PricingView({
         </p>
       </div>
       {faq}
+      <CheckoutIntakeModal
+        open={Boolean(modalPlan)}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) setModalPlan(null);
+        }}
+        plan={modalPlan}
+        locale={locale}
+        hubs={[]}
+        paymentLinks={paymentLinks}
+      />
     </div>
   );
 }
