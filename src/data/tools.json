@@ -8898,5 +8898,136 @@
     "agent_features_since": "2026-12",
     "agent_features_source": "https://sumtranscribe.com/mcp",
     "verified_at": "2026-12-21"
+  },
+  {
+    "slug": "akool",
+    "name": "Akool",
+    "url": "https://akool.com/",
+    "pricingUrl": "https://akool.com/pricing",
+    "summary": "AI video, avatar, voiceover, translation, and face-swap platform with a hosted Streamable HTTP MCP server (openapi.akool.com/mcp/v1), OpenAPI, and official Claude Code / Codex plugin (github.com/AKOOL-Official/skills, MIT). Agents can inspect credits, quote and run multi-model video/image jobs (Seedance, Kling, Veo, Wan, GPT Image, Seedream, Nano Banana), generate talking avatars and TTS voiceovers, and swap faces asynchronously.",
+    "summaryZh": "Akool 是一站式 AI 视频、数字人、配音翻译与换脸平台，提供官方托管的远程 Streamable HTTP MCP 服务器（https://openapi.akool.com/mcp/v1）、OpenAPI 以及开源 MIT 的 Claude Code / Codex 插件（github.com/AKOOL-Official/skills）。Agent 可直接查询积分、询价并异步调用 Seedance、Kling、Veo、Wan、GPT Image、Seedream、Nano Banana 等多模型生成视频与图像，还可制作口播数字人、语音旁白与换脸内容。",
+    "categories": [
+      "mcp-servers",
+      "prompt-to-video",
+      "generative-edit"
+    ],
+    "controlSurface": [
+      "mcp",
+      "api",
+      "app",
+      "skill",
+      "chat",
+      "plugin"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "generate",
+      "generative-edit",
+      "avatar",
+      "voiceover",
+      "translate",
+      "dubbing",
+      "compose"
+    ],
+    "inputs": [
+      "prompt",
+      "image",
+      "video",
+      "script",
+      "audio",
+      "media-url"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "credits",
+      "subscription",
+      "enterprise"
+    ],
+    "freeTier": true,
+    "apiPricing": "Credits-based plans and API pricing available (Starter lists 200 credits/mo at $12/seat/mo, $0.060/credit billed yearly); see akool.com/pricing.",
+    "openSource": false,
+    "license": null,
+    "demo": {
+      "type": "og-image",
+      "url": "https://static.website-files.org/assets/Homepage2.0_compressed/video/home_page_landing_hero_v2_frame_0s_1120x630.webp",
+      "source": "https://akool.com/",
+      "license": "Vendor promotional asset (akool.com)"
+    },
+    "evidence": {
+      "controlSurface:mcp": "Official mcp.json configures streamable-http endpoint https://openapi.akool.com/mcp/v1 with OAuth Bearer metadata (github.com/AKOOL-Official/skills).",
+      "controlSurface:plugin": "Official Akool plugin v1.2.0 ships for Claude Code, claude.ai, and OpenAI plugin directory via AKOOL-Official/skills (MIT).",
+      "controlSurface:api": "OpenAPI access and API Pricing section listed on akool.com and akool.com/pricing.",
+      "controlSurface:skill": "Includes SKILL.md and marketplace installer under plugins/akool/skills/akool/ in github.com/AKOOL-Official/skills.",
+      "editOps:generate": "Plugin generates AI videos and images with Seedance, Kling, Veo, Wan, GPT Image, Seedream, and Nano Banana via generate_models, generate_quote, generate_create, and generate_result.",
+      "editOps:avatar": "Akool plugin and pricing page list talking avatars, talking photos, and Ultra Avatar support.",
+      "editOps:voiceover": "Plugin exposes voice_list, audio_tts, and voice_result for text-to-speech voiceovers.",
+      "editOps:translate": "Pricing page lists video translation with proofread access and real-time translation.",
+      "freeTier": "Free $0 plan listed on akool.com/pricing with limited access and watermarked output."
+    },
+    "officialResources": {
+      "noticeTitle": "Remote Streamable HTTP MCP & Claude Code / Codex plugin",
+      "noticeTitleZh": "官方远程 Streamable HTTP MCP 与 Claude Code / Codex 插件",
+      "regionalNotice": "Connect via hosted OAuth MCP endpoint https://openapi.akool.com/mcp/v1, or install the MIT-licensed plugin wrapper from AKOOL-Official/skills. Jobs run asynchronously with temporary result links—download assets you want to keep.",
+      "regionalNoticeZh": "可通过官方 OAuth 远程 MCP 端点 https://openapi.akool.com/mcp/v1 直接接入，或通过 AKOOL-Official/skills 安装 MIT 许可插件。生成任务异步执行且结果链接为临时链接，请及时下载保存。",
+      "globalEndpoint": "https://openapi.akool.com/mcp/v1",
+      "links": [
+        {
+          "label": "Install Akool plugin in Claude Code",
+          "labelZh": "在 Claude Code 安装 Akool 插件",
+          "url": "https://github.com/AKOOL-Official/skills",
+          "region": "global",
+          "kind": "plugin",
+          "badgeLabel": "Claude Code Plugin",
+          "badgeLabelZh": "Claude Code 插件",
+          "detail": "Add the official marketplace, install akool@akool, then run /mcp -> akool -> Authenticate in a new session.",
+          "detailZh": "添加官方插件市场并安装 akool@akool；开启新会话后运行 /mcp 选择 akool 完成 OAuth 登录授权。",
+          "command": "claude plugin marketplace add AKOOL-Official/skills\nclaude plugin install akool@akool"
+        },
+        {
+          "label": "Hosted MCP Endpoint (OAuth Streamable HTTP)",
+          "labelZh": "远程 MCP 端点（OAuth Streamable HTTP）",
+          "url": "https://openapi.akool.com/mcp/v1",
+          "region": "global",
+          "kind": "package",
+          "badgeLabel": "MCP v1 Endpoint",
+          "badgeLabelZh": "MCP v1 端点",
+          "detail": "Direct streamable-http server URL used by plugins/akool/mcp.json (supports account_credit, generate_*, voice_*, faceswap_*).",
+          "detailZh": "plugins/akool/mcp.json 使用的 Streamable HTTP 服务地址（支持积分查询、多模型生成、TTS 配音与换脸）。",
+          "command": "https://openapi.akool.com/mcp/v1"
+        },
+        {
+          "label": "Akool Pricing & API Credits",
+          "labelZh": "Akool 价格与 API 积分方案",
+          "url": "https://akool.com/pricing",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Pricing",
+          "badgeLabelZh": "定价页",
+          "detail": "Compare Free ($0), Pro, Pro Max, Business, Enterprise, and API credit plans.",
+          "detailZh": "查看 Free ($0)、Pro、Pro Max、Business、Enterprise 及 API 积分定价。"
+        },
+        {
+          "label": "Akool Help Center",
+          "labelZh": "Akool 官方帮助中心",
+          "url": "https://help.akool.com",
+          "region": "global",
+          "kind": "guide",
+          "badgeLabel": "Docs & Help",
+          "badgeLabelZh": "帮助文档",
+          "detail": "Official setup, billing, and troubleshooting docs for Akool accounts and plugins.",
+          "detailZh": "Akool 账号、计费与插件使用官方文档。"
+        }
+      ]
+    },
+    "agent_features_since": "2026-10",
+    "agent_features_source": "https://github.com/AKOOL-Official/skills",
+    "verified_at": "2026-12-24",
+    "note": "Official MCP server uses OAuth Streamable HTTP; the Claude Code / Codex plugin wrapper (github.com/AKOOL-Official/skills) is MIT-licensed while the Akool cloud platform is proprietary."
   }
 ]
