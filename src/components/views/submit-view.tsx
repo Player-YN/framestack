@@ -36,7 +36,7 @@ export function SubmitView({ locale }: { locale: Locale }) {
         title={dict.submit.title}
         description={<>{dict.submit.subtitle}</>}
         metrics={[
-          { value: zh ? "免费 / $49" : "Free / $49", label: dict.submit.feeLabel },
+          { value: zh ? "免费 / $9 起" : "Free / $9+", label: dict.submit.feeLabel },
           { value: zh ? "官网证据" : "Vendor pages", label: dict.submit.verifiedAgainst },
           { value: hubs.length, label: dict.ui.hubs },
         ]}
@@ -45,8 +45,8 @@ export function SubmitView({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             {zh
-              ? "收录准入标准 · 免费 ($0) vs. Launch & GEO ($49) vs. Launch Surge ($299)"
-              : "Editorial Eligibility · Free ($0) vs. Launch Pack ($49) vs. Launch Surge ($299)"}
+              ? "收录准入标准 · 免费 ($0) vs. 插队 ($9) vs. Launch & GEO ($49) vs. Launch Surge ($299)"
+              : "Editorial Eligibility · Free ($0) vs. Instant Skip ($9) vs. Launch Pack ($49) vs. Launch Surge ($299)"}
           </p>
           <Link href={`${p}/terms#review-policy`} className="font-mono text-xs text-primary underline underline-offset-4">
             {dict.submit.policyLink} →

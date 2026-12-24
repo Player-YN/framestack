@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 const fieldClass =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
-type SubmitTier = "free" | "launch-geo-pack" | "launch-surge-bundle";
+type SubmitTier = "free" | "instant-skip" | "launch-geo-pack" | "launch-surge-bundle";
 
 interface SubmittedBrief {
   submissionId?: string;
@@ -78,6 +78,17 @@ export function SubmitForm({
       points: zh
         ? ["基础英文档案", "rel=\"nofollow ugc\" 外链", "标准广告支持页面"]
         : ["Basic English card", "rel=\"nofollow ugc\" link", "Standard ad-supported page"],
+    },
+    {
+      id: "instant-skip",
+      badge: zh ? "$9 · 5 分钟插队" : "$9 · Skip Queue",
+      title: zh ? "Instant Skip-Queue" : "Instant Skip-Queue",
+      price: "$9",
+      anchor: "$19",
+      sub: zh ? "一次性插队" : "One-time skip",
+      points: zh
+        ? ["5 分钟极速上线（跳过按月队列）", "1 条永久 dofollow 外链 (rel=\"noopener\")", "IndexNow 搜索引擎秒推（标准英文卡）"]
+        : ["<5 min live publish (skip monthly queue)", "1 permanent dofollow link (rel=\"noopener\")", "Instant IndexNow ping (standard EN card)"],
     },
     {
       id: "launch-geo-pack",
@@ -367,59 +378,81 @@ export function SubmitForm({
               </button>
             </div>
 
-            {/* Downsell OTO: $19 Express Dofollow & Ad-Free Unlock */}
+            {/* Impulse Downsell OTO: $9 Instant Skip-Queue & Permanent Dofollow */}
             <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border/80 bg-background/60 p-5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    {zh ? "轻量极速 · 立省 $10" : "Quick Unlock · Save $10"}
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                    {zh ? "超低门槛 · 5 分钟上线" : "Impulse Skip · <5 min Live"}
                   </span>
-                  <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[11px] text-foreground/85">
-                    {zh ? "限时 $19" : "OTO $19"}
+                  <span className="rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-primary">
+                    {zh ? "仅 $9" : "Only $9"}
                   </span>
                 </div>
                 <h4 className="font-heading text-xl font-semibold text-foreground">
-                  {zh ? "Express Dofollow + 零广告解锁" : "Express Dofollow & Ad-Free Unlock"}
+                  {zh ? "Instant Skip-Queue + Dofollow" : "Instant Skip-Queue & Dofollow"}
                 </h4>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-heading text-3xl font-semibold text-foreground">$19</span>
-                  <span className="font-mono text-sm text-muted-foreground line-through">$29</span>
+                  <span className="font-heading text-3xl font-semibold text-foreground">$9</span>
+                  <span className="font-mono text-sm text-muted-foreground line-through">$19</span>
                   <span className="text-xs text-muted-foreground">{zh ? "一次性" : "one-time"}</span>
                 </div>
                 <ul className="space-y-1.5 text-xs leading-relaxed text-foreground/90">
                   <li className="flex items-start gap-2">
                     <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
-                    <span>{zh ? "5 分钟自动化上线（告别按月等待）" : "<5 min automated publish (skip monthly queue)"}</span>
+                    <span>{zh ? "5 分钟自动化上线（告别 2–3 周等待）" : "<5 min automated publish (skip 2–3 week queue)"}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
-                    <span>{zh ? "永久 dofollow 外链（替换 nofollow ugc）" : "Permanent dofollow backlink (replaces nofollow ugc)"}</span>
+                    <span>{zh ? "1 条永久 dofollow 外链（替换 nofollow ugc）" : "1 permanent dofollow backlink (replaces nofollow ugc)"}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
-                    <span>{zh ? "工具详情页永久零展示广告、零竞品赞助" : "Permanently Ad-Free tool profile (no rival sponsors)"}</span>
+                    <span>{zh ? "标准英文核验卡片 + IndexNow 秒推" : "Standard verified EN card + instant IndexNow ping"}</span>
                   </li>
                 </ul>
               </div>
               <button
                 type="button"
                 disabled={otoPending !== null}
-                onClick={() => triggerOneClickCheckout("express-dofollow", brief, true)}
+                onClick={() => triggerOneClickCheckout("instant-skip", brief, false)}
                 className="btn-secondary w-full rounded-full border-primary/45 text-sm hover:border-primary disabled:opacity-60"
               >
-                {otoPending === "express-dofollow" ? (
+                {otoPending === "instant-skip" ? (
                   <>
                     <Loader2 className="size-4 animate-spin" aria-hidden />
                     {zh ? "正在跳转 Stripe…" : "Opening Stripe…"}
                   </>
                 ) : (
                   <>
-                    {zh ? "一键解锁 Dofollow + 无广告 ($19)" : "1-Click Express Unlock — $19"}
+                    {zh ? "一键 $9 插队上线 + 永久 Dofollow" : "1-Click Skip Queue & Dofollow — $9"}
                     <ArrowRight className="size-4" aria-hidden />
                   </>
                 )}
               </button>
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-background/40 px-4 py-3 text-xs">
+            <span className="text-muted-foreground">
+              {zh
+                ? "想要永久零广告主页（无展示广告/无竞品赞助）？限时 $19 解锁 Express Dofollow + Ad-Free："
+                : "Want permanent Ad-Free too (zero display ads or rival sponsors)? Unlock Express Dofollow & Ad-Free for $19:"}
+            </span>
+            <button
+              type="button"
+              disabled={otoPending !== null}
+              onClick={() => triggerOneClickCheckout("express-dofollow", brief, true)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/50 bg-primary/10 px-3 py-1.5 font-mono text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-60"
+            >
+              {otoPending === "express-dofollow"
+                ? zh
+                  ? "正在跳转…"
+                  : "Opening…"
+                : zh
+                  ? "一键 $19 升级无广告"
+                  : "Upgrade Ad-Free — $19 →"}
+            </button>
           </div>
 
           {checkoutFallback ? (
@@ -456,12 +489,12 @@ export function SubmitForm({
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-6">
-      {/* Interactive 3-Tier Selector */}
+      {/* Interactive 4-Tier Selector */}
       <fieldset id="tiers" className="flex scroll-mt-24 flex-col gap-3">
         <legend className="text-sm font-semibold text-foreground">
           {zh ? "1. 选择发布方式（随时可切换）" : "1. Choose your launch speed"}
         </legend>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {tierOptions.map((opt) => {
             const active = tier === opt.id;
             return (
@@ -668,6 +701,8 @@ export function SubmitForm({
           </>
         ) : tier === "free" ? (
           zh ? "免费提交收录" : "Submit a listing"
+        ) : tier === "instant-skip" ? (
+          zh ? "继续 Stripe 结账 — 5 分钟插队上线 ($9)" : "Continue to Stripe Checkout — Instant Skip-Queue ($9)"
         ) : tier === "launch-geo-pack" ? (
           zh ? "继续 Stripe 结账 — Launch & GEO ($49)" : "Continue to Stripe Checkout — Launch Pack ($49)"
         ) : (

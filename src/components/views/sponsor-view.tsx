@@ -192,7 +192,7 @@ export function SponsorView({
           </p>
           <button
             type="button"
-            onClick={() => openCheckout(launchPlans[0], true)}
+            onClick={() => openCheckout(launchPlans.find((p) => p.id === "express-dofollow") ?? launchPlans[0], true)}
             className="btn-primary min-h-9 rounded-full px-4 py-1.5 text-xs"
           >
             {zh ? "立即 $19 认领升级" : "Claim for $19"}
@@ -239,7 +239,7 @@ export function SponsorView({
         <div className="flex flex-wrap items-center gap-1.5" role="tablist">
           {(
             [
-              { id: "all", en: "All Plans (7)", zh: "全部推广方案 (7)" },
+              { id: "all", en: "All Plans (8)", zh: "全部推广方案 (8)" },
               { id: "launch", en: "Launch & SEO Packs", zh: "极速收录与 GEO" },
               { id: "sponsor", en: "Sponsorship Slots", zh: "原生赞助席位" },
               { id: "bundle", en: "Bundles & Agency", zh: "爆发全案与工作室" },
@@ -329,7 +329,7 @@ export function SponsorView({
             </Link>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-3">
             {(launchPlans as readonly CommercialPlan[]).map((plan) => {
               const isFlagship = Boolean(plan.highlighted);
               const isExpress = plan.id === "express-dofollow";

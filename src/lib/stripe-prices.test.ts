@@ -10,8 +10,9 @@ import {
   returnPrefixForLocale,
 } from "./stripe-prices.ts";
 
-test("all 10 shared PlanId values are supported and reject unknown plans", () => {
+test("all 11 shared PlanId values are supported and reject unknown plans", () => {
   const expected = [
+    "instant-skip",
     "express-dofollow",
     "launch-geo-pack",
     "fast-track-profile",
@@ -30,6 +31,19 @@ test("all 10 shared PlanId values are supported and reject unknown plans", () =>
   assert.equal(isValidPlanId("invalid-sku"), false);
   assert.equal(isValidPlanId(""), false);
   assert.equal(isValidPlanId(null), false);
+});
+
+test("instant-skip resolves STRIPE_PRICE_INSTANT_SKIP at $9 one-time", () => {
+  const resolved = resolveStripePrice("instant-skip", false, {
+    STRIPE_PRICE_INSTANT_SKIP: "price_skip_9",
+  });
+  assert.ok(resolved);
+  assert.equal(resolved.priceId, "price_skip_9");
+  assert.equal(resolved.envKey, "STRIPE_PRICE_INSTANT_SKIP");
+  assert.equal(resolved.isOto, false);
+  assert.deepEqual([...resolved.validAmounts], [900]);
+  assert.equal(isDatasetSku("instant-skip"), false);
+  assert.equal(isSponsorSku("instant-skip"), false);
 });
 
 test("launch-geo-pack falls back cleanly to STRIPE_PRICE_FAST_TRACK_PROFILE", () => {

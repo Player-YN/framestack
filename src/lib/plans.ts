@@ -9,6 +9,7 @@
  */
 
 export type PlanId =
+  | "instant-skip"
   | "express-dofollow"
   | "launch-geo-pack"
   | "fast-track-profile"
@@ -127,6 +128,38 @@ export const datasetPlans = plans;
 /** Self-serve Launch, Permanent Dofollow & AI GEO packs (<5 min automated publish SLA). */
 export const launchPlans = [
   {
+    id: "instant-skip",
+    group: "launch",
+    name: "Instant Skip-Queue & Dofollow",
+    nameZh: "5 分钟插队上线 + 永久 Dofollow",
+    shortName: "Instant Skip-Queue",
+    shortNameZh: "5 分钟插队上线",
+    tagline: "Skip the 2–3 week free queue: <5 min automated English listing, 1 permanent dofollow backlink (rel=\"noopener\"), and instant IndexNow ping.",
+    taglineZh: "跳过 2–3 周免费排队：5 分钟内自动审核上线基础英文卡片、1 条永久 dofollow 外链（rel=\"noopener\"）与 IndexNow 秒推。",
+    badge: "$9 · Skip the Queue",
+    badgeZh: "$9 · 5 分钟极速插队",
+    amount: 900,
+    anchorAmount: 1900,
+    mode: "payment",
+    interval: null,
+    env: "STRIPE_PRICE_INSTANT_SKIP",
+    paymentLinkEnv: "NEXT_PUBLIC_STRIPE_LINK_INSTANT_SKIP",
+    highlights: [
+      "Skip the 2–3 week free batch queue (<5 min automated publish & verification)",
+      "1 permanent dofollow backlink (rel=\"noopener\") replacing rel=\"nofollow ugc\"",
+      "Standard English tool card with verified official-page receipts",
+      "Instant IndexNow search engine ping (upgrade anytime to Ad-Free or 22-Language GEO)",
+    ],
+    highlightsZh: [
+      "跳过 2–3 周免费批次审核队列（5 分钟内自动化核验并上线）",
+      "1 条永久高权重 dofollow 外链（rel=\"noopener\"），替换基础 nofollow 标记",
+      "标准英文核验详情页，完整展示官网原文证据",
+      "IndexNow 搜索引擎秒推（后续随时可升级零广告或 22 语种 GEO 包）",
+    ],
+    guarantee: "100% refund within 3 business days if tool is ineligible. One-time $9, zero auto-renew.",
+    guaranteeZh: "不符合视频/Agent 收录标准 3 个工作日内 100% 原路退款；一次性 $9 无续费。",
+  },
+  {
     id: "express-dofollow",
     group: "launch",
     name: "Express Dofollow & Ad-Free",
@@ -205,7 +238,7 @@ export const launchPlans = [
 
 /** Backward-compatible alias for `launch-geo-pack` ($49) so existing links, webhooks & tests never break. */
 export const fastTrackAliasPlan = {
-  ...launchPlans[1],
+  ...launchPlans[2],
   id: "fast-track-profile" as const,
   aliasOf: "launch-geo-pack" as const,
   name: "Fast-Track & Rich SEO/GEO Profile",
@@ -412,6 +445,8 @@ export const allPlans: readonly CommercialPlan[] = [
   ...bundlePlans,
   ...datasetPlans,
 ];
+
+export const PLANS = allPlans;
 
 const byId = new Map<string, CommercialPlan>(allPlans.map((plan) => [plan.id, plan]));
 

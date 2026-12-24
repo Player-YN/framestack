@@ -989,8 +989,8 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
     [19900, 8900],
   );
   assert.deepEqual(
-    ["fast-track-profile", "launch-geo-pack", "express-dofollow"].map((id) => verificationPlans.find((plan) => plan.id === id)?.amount),
-    [4900, 4900, 2900],
+    ["fast-track-profile", "launch-geo-pack", "express-dofollow", "instant-skip"].map((id) => verificationPlans.find((plan) => plan.id === id)?.amount),
+    [4900, 4900, 2900, 900],
   );
 
   for (const locale of ["en", "zh"] as const) {

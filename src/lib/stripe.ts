@@ -41,6 +41,9 @@ export function stripePaymentLink(envKeyOrPlanId: string): string | null {
   if (!raw && plan?.id === "launch-geo-pack") {
     raw = process.env.NEXT_PUBLIC_STRIPE_LINK_FAST_TRACK_PROFILE?.trim();
   }
+  if (!raw && plan?.id === "instant-skip") {
+    raw = process.env.NEXT_PUBLIC_STRIPE_LINK_INSTANT_SKIP?.trim();
+  }
   if (!raw) return null;
   try {
     const parsed = new URL(raw);

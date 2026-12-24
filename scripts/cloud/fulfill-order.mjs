@@ -328,6 +328,7 @@ async function main() {
   }
 
   // 2. Gemini structured enrichment + deterministic verbatim evidence check
+  const isInstantSkip = sku === "instant-skip";
   let enriched;
   let enrichError = null;
   try {
@@ -337,7 +338,7 @@ async function main() {
       validHubs,
       facetValues,
       existingTools,
-      includeZh: true,
+      includeZh: !isInstantSkip,
     });
   } catch (err) {
     enrichError = err.message;
@@ -357,6 +358,14 @@ async function main() {
 
     const paidTool = { ...enriched.tool };
     delete paidTool.freeNofollow; // Paid listings ALWAYS get permanent dofollow (rel="noopener")
+    if (isInstantSkip) {
+      // $9 Instant Skip-Queue keeps remnant ad unit so $29/$19 Ad-Free & $49 22-Language GEO remain clean upgrades
+      delete paidTool.adFree;
+      delete paidTool.paidTier;
+    } else {
+      paidTool.paidTier = sku;
+      paidTool.adFree = true;
+    }
 
     if (existingIdx >= 0) {
       const prev = existingTools[existingIdx];
@@ -369,6 +378,12 @@ async function main() {
         verified_at: paidTool.verified_at,
       };
       delete merged.freeNofollow;
+      if (isInstantSkip && !prev.adFree) {
+        delete merged.adFree;
+      }
+      if (isInstantSkip && !prev.paidTier) {
+        delete merged.paidTier;
+      }
       existingTools[existingIdx] = merged;
     } else {
       // Ensure slug uniqueness

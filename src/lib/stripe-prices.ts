@@ -1,4 +1,5 @@
 export const SUPPORTED_PLAN_IDS = [
+  "instant-skip",
   "express-dofollow",
   "launch-geo-pack",
   "fast-track-profile",
@@ -34,6 +35,18 @@ export interface StripeSkuConfig {
 }
 
 export const STRIPE_SKU_CONFIG: Record<FulfillPlanId, StripeSkuConfig> = {
+  "instant-skip": {
+    id: "instant-skip",
+    canonicalSku: "instant-skip",
+    name: "Instant Skip-Queue & Permanent Dofollow",
+    product: "framestack-instant-skip",
+    kind: "listing",
+    mode: "payment",
+    env: "STRIPE_PRICE_INSTANT_SKIP",
+    fallbackEnvs: [],
+    amounts: [900],
+    returnPath: "/sponsor",
+  },
   "express-dofollow": {
     id: "express-dofollow",
     canonicalSku: "express-dofollow",

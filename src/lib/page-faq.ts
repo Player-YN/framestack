@@ -635,11 +635,12 @@ function sponsorSlotsAnswer(locale: Locale) {
 
 function sponsorExpressAnswer(locale: Locale) {
   const zh = locale === "zh";
-  const express = launchPlans[0];
-  const launch = launchPlans[1];
+  const instantSkip = launchPlans.find((p) => p.id === "instant-skip")!;
+  const express = launchPlans.find((p) => p.id === "express-dofollow")!;
+  const launch = launchPlans.find((p) => p.id === "launch-geo-pack")!;
   return zh
-    ? `${launch.nameZh} ${usd(launch.amount)} 一次性：5 分钟内自动化审核与上线，含永久 dofollow 外链、工具详情页永久零广告、中英双语富媒体详情页、优先写入 llms.txt 与 framestack-mcp，以及 12 个月内 1 次免费规格更新。${express.nameZh} ${usd(express.amount)} 一次性（已收录认领特惠 $19）：5 分钟解锁永久 dofollow 与永久零广告主页。`
-    : `${launch.name} ${usd(launch.amount)} one-time: under 5 min automated publish & verification SLA, permanent dofollow backlink, Ad-Free tool profile forever, bilingual EN+ZH rich card, priority llms.txt & framestack-mcp GEO citation, plus 1 free spec refresh within 12 months. ${express.name} ${usd(express.amount)} one-time ($19 claim rate for already-listed tools): under 5 min permanent dofollow + Ad-Free profile forever.`;
+    ? `${instantSkip.nameZh} ${usd(instantSkip.amount)} 一次性：5 分钟插队上线标准英文卡片、1 条永久 dofollow 外链与 IndexNow 秒推。${express.nameZh} ${usd(express.amount)} 一次性（已收录认领特惠 $19）：5 分钟解锁永久 dofollow 与永久零广告主页。${launch.nameZh} ${usd(launch.amount)} 一次性：5 分钟内自动化审核与上线，含永久 dofollow 外链、工具详情页永久零广告、中英双语富媒体详情页、优先写入 llms.txt 与 framestack-mcp，以及 12 个月内 1 次免费规格更新。`
+    : `${instantSkip.name} ${usd(instantSkip.amount)} one-time: under 5 min automated English listing, 1 permanent dofollow backlink, and instant IndexNow ping. ${express.name} ${usd(express.amount)} one-time ($19 claim rate for already-listed tools): under 5 min permanent dofollow + Ad-Free profile forever. ${launch.name} ${usd(launch.amount)} one-time: under 5 min automated publish & verification SLA, permanent dofollow backlink, Ad-Free tool profile forever, bilingual EN+ZH rich card, priority llms.txt & framestack-mcp GEO citation, plus 1 free spec refresh within 12 months.`;
 }
 
 function sponsorBundlesAnswer(locale: Locale) {
@@ -667,7 +668,7 @@ function sponsorRulesAnswer(locale: Locale) {
 /** Facts already rendered on /sponsor and /zh/sponsor. Checkout copy follows whether live Stripe Payment Links are configured. */
 export function sponsorPageFaq(locale: Locale, stripeConfigured = false): FaqItem[] {
   const zh = locale === "zh";
-  const launch = launchPlans[1];
+  const launch = launchPlans.find((p) => p.id === "launch-geo-pack")!;
   const featured = sponsorPlans[0];
   const action = stripeConfigured
     ? zh
@@ -686,8 +687,8 @@ export function sponsorPageFaq(locale: Locale, stripeConfigured = false): FaqIte
     {
       q: zh ? "本页的席位限制与价格档位是什么？" : "What placement limits and rates does this page show?",
       a: zh
-        ? "全站精选严格限 2 席 · 分类独占每类限 1 席。Launch & GEO 包 $49（极速 Dofollow $29 / 认领特惠 $19）；分类独占赞助 $89 / 30 天；全站精选赞助 $199 / 30 天；Launch Surge 全案 $299；季度通行证 $499；工作室 5 席包 $179。"
-        : "Featured capped at 2 sitewide · Category capped at 1 per hub. Launch & GEO Pack $49 (Express Dofollow $29 / $19 claim rate); Category Sponsor $89 / 30d; Featured Sponsor $199 / 30d; Launch Surge Bundle $299; Quarterly Pass $499; Agency 5-Pack $179.",
+        ? "全站精选严格限 2 席 · 分类独占每类限 1 席。5 分钟插队上线 $9；极速 Dofollow + 无广告 $29（认领特惠 $19）；Launch & GEO 包 $49；分类独占赞助 $89 / 30 天；全站精选赞助 $199 / 30 天；Launch Surge 全案 $299；季度通行证 $499；工作室 5 席包 $179。"
+        : "Featured capped at 2 sitewide · Category capped at 1 per hub. Instant Skip-Queue $9; Express Dofollow & Ad-Free $29 ($19 claim rate); Launch & GEO Pack $49; Category Sponsor $89 / 30d; Featured Sponsor $199 / 30d; Launch Surge Bundle $299; Quarterly Pass $499; Agency 5-Pack $179.",
     },
     {
       q: zh ? "30 天全站精选与分类独占赞助包含什么？" : "What do the 30-day Featured and Category Sponsor slots include?",

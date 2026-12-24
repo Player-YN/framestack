@@ -174,18 +174,36 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           <p className="text-xs leading-relaxed text-muted-foreground">
             {dict.footer.affiliateDisclosure}
           </p>
-          <p className="text-sm text-muted-foreground">
-            © <CopyrightYear /> FrameStack — {dict.footer.operatedBy}{" "}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-muted-foreground">
+              © <CopyrightYear /> FrameStack — {dict.footer.operatedBy}{" "}
+              <a
+                href={siteConfig.operator.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-2 hover:text-foreground hover:underline"
+              >
+                {siteConfig.operator.legalName}
+              </a>
+              .
+            </p>
             <a
-              href={siteConfig.operator.url}
+              href="https://fwfw.app/item/framestack"
               target="_blank"
-              rel="noopener noreferrer"
-              className="underline-offset-2 hover:text-foreground hover:underline"
+              rel="noopener"
+              className="inline-flex opacity-80 transition-opacity hover:opacity-100"
             >
-              {siteConfig.operator.legalName}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://fwfw.app/badge-black.svg"
+                width={166}
+                height={36}
+                alt="Featured on FWFW"
+                loading="lazy"
+                className="h-9 w-auto rounded-md"
+              />
             </a>
-            .
-          </p>
+          </div>
         </div>
       </div>
     </footer>

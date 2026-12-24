@@ -64,7 +64,8 @@ function inferSku(session: Stripe.Checkout.Session, order: OrderRecord | null): 
   if (amount >= 14000) return "featured-sponsor-30d";
   if (amount >= 12000) return "dataset-annual";
   if (amount >= 8000) return "category-sponsor-30d";
-  if (amount > 0 && amount <= 3000) return "express-dofollow";
+  if (amount > 0 && amount <= 1200) return "instant-skip";
+  if (amount > 1200 && amount <= 3000) return "express-dofollow";
   return "fast-track-profile";
 }
 
