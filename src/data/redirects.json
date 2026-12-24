@@ -20,16 +20,6 @@
     "statusCode": 301
   },
   {
-    "source": "/tools/akool",
-    "destination": "/category/generative-edit",
-    "statusCode": 301
-  },
-  {
-    "source": "/alternatives/akool",
-    "destination": "/category/generative-edit",
-    "statusCode": 301
-  },
-  {
     "source": "/tools/alibaba-model-studio",
     "destination": "/category/video-apis",
     "statusCode": 301
