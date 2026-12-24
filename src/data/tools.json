@@ -9029,5 +9029,121 @@
     "agent_features_source": "https://github.com/AKOOL-Official/skills",
     "verified_at": "2026-12-24",
     "note": "Official MCP server uses OAuth Streamable HTTP; the Claude Code / Codex plugin wrapper (github.com/AKOOL-Official/skills) is MIT-licensed while the Akool cloud platform is proprietary."
+  },
+  {
+    "slug": "pogclip",
+    "name": "Pogclip",
+    "url": "https://pogclip.com/tools/youtube-video-clipper",
+    "pricingUrl": "https://pogclip.com/pricing",
+    "summary": "Cloud AI video clipper turning YouTube, Twitch, or Kick links and uploads into scored vertical MP4 shorts with animated captions, plus an HTTP JSON API v1 (pogclip.com/api) and remote MCP server (pogclip.com/api/mcp) exposing clip_video, transcribe_video, cut_video, edit_captions, and export_clips.",
+    "categories": [
+      "captions-shorts",
+      "mcp-servers"
+    ],
+    "controlSurface": [
+      "mcp",
+      "api",
+      "app",
+      "chat"
+    ],
+    "autonomy": "agentic",
+    "editOps": [
+      "clipping",
+      "captions",
+      "transcription",
+      "reframe",
+      "filler-removal",
+      "b-roll"
+    ],
+    "inputs": [
+      "url",
+      "video"
+    ],
+    "exports": [
+      "mp4"
+    ],
+    "hosting": [
+      "cloud"
+    ],
+    "pricingModel": [
+      "freemium",
+      "credits",
+      "subscription"
+    ],
+    "freeTier": true,
+    "apiPricing": "Video-length billing + AI credits; Starter $8.99/mo (5 hrs), Creator $18.99/mo (15 hrs); see pogclip.com/pricing.",
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://pogclip.com/og-home.jpg",
+      "source": "https://pogclip.com/tools/youtube-video-clipper",
+      "license": "Vendor promotional asset (pogclip.com)"
+    },
+    "evidence": {
+      "controlSurface:mcp": "MCP server docs at pogclip.com/mcp document remote endpoint https://pogclip.com/api/mcp and tools including clip_video, cut_video, edit_captions, and export_clips.",
+      "controlSurface:api": "Public developer API docs published at pogclip.com/api.",
+      "editOps:clipping": "Turns long videos, podcasts, and streams into scored vertical short clips (pogclip.com/tools/youtube-video-clipper).",
+      "freeTier": "Free $0/mo plan includes 60 minutes of video processing/month, 10 AI credits, and 1 watermarked clip download per project (pogclip.com/pricing)."
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://pogclip.com/mcp",
+    "verified_at": "2026-12-24"
+  },
+  {
+    "slug": "siu",
+    "name": "Siu",
+    "url": "https://siu.siuwork.com/",
+    "pricingUrl": "https://siu.siuwork.com/#plans",
+    "summary": "Apple Silicon Mac desktop rough-cut editor for travel footage. Describe your story to organize chapters, select shots, cut to music beats locally, revise shots or full edits via comment on a mind map or timeline, and export MP4 or Premiere Pro XML.",
+    "categories": [
+      "chat-editors"
+    ],
+    "controlSurface": [
+      "app",
+      "chat"
+    ],
+    "autonomy": "copilot",
+    "editOps": [
+      "rough-cut",
+      "selects",
+      "story",
+      "timeline-edit"
+    ],
+    "inputs": [
+      "video"
+    ],
+    "exports": [
+      "mp4",
+      "xml-premiere"
+    ],
+    "hosting": [
+      "desktop"
+    ],
+    "pricingModel": [
+      "one-time",
+      "freemium"
+    ],
+    "freeTier": true,
+    "apiPricing": null,
+    "openSource": false,
+    "license": null,
+    "freeNofollow": true,
+    "demo": {
+      "type": "og-image",
+      "url": "https://siu.siuwork.com/og-cover.png",
+      "source": "https://siu.siuwork.com/",
+      "license": "Vendor promotional asset (siu.siuwork.com)"
+    },
+    "evidence": {
+      "hosting:desktop": "Native macOS app v0.3.88 for Apple silicon Macs running macOS 13+ (~27 MB) listed on siu.siuwork.com.",
+      "exports:xml-premiere": "Exports complete Premiere Pro .xml sequences referencing original clips plus separate video, original audio, and music tracks (siu.siuwork.com).",
+      "editOps:rough-cut": "Plans chapters from user footage, cuts to beat markers locally, and revises individual shots or full edits by comment (siu.siuwork.com)."
+    },
+    "agent_features_since": "2026-12",
+    "agent_features_source": "https://siu.siuwork.com/",
+    "verified_at": "2026-12-24",
+    "note": "Official page currently displays a test-environment banner noting real billing is not yet active."
   }
 ]
