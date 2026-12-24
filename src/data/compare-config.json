@@ -1,0 +1,211 @@
+{
+  "pairSeeds": [
+    {
+      "a": "remotion",
+      "b": "hyperframes"
+    },
+    {
+      "a": "remotion",
+      "b": "motion-canvas"
+    },
+    {
+      "a": "moviepy",
+      "b": "remotion"
+    },
+    {
+      "a": "descript",
+      "b": "opencut"
+    },
+    {
+      "a": "opus-clip",
+      "b": "vizard"
+    },
+    {
+      "a": "shotstack",
+      "b": "creatomate"
+    },
+    {
+      "a": "autocut",
+      "b": "firecut"
+    },
+    {
+      "a": "gling",
+      "b": "timebolt"
+    },
+    {
+      "a": "eddie",
+      "b": "cardboard"
+    },
+    {
+      "a": "descript",
+      "b": "riverside"
+    },
+    {
+      "a": "davinci-resolve-mcp",
+      "b": "premiere-mcp"
+    },
+    {
+      "a": "kinocut",
+      "b": "ffmpeg-mcp"
+    },
+    {
+      "a": "video-use",
+      "b": "openmontage"
+    },
+    {
+      "a": "submagic",
+      "b": "captions"
+    },
+    {
+      "a": "runway-aleph",
+      "b": "kling-o1"
+    },
+    {
+      "a": "auto-editor",
+      "b": "recut"
+    },
+    {
+      "a": "google-veo",
+      "b": "kling-o1"
+    },
+    {
+      "a": "runway-aleph",
+      "b": "google-veo"
+    },
+    {
+      "a": "hailuo-ai",
+      "b": "kling-o1"
+    },
+    {
+      "a": "elevenlabs",
+      "b": "heygen"
+    },
+    {
+      "a": "synthesia",
+      "b": "heygen"
+    },
+    {
+      "a": "akool",
+      "b": "heygen"
+    },
+    {
+      "a": "fal-ai",
+      "b": "shotstack"
+    },
+    {
+      "a": "comfyui-mcp",
+      "b": "fal-ai"
+    },
+    {
+      "a": "mcp-for-blender",
+      "b": "manim-mcp"
+    },
+    {
+      "a": "wan-video",
+      "b": "kling-o1"
+    },
+    {
+      "a": "vidu",
+      "b": "kling-o1"
+    },
+    {
+      "a": "pixverse",
+      "b": "hailuo-ai"
+    },
+    {
+      "a": "wan-video",
+      "b": "seedance"
+    },
+    {
+      "a": "replicate",
+      "b": "fal-ai"
+    },
+    {
+      "a": "wavespeed-ai",
+      "b": "fal-ai"
+    },
+    {
+      "a": "sync-labs",
+      "b": "heygen"
+    },
+    {
+      "a": "manim",
+      "b": "remotion"
+    },
+    {
+      "a": "openmotion",
+      "b": "opencut"
+    },
+    {
+      "a": "autoclip",
+      "b": "opus-clip"
+    },
+    {
+      "a": "openshorts",
+      "b": "opus-clip"
+    },
+    {
+      "a": "after-effects-mcp",
+      "b": "premiere-mcp"
+    },
+    {
+      "a": "video-shotcraft",
+      "b": "claude-remotion-skill"
+    },
+    {
+      "a": "losslesscut",
+      "b": "auto-editor"
+    },
+    {
+      "a": "topaz-video",
+      "b": "cleanplate-ai"
+    }
+  ],
+  "prioritySlugs": [
+    "kling-o1",
+    "klap",
+    "vizard",
+    "submagic",
+    "opus-clip",
+    "kapwing",
+    "captions",
+    "remotion",
+    "hyperframes",
+    "motion-canvas",
+    "descript",
+    "riverside",
+    "eddie",
+    "runway-aleph",
+    "google-veo",
+    "hailuo-ai",
+    "heygen",
+    "akool",
+    "synthesia",
+    "shotstack",
+    "creatomate",
+    "davinci-resolve-mcp",
+    "premiere-mcp",
+    "ffmpeg-mcp",
+    "auto-editor",
+    "gling",
+    "timebolt",
+    "wan-video",
+    "vidu",
+    "pixverse",
+    "topaz-video",
+    "replicate",
+    "wavespeed-ai",
+    "sync-labs",
+    "manim",
+    "openmotion",
+    "autoclip",
+    "openshorts",
+    "after-effects-mcp",
+    "video-shotcraft",
+    "losslesscut",
+    "videolingo",
+    "moneyprinter-turbo",
+    "imagera-mcp",
+    "cleanplate-ai"
+  ]
+}

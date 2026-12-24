@@ -207,13 +207,13 @@ test("uppercase encodings and an unknown slug still strip only the glued suffix"
 
 test("reversed compare pairs redirect to canonical a-vs-b slug", () => {
   assert.equal(
-    reversedCompareRedirect("/compare/mux-mcp-vs-json2video"),
-    "/compare/json2video-vs-mux-mcp",
+    reversedCompareRedirect("/compare/hyperframes-vs-remotion"),
+    "/compare/remotion-vs-hyperframes",
   );
   assert.equal(
-    reversedCompareRedirect("/zh/compare/mux-mcp-vs-json2video/"),
-    "/zh/compare/json2video-vs-mux-mcp",
+    reversedCompareRedirect("/zh/compare/hyperframes-vs-remotion/"),
+    "/zh/compare/remotion-vs-hyperframes",
   );
-  assert.equal(reversedCompareRedirect("/compare/json2video-vs-mux-mcp"), null);
+  assert.equal(reversedCompareRedirect("/compare/remotion-vs-hyperframes"), null);
   assert.equal(reversedCompareRedirect("/compare/not-a-tool-vs-other"), null);
 });

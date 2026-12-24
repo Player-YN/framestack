@@ -5,12 +5,12 @@
 
 ## Catalog Overview & Verified Counts
 
-- Total cataloged tools: 117 (114 with verified official-page receipts; 475 verbatim evidence snippets total)
-- Control surfaces: MCP (67), API (53), CLI (36), Agent Skills (27), SDK (22), NLE Plugins (14)
-- NLE export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid): 26
-- Open-source (OSS): 40
-- Confirmed free tier: 65
-- Bilingual Simplified Chinese tool pages (/zh/tools/{slug}): 58
+- Total cataloged tools: 219 (216 with verified official-page receipts; 794 verbatim evidence snippets total)
+- Control surfaces: MCP (114), API (75), CLI (74), Agent Skills (60), SDK (31), NLE Plugins (23)
+- NLE export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid): 36
+- Open-source (OSS): 102
+- Confirmed free tier: 148
+- Bilingual Simplified Chinese tool pages (/zh/tools/{slug}): 151
 
 ## Official Integrations, MCP & Dynamic Badge API
 
@@ -24,30 +24,30 @@
 
 ## Category Hubs (11 Workflow Hubs)
 
-- **Chat & transcript AI video editors** (13 tools) — https://framestack.tools/category/chat-editors (ZH: https://framestack.tools/zh/category/chat-editors)
+- **Chat & transcript AI video editors** (19 tools) — https://framestack.tools/category/chat-editors (ZH: https://framestack.tools/zh/category/chat-editors)
   - Editors where you type what you want ("cut the ums", "make it vertical", "tighten the intro") and the AI applies the edit to a real timeline or transcript you can still adjust by hand.
-- **Agent-native video editors** (15 tools) — https://framestack.tools/category/agent-native-editors (ZH: https://framestack.tools/zh/category/agent-native-editors)
+- **Agent-native video editors** (25 tools) — https://framestack.tools/category/agent-native-editors (ZH: https://framestack.tools/zh/category/agent-native-editors)
   - Editors built so that an AI agent — Claude Code, Codex, Cursor, ChatGPT — can read and change the timeline directly, usually over MCP, with a human-visible editor for review.
-- **Video editing MCP servers** (39 tools) — https://framestack.tools/category/mcp-servers (ZH: https://framestack.tools/zh/category/mcp-servers)
+- **Video editing MCP servers** (86 tools) — https://framestack.tools/category/mcp-servers (ZH: https://framestack.tools/zh/category/mcp-servers)
   - MCP servers that let an AI agent operate Premiere Pro, DaVinci Resolve, CapCut, FFmpeg or a cloud editing API through typed tool calls.
-- **Video skills for Claude Code, Codex & Cursor** (15 tools) — https://framestack.tools/category/agent-skills (ZH: https://framestack.tools/zh/category/agent-skills)
+- **Video skills for Claude Code, Codex & Cursor** (46 tools) — https://framestack.tools/category/agent-skills (ZH: https://framestack.tools/zh/category/agent-skills)
   - Installable skills and CLI toolkits that teach a coding agent to transcribe, cut, caption and render footage on your machine.
-- **Programmatic video frameworks** (11 tools) — https://framestack.tools/category/code-frameworks (ZH: https://framestack.tools/zh/category/code-frameworks)
+- **Programmatic video frameworks** (22 tools) — https://framestack.tools/category/code-frameworks (ZH: https://framestack.tools/zh/category/code-frameworks)
   - Libraries where the video is code — React, HTML, TypeScript, Python or JSON — which makes them the natural output format for an agent that writes software.
-- **Video editing APIs & SDKs** (28 tools) — https://framestack.tools/category/video-apis (ZH: https://framestack.tools/zh/category/video-apis)
+- **Video editing APIs & SDKs** (40 tools) — https://framestack.tools/category/video-apis (ZH: https://framestack.tools/zh/category/video-apis)
   - Cloud render APIs, embeddable editor SDKs and video-understanding APIs that a backend or agent can call to build edits at scale.
-- **AI assistants for Premiere, Resolve & Final Cut** (17 tools) — https://framestack.tools/category/nle-plugins (ZH: https://framestack.tools/zh/category/nle-plugins)
+- **AI assistants for Premiere, Resolve & Final Cut** (25 tools) — https://framestack.tools/category/nle-plugins (ZH: https://framestack.tools/zh/category/nle-plugins)
   - Plugins, panels and companion apps that automate work inside a professional NLE — silence cuts, multicam, captions, selects — or hand an AI rough cut back as XML.
-- **Silence & filler removal / automated rough cut** (10 tools) — https://framestack.tools/category/silence-cutters (ZH: https://framestack.tools/zh/category/silence-cutters)
+- **Silence & filler removal / automated rough cut** (13 tools) — https://framestack.tools/category/silence-cutters (ZH: https://framestack.tools/zh/category/silence-cutters)
   - Tools that detect silences, filler words and bad takes and produce a jump-cut rough edit in seconds, often as an editable NLE timeline.
-- **Auto captions, clipping & reframe** (19 tools) — https://framestack.tools/category/captions-shorts (ZH: https://framestack.tools/zh/category/captions-shorts)
+- **Auto captions, clipping & reframe** (40 tools) — https://framestack.tools/category/captions-shorts (ZH: https://framestack.tools/zh/category/captions-shorts)
   - Autopilot tools that turn a long video, podcast or stream into captioned, reframed vertical clips — many now with APIs and MCP servers for agents.
-- **Prompt-to-video agents (B-roll + voice-over)** (11 tools) — https://framestack.tools/category/prompt-to-video (ZH: https://framestack.tools/zh/category/prompt-to-video)
+- **Prompt-to-video agents (B-roll + voice-over)** (29 tools) — https://framestack.tools/category/prompt-to-video (ZH: https://framestack.tools/zh/category/prompt-to-video)
   - Agents that take a prompt, script, URL or slides and assemble a full edit — scenes, B-roll, voice-over and captions — that you then refine.
-- **Generative video editing (in-shot edits)** (12 tools) — https://framestack.tools/category/generative-edit (ZH: https://framestack.tools/zh/category/generative-edit)
+- **Generative video editing (in-shot edits)** (31 tools) — https://framestack.tools/category/generative-edit (ZH: https://framestack.tools/zh/category/generative-edit)
   - Models and apps that change what is inside a shot — remove objects, relight, new angle, extend a clip — from a text prompt, without masks or keyframes.
 
-## Curated Head-to-Head Comparisons (24 Featured Pairs)
+## Curated Head-to-Head Comparisons (40 Featured Pairs)
 
 - **Remotion vs HyperFrames**: https://framestack.tools/compare/remotion-vs-hyperframes (Remotion: 5 receipts | HyperFrames: 5 receipts)
 - **Remotion vs Motion Canvas**: https://framestack.tools/compare/remotion-vs-motion-canvas (Remotion: 5 receipts | Motion Canvas: 2 receipts)
@@ -70,16 +70,33 @@
 - **MiniMax Hailuo AI vs Kling AI**: https://framestack.tools/compare/hailuo-ai-vs-kling-o1 (MiniMax Hailuo AI: 2 receipts | Kling AI: 5 receipts)
 - **ElevenLabs vs HeyGen**: https://framestack.tools/compare/elevenlabs-vs-heygen (ElevenLabs: 3 receipts | HeyGen: 5 receipts)
 - **Synthesia vs HeyGen**: https://framestack.tools/compare/synthesia-vs-heygen (Synthesia: 2 receipts | HeyGen: 5 receipts)
+- **Akool vs HeyGen**: https://framestack.tools/compare/akool-vs-heygen (Akool: 9 receipts | HeyGen: 5 receipts)
 - **fal.ai vs Shotstack**: https://framestack.tools/compare/fal-ai-vs-shotstack (fal.ai: 2 receipts | Shotstack: 8 receipts)
 - **ComfyUI vs fal.ai**: https://framestack.tools/compare/comfyui-mcp-vs-fal-ai (ComfyUI: 3 receipts | fal.ai: 2 receipts)
 - **Blender MCP vs Manim MCP**: https://framestack.tools/compare/mcp-for-blender-vs-manim-mcp (Blender MCP: 2 receipts | Manim MCP: 2 receipts)
+- **Alibaba Wan (Wan Video) vs Kling AI**: https://framestack.tools/compare/wan-video-vs-kling-o1 (Alibaba Wan (Wan Video): 3 receipts | Kling AI: 5 receipts)
+- **Vidu AI vs Kling AI**: https://framestack.tools/compare/vidu-vs-kling-o1 (Vidu AI: 3 receipts | Kling AI: 5 receipts)
+- **PixVerse AI vs MiniMax Hailuo AI**: https://framestack.tools/compare/pixverse-vs-hailuo-ai (PixVerse AI: 3 receipts | MiniMax Hailuo AI: 2 receipts)
+- **Alibaba Wan (Wan Video) vs ByteDance Seedance**: https://framestack.tools/compare/wan-video-vs-seedance (Alibaba Wan (Wan Video): 3 receipts | ByteDance Seedance: 1 receipts)
+- **Replicate vs fal.ai**: https://framestack.tools/compare/replicate-vs-fal-ai (Replicate: 4 receipts | fal.ai: 2 receipts)
+- **WaveSpeedAI vs fal.ai**: https://framestack.tools/compare/wavespeed-ai-vs-fal-ai (WaveSpeedAI: 3 receipts | fal.ai: 2 receipts)
+- **Sync (sync. labs) vs HeyGen**: https://framestack.tools/compare/sync-labs-vs-heygen (Sync (sync. labs): 3 receipts | HeyGen: 5 receipts)
+- **Manim Community vs Remotion**: https://framestack.tools/compare/manim-vs-remotion (Manim Community: 3 receipts | Remotion: 5 receipts)
+- **OpenMotion vs OpenCut**: https://framestack.tools/compare/openmotion-vs-opencut (OpenMotion: 3 receipts | OpenCut: 2 receipts)
+- **AutoClip vs OpusClip**: https://framestack.tools/compare/autoclip-vs-opus-clip (AutoClip: 3 receipts | OpusClip: 12 receipts)
+- **OpenShorts vs OpusClip**: https://framestack.tools/compare/openshorts-vs-opus-clip (OpenShorts: 3 receipts | OpusClip: 12 receipts)
+- **After Effects MCP (DaxPerera) vs Premiere Pro MCP (adb-mcp)**: https://framestack.tools/compare/after-effects-mcp-vs-premiere-mcp (After Effects MCP (DaxPerera): 3 receipts | Premiere Pro MCP (adb-mcp): 6 receipts)
+- **video-shotcraft vs Claude Remotion Skill**: https://framestack.tools/compare/video-shotcraft-vs-claude-remotion-skill (video-shotcraft: 3 receipts | Claude Remotion Skill: 3 receipts)
+- **LosslessCut vs auto-editor**: https://framestack.tools/compare/losslesscut-vs-auto-editor (LosslessCut: 3 receipts | auto-editor: 8 receipts)
+- **Topaz Video vs CleanPlate AI**: https://framestack.tools/compare/topaz-video-vs-cleanplate-ai (Topaz Video: 2 receipts | CleanPlate AI: 4 receipts)
 
-## Complete Directory of All 117 Tools
+## Complete Directory of All 219 Tools
 
 Sorted by verified evidence receipt count (descending), then alphabetically by tool name.
 
 ### 1. OpusClip (`opus-clip`)
 - FrameStack Profile: https://framestack.tools/tools/opus-clip
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/opus-clip
 - Official URL: https://www.opus.pro
 - Alternatives: https://framestack.tools/alternatives/opus-clip
 - Live Badge SVG: https://framestack.tools/api/badge/opus-clip
@@ -92,6 +109,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 
 ### 2. Eddie AI (`eddie`)
 - FrameStack Profile: https://framestack.tools/tools/eddie
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/eddie
 - Official URL: https://www.heyeddie.ai
 - Alternatives: https://framestack.tools/alternatives/eddie
 - Live Badge SVG: https://framestack.tools/api/badge/eddie
@@ -104,6 +122,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 
 ### 3. TimeBolt (`timebolt`)
 - FrameStack Profile: https://framestack.tools/tools/timebolt
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/timebolt
 - Official URL: https://www.timebolt.io
 - Alternatives: https://framestack.tools/alternatives/timebolt
 - Live Badge SVG: https://framestack.tools/api/badge/timebolt
@@ -126,8 +145,22 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, edl, premiere, resolve, fcp, avid | Hosting: cloud, plugin
 - Pricing: credits, subscription | Free Tier: yes | Open Source: no
 
-### 5. DaVinci Resolve MCP (`davinci-resolve-mcp`)
+### 5. Akool (`akool`)
+- FrameStack Profile: https://framestack.tools/tools/akool
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/akool
+- Official URL: https://akool.com/
+- Alternatives: https://framestack.tools/alternatives/akool
+- Live Badge SVG: https://framestack.tools/api/badge/akool
+- Summary: AI video, avatar, voiceover, translation, and face-swap platform with a hosted Streamable HTTP MCP server (openapi.akool.com/mcp/v1), OpenAPI, and official Claude Code / Codex plugin (github.com/AKOOL-Official/skills, MIT). Agents can inspect credits, quote and run multi-model video/image jobs (Seedance, Kling, Veo, Wan, GPT Image, Seedream, Nano Banana), generate talking avatars and TTS voiceovers, and swap faces asynchronously.
+- Categories: mcp-servers, prompt-to-video, generative-edit
+- Evidence Receipts: 9 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, api, app, skill, chat, plugin | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, credits, subscription, enterprise | Free Tier: yes | Open Source: no
+
+### 6. DaVinci Resolve MCP (`davinci-resolve-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/davinci-resolve-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/davinci-resolve-mcp
 - Official URL: https://github.com/samuelgursky/davinci-resolve-mcp
 - Alternatives: https://framestack.tools/alternatives/davinci-resolve-mcp
 - Live Badge SVG: https://framestack.tools/api/badge/davinci-resolve-mcp
@@ -138,8 +171,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: resolve | Hosting: local-desktop
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 6. auto-editor (`auto-editor`)
+### 7. auto-editor (`auto-editor`)
 - FrameStack Profile: https://framestack.tools/tools/auto-editor
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/auto-editor
 - Official URL: https://github.com/WyattBlue/auto-editor
 - Alternatives: https://framestack.tools/alternatives/auto-editor
 - Live Badge SVG: https://framestack.tools/api/badge/auto-editor
@@ -150,7 +184,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, xml-premiere, premiere, resolve, fcp | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Unlicense)
 
-### 7. IMG.LY CE.SDK (`imgly`)
+### 8. IMG.LY CE.SDK (`imgly`)
 - FrameStack Profile: https://framestack.tools/tools/imgly
 - Official URL: https://img.ly/products/video-sdk
 - Alternatives: https://framestack.tools/alternatives/imgly
@@ -162,7 +196,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, webm, gif | Hosting: embedded, self-host
 - Pricing: enterprise | Free Tier: not verified | Open Source: no
 
-### 8. JSON2Video (`json2video`)
+### 9. JSON2Video (`json2video`)
 - FrameStack Profile: https://framestack.tools/tools/json2video
 - Official URL: https://json2video.com
 - Alternatives: https://framestack.tools/alternatives/json2video
@@ -174,20 +208,21 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription, credits | Free Tier: yes | Open Source: no
 
-### 9. Orkas VideoStudio (`orkas`)
+### 10. Orkas VideoStudio (`orkas`)
 - FrameStack Profile: https://framestack.tools/tools/orkas
 - Official URL: https://github.com/Orkas-AI/Orkas-VideoStudio
 - Alternatives: https://framestack.tools/alternatives/orkas
 - Live Badge SVG: https://framestack.tools/api/badge/orkas
-- Summary: Turn your coding agent into a video studio: describe a video in plain language, and your agent writes the timeline and produces the file.
+- Summary: Turn your coding agent into a video studio: describe a video in plain language, and your agent writes the timeline and produces the file. - Orkas-AI/Orkas-VideoStudio
 - Categories: agent-skills
 - Evidence Receipts: 8 (verified_at: 2026-11-04)
 - Control Surfaces: api, mcp, cli, skill, app | Autonomy: agentic
 - Exports: mp4, edl | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 10. Shotstack (`shotstack`)
+### 11. Shotstack (`shotstack`)
 - FrameStack Profile: https://framestack.tools/tools/shotstack
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/shotstack
 - Official URL: https://shotstack.io
 - Alternatives: https://framestack.tools/alternatives/shotstack
 - Live Badge SVG: https://framestack.tools/api/badge/shotstack
@@ -198,7 +233,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: yes | Open Source: no
 
-### 11. Reap (`reap`)
+### 12. Reap (`reap`)
 - FrameStack Profile: https://framestack.tools/tools/reap
 - Official URL: https://reap.video
 - Alternatives: https://framestack.tools/alternatives/reap
@@ -210,8 +245,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 12. Runway (Gen-4.5 & Aleph) (`runway-aleph`)
+### 13. Runway (Gen-4.5 & Aleph) (`runway-aleph`)
 - FrameStack Profile: https://framestack.tools/tools/runway-aleph
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/runway-aleph
 - Official URL: https://runway.com
 - Alternatives: https://framestack.tools/alternatives/runway-aleph
 - Live Badge SVG: https://framestack.tools/api/badge/runway-aleph
@@ -222,8 +258,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits | Free Tier: yes | Open Source: no
 
-### 13. SilenceCut Caption (`silencecut-caption`)
+### 14. SilenceCut Caption (`silencecut-caption`)
 - FrameStack Profile: https://framestack.tools/tools/silencecut-caption
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/silencecut-caption
 - Official URL: https://trickapples.gumroad.com/l/silencecut-caption
 - Alternatives: https://framestack.tools/alternatives/silencecut-caption
 - Live Badge SVG: https://framestack.tools/api/badge/silencecut-caption
@@ -234,8 +271,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: xml-premiere, edl, xml, premiere, resolve | Hosting: desktop, local-desktop
 - Pricing: one-time | Free Tier: no | Open Source: no
 
-### 14. CapCutAPI / VectCutAPI (`capcut-mcp`)
+### 15. CapCutAPI / VectCutAPI (`capcut-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/capcut-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/capcut-mcp
 - Official URL: https://github.com/sun-guannan/VectCutAPI
 - Alternatives: https://framestack.tools/alternatives/capcut-mcp
 - Live Badge SVG: https://framestack.tools/api/badge/capcut-mcp
@@ -246,8 +284,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, capcut-draft | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (Apache-2.0)
 
-### 15. Creatomate (`creatomate`)
+### 16. Creatomate (`creatomate`)
 - FrameStack Profile: https://framestack.tools/tools/creatomate
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/creatomate
 - Official URL: https://creatomate.com
 - Alternatives: https://framestack.tools/alternatives/creatomate
 - Live Badge SVG: https://framestack.tools/api/badge/creatomate
@@ -258,8 +297,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription, credits | Free Tier: not verified | Open Source: no
 
-### 16. Descript (`descript`)
+### 17. Descript (`descript`)
 - FrameStack Profile: https://framestack.tools/tools/descript
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/descript
 - Official URL: https://www.descript.com
 - Alternatives: https://framestack.tools/alternatives/descript
 - Live Badge SVG: https://framestack.tools/api/badge/descript
@@ -270,8 +310,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: fcp | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 17. Diffusion Studio (`diffusion-studio`)
+### 18. Diffusion Studio (`diffusion-studio`)
 - FrameStack Profile: https://framestack.tools/tools/diffusion-studio
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/diffusion-studio
 - Official URL: https://github.com/diffusionstudio/editor
 - Alternatives: https://framestack.tools/alternatives/diffusion-studio
 - Live Badge SVG: https://framestack.tools/api/badge/diffusion-studio
@@ -282,8 +323,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host, desktop
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (MPL-2.0)
 
-### 18. Jumper (`jumper`)
+### 19. Jumper (`jumper`)
 - FrameStack Profile: https://framestack.tools/tools/jumper
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/jumper
 - Official URL: https://getjumper.io
 - Alternatives: https://framestack.tools/alternatives/jumper
 - Live Badge SVG: https://framestack.tools/api/badge/jumper
@@ -294,19 +336,19 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere, avid | Hosting: local-desktop
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 19. Kinocut (`kinocut`)
+### 20. Kinocut (`kinocut`)
 - FrameStack Profile: https://framestack.tools/tools/kinocut
 - Official URL: https://github.com/KyaniteLabs/kinocut
 - Alternatives: https://framestack.tools/alternatives/kinocut
 - Live Badge SVG: https://framestack.tools/api/badge/kinocut
-- Summary: Guardrailed video editing MCP server for AI agents. FFmpeg, Hyperframes, repurposing tools, Python client, and CLI. Local, fast, free.
+- Summary: Guardrailed video editing MCP server for AI agents. FFmpeg, Hyperframes, repurposing tools, Python client, and CLI. Local, fast, free. - KyaniteLabs/kinocut
 - Categories: mcp-servers
 - Evidence Receipts: 6 (verified_at: 2026-11-04)
 - Control Surfaces: mcp, cli, skill | Autonomy: agentic
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 20. Klap (`klap`)
+### 21. Klap (`klap`)
 - FrameStack Profile: https://framestack.tools/tools/klap
 - Official URL: https://klap.app
 - Alternatives: https://framestack.tools/alternatives/klap
@@ -318,8 +360,22 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, webm | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 21. Premiere Pro MCP (adb-mcp) (`premiere-mcp`)
+### 22. Kunavo for Claude Code (`kunavo-claude-plugin`)
+- FrameStack Profile: https://framestack.tools/tools/kunavo-claude-plugin
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/kunavo-claude-plugin
+- Official URL: https://github.com/cooldk/kunavo-claude-plugin
+- Alternatives: https://framestack.tools/alternatives/kunavo-claude-plugin
+- Live Badge SVG: https://framestack.tools/api/badge/kunavo-claude-plugin
+- Summary: Open-source MIT Claude Code plugin combining the `kunavo` skill and `kunavo-mcp` server to call Kunavo's video generation APIs (Veo 3.1, Seedance, Wan 2.7), state prices upfront, and poll async render jobs.
+- Categories: agent-skills, mcp-servers, video-apis
+- Evidence Receipts: 6 (verified_at: 2026-12-12)
+- Control Surfaces: skill, mcp, api | Autonomy: agentic
+- Exports: not verified | Hosting: cloud
+- Pricing: usage-based, credits | Free Tier: no | Open Source: yes (MIT)
+
+### 23. Premiere Pro MCP (adb-mcp) (`premiere-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/premiere-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/premiere-mcp
 - Official URL: https://github.com/mikechambers/adb-mcp
 - Alternatives: https://framestack.tools/alternatives/premiere-mcp
 - Live Badge SVG: https://framestack.tools/api/badge/premiere-mcp
@@ -330,7 +386,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 22. Recut (`recut`)
+### 24. Recut (`recut`)
 - FrameStack Profile: https://framestack.tools/tools/recut
 - Official URL: https://getrecut.com
 - Alternatives: https://framestack.tools/alternatives/recut
@@ -342,7 +398,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, premiere, resolve, fcp | Hosting: desktop
 - Pricing: one-time | Free Tier: not verified | Open Source: no
 
-### 23. Rendley SDK (`rendley`)
+### 25. Rendley SDK (`rendley`)
 - FrameStack Profile: https://framestack.tools/tools/rendley
 - Official URL: https://rendley.com
 - Alternatives: https://framestack.tools/alternatives/rendley
@@ -354,7 +410,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, embedded
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 24. Showtime (`showtime`)
+### 26. Showtime (`showtime`)
 - FrameStack Profile: https://framestack.tools/tools/showtime
 - Official URL: https://github.com/FavioVazquez/showtime
 - Alternatives: https://framestack.tools/alternatives/showtime
@@ -366,8 +422,48 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 25. Adobe Premiere (`adobe-premiere`)
+### 27. TalkPix (`talkpix`)
+- FrameStack Profile: https://framestack.tools/tools/talkpix
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/talkpix
+- Official URL: https://www.talkpix.ai/claude
+- Alternatives: https://framestack.tools/alternatives/talkpix
+- Live Badge SVG: https://framestack.tools/api/badge/talkpix
+- Summary: Cloud AI video and talking-photo studio with a hosted Claude/ChatGPT MCP connector (`https://www.talkpix.ai/api/mcp`) that drafts product ads and talking-presenter MP4s inside chat with prepaid credit packs.
+- Categories: mcp-servers, prompt-to-video
+- Evidence Receipts: 6 (verified_at: 2026-12-12)
+- Control Surfaces: mcp, chat, app | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: credits | Free Tier: no | Open Source: no
+
+### 28. WordCut (`wordcut`)
+- FrameStack Profile: https://framestack.tools/tools/wordcut
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/wordcut
+- Official URL: https://zzgtylor.github.io/WordCut/
+- Alternatives: https://framestack.tools/alternatives/wordcut
+- Live Badge SVG: https://framestack.tools/api/badge/wordcut
+- Summary: MIT open-source, local-first transcript video and audio editor with on-device Whisper, local stdio MCP server (wordcut-mcp), CLI, and JavaScript/TypeScript SDK for planning cuts and exporting MP4, SRT, WebVTT, Premiere XML, or FCPXML.
+- Categories: chat-editors, mcp-servers
+- Evidence Receipts: 6 (verified_at: 2026-12-16)
+- Control Surfaces: mcp, cli, sdk, app | Autonomy: agentic
+- Exports: mp4, fcpxml, xml-premiere, xml, json | Hosting: open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 29. ZSky AI (`zsky-ai`)
+- FrameStack Profile: https://framestack.tools/tools/zsky-ai
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/zsky-ai
+- Official URL: https://zsky.ai/mcp-setup
+- Alternatives: https://framestack.tools/alternatives/zsky-ai
+- Live Badge SVG: https://framestack.tools/api/badge/zsky-ai
+- Summary: Hosted cloud MCP server (https://zsky.ai/mcp) and ChatGPT/Claude app for generating images and HD video clips with synchronized audio in chat. Free tier includes unlimited queued generation (one 5-second Fast HD video clip at a time); Pro ($19/mo) and Max ($99/mo) plans unlock longer 5–10s clips and instant queue priority.
+- Categories: mcp-servers, prompt-to-video
+- Evidence Receipts: 6 (verified_at: 2026-12-13)
+- Control Surfaces: mcp, chat, api, app | Autonomy: agentic
+- Exports: not verified | Hosting: cloud
+- Pricing: freemium, subscription | Free Tier: yes | Open Source: no
+
+### 30. Adobe Premiere (`adobe-premiere`)
 - FrameStack Profile: https://framestack.tools/tools/adobe-premiere
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/adobe-premiere
 - Official URL: https://www.adobe.com/products/premiere.html
 - Alternatives: https://framestack.tools/alternatives/adobe-premiere
 - Live Badge SVG: https://framestack.tools/api/badge/adobe-premiere
@@ -378,8 +474,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: edl, xml | Hosting: desktop
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 26. AutoCut (`autocut`)
+### 31. AutoCut (`autocut`)
 - FrameStack Profile: https://framestack.tools/tools/autocut
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/autocut
 - Official URL: https://www.autocut.com
 - Alternatives: https://framestack.tools/alternatives/autocut
 - Live Badge SVG: https://framestack.tools/api/badge/autocut
@@ -390,7 +487,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere, resolve | Hosting: plugin
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 27. Captions (Mirage) (`captions`)
+### 32. Captions (Mirage) (`captions`)
 - FrameStack Profile: https://framestack.tools/tools/captions
 - Official URL: https://www.captions.ai
 - Alternatives: https://framestack.tools/alternatives/captions
@@ -402,7 +499,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 28. Choppity (`choppity`)
+### 33. Choppity (`choppity`)
 - FrameStack Profile: https://framestack.tools/tools/choppity
 - Official URL: https://www.choppity.com
 - Alternatives: https://framestack.tools/alternatives/choppity
@@ -414,8 +511,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 29. DaVinci Resolve (Neural Engine) (`resolve`)
+### 34. DaVinci Resolve (Neural Engine) (`resolve`)
 - FrameStack Profile: https://framestack.tools/tools/resolve
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/resolve
 - Official URL: https://www.blackmagicdesign.com/products/davinciresolve
 - Alternatives: https://framestack.tools/alternatives/resolve
 - Live Badge SVG: https://framestack.tools/api/badge/resolve
@@ -426,8 +524,35 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: resolve | Hosting: local-desktop
 - Pricing: freemium, one-time | Free Tier: yes | Open Source: no
 
-### 30. FireCut (`firecut`)
+### 35. Diffio (`diffio`)
+- FrameStack Profile: https://framestack.tools/tools/diffio
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/diffio
+- Official URL: https://diffio.ai/api-overview/
+- Alternatives: https://framestack.tools/alternatives/diffio
+- Live Badge SVG: https://framestack.tools/api/badge/diffio
+- Summary: Speech restoration REST API and official Python & Node.js SDKs built to clean dialogue in MP4, MOV, and WebM video footage—returning a synced restored MP4 or isolated speech MP3 billed per second from $5.00/hour with a $5 starter credit.
+- Categories: video-apis
+- Evidence Receipts: 5 (verified_at: 2026-12-16)
+- Control Surfaces: api, sdk, app | Autonomy: programmatic
+- Exports: mp4 | Hosting: cloud
+- Pricing: usage-based | Free Tier: no | Open Source: no
+
+### 36. Exemplary AI (`exemplary-ai`)
+- FrameStack Profile: https://framestack.tools/tools/exemplary-ai
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/exemplary-ai
+- Official URL: https://exemplary.ai/
+- Alternatives: https://framestack.tools/alternatives/exemplary-ai
+- Live Badge SVG: https://framestack.tools/api/badge/exemplary-ai
+- Summary: AI video repurposing studio and remote MCP server (https://exemplary.ai/mcp) that turns long recordings into captioned, reframed MP4 shorts, transcripts in 100+ languages, and written posts inside Claude, ChatGPT, Cursor, or VS Code.
+- Categories: captions-shorts, mcp-servers
+- Evidence Receipts: 5 (verified_at: 2026-12-16)
+- Control Surfaces: mcp, app, chat | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, subscription | Free Tier: yes | Open Source: no
+
+### 37. FireCut (`firecut`)
 - FrameStack Profile: https://framestack.tools/tools/firecut
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/firecut
 - Official URL: https://firecut.ai
 - Alternatives: https://framestack.tools/alternatives/firecut
 - Live Badge SVG: https://framestack.tools/api/badge/firecut
@@ -438,8 +563,22 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere, resolve | Hosting: plugin
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 31. Gling (`gling`)
+### 38. FrameCompose (`framecompose`)
+- FrameStack Profile: https://framestack.tools/tools/framecompose
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/framecompose
+- Official URL: https://www.framecompose.com/
+- Alternatives: https://framestack.tools/alternatives/framecompose
+- Live Badge SVG: https://framestack.tools/api/badge/framecompose
+- Summary: Agent-native browser timeline editor paired with an npm CLI (npm install -g framecompose) and one-command MCP integration for Claude Code and Codex, enabling JSON recipe multi-track edits, silence removal, captions, and free MP4 exports.
+- Categories: agent-native-editors, mcp-servers
+- Evidence Receipts: 5 (verified_at: 2026-12-16)
+- Control Surfaces: mcp, cli, app, chat | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, subscription, credits | Free Tier: yes | Open Source: no
+
+### 39. Gling (`gling`)
 - FrameStack Profile: https://framestack.tools/tools/gling
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/gling
 - Official URL: https://www.gling.ai
 - Alternatives: https://framestack.tools/alternatives/gling
 - Live Badge SVG: https://framestack.tools/api/badge/gling
@@ -450,8 +589,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, xml-premiere, premiere, resolve, fcp | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 32. HeyGen (`heygen`)
+### 40. HeyGen (`heygen`)
 - FrameStack Profile: https://framestack.tools/tools/heygen
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/heygen
 - Official URL: https://www.heygen.com
 - Alternatives: https://framestack.tools/alternatives/heygen
 - Live Badge SVG: https://framestack.tools/api/badge/heygen
@@ -462,8 +602,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 33. HyperFrames (`hyperframes`)
+### 41. HyperFrames (`hyperframes`)
 - FrameStack Profile: https://framestack.tools/tools/hyperframes
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/hyperframes
 - Official URL: https://hyperframes.heygen.com
 - Alternatives: https://framestack.tools/alternatives/hyperframes
 - Live Badge SVG: https://framestack.tools/api/badge/hyperframes
@@ -474,20 +615,22 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes
 
-### 34. Kling AI (`kling-o1`)
+### 42. Kling AI (`kling-o1`)
 - FrameStack Profile: https://framestack.tools/tools/kling-o1
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/kling-o1
 - Official URL: https://kling.ai
 - Alternatives: https://framestack.tools/alternatives/kling-o1
 - Live Badge SVG: https://framestack.tools/api/badge/kling-o1
 - Summary: Kling AI (O1, Kling 4.0, Image 4.0, Audio 1.0) powers image, video, audio, and Element workflows via official MCP servers, CLI packages, and Claude/Cursor plugins across Global and China.
 - Categories: generative-edit, mcp-servers, agent-skills
-- Evidence Receipts: 5 (verified_at: 2026-12-09)
+- Evidence Receipts: 5 (verified_at: 2026-12-13)
 - Control Surfaces: mcp, cli, skill, app | Autonomy: agentic
 - Exports: not verified | Hosting: cloud
 - Pricing: credits | Free Tier: not verified | Open Source: no
 
-### 35. OpenMontage (`openmontage`)
+### 43. OpenMontage (`openmontage`)
 - FrameStack Profile: https://framestack.tools/tools/openmontage
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/openmontage
 - Official URL: https://github.com/OpenMontageInc/OpenMontage
 - Alternatives: https://framestack.tools/alternatives/openmontage
 - Live Badge SVG: https://framestack.tools/api/badge/openmontage
@@ -498,7 +641,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (AGPL-3.0)
 
-### 36. Pictory (`pictory`)
+### 44. Pictory (`pictory`)
 - FrameStack Profile: https://framestack.tools/tools/pictory
 - Official URL: https://pictory.ai
 - Alternatives: https://framestack.tools/alternatives/pictory
@@ -510,8 +653,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 37. Remotion (`remotion`)
+### 45. Remotion (`remotion`)
 - FrameStack Profile: https://framestack.tools/tools/remotion
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/remotion
 - Official URL: https://www.remotion.dev
 - Alternatives: https://framestack.tools/alternatives/remotion
 - Live Badge SVG: https://framestack.tools/api/badge/remotion
@@ -522,8 +666,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host, cloud
 - Pricing: source-available-license | Free Tier: not verified | Open Source: yes
 
-### 38. Riverside (Co-Creator) (`riverside`)
+### 46. Riverside (Co-Creator) (`riverside`)
 - FrameStack Profile: https://framestack.tools/tools/riverside
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/riverside
 - Official URL: https://riverside.com
 - Alternatives: https://framestack.tools/alternatives/riverside
 - Live Badge SVG: https://framestack.tools/api/badge/riverside
@@ -534,8 +679,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 39. video-use (`video-use`)
+### 47. video-use (`video-use`)
 - FrameStack Profile: https://framestack.tools/tools/video-use
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/video-use
 - Official URL: https://github.com/browser-use/video-use
 - Alternatives: https://framestack.tools/alternatives/video-use
 - Live Badge SVG: https://framestack.tools/api/badge/video-use
@@ -546,8 +692,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, edl | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (MIT)
 
-### 40. Vizard (`vizard`)
+### 48. Vizard (`vizard`)
 - FrameStack Profile: https://framestack.tools/tools/vizard
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/vizard
 - Official URL: https://vizard.ai
 - Alternatives: https://framestack.tools/alternatives/vizard
 - Live Badge SVG: https://framestack.tools/api/badge/vizard
@@ -558,7 +705,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 41. Adobe Premiere Pro MCP (hetpatel-11) (`premiere-pro-mcp-hetpatel`)
+### 49. Adobe Premiere Pro MCP (hetpatel-11) (`premiere-pro-mcp-hetpatel`)
 - FrameStack Profile: https://framestack.tools/tools/premiere-pro-mcp-hetpatel
 - Official URL: https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP
 - Alternatives: https://framestack.tools/alternatives/premiere-pro-mcp-hetpatel
@@ -570,8 +717,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere | Hosting: local-desktop, plugin
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 42. Banuba Video Editor SDK (`banuba`)
+### 50. Banuba Video Editor SDK (`banuba`)
 - FrameStack Profile: https://framestack.tools/tools/banuba
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/banuba
 - Official URL: https://www.banuba.com/video-editor-sdk
 - Alternatives: https://framestack.tools/alternatives/banuba
 - Live Badge SVG: https://framestack.tools/api/badge/banuba
@@ -582,8 +730,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: embedded
 - Pricing: enterprise | Free Tier: not verified | Open Source: no
 
-### 43. Cardboard (`cardboard`)
+### 51. Cardboard (`cardboard`)
 - FrameStack Profile: https://framestack.tools/tools/cardboard
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/cardboard
 - Official URL: https://www.cardboard.ai
 - Alternatives: https://framestack.tools/alternatives/cardboard
 - Live Badge SVG: https://framestack.tools/api/badge/cardboard
@@ -594,7 +743,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, premiere, resolve, fcp | Hosting: cloud, desktop
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 44. Cloudinary Video (`cloudinary-video`)
+### 52. CleanPlate AI (`cleanplate-ai`)
+- FrameStack Profile: https://framestack.tools/tools/cleanplate-ai
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/cleanplate-ai
+- Official URL: https://cleanplate.valerlabs.com/?lang=en
+- Alternatives: https://framestack.tools/alternatives/cleanplate-ai
+- Live Badge SVG: https://framestack.tools/api/badge/cleanplate-ai
+- Summary: Standalone pure C++ OpenFX 1.4 plugin for DaVinci Resolve Free and Studio on Win64 and Apple Silicon macOS. Automatically tracks and blurs passersby faces with zero-halo 32-bit linear optical privacy, main-subject protection, and 100% offline air-gapped processing ($59 Early Bird / $89 perpetual; unlimited watermarked 4K trial).
+- Categories: nle-plugins
+- Evidence Receipts: 4 (verified_at: 2026-12-24)
+- Control Surfaces: plugin | Autonomy: assist
+- Exports: resolve | Hosting: local-desktop, plugin
+- Pricing: one-time | Free Tier: yes | Open Source: no
+
+### 53. Cloudinary Video (`cloudinary-video`)
 - FrameStack Profile: https://framestack.tools/tools/cloudinary-video
 - Official URL: https://cloudinary.com/products/video
 - Alternatives: https://framestack.tools/alternatives/cloudinary-video
@@ -606,7 +768,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: not verified | Free Tier: not verified | Open Source: no
 
-### 45. Clueso (`clueso`)
+### 54. Clueso (`clueso`)
 - FrameStack Profile: https://framestack.tools/tools/clueso
 - Official URL: https://www.clueso.io
 - Alternatives: https://framestack.tools/alternatives/clueso
@@ -618,7 +780,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, subscription, credits, enterprise | Free Tier: yes | Open Source: no
 
-### 46. Concat (`concat`)
+### 55. Concat (`concat`)
 - FrameStack Profile: https://framestack.tools/tools/concat
 - Official URL: https://github.com/jub0t/Concat
 - Alternatives: https://framestack.tools/alternatives/concat
@@ -630,7 +792,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
 
-### 47. Editframe (`editframe`)
+### 56. Cutback Selects (`cutback`)
+- FrameStack Profile: https://framestack.tools/tools/cutback
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/cutback
+- Official URL: https://tryselects.com/
+- Alternatives: https://framestack.tools/alternatives/cutback
+- Live Badge SVG: https://framestack.tools/api/badge/cutback
+- Summary: Selects by Cutback is an AI video editor with chat editing, multi-track timeline, Selects MCP (https://tryselects.com/mcp/) for Claude and Codex, and an official agent plugin (CutbackVideo/selects-agent-plugin), plus timeline handoff to Adobe Premiere Pro, Final Cut Pro, DaVinci Resolve, and Avid—distinct from Cutback's separate Premiere Assistant plugin.
+- Categories: agent-native-editors, mcp-servers, nle-plugins
+- Evidence Receipts: 4 (verified_at: 2026-12-19)
+- Control Surfaces: mcp, app, skill, chat | Autonomy: agentic
+- Exports: premiere, resolve, fcp, avid, fcpxml, mp4 | Hosting: cloud, desktop
+- Pricing: freemium, subscription | Free Tier: yes | Open Source: no
+
+### 57. Editframe (`editframe`)
 - FrameStack Profile: https://framestack.tools/tools/editframe
 - Official URL: https://www.editframe.com
 - Alternatives: https://framestack.tools/alternatives/editframe
@@ -642,7 +817,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 48. Editly (`editly`)
+### 58. Editly (`editly`)
 - FrameStack Profile: https://framestack.tools/tools/editly
 - Official URL: https://github.com/mifi/editly
 - Alternatives: https://framestack.tools/alternatives/editly
@@ -654,7 +829,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 49. FFmpeg MCP (video-creator) (`ffmpeg-mcp`)
+### 59. EggAPI (`eggapi`)
+- FrameStack Profile: https://framestack.tools/tools/eggapi
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/eggapi
+- Official URL: https://eggapi.ai/
+- Alternatives: https://framestack.tools/alternatives/eggapi
+- Live Badge SVG: https://framestack.tools/api/badge/eggapi
+- Summary: Unified pay-as-you-go REST API and remote Streamable HTTP MCP server (https://api.eggapi.ai/mcp) providing multi-model image and video generation (Seedance, Wan, Kling, MAGI, PixVerse) under a single prepaid balance with no subscription.
+- Categories: video-apis, mcp-servers
+- Evidence Receipts: 4 (verified_at: 2026-12-16)
+- Control Surfaces: mcp, api | Autonomy: programmatic
+- Exports: mp4 | Hosting: cloud
+- Pricing: usage-based, credits | Free Tier: no | Open Source: no
+
+### 60. FFmpeg MCP (video-creator) (`ffmpeg-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/ffmpeg-mcp
 - Official URL: https://github.com/video-creator/ffmpeg-mcp
 - Alternatives: https://framestack.tools/alternatives/ffmpeg-mcp
@@ -666,7 +854,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (MIT)
 
-### 50. Final Cut Pro (`final-cut-pro`)
+### 61. Final Cut Pro (`final-cut-pro`)
 - FrameStack Profile: https://framestack.tools/tools/final-cut-pro
 - Official URL: https://www.apple.com/final-cut-pro/
 - Alternatives: https://framestack.tools/alternatives/final-cut-pro
@@ -678,7 +866,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop
 - Pricing: one-time, subscription | Free Tier: not verified | Open Source: no
 
-### 51. FireRed-OpenStoryline (`firered-openstoryline`)
+### 62. FireRed-OpenStoryline (`firered-openstoryline`)
 - FrameStack Profile: https://framestack.tools/tools/firered-openstoryline
 - Official URL: https://github.com/FireRedTeam/FireRed-OpenStoryline
 - Alternatives: https://framestack.tools/alternatives/firered-openstoryline
@@ -690,7 +878,33 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 52. Nexrender (`nexrender`)
+### 63. Imagera MCP (`imagera-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/imagera-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/imagera-mcp
+- Official URL: https://imagera.ai/mcp
+- Alternatives: https://framestack.tools/alternatives/imagera-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/imagera-mcp
+- Summary: Hosted OAuth Model Context Protocol server (https://mcp.imagera.ai/mcp) connecting Claude, ChatGPT, Claude Code, Cursor, and VS Code to Imagera AI for generating video, images, voice, and music using studio credits with no API keys required.
+- Categories: mcp-servers, generative-edit, prompt-to-video
+- Evidence Receipts: 4 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, chat, app | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: subscription, credits | Free Tier: not verified | Open Source: no
+
+### 64. MakeMyClip Editor (`makemyclip-editor`)
+- FrameStack Profile: https://framestack.tools/tools/makemyclip-editor
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/makemyclip-editor
+- Official URL: https://github.com/MakeMyClip/editor
+- Alternatives: https://framestack.tools/alternatives/makemyclip-editor
+- Live Badge SVG: https://framestack.tools/api/badge/makemyclip-editor
+- Summary: Open-source MIT local AI video editor for Claude Code and any MCP client that removes silence and repeated takes, edits by transcript, adds captions, and exports to Final Cut Pro, DaVinci Resolve, and Premiere Pro.
+- Categories: mcp-servers, silence-cutters, agent-native-editors
+- Evidence Receipts: 4 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, cli | Autonomy: agentic
+- Exports: mp4, premiere, resolve, fcp | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 65. Nexrender (`nexrender`)
 - FrameStack Profile: https://framestack.tools/tools/nexrender
 - Official URL: https://www.nexrender.com
 - Alternatives: https://framestack.tools/alternatives/nexrender
@@ -702,7 +916,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, self-host
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 53. OpenChatCut (`openchatcut`)
+### 66. OpenChatCut (`openchatcut`)
 - FrameStack Profile: https://framestack.tools/tools/openchatcut
 - Official URL: https://github.com/0xsline/OpenChatCut
 - Alternatives: https://framestack.tools/alternatives/openchatcut
@@ -714,7 +928,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, fcpxml, json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
 
-### 54. Pireel (`pireel`)
+### 67. Pireel (`pireel`)
 - FrameStack Profile: https://framestack.tools/tools/pireel
 - Official URL: https://github.com/pireel/pireel
 - Alternatives: https://framestack.tools/alternatives/pireel
@@ -726,7 +940,19 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
 
-### 55. Rendi (`rendi`)
+### 68. Pogclip (`pogclip`)
+- FrameStack Profile: https://framestack.tools/tools/pogclip
+- Official URL: https://pogclip.com/tools/youtube-video-clipper
+- Alternatives: https://framestack.tools/alternatives/pogclip
+- Live Badge SVG: https://framestack.tools/api/badge/pogclip
+- Summary: Cloud AI video clipper turning YouTube, Twitch, or Kick links and uploads into scored vertical MP4 shorts with animated captions, plus an HTTP JSON API v1 (pogclip.com/api) and remote MCP server (pogclip.com/api/mcp) exposing clip_video, transcribe_video, cut_video, edit_captions, and export_clips.
+- Categories: captions-shorts, mcp-servers
+- Evidence Receipts: 4 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, api, app, chat | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
+
+### 69. Rendi (`rendi`)
 - FrameStack Profile: https://framestack.tools/tools/rendi
 - Official URL: https://www.rendi.dev
 - Alternatives: https://framestack.tools/alternatives/rendi
@@ -738,8 +964,22 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, gif, webm | Hosting: cloud
 - Pricing: freemium, usage-based | Free Tier: yes | Open Source: no
 
-### 56. Submagic (`submagic`)
+### 70. Replicate (`replicate`)
+- FrameStack Profile: https://framestack.tools/tools/replicate
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/replicate
+- Official URL: https://replicate.com
+- Alternatives: https://framestack.tools/alternatives/replicate
+- Live Badge SVG: https://framestack.tools/api/badge/replicate
+- Summary: Cloud AI model hosting and inference API for running open-source and proprietary video, image, and audio models (Kling, Wan, Veo, LTX, Hunyuan) with one-line Node, Python, or HTTP SDK calls and pay-per-use billing.
+- Categories: video-apis
+- Evidence Receipts: 4 (verified_at: 2026-12-24)
+- Control Surfaces: api, sdk, app | Autonomy: programmatic
+- Exports: mp4 | Hosting: cloud
+- Pricing: usage-based | Free Tier: yes | Open Source: no
+
+### 71. Submagic (`submagic`)
 - FrameStack Profile: https://framestack.tools/tools/submagic
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/submagic
 - Official URL: https://www.submagic.co
 - Alternatives: https://framestack.tools/alternatives/submagic
 - Live Badge SVG: https://framestack.tools/api/badge/submagic
@@ -750,19 +990,19 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 57. VibeFrame (`vibeframe`)
+### 72. VibeFrame (`vibeframe`)
 - FrameStack Profile: https://framestack.tools/tools/vibeframe
 - Official URL: https://github.com/vericontext/vibeframe
 - Alternatives: https://framestack.tools/alternatives/vibeframe
 - Live Badge SVG: https://framestack.tools/api/badge/vibeframe
-- Summary: Frontier AI video generation for coding agents - Seedance, Runway, Veo, Kling on your own keys, behind a hard cost cap. CLI + MCP.
+- Summary: Frontier AI video generation for coding agents - Seedance, Runway, Veo, Kling on your own keys, behind a hard cost cap. CLI + MCP. - vericontext/vibeframe
 - Categories: agent-skills, mcp-servers
 - Evidence Receipts: 4 (verified_at: 2026-11-04)
 - Control Surfaces: mcp, cli | Autonomy: agentic
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: byok | Free Tier: yes | Open Source: no
 
-### 58. VideoDB (`videodb`)
+### 73. VideoDB (`videodb`)
 - FrameStack Profile: https://framestack.tools/tools/videodb
 - Official URL: https://videodb.io
 - Alternatives: https://framestack.tools/alternatives/videodb
@@ -774,7 +1014,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: not verified | Free Tier: not verified | Open Source: no
 
-### 59. WayinVideo (`wayinvideo`)
+### 74. WayinVideo (`wayinvideo`)
 - FrameStack Profile: https://framestack.tools/tools/wayinvideo
 - Official URL: https://wayin.ai
 - Alternatives: https://framestack.tools/alternatives/wayinvideo
@@ -786,19 +1026,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: not verified | Free Tier: not verified | Open Source: no
 
-### 60. WeftCut (`weftcut`)
+### 75. WeftCut (`weftcut`)
 - FrameStack Profile: https://framestack.tools/tools/weftcut
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/weftcut
 - Official URL: https://github.com/WeftCut/WeftCut
 - Alternatives: https://framestack.tools/alternatives/weftcut
 - Live Badge SVG: https://framestack.tools/api/badge/weftcut
-- Summary: Free, open-source AI video editor for macOS, Windows and Linux — drive the whole timeline from any MCP client.
+- Summary: Free, open-source AI video editor for macOS, Windows and Linux — drive the whole timeline from any MCP client. - WeftCut/WeftCut
 - Categories: agent-native-editors, mcp-servers
 - Evidence Receipts: 4 (verified_at: 2026-12-09)
 - Control Surfaces: mcp, cli, skill | Autonomy: agentic
 - Exports: not verified | Hosting: open-source-self-host, desktop
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 61. ZapCap (`zapcap`)
+### 76. ZapCap (`zapcap`)
 - FrameStack Profile: https://framestack.tools/tools/zapcap
 - Official URL: https://zapcap.ai
 - Alternatives: https://framestack.tools/alternatives/zapcap
@@ -810,7 +1051,72 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits | Free Tier: yes | Open Source: no
 
-### 62. Autopod (`autopod`)
+### 77. After Effects MCP (DaxPerera) (`after-effects-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/after-effects-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/after-effects-mcp
+- Official URL: https://github.com/DaxPerera/after-effects-mcp
+- Alternatives: https://framestack.tools/alternatives/after-effects-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/after-effects-mcp
+- Summary: MIT Model Context Protocol server for Adobe After Effects enabling AI assistants to remotely create and control compositions, text, shape layers, keyframes, and animation properties.
+- Categories: mcp-servers, nle-plugins
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, plugin, scripting-api | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 78. AgentReel (`agentreel`)
+- FrameStack Profile: https://framestack.tools/tools/agentreel
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/agentreel
+- Official URL: https://agentreel.ai/
+- Alternatives: https://framestack.tools/alternatives/agentreel
+- Live Badge SVG: https://framestack.tools/api/badge/agentreel
+- Summary: AI B-roll video editor and conversational editing agent that screens hours of raw clips, matches footage to scripts, cuts captioned videos with voiceover, and exports MP4 plus editable timelines for Premiere Pro, DaVinci Resolve, and Final Cut Pro.
+- Categories: agent-native-editors, chat-editors, prompt-to-video
+- Evidence Receipts: 3 (verified_at: 2026-12-21)
+- Control Surfaces: app, chat | Autonomy: agentic
+- Exports: mp4, premiere, resolve, fcp | Hosting: cloud, desktop
+- Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
+
+### 79. Alibaba Wan (Wan Video) (`wan-video`)
+- FrameStack Profile: https://framestack.tools/tools/wan-video
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/wan-video
+- Official URL: https://wan.video
+- Alternatives: https://framestack.tools/alternatives/wan-video
+- Live Badge SVG: https://framestack.tools/api/badge/wan-video
+- Summary: Alibaba's flagship Wan AI video generation platform and open-weights model family (Wan2.2 MoE) offering text-to-video, image-to-video, cinematic lighting control, and open Apache-2.0 weights.
+- Categories: generative-edit, prompt-to-video
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, api | Autonomy: autopilot
+- Exports: mp4 | Hosting: cloud, open-source-self-host
+- Pricing: freemium, credits, free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
+
+### 80. AnimGen (`animgen`)
+- FrameStack Profile: https://framestack.tools/tools/animgen
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/animgen
+- Official URL: https://animgen.com/developers
+- Alternatives: https://framestack.tools/alternatives/animgen
+- Live Badge SVG: https://framestack.tools/api/badge/animgen
+- Summary: Developer animation API (OpenAPI 3.1) and OAuth remote MCP server enabling AI agents to turn character images and motion prompts into loopable animation clips, sprite sheets, and frame-rate-tuned MP4, WebM, or GIF exports.
+- Categories: mcp-servers, video-apis
+- Evidence Receipts: 3 (verified_at: 2026-12-21)
+- Control Surfaces: mcp, api, app, chat | Autonomy: agentic
+- Exports: mp4, webm, gif | Hosting: cloud
+- Pricing: credits, subscription | Free Tier: no | Open Source: no
+
+### 81. AutoClip (`autoclip`)
+- FrameStack Profile: https://framestack.tools/tools/autoclip
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/autoclip
+- Official URL: https://github.com/zhouxiaoka/autoclip
+- Alternatives: https://framestack.tools/alternatives/autoclip
+- Live Badge SVG: https://framestack.tools/api/badge/autoclip
+- Summary: Open-source MIT OpusClip alternative offering local-first AI clipping for podcasts, interviews, and streams with smart reframing, captions, covers, and a built-in MCP server for AI agents.
+- Categories: mcp-servers, captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, cli, app | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 82. Autopod (`autopod`)
 - FrameStack Profile: https://framestack.tools/tools/autopod
 - Official URL: https://www.autopod.fm
 - Alternatives: https://framestack.tools/alternatives/autopod
@@ -822,7 +1128,33 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere | Hosting: plugin
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 63. CapCut (`capcut`)
+### 83. AVE Online (`ave-online`)
+- FrameStack Profile: https://framestack.tools/tools/ave-online
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/ave-online
+- Official URL: https://www.aivideoeditor.app/online-video-editor/
+- Alternatives: https://framestack.tools/alternatives/ave-online
+- Live Badge SVG: https://framestack.tools/api/badge/ave-online
+- Summary: Browser-based AI video editor and Mac companion where you describe edits or delete words in a transcript to cut pauses, add captions, reframe, and adjust clips on a timeline—with free no-account 1080p MP4 manual exports and credit-based AI edits (no MCP or CLI).
+- Categories: chat-editors
+- Evidence Receipts: 3 (verified_at: 2026-12-16)
+- Control Surfaces: app, chat | Autonomy: copilot
+- Exports: mp4 | Hosting: cloud, desktop
+- Pricing: freemium, subscription, one-time | Free Tier: yes | Open Source: no
+
+### 84. BibiGPT MCP & Skill (`bibigpt-skill`)
+- FrameStack Profile: https://framestack.tools/tools/bibigpt-skill
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/bibigpt-skill
+- Official URL: https://github.com/JimmyLv/bibigpt-skill
+- Alternatives: https://framestack.tools/alternatives/bibigpt-skill
+- Live Badge SVG: https://framestack.tools/api/badge/bibigpt-skill
+- Summary: MIT video summarizer MCP server, CLI (bibi), and agent skills for Claude Code, Codex, Cursor, and ChatGPT to extract timestamped summaries, SRT/VTT transcripts, and mind maps from YouTube, Bilibili, podcasts, and local videos.
+- Categories: mcp-servers, agent-skills
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, skill, cli | Autonomy: agentic
+- Exports: json | Hosting: cloud, local-desktop, open-source-self-host
+- Pricing: free-oss, freemium | Free Tier: yes | Open Source: yes (MIT)
+
+### 85. CapCut (`capcut`)
 - FrameStack Profile: https://framestack.tools/tools/capcut
 - Official URL: https://www.capcut.com
 - Alternatives: https://framestack.tools/alternatives/capcut
@@ -834,7 +1166,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, desktop
 - Pricing: freemium | Free Tier: not verified | Open Source: no
 
-### 64. CartCut (`cartcut`)
+### 86. CartCut (`cartcut`)
 - FrameStack Profile: https://framestack.tools/tools/cartcut
 - Official URL: https://github.com/cartesiancs/cartcut
 - Alternatives: https://framestack.tools/alternatives/cartcut
@@ -846,20 +1178,113 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 65. Claude Code Video Toolkit (`claude-code-video-toolkit`)
+### 87. ChatCut Agent Plugin & MCP (`chatcut-agent-plugin`)
+- FrameStack Profile: https://framestack.tools/tools/chatcut-agent-plugin
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/chatcut-agent-plugin
+- Official URL: https://github.com/ChatCut-Inc/agent-plugin
+- Alternatives: https://framestack.tools/alternatives/chatcut-agent-plugin
+- Live Badge SVG: https://framestack.tools/api/badge/chatcut-agent-plugin
+- Summary: Apache-2.0 AI video editor plugin and MCP server for Claude Code, Codex, ChatGPT, Cursor, Gemini CLI, and Antigravity to cut footage, add captions, remove silences, and generate motion graphics.
+- Categories: mcp-servers, agent-native-editors, agent-skills
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, skill, plugin | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud, open-source-self-host
+- Pricing: free-oss, freemium | Free Tier: yes | Open Source: yes (Apache-2.0)
+
+### 88. Claude Animated Shorts (`claude-animated-shorts`)
+- FrameStack Profile: https://framestack.tools/tools/claude-animated-shorts
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-animated-shorts
+- Official URL: https://github.com/mromidev/claude-animated-shorts
+- Alternatives: https://framestack.tools/alternatives/claude-animated-shorts
+- Live Badge SVG: https://framestack.tools/api/badge/claude-animated-shorts
+- Summary: Free MIT Claude Code skill that generates 55-70s vertical animated story shorts combining 2D characters in a 3D Three.js world rendered inside Remotion with score and SFX.
+- Categories: agent-skills, code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 89. Claude Code Video Toolkit (`claude-code-video-toolkit`)
 - FrameStack Profile: https://framestack.tools/tools/claude-code-video-toolkit
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-code-video-toolkit
 - Official URL: https://github.com/digitalsamba/agent-video-toolkit
 - Alternatives: https://framestack.tools/alternatives/claude-code-video-toolkit
 - Live Badge SVG: https://framestack.tools/api/badge/claude-code-video-toolkit
-- Summary: AI-native video production toolkit for Claude Code
+- Summary: AI-native video production toolkit for Claude Code - digitalsamba/claude-code-video-toolkit
 - Categories: agent-skills
 - Evidence Receipts: 3 (verified_at: 2026-12-09)
 - Control Surfaces: cli, skill | Autonomy: agentic
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 66. ComfyUI (`comfyui-mcp`)
+### 90. Claude Remotion Skill (`claude-remotion-skill`)
+- FrameStack Profile: https://framestack.tools/tools/claude-remotion-skill
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-remotion-skill
+- Official URL: https://github.com/haidrrrry/claude-remotion-skill
+- Alternatives: https://framestack.tools/alternatives/claude-remotion-skill
+- Live Badge SVG: https://framestack.tools/api/badge/claude-remotion-skill
+- Summary: Open-source MIT Claude agent skill turning Claude Code, Claude Desktop, and Claude AI into a Remotion motion-graphics editor with springs, choreography, color grades, and word-synced captions.
+- Categories: agent-skills, code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 91. claude-motion-design (`claude-motion-design`)
+- FrameStack Profile: https://framestack.tools/tools/claude-motion-design
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-motion-design
+- Official URL: https://github.com/howseen-ai/claude-motion-design
+- Alternatives: https://framestack.tools/alternatives/claude-motion-design
+- Live Badge SVG: https://framestack.tools/api/badge/claude-motion-design
+- Summary: MIT Claude Code skill for creating pure-code motion design videos using HTML, Playwright, and FFmpeg with computed motion blur, beat-cut pacing, and peak-aligned sound effects—no NLE required.
+- Categories: agent-skills, code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 92. claude-shorts (`claude-shorts`)
+- FrameStack Profile: https://framestack.tools/tools/claude-shorts
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-shorts
+- Official URL: https://github.com/AgriciDaniel/claude-shorts
+- Alternatives: https://framestack.tools/alternatives/claude-shorts
+- Live Badge SVG: https://framestack.tools/api/badge/claude-shorts
+- Summary: Interactive MIT Claude Code skill that orchestrates a 10-step longform-to-shortform pipeline, extracting viral vertical clips with Remotion-rendered animated captions.
+- Categories: agent-skills, captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: copilot
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 93. code-video-showcase (`code-video-showcase`)
+- FrameStack Profile: https://framestack.tools/tools/code-video-showcase
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/code-video-showcase
+- Official URL: https://github.com/Moessif/code-video-showcase
+- Alternatives: https://framestack.tools/alternatives/code-video-showcase
+- Live Badge SVG: https://framestack.tools/api/badge/code-video-showcase
+- Summary: Pure-code beat-synced showcase video Agent Skill (MIT): draws every frame with HTML, Canvas, SVG, and Three.js, synthesizes audio in Python, and assembles via FFmpeg with zero generative models.
+- Categories: agent-skills, code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 94. ComeCut (`comecut`)
+- FrameStack Profile: https://framestack.tools/tools/comecut
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/comecut
+- Official URL: https://github.com/juntaosun/ComeCut
+- Alternatives: https://framestack.tools/alternatives/comecut
+- Live Badge SVG: https://framestack.tools/api/badge/comecut
+- Summary: Open-source AGPL-3.0 CapCut-inspired lightweight video editor for web and desktop featuring MCP support and one-click AI video translation.
+- Categories: mcp-servers, agent-native-editors
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, mcp | Autonomy: copilot
+- Exports: mp4 | Hosting: cloud, local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
+
+### 95. ComfyUI (`comfyui-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/comfyui-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/comfyui-mcp
 - Official URL: https://comfy.org
 - Alternatives: https://framestack.tools/alternatives/comfyui-mcp
 - Live Badge SVG: https://framestack.tools/api/badge/comfyui-mcp
@@ -870,7 +1295,46 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host, cloud
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (GPL-3.0)
 
-### 67. cutcli (`cutcli`)
+### 96. ComfyUI Agent Kit (`comfyui-agent-kit`)
+- FrameStack Profile: https://framestack.tools/tools/comfyui-agent-kit
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/comfyui-agent-kit
+- Official URL: https://github.com/SlavaSexton/ComfyUI-Agent-Kit
+- Alternatives: https://framestack.tools/alternatives/comfyui-agent-kit
+- Live Badge SVG: https://framestack.tools/api/badge/comfyui-agent-kit
+- Summary: Apache-2.0 local-first ComfyUI agent skill for Claude Code, Codex, Gemini CLI, and Qwen Code to build, inspect, and execute local ComfyUI video, image, and audio workflows on your own GPU.
+- Categories: agent-skills, generative-edit
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
+
+### 97. ComfyUI Control Plane MCP (`artokun-comfyui-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/artokun-comfyui-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/artokun-comfyui-mcp
+- Official URL: https://github.com/artokun/comfyui-mcp
+- Alternatives: https://framestack.tools/alternatives/artokun-comfyui-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/artokun-comfyui-mcp
+- Summary: Local-first MIT agent-native control plane for ComfyUI combining an MCP server and live sidebar agent that inspects local models, wires node graphs, manages VRAM, and renders video, images, and audio.
+- Categories: mcp-servers, generative-edit
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, app, chat | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 98. ContentSkills (Blotato) (`contentskills`)
+- FrameStack Profile: https://framestack.tools/tools/contentskills
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/contentskills
+- Official URL: https://github.com/blotato/contentskills
+- Alternatives: https://framestack.tools/alternatives/contentskills
+- Live Badge SVG: https://framestack.tools/api/badge/contentskills
+- Summary: MIT agent skills suite for creating and editing vertical short videos with a web review app: agents draft storyboards, share live previews for notes, apply effects, and render final edits.
+- Categories: agent-skills, captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, app | Autonomy: copilot
+- Exports: mp4 | Hosting: cloud, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 99. cutcli (`cutcli`)
 - FrameStack Profile: https://framestack.tools/tools/cutcli
 - Official URL: https://github.com/xuliang2024/cutcli-cookbook
 - Alternatives: https://framestack.tools/alternatives/cutcli
@@ -882,8 +1346,48 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: capcut-draft, mp4 | Hosting: local-desktop, cloud
 - Pricing: free-oss | Free Tier: not verified | Open Source: no
 
-### 68. ElevenLabs (`elevenlabs`)
+### 100. DaVinci Resolve AI Bridge MCP (`davinci-resolve-ai-bridge-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/davinci-resolve-ai-bridge-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/davinci-resolve-ai-bridge-mcp
+- Official URL: https://github.com/flamexnreal/davinci-resolve-ai-bridge-mcp
+- Alternatives: https://framestack.tools/alternatives/davinci-resolve-ai-bridge-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/davinci-resolve-ai-bridge-mcp
+- Summary: MIT MCP server supporting both DaVinci Resolve Free and Studio for Claude, Cursor, Codex, and Antigravity to inspect timelines, place media, animate zooms, grade color, and test edits safely on duplicate timelines.
+- Categories: mcp-servers, nle-plugins
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, scripting-api | Autonomy: agentic
+- Exports: resolve | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 101. Director (VideoDB) (`director-videodb`)
+- FrameStack Profile: https://framestack.tools/tools/director-videodb
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/director-videodb
+- Official URL: https://github.com/video-db/Director
+- Alternatives: https://framestack.tools/alternatives/director-videodb
+- Live Badge SVG: https://framestack.tools/api/badge/director-videodb
+- Summary: Open-source MIT AI video agents framework built on VideoDB's Video-as-Data infrastructure so reasoning agents can search, edit, compile, generate, and stream video edits from natural language.
+- Categories: agent-native-editors, video-apis
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: chat, sdk, api | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
+
+### 102. EasyClippers (`easyclippers`)
+- FrameStack Profile: https://framestack.tools/tools/easyclippers
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/easyclippers
+- Official URL: https://easyclippers.com/
+- Alternatives: https://framestack.tools/alternatives/easyclippers
+- Live Badge SVG: https://framestack.tools/api/badge/easyclippers
+- Summary: Live-stream AI clipping platform and hosted Streamable HTTP MCP server (https://easyclippers.com/mcp) letting Claude, Claude Code, and ChatGPT monitor Twitch, Kick, or YouTube streams, clip vertical captioned MP4 Shorts in real time, and post after approval.
+- Categories: mcp-servers, captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-21)
+- Control Surfaces: mcp, api, app, chat | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, subscription | Free Tier: yes | Open Source: no
+
+### 103. ElevenLabs (`elevenlabs`)
 - FrameStack Profile: https://framestack.tools/tools/elevenlabs
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/elevenlabs
 - Official URL: https://elevenlabs.io
 - Alternatives: https://framestack.tools/alternatives/elevenlabs
 - Live Badge SVG: https://framestack.tools/api/badge/elevenlabs
@@ -894,7 +1398,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: freemium, credits, usage-based | Free Tier: yes | Open Source: no
 
-### 69. FableCut (`fablecut`)
+### 104. Explainer Video Skill (`explainer-video-skill`)
+- FrameStack Profile: https://framestack.tools/tools/explainer-video-skill
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/explainer-video-skill
+- Official URL: https://github.com/doorlessai/explainer-video
+- Alternatives: https://framestack.tools/alternatives/explainer-video-skill
+- Live Badge SVG: https://framestack.tools/api/badge/explainer-video-skill
+- Summary: Pure-code AI agent skill recreating 100+ viral YouTube 3D and motion explainer channel styles (Vox, Kurzgesagt, Fern, 3Blue1Brown) using 132 deterministic Three.js, WebGL, and Canvas templates.
+- Categories: agent-skills, code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 105. FableCut (`fablecut`)
 - FrameStack Profile: https://framestack.tools/tools/fablecut
 - Official URL: https://github.com/ronak-create/FableCut
 - Alternatives: https://framestack.tools/alternatives/fablecut
@@ -906,7 +1423,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 70. fcp-mcp-server (`fcp-mcp-server`)
+### 106. fcp-mcp-server (`fcp-mcp-server`)
 - FrameStack Profile: https://framestack.tools/tools/fcp-mcp-server
 - Official URL: https://github.com/DareDev256/fcp-mcp-server
 - Alternatives: https://framestack.tools/alternatives/fcp-mcp-server
@@ -918,7 +1435,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: fcpxml, fcp | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 71. ffmpeg-skill (`ffmpeg-skill`)
+### 107. ffmpeg-skill (`ffmpeg-skill`)
 - FrameStack Profile: https://framestack.tools/tools/ffmpeg-skill
 - Official URL: https://github.com/kajisho5/ffmpeg-skill
 - Alternatives: https://framestack.tools/alternatives/ffmpeg-skill
@@ -930,8 +1447,48 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 72. Kapwing (`kapwing`)
+### 108. genmedia-mcp (`genmedia-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/genmedia-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/genmedia-mcp
+- Official URL: https://github.com/Hikhakk/genmedia-mcp
+- Alternatives: https://framestack.tools/alternatives/genmedia-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/genmedia-mcp
+- Summary: Local-first MIT MCP server wrapping 85 typed image and video generation models behind one tool surface for Claude Desktop, Claude Code, and Cursor, including Seedance 2.5, Kling 3.0, and Wan 3 via Higgsfield API.
+- Categories: mcp-servers, video-apis
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, api | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, cloud, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
+
+### 109. gflow (Google Flow MCP) (`gflow-cli`)
+- FrameStack Profile: https://framestack.tools/tools/gflow-cli
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/gflow-cli
+- Official URL: https://github.com/ffroliva/gflow-cli
+- Alternatives: https://framestack.tools/alternatives/gflow-cli
+- Live Badge SVG: https://framestack.tools/api/badge/gflow-cli
+- Summary: Open-source MIT MCP server and CLI automating Google Flow to generate Veo 3.1 and Omni video plus Nano Banana images directly from Claude Code, Cursor, Codex, and VS Code.
+- Categories: mcp-servers, generative-edit
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
+
+### 110. ghost-editor (`ghost-editor`)
+- FrameStack Profile: https://framestack.tools/tools/ghost-editor
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/ghost-editor
+- Official URL: https://github.com/kurbaitaev/ghost-editor
+- Alternatives: https://framestack.tools/alternatives/ghost-editor
+- Live Badge SVG: https://framestack.tools/api/badge/ghost-editor
+- Summary: Open-source MIT Claude Code video editing skill that turns raw talking-head phone recordings into polished 1080x1920 vertical reels in 21 styles with automated silence cuts and local Mac rendering.
+- Categories: agent-skills, silence-cutters, captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 111. Kapwing (`kapwing`)
 - FrameStack Profile: https://framestack.tools/tools/kapwing
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/kapwing
 - Official URL: https://www.kapwing.com
 - Alternatives: https://framestack.tools/alternatives/kapwing
 - Live Badge SVG: https://framestack.tools/api/badge/kapwing
@@ -942,8 +1499,152 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, gif | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 73. MoviePy (`moviepy`)
+### 112. Kopi Video (`kopi-video`)
+- FrameStack Profile: https://framestack.tools/tools/kopi-video
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/kopi-video
+- Official URL: https://kopi.video/
+- Alternatives: https://framestack.tools/alternatives/kopi-video
+- Live Badge SVG: https://framestack.tools/api/badge/kopi-video
+- Summary: AI UGC ad remake and character-replacement studio paired with a 0-credit, no-key Read-Only Streamable HTTP MCP server (https://kopi.video/mcp) for planning e-commerce ad formats, quoting credits, checking compliance, and staging human-approved briefs.
+- Categories: generative-edit, mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-21)
+- Control Surfaces: mcp, app | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, credits | Free Tier: yes | Open Source: no
+
+### 113. LosslessCut (`losslesscut`)
+- FrameStack Profile: https://framestack.tools/tools/losslesscut
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/losslesscut
+- Official URL: https://github.com/mifi/lossless-cut
+- Alternatives: https://framestack.tools/alternatives/losslesscut
+- Live Badge SVG: https://framestack.tools/api/badge/losslesscut
+- Summary: Cross-platform GPL-2.0 FFmpeg GUI and CLI swiss army knife (47k+ stars) for ultra-fast lossless trimming, silence and scene-cut detection, batch segment export, and multi-track stream remuxing.
+- Categories: silence-cutters
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, cli | Autonomy: assist
+- Exports: mp4, webm, edl | Hosting: local-desktop, desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (GPL-2.0)
+
+### 114. LTX-Video (Lightricks) (`ltx-video`)
+- FrameStack Profile: https://framestack.tools/tools/ltx-video
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/ltx-video
+- Official URL: https://github.com/Lightricks/LTX-Video
+- Alternatives: https://framestack.tools/alternatives/ltx-video
+- Live Badge SVG: https://framestack.tools/api/badge/ltx-video
+- Summary: Lightricks' official Apache-2.0 open-weights video generation model repository (LTX-Video / LTX-2.5) delivering real-time multi-shot generation with synchronized audio and local GPU inference.
+- Categories: generative-edit
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: sdk, cli | Autonomy: programmatic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
+
+### 115. Manim Community (`manim`)
+- FrameStack Profile: https://framestack.tools/tools/manim
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/manim
+- Official URL: https://www.manim.community
+- Alternatives: https://framestack.tools/alternatives/manim
+- Live Badge SVG: https://framestack.tools/api/badge/manim
+- Summary: Community-maintained open-source MIT Python animation engine (44k+ GitHub stars) for creating precise programmatic mathematical, technical, and data-driven explainer videos via code.
+- Categories: code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: sdk, cli | Autonomy: programmatic
+- Exports: mp4, gif, webm | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 116. Manim Skill (`manim-skill`)
+- FrameStack Profile: https://framestack.tools/tools/manim-skill
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/manim-skill
+- Official URL: https://github.com/adithya-s-k/manim_skill
+- Alternatives: https://framestack.tools/alternatives/manim-skill
+- Live Badge SVG: https://framestack.tools/api/badge/manim-skill
+- Summary: MIT agent skills repository providing battle-tested patterns and guidelines for coding agents to create 3Blue1Brown-style mathematical animations in Manim Community Edition and ManimGL.
+- Categories: agent-skills, code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 117. mcp-aftereffects (TypeScript) (`mcp-aftereffects`)
+- FrameStack Profile: https://framestack.tools/tools/mcp-aftereffects
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-aftereffects
+- Official URL: https://github.com/kumoproductions/mcp-aftereffects
+- Alternatives: https://framestack.tools/alternatives/mcp-aftereffects
+- Live Badge SVG: https://framestack.tools/api/badge/mcp-aftereffects
+- Summary: Cross-platform TypeScript MIT MCP server for Adobe After Effects (Windows & macOS) supporting live project, comp, and layer introspection, atomic edits, and rendering.
+- Categories: mcp-servers, nle-plugins
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, scripting-api | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 118. mcp-video-analyzer (`mcp-video-analyzer`)
+- FrameStack Profile: https://framestack.tools/tools/mcp-video-analyzer
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-video-analyzer
+- Official URL: https://github.com/guimatheus92/mcp-video-analyzer
+- Alternatives: https://framestack.tools/alternatives/mcp-video-analyzer
+- Live Badge SVG: https://framestack.tools/api/badge/mcp-video-analyzer
+- Summary: MIT MCP server that turns YouTube, Instagram, TikTok, Loom, X, Vimeo, direct URLs, and local video files into structured transcripts, key visual frames, OCR text, and metadata for AI agents.
+- Categories: mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp | Autonomy: assist
+- Exports: json | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 119. mcp-youtube-transcript (jkawamoto) (`mcp-youtube-transcript`)
+- FrameStack Profile: https://framestack.tools/tools/mcp-youtube-transcript
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-youtube-transcript
+- Official URL: https://github.com/jkawamoto/mcp-youtube-transcript
+- Alternatives: https://framestack.tools/alternatives/mcp-youtube-transcript
+- Live Badge SVG: https://framestack.tools/api/badge/mcp-youtube-transcript
+- Summary: MIT MCP server for retrieving paginated YouTube transcripts and video metadata with proxy support for reliable long-form video ingestion into AI agents.
+- Categories: mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp | Autonomy: assist
+- Exports: json | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 120. MiniMax MCP (`minimax-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/minimax-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/minimax-mcp
+- Official URL: https://github.com/MiniMax-AI/MiniMax-MCP
+- Alternatives: https://framestack.tools/alternatives/minimax-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/minimax-mcp
+- Summary: Official MIT Model Context Protocol server from MiniMax enabling Claude Desktop, Cursor, Windsurf, and OpenAI Agents to call MiniMax Hailuo video generation, TTS, voice cloning, and image APIs.
+- Categories: mcp-servers, generative-edit, video-apis
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, api | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, cloud, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
+
+### 121. MoneyPrinterTurbo (`moneyprinter-turbo`)
+- FrameStack Profile: https://framestack.tools/tools/moneyprinter-turbo
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/moneyprinter-turbo
+- Official URL: https://github.com/harry0703/MoneyPrinterTurbo
+- Alternatives: https://framestack.tools/alternatives/moneyprinter-turbo
+- Live Badge SVG: https://framestack.tools/api/badge/moneyprinter-turbo
+- Summary: Open-source MIT automated short-video factory (150k+ stars) with WebUI and REST API that turns a topic or keyword into a scripted, voiced, subtitled, and B-roll-matched HD short video.
+- Categories: prompt-to-video
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, api | Autonomy: autopilot
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
+
+### 122. Motion Skills (iArt) (`motion-skills`)
+- FrameStack Profile: https://framestack.tools/tools/motion-skills
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/motion-skills
+- Official URL: https://github.com/iart-ai/motion-skills
+- Alternatives: https://framestack.tools/alternatives/motion-skills
+- Live Badge SVG: https://framestack.tools/api/badge/motion-skills
+- Summary: Collection of 56 open-source MIT skills teaching AI coding agents to produce motion graphics, kinetic typography, animated charts, lower thirds, Remotion videos, and HTML Canvas explainers.
+- Categories: agent-skills, code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 123. MoviePy (`moviepy`)
 - FrameStack Profile: https://framestack.tools/tools/moviepy
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/moviepy
 - Official URL: https://zulko.github.io/moviepy/
 - Alternatives: https://framestack.tools/alternatives/moviepy
 - Live Badge SVG: https://framestack.tools/api/badge/moviepy
@@ -954,8 +1655,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, webm | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes
 
-### 74. Mux (@mux/mcp) (`mux-mcp`)
+### 124. Mux (@mux/mcp) (`mux-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/mux-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/mux-mcp
 - Official URL: https://www.mux.com
 - Alternatives: https://framestack.tools/alternatives/mux-mcp
 - Live Badge SVG: https://framestack.tools/api/badge/mux-mcp
@@ -966,8 +1668,100 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, usage-based | Free Tier: yes | Open Source: no
 
-### 75. Palmier Pro (`palmier`)
+### 125. Nitro Clips (`nitro-clips`)
+- FrameStack Profile: https://framestack.tools/tools/nitro-clips
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/nitro-clips
+- Official URL: https://nitroclips.io/
+- Alternatives: https://framestack.tools/alternatives/nitro-clips
+- Live Badge SVG: https://framestack.tools/api/badge/nitro-clips
+- Summary: AI long-to-short clipping studio and hosted OAuth MCP server (https://mcp.nitroclips.io/mcp) enabling Claude, Codex, ChatGPT, Cursor, and VS Code to create captioned vertical MP4s, dub, remove backgrounds or silences, and generate Veo/Kling shots.
+- Categories: captions-shorts, mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-19)
+- Control Surfaces: mcp, app | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
+
+### 126. OBS MCP Server (`obs-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/obs-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/obs-mcp
+- Official URL: https://github.com/royshil/obs-mcp
+- Alternatives: https://framestack.tools/alternatives/obs-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/obs-mcp
+- Summary: GPL-2.0 Model Context Protocol server controlling OBS Studio over obs-websocket for scene switching, source control, transitions, streaming, and local video recording automation.
+- Categories: mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (GPL-2.0)
+
+### 127. Oh My Cassette (`oh-my-cassette`)
+- FrameStack Profile: https://framestack.tools/tools/oh-my-cassette
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/oh-my-cassette
+- Official URL: https://github.com/Cassette-Editor/oh-my-cassette
+- Alternatives: https://framestack.tools/alternatives/oh-my-cassette
+- Live Badge SVG: https://framestack.tools/api/badge/oh-my-cassette
+- Summary: MIT AI video editing plugin, skill, and MCP server connecting Claude Code, Codex, OpenCode, or Hermes to the Cassette desktop app for conversational video montage editing.
+- Categories: mcp-servers, agent-skills, agent-native-editors
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, skill, plugin | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 128. OpenCreator (formerly KrillinAI) (`opencreator`)
+- FrameStack Profile: https://framestack.tools/tools/opencreator
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/opencreator
+- Official URL: https://github.com/krillinai/OpenCreator
+- Alternatives: https://framestack.tools/alternatives/opencreator
+- Live Badge SVG: https://framestack.tools/api/badge/opencreator
+- Summary: Apache-2.0 open-source AI creator workspace and reusable Agent Skills suite (15k+ stars) unifying video translation and dubbing across 120+ languages with script, voice, and video editing agents.
+- Categories: captions-shorts, agent-skills
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (Apache-2.0)
+
+### 129. OpenMotion (`openmotion`)
+- FrameStack Profile: https://framestack.tools/tools/openmotion
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/openmotion
+- Official URL: https://github.com/nexu-io/openmotion
+- Alternatives: https://framestack.tools/alternatives/openmotion
+- Live Badge SVG: https://framestack.tools/api/badge/openmotion
+- Summary: Open-source Apache-2.0 Claude Motion and CapCut alternative (20k+ stars) that turns reference videos into editable motion graphics with brand kits and browser or local MP4 export.
+- Categories: agent-native-editors, code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, chat, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud, local-desktop, open-source-self-host
+- Pricing: free-oss, freemium | Free Tier: yes | Open Source: yes (Apache-2.0)
+
+### 130. OpenShorts (`openshorts`)
+- FrameStack Profile: https://framestack.tools/tools/openshorts
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/openshorts
+- Official URL: https://github.com/mutonby/openshorts
+- Alternatives: https://framestack.tools/alternatives/openshorts
+- Live Badge SVG: https://framestack.tools/api/badge/openshorts
+- Summary: Open-source MIT OpusClip alternative (10k+ stars) turning long videos into viral 9:16 Shorts, TikToks, and Reels with AI moment detection, face tracking, captions, Docker self-hosting, REST API, and MCP server.
+- Categories: captions-shorts, mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, api, app | Autonomy: autopilot
+- Exports: mp4 | Hosting: open-source-self-host, cloud
+- Pricing: free-oss, freemium | Free Tier: yes | Open Source: yes (MIT)
+
+### 131. OpenVFX (`openvfx`)
+- FrameStack Profile: https://framestack.tools/tools/openvfx
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/openvfx
+- Official URL: https://openvfx.ai/
+- Alternatives: https://framestack.tools/alternatives/openvfx
+- Live Badge SVG: https://framestack.tools/api/badge/openvfx
+- Summary: Zlib open-source library of 6,623+ seekable 2D and 3D visual effects for WebGL2, Canvas 2D, Three.js, Phaser, and PixiJS with a Streamable HTTP MCP server (https://openvfx.ai/mcp), search API, and standalone JS registry module.
+- Categories: agent-skills, mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-21)
+- Control Surfaces: mcp, api, cli, sdk, skill | Autonomy: programmatic
+- Exports: json | Hosting: open-source-self-host, cloud
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (Zlib)
+
+### 132. Palmier Pro (`palmier`)
 - FrameStack Profile: https://framestack.tools/tools/palmier
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/palmier
 - Official URL: https://github.com/palmier-io/palmier-pro
 - Alternatives: https://framestack.tools/alternatives/palmier
 - Live Badge SVG: https://framestack.tools/api/badge/palmier
@@ -978,8 +1772,22 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host, desktop
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (GPL-3.0)
 
-### 76. Pika (`pika`)
+### 133. PiAPI MCP Server (`piapi-mcp-server`)
+- FrameStack Profile: https://framestack.tools/tools/piapi-mcp-server
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/piapi-mcp-server
+- Official URL: https://github.com/apinetwork/piapi-mcp-server
+- Alternatives: https://framestack.tools/alternatives/piapi-mcp-server
+- Live Badge SVG: https://framestack.tools/api/badge/piapi-mcp-server
+- Summary: Official TypeScript MIT MCP server from PiAPI letting Claude and MCP clients generate video, images, music, and 3D assets across Kling, Luma, Flux, Midjourney, and Udio APIs.
+- Categories: mcp-servers, video-apis
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, api | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
+
+### 134. Pika (`pika`)
 - FrameStack Profile: https://framestack.tools/tools/pika
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/pika
 - Official URL: https://pika.art
 - Alternatives: https://framestack.tools/alternatives/pika
 - Live Badge SVG: https://framestack.tools/api/badge/pika
@@ -990,7 +1798,46 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription, credits | Free Tier: yes | Open Source: no
 
-### 77. Quickture (`quickture`)
+### 135. PixVerse AI (`pixverse`)
+- FrameStack Profile: https://framestack.tools/tools/pixverse
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/pixverse
+- Official URL: https://pixverse.ai/en
+- Alternatives: https://framestack.tools/alternatives/pixverse
+- Live Badge SVG: https://framestack.tools/api/badge/pixverse
+- Summary: AI video creation platform and developer ecosystem (PixVerse V6/V7, PixVerse Agent, Plugin & CLI) featuring text/image-to-video, camera motion control, object replacement, lip-sync, and video extension.
+- Categories: generative-edit, prompt-to-video
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, cli, plugin, api | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, subscription, credits | Free Tier: yes | Open Source: no
+
+### 136. podcli (`podcli`)
+- FrameStack Profile: https://framestack.tools/tools/podcli
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/podcli
+- Official URL: https://github.com/nmbrthirteen/podcli
+- Alternatives: https://framestack.tools/alternatives/podcli
+- Live Badge SVG: https://framestack.tools/api/badge/podcli
+- Summary: Open-source AGPL-3.0 AI podcast clipper with CLI, web studio, and MCP server: transcribes long episodes, selects highlight moments, applies face-tracking vertical crops, and burns in captions.
+- Categories: mcp-servers, captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, cli, app | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
+
+### 137. Product Launch Motion (`product-launch-motion`)
+- FrameStack Profile: https://framestack.tools/tools/product-launch-motion
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/product-launch-motion
+- Official URL: https://github.com/AbubakrChan/product-launch-motion
+- Alternatives: https://framestack.tools/alternatives/product-launch-motion
+- Live Badge SVG: https://framestack.tools/api/badge/product-launch-motion
+- Summary: MIT Claude Code skill that turns a website URL into a Dribbble-style code-driven product launch video using continuous spring choreography and automated browser capture.
+- Categories: agent-skills, prompt-to-video
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 138. Quickture (`quickture`)
 - FrameStack Profile: https://framestack.tools/tools/quickture
 - Official URL: https://www.quickture.com
 - Alternatives: https://framestack.tools/alternatives/quickture
@@ -1002,8 +1849,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere, avid | Hosting: plugin
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 78. Reelpeat (`reelpeat`)
+### 139. Reelpeat (`reelpeat`)
 - FrameStack Profile: https://framestack.tools/tools/reelpeat
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/reelpeat
 - Official URL: https://www.reelpeat.com/
 - Alternatives: https://framestack.tools/alternatives/reelpeat
 - Live Badge SVG: https://framestack.tools/api/badge/reelpeat
@@ -1014,7 +1862,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: credits | Free Tier: not verified | Open Source: no
 
-### 79. Revid AI (`revid`)
+### 140. Resolve Claude MCP (`resolve-claude-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/resolve-claude-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/resolve-claude-mcp
+- Official URL: https://github.com/barckley75/resolve-claude-mcp
+- Alternatives: https://framestack.tools/alternatives/resolve-claude-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/resolve-claude-mcp
+- Summary: MIT Model Context Protocol bridge connecting DaVinci Resolve Studio to Claude AI for natural-language timeline editing, color grading, and Fusion compositing.
+- Categories: mcp-servers, nle-plugins
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, scripting-api | Autonomy: agentic
+- Exports: resolve | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 141. Revid AI (`revid`)
 - FrameStack Profile: https://framestack.tools/tools/revid
 - Official URL: https://www.revid.ai
 - Alternatives: https://framestack.tools/alternatives/revid
@@ -1026,8 +1887,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription, credits | Free Tier: not verified | Open Source: no
 
-### 80. Revideo (`revideo`)
+### 142. Revideo (`revideo`)
 - FrameStack Profile: https://framestack.tools/tools/revideo
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/revideo
 - Official URL: https://github.com/midrender/revideo
 - Alternatives: https://framestack.tools/alternatives/revideo
 - Live Badge SVG: https://framestack.tools/api/badge/revideo
@@ -1038,7 +1900,59 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (MIT)
 
-### 81. Shotcut MCP (`shotcut-mcp`)
+### 143. Scenario Agent Skills (`scenario-skills`)
+- FrameStack Profile: https://framestack.tools/tools/scenario-skills
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/scenario-skills
+- Official URL: https://github.com/scenario-labs/skills
+- Alternatives: https://framestack.tools/alternatives/scenario-skills
+- Live Badge SVG: https://framestack.tools/api/badge/scenario-skills
+- Summary: Official MIT agent skills library teaching Claude Code, Cursor, Codex, and Copilot to generate production video, images, audio, and 3D assets through the Scenario MCP server.
+- Categories: agent-skills, mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, mcp | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
+
+### 144. Scenario for Blender MCP (`scenario-blender-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/scenario-blender-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/scenario-blender-mcp
+- Official URL: https://github.com/scenario-labs/blender-plugin
+- Alternatives: https://framestack.tools/alternatives/scenario-blender-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/scenario-blender-mcp
+- Summary: GPL-3.0 Blender addon and local MCP server bringing AI video, image, 3D, PBR material, audio, and camera-move generation directly into the Blender viewport for agents and artists.
+- Categories: mcp-servers, nle-plugins
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, plugin | Autonomy: copilot
+- Exports: mp4 | Hosting: local-desktop, plugin, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (GPL-3.0)
+
+### 145. Seedance 2.0 Prompt Skill (`seedance2-skill`)
+- FrameStack Profile: https://framestack.tools/tools/seedance2-skill
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/seedance2-skill
+- Official URL: https://github.com/dexhunter/seedance2-skill
+- Alternatives: https://framestack.tools/alternatives/seedance2-skill
+- Live Badge SVG: https://framestack.tools/api/badge/seedance2-skill
+- Summary: Open-source MIT agent skill for Claude Code, Cursor, and Cline specializing in ByteDance Seedance 2.0 video generation prompts, @-reference syntax, camera language, and multimodal shot templates.
+- Categories: agent-skills, generative-edit
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill | Autonomy: copilot
+- Exports: json | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 146. Shorts Studio Skills (`shorts-studio-skills`)
+- FrameStack Profile: https://framestack.tools/tools/shorts-studio-skills
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/shorts-studio-skills
+- Official URL: https://github.com/fahniazz/shorts-studio-skills
+- Alternatives: https://framestack.tools/alternatives/shorts-studio-skills
+- Live Badge SVG: https://framestack.tools/api/badge/shorts-studio-skills
+- Summary: MIT bundle of four agent skills for Claude Code, OpenAI Codex, and Google Gemini CLI to produce vertical YouTube Shorts, TikToks, and Reels with 3D animation and word-synced captions locally.
+- Categories: agent-skills, captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 147. Shotcut MCP (`shotcut-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/shotcut-mcp
 - Official URL: https://github.com/matrodrigs/shotcut-mcp
 - Alternatives: https://framestack.tools/alternatives/shotcut-mcp
@@ -1050,7 +1964,45 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: shotcut, mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 82. SpliceKit (`splicekit`)
+### 148. Shuffle (`shuffle`)
+- FrameStack Profile: https://framestack.tools/tools/shuffle
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/shuffle
+- Official URL: https://www.textshuffle.com/
+- Alternatives: https://framestack.tools/alternatives/shuffle
+- Live Badge SVG: https://framestack.tools/api/badge/shuffle
+- Summary: Agent-driven social video clipping and content studio with a hosted remote MCP server (https://app.addshuffle.com/api/v1/mcp) exposing shuffle_make_clips and shuffle_make_content for Claude, ChatGPT, Cursor, and Codex.
+- Categories: mcp-servers, captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-19)
+- Control Surfaces: mcp, app, chat | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: credits, subscription | Free Tier: no | Open Source: no
+
+### 149. Siu (`siu`)
+- FrameStack Profile: https://framestack.tools/tools/siu
+- Official URL: https://siu.siuwork.com/en/
+- Alternatives: https://framestack.tools/alternatives/siu
+- Live Badge SVG: https://framestack.tools/api/badge/siu
+- Summary: Apple Silicon Mac desktop rough-cut editor for travel footage. Describe your story to organize chapters, select shots, cut to music beats locally, revise shots or full edits via comment on a mind map or timeline, and export MP4 or Premiere Pro XML.
+- Categories: chat-editors
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, chat | Autonomy: copilot
+- Exports: mp4, xml-premiere | Hosting: desktop
+- Pricing: one-time, freemium | Free Tier: yes | Open Source: no
+
+### 150. Sonicmatch MCP (`sonic-match-mcp`)
+- FrameStack Profile: https://framestack.tools/tools/sonic-match-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/sonic-match-mcp
+- Official URL: https://github.com/js713-lab/sonic-match-mcp
+- Alternatives: https://framestack.tools/alternatives/sonic-match-mcp
+- Live Badge SVG: https://framestack.tools/api/badge/sonic-match-mcp
+- Summary: Video-native MIT MCP server for Claude Desktop, Cursor, and Codex that watches footage visually to return royalty-free BGM matches, 12-20s hook windows, and FFmpeg audio ducking specs.
+- Categories: mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, cli | Autonomy: agentic
+- Exports: json | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 151. SpliceKit (`splicekit`)
 - FrameStack Profile: https://framestack.tools/tools/splicekit
 - Official URL: https://github.com/elliotttate/SpliceKit
 - Alternatives: https://framestack.tools/alternatives/splicekit
@@ -1062,7 +2014,33 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: fcp | Hosting: local-desktop, plugin
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 83. Swiftia (`swiftia`)
+### 152. Stickman Video Director (`stickman-video-director`)
+- FrameStack Profile: https://framestack.tools/tools/stickman-video-director
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/stickman-video-director
+- Official URL: https://github.com/doorlessai/stickman-video-director
+- Alternatives: https://framestack.tools/alternatives/stickman-video-director
+- Live Badge SVG: https://framestack.tools/api/badge/stickman-video-director
+- Summary: Open-source MIT AI agent skill for Claude Code and Codex that turns a single prompt or script into animated stickman videos with voiceover, captions, and sound across 20 visual styles.
+- Categories: agent-skills, prompt-to-video
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 153. Sum Video to Text Converter (`sum-video-to-text`)
+- FrameStack Profile: https://framestack.tools/tools/sum-video-to-text
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/sum-video-to-text
+- Official URL: https://sumtranscribe.com/video-to-text
+- Alternatives: https://framestack.tools/alternatives/sum-video-to-text
+- Live Badge SVG: https://framestack.tools/api/badge/sum-video-to-text
+- Summary: Cloud video transcription and subtitle editor accepting MP4, MOV, or WebM directly with timestamped playback review, SRT/VTT caption export, MCP server integration (https://sumtranscribe.com/mcp), and a $0 no-account daily free tier (1 file/day up to 30 min).
+- Categories: captions-shorts, mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-21)
+- Control Surfaces: app, mcp | Autonomy: assist
+- Exports: json | Hosting: cloud
+- Pricing: freemium, subscription | Free Tier: yes | Open Source: no
+
+### 154. Swiftia (`swiftia`)
 - FrameStack Profile: https://framestack.tools/tools/swiftia
 - Official URL: https://swiftia.io
 - Alternatives: https://framestack.tools/alternatives/swiftia
@@ -1074,7 +2052,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: not verified | Free Tier: not verified | Open Source: no
 
-### 84. Tesseract (Mirage) (`tesseract-mirage`)
+### 155. Sync (sync. labs) (`sync-labs`)
+- FrameStack Profile: https://framestack.tools/tools/sync-labs
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/sync-labs
+- Official URL: https://sync.so
+- Alternatives: https://framestack.tools/alternatives/sync-labs
+- Live Badge SVG: https://framestack.tools/api/badge/sync-labs
+- Summary: Studio-grade AI lip-sync and visual dubbing platform (Sync-3 / Lipsync-2-Pro) delivering 4K ProRes multi-face dialogue editing via web Studio, REST batch API, Premiere Pro plugin, DaVinci Resolve plugin, and ComfyUI node.
+- Categories: video-apis, nle-plugins, generative-edit
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: api, plugin, app | Autonomy: autopilot
+- Exports: mp4, premiere, resolve | Hosting: cloud, plugin
+- Pricing: usage-based, subscription | Free Tier: not verified | Open Source: no
+
+### 156. Tesseract (Mirage) (`tesseract-mirage`)
 - FrameStack Profile: https://framestack.tools/tools/tesseract-mirage
 - Official URL: https://github.com/mirage-hq/Tesseract
 - Alternatives: https://framestack.tools/alternatives/tesseract-mirage
@@ -1086,7 +2077,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop
 - Pricing: free-oss | Free Tier: not verified | Open Source: no
 
-### 85. Transloadit (`transloadit`)
+### 157. Transloadit (`transloadit`)
 - FrameStack Profile: https://framestack.tools/tools/transloadit
 - Official URL: https://transloadit.com
 - Alternatives: https://framestack.tools/alternatives/transloadit
@@ -1098,7 +2089,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, usage-based | Free Tier: yes | Open Source: no
 
-### 86. unofficial-davinci-mcp (`unofficial-davinci-mcp`)
+### 158. Tuoyuan AI Plugin (`tuoyuan-ai-plugin`)
+- FrameStack Profile: https://framestack.tools/tools/tuoyuan-ai-plugin
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/tuoyuan-ai-plugin
+- Official URL: https://tuoyuanai.com/guides/agent-plugin
+- Alternatives: https://framestack.tools/alternatives/tuoyuan-ai-plugin
+- Live Badge SVG: https://framestack.tools/api/badge/tuoyuan-ai-plugin
+- Summary: MIT-licensed Codex, Claude Code, and Agent Skills plugin connecting to Tuoyuan AI's remote HTTP MCP server (https://tuoyuanai.com/mcp) to plan scenes, build storyboards, submit authorized image/video jobs, and package HTML treatments.
+- Categories: agent-skills, mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-19)
+- Control Surfaces: mcp, skill, chat | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: free-oss, usage-based | Free Tier: not verified | Open Source: yes (MIT)
+
+### 159. unofficial-davinci-mcp (`unofficial-davinci-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/unofficial-davinci-mcp
 - Official URL: https://github.com/wassermanproductions/unofficial-davinci-mcp
 - Alternatives: https://framestack.tools/alternatives/unofficial-davinci-mcp
@@ -1110,7 +2114,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: fcpxml, resolve | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 87. Velorn (`velorn`)
+### 160. Velorn (`velorn`)
 - FrameStack Profile: https://framestack.tools/tools/velorn
 - Official URL: https://github.com/VelornLabs/velorn
 - Alternatives: https://framestack.tools/alternatives/velorn
@@ -1122,7 +2126,59 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (GPL-3.0)
 
-### 88. Visla (`visla`)
+### 161. video-shotcraft (`video-shotcraft`)
+- FrameStack Profile: https://framestack.tools/tools/video-shotcraft
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/video-shotcraft
+- Official URL: https://github.com/Vincentwei1021/video-shotcraft
+- Alternatives: https://framestack.tools/alternatives/video-shotcraft
+- Live Badge SVG: https://framestack.tools/api/badge/video-shotcraft
+- Summary: AI video skill for Claude Code and Codex that captures real product pages, picks from 124+ tuned motion recipe cards, storyboards, and renders beat-synced product promos in Remotion.
+- Categories: agent-skills, code-frameworks
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
+
+### 162. VideoLingo (`videolingo`)
+- FrameStack Profile: https://framestack.tools/tools/videolingo
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/videolingo
+- Official URL: https://github.com/Huanshere/VideoLingo
+- Alternatives: https://framestack.tools/alternatives/videolingo
+- Live Badge SVG: https://framestack.tools/api/badge/videolingo
+- Summary: Apache-2.0 automated video translation, Netflix-grade subtitle segmentation, alignment, and AI dubbing studio (19k+ stars) combining Whisper speech recognition with LLM translation and voice cloning.
+- Categories: captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, cli | Autonomy: autopilot
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (Apache-2.0)
+
+### 163. VideoVenture (`videoventure`)
+- FrameStack Profile: https://framestack.tools/tools/videoventure
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/videoventure
+- Official URL: https://www.videoventure.ai/
+- Alternatives: https://framestack.tools/alternatives/videoventure
+- Live Badge SVG: https://framestack.tools/api/badge/videoventure
+- Summary: Collaborative AI filmmaking studio and Streamable HTTP OAuth MCP server (https://mcp.videoventure.ai/mcp) where Codex, Claude, or Cursor agents find footage, assemble timeline drafts, preview frames, and export watermark-free 720p MP4s for free.
+- Categories: mcp-servers, agent-native-editors
+- Evidence Receipts: 3 (verified_at: 2026-12-19)
+- Control Surfaces: mcp, app, chat | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
+
+### 164. Vidu AI (`vidu`)
+- FrameStack Profile: https://framestack.tools/tools/vidu
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/vidu
+- Official URL: https://www.vidu.com
+- Alternatives: https://framestack.tools/alternatives/vidu
+- Live Badge SVG: https://framestack.tools/api/badge/vidu
+- Summary: Shengshu Technology's flagship multimodal AI video generation studio and open API (Vidu Q3/Q4 & Vidu Agent) specializing in reference-to-video multi-subject consistency and real-time interactive video creation.
+- Categories: generative-edit, prompt-to-video, video-apis
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: app, api | Autonomy: autopilot
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, subscription, credits | Free Tier: yes | Open Source: no
+
+### 165. Visla (`visla`)
 - FrameStack Profile: https://framestack.tools/tools/visla
 - Official URL: https://www.visla.us
 - Alternatives: https://framestack.tools/alternatives/visla
@@ -1134,7 +2190,46 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 89. Wisecut (`wisecut`)
+### 166. Vox Director (`vox-director`)
+- FrameStack Profile: https://framestack.tools/tools/vox-director
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/vox-director
+- Official URL: https://github.com/Alisa0808/vox-director
+- Alternatives: https://framestack.tools/alternatives/vox-director
+- Live Badge SVG: https://framestack.tools/api/badge/vox-director
+- Summary: MIT agent skill for Claude Code and Codex that turns a one-line topic into a Vox-style paper-collage explainer or ad video with automated script, keyframes, motion, voiceover, and FFmpeg assembly.
+- Categories: agent-skills, prompt-to-video
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
+
+### 167. WaveSpeedAI (`wavespeed-ai`)
+- FrameStack Profile: https://framestack.tools/tools/wavespeed-ai
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/wavespeed-ai
+- Official URL: https://wavespeed.ai
+- Alternatives: https://framestack.tools/alternatives/wavespeed-ai
+- Live Badge SVG: https://framestack.tools/api/badge/wavespeed-ai
+- Summary: High-speed multimodal inference API, desktop app, CLI, and MCP platform serving accelerated AI video and image models with transparent pay-as-you-go pricing and no credit card required to start.
+- Categories: video-apis, mcp-servers
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: api, mcp, cli, app | Autonomy: programmatic
+- Exports: mp4 | Hosting: cloud, desktop
+- Pricing: usage-based, freemium | Free Tier: yes | Open Source: no
+
+### 168. WhisperX (`whisperx`)
+- FrameStack Profile: https://framestack.tools/tools/whisperx
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/whisperx
+- Official URL: https://github.com/m-bain/whisperX
+- Alternatives: https://framestack.tools/alternatives/whisperx
+- Live Badge SVG: https://framestack.tools/api/badge/whisperx
+- Summary: BSD-2-Clause open-source speech recognition engine (27k+ stars) providing fast batched Whisper transcription with accurate phoneme-level word timestamps and speaker diarization for video editing pipelines.
+- Categories: captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: cli, sdk | Autonomy: programmatic
+- Exports: json | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (BSD-2-Clause)
+
+### 169. Wisecut (`wisecut`)
 - FrameStack Profile: https://framestack.tools/tools/wisecut
 - Official URL: https://www.wisecut.ai
 - Alternatives: https://framestack.tools/alternatives/wisecut
@@ -1146,8 +2241,48 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 90. 24fps (`24fps`)
+### 170. WM AI Editor (`wm-ai-editor`)
+- FrameStack Profile: https://framestack.tools/tools/wm-ai-editor
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/wm-ai-editor
+- Official URL: https://wemaide.com/products/wm-ai-editor
+- Alternatives: https://framestack.tools/alternatives/wm-ai-editor
+- Live Badge SVG: https://framestack.tools/api/badge/wm-ai-editor
+- Summary: Local-first Windows and macOS desktop video editor that turns a folder of raw clips and a plain-language brief into a transcript-linked timeline draft with subtitles, framing controls, and local 9:16 or 16:9 MP4 export for a $50 one-time price.
+- Categories: chat-editors
+- Evidence Receipts: 3 (verified_at: 2026-12-16)
+- Control Surfaces: app, chat | Autonomy: copilot
+- Exports: mp4 | Hosting: local-desktop, desktop
+- Pricing: one-time | Free Tier: no | Open Source: no
+
+### 171. YouTube Clipper Skill (`youtube-clipper-skill`)
+- FrameStack Profile: https://framestack.tools/tools/youtube-clipper-skill
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/youtube-clipper-skill
+- Official URL: https://github.com/op7418/Youtube-clipper-skill
+- Alternatives: https://framestack.tools/alternatives/youtube-clipper-skill
+- Live Badge SVG: https://framestack.tools/api/badge/youtube-clipper-skill
+- Summary: MIT Claude Code skill for downloading YouTube videos, running AI semantic chaptering, clipping highlight segments, translating bilingual subtitles, and burning captions into finished clips.
+- Categories: agent-skills, captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 172. yutu (YouTube MCP & CLI) (`yutu`)
+- FrameStack Profile: https://framestack.tools/tools/yutu
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/yutu
+- Official URL: https://github.com/eat-pray-ai/yutu
+- Alternatives: https://framestack.tools/alternatives/yutu
+- Live Badge SVG: https://framestack.tools/api/badge/yutu
+- Summary: Apache-2.0 CLI, MCP server, and AI agent skill automating YouTube video workflows—uploading, updating metadata, captions, playlists, comments, and channel management.
+- Categories: mcp-servers, agent-skills
+- Evidence Receipts: 3 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, cli, skill | Autonomy: agentic
+- Exports: json | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
+
+### 173. 24fps (`24fps`)
 - FrameStack Profile: https://framestack.tools/tools/24fps
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/24fps
 - Official URL: https://24fps.dev
 - Alternatives: https://framestack.tools/alternatives/24fps
 - Live Badge SVG: https://framestack.tools/api/badge/24fps
@@ -1158,8 +2293,34 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: freemium | Free Tier: not verified | Open Source: no
 
-### 91. Blender MCP (`mcp-for-blender`)
+### 174. AI Video Expander (`ai-video-expander`)
+- FrameStack Profile: https://framestack.tools/tools/ai-video-expander
+- Official URL: https://aivideoexpander.net/
+- Alternatives: https://framestack.tools/alternatives/ai-video-expander
+- Live Badge SVG: https://framestack.tools/api/badge/ai-video-expander
+- Summary: Browser-based video outpainting and reframing tool to turn vertical clips into widescreen or fit YouTube, Reels, and square layouts without cropping. Compare framing previews and check credit cost before rendering MP4s.
+- Categories: prompt-to-video
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: app, chat | Autonomy: assist
+- Exports: mp4 | Hosting: cloud
+- Pricing: credits | Free Tier: no | Open Source: no
+
+### 175. anything2explainer (`anything2explainer`)
+- FrameStack Profile: https://framestack.tools/tools/anything2explainer
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/anything2explainer
+- Official URL: https://github.com/Vincentwei1021/anything2explainer
+- Alternatives: https://framestack.tools/alternatives/anything2explainer
+- Live Badge SVG: https://framestack.tools/api/badge/anything2explainer
+- Summary: Claude Code and Codex skill that turns any topic into a black-canvas motion-graphics explainer video rendered frame-by-frame in Remotion (React + TypeScript) with TTS voiceover and subtitles.
+- Categories: agent-skills, prompt-to-video
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes
+
+### 176. Blender MCP (`mcp-for-blender`)
 - FrameStack Profile: https://framestack.tools/tools/mcp-for-blender
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-for-blender
 - Official URL: https://github.com/ahujasid/mcp-for-blender
 - Alternatives: https://framestack.tools/alternatives/mcp-for-blender
 - Live Badge SVG: https://framestack.tools/api/badge/mcp-for-blender
@@ -1170,7 +2331,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host, local-desktop
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 92. capcut-ai-editor (SmartCut) (`capcut-ai-editor`)
+### 177. capcut-ai-editor (SmartCut) (`capcut-ai-editor`)
 - FrameStack Profile: https://framestack.tools/tools/capcut-ai-editor
 - Official URL: https://github.com/mrbuslov/capcut-ai-editor
 - Alternatives: https://framestack.tools/alternatives/capcut-ai-editor
@@ -1182,8 +2343,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: capcut-draft | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 93. fal.ai (`fal-ai`)
+### 178. fal.ai (`fal-ai`)
 - FrameStack Profile: https://framestack.tools/tools/fal-ai
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/fal-ai
 - Official URL: https://fal.ai
 - Alternatives: https://framestack.tools/alternatives/fal-ai
 - Live Badge SVG: https://framestack.tools/api/badge/fal-ai
@@ -1194,8 +2356,22 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 94. Google Veo (3.1 & Flow) (`google-veo`)
+### 179. FirstCut Studio (`firstcut-studio`)
+- FrameStack Profile: https://framestack.tools/tools/firstcut-studio
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/firstcut-studio
+- Official URL: https://firstcutstudio.xyz/
+- Alternatives: https://framestack.tools/alternatives/firstcut-studio
+- Live Badge SVG: https://framestack.tools/api/badge/firstcut-studio
+- Summary: Conversational cloud video editor where creators upload their own footage, search indexed moments, describe cuts and storyboard revisions in plain text, and render downloadable MP4s—starting with 1,000 free no-card credits and €19.90 / 2,000-credit packs.
+- Categories: chat-editors
+- Evidence Receipts: 2 (verified_at: 2026-12-19)
+- Control Surfaces: app, chat | Autonomy: copilot
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, credits | Free Tier: yes | Open Source: no
+
+### 180. Google Veo (3.1 & Flow) (`google-veo`)
 - FrameStack Profile: https://framestack.tools/tools/google-veo
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/google-veo
 - Official URL: https://deepmind.google/models/veo/
 - Alternatives: https://framestack.tools/alternatives/google-veo
 - Live Badge SVG: https://framestack.tools/api/badge/google-veo
@@ -1206,8 +2382,21 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 95. Hedra (`hedra`)
+### 181. HappyWan Model (`happywan-model`)
+- FrameStack Profile: https://framestack.tools/tools/happywan-model
+- Official URL: https://happywanmodel.com/
+- Alternatives: https://framestack.tools/alternatives/happywan-model
+- Live Badge SVG: https://framestack.tools/api/badge/happywan-model
+- Summary: Browser-based AI video generator creating 2 to 45 second MP4 clips with native synchronized audio in 480p, 720p, or 1080p. Supports text-to-video, first/last frame image-to-video, and reference-to-video using per-second credits.
+- Categories: prompt-to-video
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: app | Autonomy: assist
+- Exports: mp4 | Hosting: cloud
+- Pricing: credits | Free Tier: no | Open Source: no
+
+### 182. Hedra (`hedra`)
 - FrameStack Profile: https://framestack.tools/tools/hedra
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/hedra
 - Official URL: https://www.hedra.com
 - Alternatives: https://framestack.tools/alternatives/hedra
 - Live Badge SVG: https://framestack.tools/api/badge/hedra
@@ -1218,8 +2407,34 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits | Free Tier: yes | Open Source: no
 
-### 96. invideo AI (`invideo`)
+### 183. Herk Edit Kit (`herk-edit-kit`)
+- FrameStack Profile: https://framestack.tools/tools/herk-edit-kit
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/herk-edit-kit
+- Official URL: https://github.com/nateherkai/herk-edit-kit
+- Alternatives: https://framestack.tools/alternatives/herk-edit-kit
+- Live Badge SVG: https://framestack.tools/api/badge/herk-edit-kit
+- Summary: Video-editing skill kit for Codex and Claude Code built on HyperFrames and GSAP: 15 agent skills to cut dead air, review mistakes, plan stories, and build reels and YouTube Shorts.
+- Categories: agent-skills, captions-shorts
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes
+
+### 184. Imagivid (`imagivid`)
+- FrameStack Profile: https://framestack.tools/tools/imagivid
+- Official URL: https://imagivid.com/
+- Alternatives: https://framestack.tools/alternatives/imagivid
+- Live Badge SVG: https://framestack.tools/api/badge/imagivid
+- Summary: Browser-based photo-to-video AI maker turning a still JPG, PNG, or WebP image into 5s or 10s MP4 clips with scene-matched ambient sound using selectable models (MiniMax Hailuo, Veo, Kling) and preset motion effects.
+- Categories: prompt-to-video
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: app, chat | Autonomy: assist
+- Exports: mp4 | Hosting: cloud
+- Pricing: credits | Free Tier: no | Open Source: no
+
+### 185. invideo AI (`invideo`)
 - FrameStack Profile: https://framestack.tools/tools/invideo
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/invideo
 - Official URL: https://invideo.io
 - Alternatives: https://framestack.tools/alternatives/invideo
 - Live Badge SVG: https://framestack.tools/api/badge/invideo
@@ -1230,7 +2445,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 97. JianYing MCP (`jianying-mcp`)
+### 186. JianYing MCP (`jianying-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/jianying-mcp
 - Official URL: https://github.com/hey-jian-wei/jianying-mcp
 - Alternatives: https://framestack.tools/alternatives/jianying-mcp
@@ -1242,8 +2457,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: capcut-draft | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 98. LTX Studio (`ltx-studio`)
+### 187. LTX Studio (`ltx-studio`)
 - FrameStack Profile: https://framestack.tools/tools/ltx-studio
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/ltx-studio
 - Official URL: https://ltx.io/studio
 - Alternatives: https://framestack.tools/alternatives/ltx-studio
 - Live Badge SVG: https://framestack.tools/api/badge/ltx-studio
@@ -1254,8 +2470,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 99. Luma AI (Dream Machine & Ray) (`luma-ray`)
+### 188. Luma AI (Dream Machine & Ray) (`luma-ray`)
 - FrameStack Profile: https://framestack.tools/tools/luma-ray
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/luma-ray
 - Official URL: https://lumalabs.ai
 - Alternatives: https://framestack.tools/alternatives/luma-ray
 - Live Badge SVG: https://framestack.tools/api/badge/luma-ray
@@ -1266,8 +2483,22 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits, usage-based | Free Tier: yes | Open Source: no
 
-### 100. Manim MCP (`manim-mcp`)
+### 189. LyricFast (`lyricfast`)
+- FrameStack Profile: https://framestack.tools/tools/lyricfast
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/lyricfast
+- Official URL: https://lyricfast.com/
+- Alternatives: https://framestack.tools/alternatives/lyricfast
+- Live Badge SVG: https://framestack.tools/api/badge/lyricfast
+- Summary: Dedicated web lyric-video editor that aligns uploaded recordings word-for-word to lyrics with free full-song browser previews, 11 typography motion styles, SRT/VTT/LRC/TXT caption export, and credit-based 1080p MP4 rendering in 16:9, 9:16, or 1:1.
+- Categories: captions-shorts
+- Evidence Receipts: 2 (verified_at: 2026-12-16)
+- Control Surfaces: app | Autonomy: assist
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
+
+### 190. Manim MCP (`manim-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/manim-mcp
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/manim-mcp
 - Official URL: https://github.com/paulnegz/manim-mcp
 - Alternatives: https://framestack.tools/alternatives/manim-mcp
 - Live Badge SVG: https://framestack.tools/api/badge/manim-mcp
@@ -1278,7 +2509,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host, local-desktop
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 101. mcp-kdenlive (`mcp-kdenlive`)
+### 191. mcp-kdenlive (`mcp-kdenlive`)
 - FrameStack Profile: https://framestack.tools/tools/mcp-kdenlive
 - Official URL: https://github.com/D-Ogi/mcp-kdenlive
 - Alternatives: https://framestack.tools/alternatives/mcp-kdenlive
@@ -1290,7 +2521,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: no
 
-### 102. Microsoft Clipchamp (`clipchamp`)
+### 192. Microsoft Clipchamp (`clipchamp`)
 - FrameStack Profile: https://framestack.tools/tools/clipchamp
 - Official URL: https://clipchamp.com/en/
 - Alternatives: https://framestack.tools/alternatives/clipchamp
@@ -1302,8 +2533,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: freemium, subscription | Free Tier: yes | Open Source: no
 
-### 103. MiniMax Hailuo AI (`hailuo-ai`)
+### 193. MiniMax Hailuo AI (`hailuo-ai`)
 - FrameStack Profile: https://framestack.tools/tools/hailuo-ai
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/hailuo-ai
 - Official URL: https://hailuoai.video
 - Alternatives: https://framestack.tools/alternatives/hailuo-ai
 - Live Badge SVG: https://framestack.tools/api/badge/hailuo-ai
@@ -1314,7 +2546,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits, usage-based | Free Tier: not verified | Open Source: no
 
-### 104. Motion Canvas (`motion-canvas`)
+### 194. Motion Canvas (`motion-canvas`)
 - FrameStack Profile: https://framestack.tools/tools/motion-canvas
 - Official URL: https://motioncanvas.io
 - Alternatives: https://framestack.tools/alternatives/motion-canvas
@@ -1326,8 +2558,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (MIT)
 
-### 105. OpenCut (`opencut`)
+### 195. OpenCut (`opencut`)
 - FrameStack Profile: https://framestack.tools/tools/opencut
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/opencut
 - Official URL: https://github.com/OpenCut-app/OpenCut
 - Alternatives: https://framestack.tools/alternatives/opencut
 - Live Badge SVG: https://framestack.tools/api/badge/opencut
@@ -1338,7 +2571,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 106. Plainly (`plainly`)
+### 196. Plainly (`plainly`)
 - FrameStack Profile: https://framestack.tools/tools/plainly
 - Official URL: https://www.plainlyvideos.com
 - Alternatives: https://framestack.tools/alternatives/plainly
@@ -1350,7 +2583,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 107. quso.ai (vidyo.ai) (`quso`)
+### 197. quso.ai (vidyo.ai) (`quso`)
 - FrameStack Profile: https://framestack.tools/tools/quso
 - Official URL: https://quso.ai
 - Alternatives: https://framestack.tools/alternatives/quso
@@ -1362,8 +2595,33 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 108. Synthesia (`synthesia`)
+### 198. SceneMixer (`scenemixer`)
+- FrameStack Profile: https://framestack.tools/tools/scenemixer
+- Official URL: https://scenemixer.com/
+- Alternatives: https://framestack.tools/alternatives/scenemixer
+- Live Badge SVG: https://framestack.tools/api/badge/scenemixer
+- Summary: AI short drama, series, and movie maker that converts scripts or novels into storyboard shots with dialogue across live-action, anime, or cartoon styles. Edit one shot, regenerate that take, merge episodes, and export.
+- Categories: prompt-to-video
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: app, chat | Autonomy: copilot
+- Exports: mp4 | Hosting: cloud
+- Pricing: credits | Free Tier: not verified | Open Source: no
+
+### 199. Social Charm (`social-charm`)
+- FrameStack Profile: https://framestack.tools/tools/social-charm
+- Official URL: https://socialcharm.io/use-cases/video-podcast-to-clips
+- Alternatives: https://framestack.tools/alternatives/social-charm
+- Live Badge SVG: https://framestack.tools/api/badge/social-charm
+- Summary: Cloud video podcast clipping tool that extracts standalone vertical clips from episodes or links, lets you correct caption words and trim either end before downloading MP4s for clients or social channels.
+- Categories: captions-shorts
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: app | Autonomy: assist
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium | Free Tier: yes | Open Source: no
+
+### 200. Synthesia (`synthesia`)
 - FrameStack Profile: https://framestack.tools/tools/synthesia
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/synthesia
 - Official URL: https://www.synthesia.io
 - Alternatives: https://framestack.tools/alternatives/synthesia
 - Live Badge SVG: https://framestack.tools/api/badge/synthesia
@@ -1374,8 +2632,60 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, subscription, enterprise | Free Tier: yes | Open Source: no
 
-### 109. Twelve Labs (`twelvelabs`)
+### 201. Tago Movie (`tago-movie`)
+- FrameStack Profile: https://framestack.tools/tools/tago-movie
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/tago-movie
+- Official URL: https://tago.movie/
+- Alternatives: https://framestack.tools/alternatives/tago-movie
+- Live Badge SVG: https://framestack.tools/api/badge/tago-movie
+- Summary: Agent-assisted web studio for AI short dramas and scripted sequences with reusable character/voice/scene assets, a 6-step storyboard pipeline, canvas shot refinement, subtitles, and upscaling.
+- Categories: generative-edit, prompt-to-video
+- Evidence Receipts: 2 (verified_at: 2026-12-12)
+- Control Surfaces: app | Autonomy: copilot
+- Exports: not verified | Hosting: cloud
+- Pricing: credits | Free Tier: not verified | Open Source: no
+
+### 202. Tencent HunyuanVideo (`hunyuan-video`)
+- FrameStack Profile: https://framestack.tools/tools/hunyuan-video
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/hunyuan-video
+- Official URL: https://github.com/Tencent-Hunyuan/HunyuanVideo
+- Alternatives: https://framestack.tools/alternatives/hunyuan-video
+- Live Badge SVG: https://framestack.tools/api/badge/hunyuan-video
+- Summary: Tencent's open-source large video generation foundation model framework (12.9k+ stars) shipping PyTorch model definitions, pre-trained weights, and local sampling scripts for text-to-video synthesis.
+- Categories: generative-edit
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: sdk, cli | Autonomy: programmatic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes
+
+### 203. Topaz Video (`topaz-video`)
+- FrameStack Profile: https://framestack.tools/tools/topaz-video
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/topaz-video
+- Official URL: https://www.topazlabs.com/topaz-video
+- Alternatives: https://framestack.tools/alternatives/topaz-video
+- Live Badge SVG: https://framestack.tools/api/badge/topaz-video
+- Summary: Industry-standard local AI video enhancement desktop app and NLE plugin suite using temporally aware neural models to upscale, deinterlace, denoise, stabilize, and interpolate frame rates.
+- Categories: nle-plugins, generative-edit
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: app, plugin, cli | Autonomy: assist
+- Exports: mp4 | Hosting: desktop, local-desktop, plugin
+- Pricing: subscription, one-time | Free Tier: not verified | Open Source: no
+
+### 204. TweenSlopVideo (`tweenslopvideo`)
+- FrameStack Profile: https://framestack.tools/tools/tweenslopvideo
+- Official URL: https://tweenslopvideo.com/
+- Alternatives: https://framestack.tools/alternatives/tweenslopvideo
+- Live Badge SVG: https://framestack.tools/api/badge/tweenslopvideo
+- Summary: Single-purpose browser editor for replacing the performer in four preset reaction clips using a single portrait photo. Renders beat-timed 720p or 1080p MP4 meme clips using paid credits; no custom video upload or public API.
+- Categories: generative-edit
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: app | Autonomy: assist
+- Exports: mp4 | Hosting: cloud
+- Pricing: credits | Free Tier: no | Open Source: no
+
+### 205. Twelve Labs (`twelvelabs`)
 - FrameStack Profile: https://framestack.tools/tools/twelvelabs
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/twelvelabs
 - Official URL: https://www.twelvelabs.io
 - Alternatives: https://framestack.tools/alternatives/twelvelabs
 - Live Badge SVG: https://framestack.tools/api/badge/twelvelabs
@@ -1386,8 +2696,21 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: usage-based | Free Tier: yes | Open Source: no
 
-### 110. VEED (`veed`)
+### 206. UseLipSync (`uselipsync`)
+- FrameStack Profile: https://framestack.tools/tools/uselipsync
+- Official URL: https://uselipsync.com/
+- Alternatives: https://framestack.tools/alternatives/uselipsync
+- Live Badge SVG: https://framestack.tools/api/badge/uselipsync
+- Summary: Browser-based AI lip-sync and performance recast editor. Start from a photo or existing video clip, type, upload, or record replacement audio, review credit pricing before generating, and export the resulting MP4.
+- Categories: generative-edit
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: app | Autonomy: assist
+- Exports: mp4 | Hosting: cloud
+- Pricing: credits | Free Tier: not verified | Open Source: no
+
+### 207. VEED (`veed`)
 - FrameStack Profile: https://framestack.tools/tools/veed
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/veed
 - Official URL: https://www.veed.io
 - Alternatives: https://framestack.tools/alternatives/veed
 - Live Badge SVG: https://framestack.tools/api/badge/veed
@@ -1398,7 +2721,58 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 111. Vlog Auto Edit skill (`vlog-auto-edit-skill`)
+### 208. Video Delivery Brief (`video-delivery-brief`)
+- FrameStack Profile: https://framestack.tools/tools/video-delivery-brief
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/video-delivery-brief
+- Official URL: https://github.com/Joshua-Stapleton/video-delivery-brief
+- Alternatives: https://framestack.tools/alternatives/video-delivery-brief
+- Live Badge SVG: https://framestack.tools/api/badge/video-delivery-brief
+- Summary: Free offline Agent Skill (Codex & Claude Code) and standalone Python CLI for video delivery QA—comparing an approved cut list against exported filenames and SRT/VTT sidecars to flag missing or unexpected deliverables as CSV/JSON without uploading footage.
+- Categories: agent-skills
+- Evidence Receipts: 2 (verified_at: 2026-12-19)
+- Control Surfaces: skill, cli | Autonomy: programmatic
+- Exports: json | Hosting: local-desktop
+- Pricing: source-available-license | Free Tier: yes | Open Source: no
+
+### 209. video-talkcraft (`video-talkcraft`)
+- FrameStack Profile: https://framestack.tools/tools/video-talkcraft
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/video-talkcraft
+- Official URL: https://github.com/Vincentwei1021/video-talkcraft
+- Alternatives: https://framestack.tools/alternatives/video-talkcraft
+- Live Badge SVG: https://framestack.tools/api/badge/video-talkcraft
+- Summary: Voiceover-driven motion-design Agent Skill for Claude Code and Codex featuring word-level audio alignment, 108 motion recipe cards, SHOTBOOK storyboarding, and Remotion rendering.
+- Categories: agent-skills, code-frameworks
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: skill, cli | Autonomy: agentic
+- Exports: mp4 | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes
+
+### 210. Vimezzo Studio (`vimezzo-studio`)
+- FrameStack Profile: https://framestack.tools/tools/vimezzo-studio
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/vimezzo-studio
+- Official URL: https://vimezzo.com/en-us
+- Alternatives: https://framestack.tools/alternatives/vimezzo-studio
+- Live Badge SVG: https://framestack.tools/api/badge/vimezzo-studio
+- Summary: Local Mac (Apple Silicon) and Windows desktop editor that matches podcast or stream outlines to transcripts, suggests vertical clips, lets you trim and tune caption timing locally, and exports MP4s with a 3-day trial and $9.90 Founder lifetime license (regular $19).
+- Categories: captions-shorts
+- Evidence Receipts: 2 (verified_at: 2026-12-19)
+- Control Surfaces: app | Autonomy: assist
+- Exports: mp4 | Hosting: local-desktop, desktop
+- Pricing: one-time | Free Tier: no | Open Source: no
+
+### 211. ViNano AI (`vinano-ai`)
+- FrameStack Profile: https://framestack.tools/tools/vinano-ai
+- Official URL: https://vinano.ai/
+- Alternatives: https://framestack.tools/alternatives/vinano-ai
+- Live Badge SVG: https://framestack.tools/api/badge/vinano-ai
+- Summary: Cloud AI photo editing and video creation platform to edit images via natural-language prompts, animate stills into short videos, and run AI Flow templates with API mentions and freemium credits.
+- Categories: generative-edit
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: app | Autonomy: assist
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, credits | Free Tier: yes | Open Source: no
+
+### 212. Vlog Auto Edit skill (`vlog-auto-edit-skill`)
 - FrameStack Profile: https://framestack.tools/tools/vlog-auto-edit-skill
 - Official URL: https://github.com/znyupup/ai-video-editing-skill
 - Alternatives: https://framestack.tools/alternatives/vlog-auto-edit-skill
@@ -1410,8 +2784,35 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 112. Adobe Firefly Video Editor (`firefly-video`)
+### 213. YouTube MCP Server (`youtube-mcp-server`)
+- FrameStack Profile: https://framestack.tools/tools/youtube-mcp-server
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/youtube-mcp-server
+- Official URL: https://github.com/ZubeidHendricks/youtube-mcp-server
+- Alternatives: https://framestack.tools/alternatives/youtube-mcp-server
+- Live Badge SVG: https://framestack.tools/api/badge/youtube-mcp-server
+- Summary: MIT Model Context Protocol server for the YouTube Data API exposing 10 structured MCP tools for video search, metadata inspection, Shorts workflows, and channel analytics.
+- Categories: mcp-servers
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: mcp, api | Autonomy: agentic
+- Exports: json | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 214. YouTube Transcript MCP (kimtaeyoon83) (`mcp-server-youtube-transcript`)
+- FrameStack Profile: https://framestack.tools/tools/mcp-server-youtube-transcript
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-server-youtube-transcript
+- Official URL: https://github.com/kimtaeyoon83/mcp-server-youtube-transcript
+- Alternatives: https://framestack.tools/alternatives/mcp-server-youtube-transcript
+- Live Badge SVG: https://framestack.tools/api/badge/mcp-server-youtube-transcript
+- Summary: Popular MIT MCP server that downloads captions and transcripts directly from YouTube videos for LLM summarization, clipping research, and script editing.
+- Categories: mcp-servers
+- Evidence Receipts: 2 (verified_at: 2026-12-24)
+- Control Surfaces: mcp | Autonomy: assist
+- Exports: json | Hosting: local-desktop, open-source-self-host
+- Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
+
+### 215. Adobe Firefly Video Editor (`firefly-video`)
 - FrameStack Profile: https://framestack.tools/tools/firefly-video
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/firefly-video
 - Official URL: https://www.adobe.com/products/firefly/features/ai-video-editor.html
 - Alternatives: https://framestack.tools/alternatives/firefly-video
 - Live Badge SVG: https://framestack.tools/api/badge/firefly-video
@@ -1422,8 +2823,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription, credits | Free Tier: not verified | Open Source: no
 
-### 113. ByteDance Seedance (`seedance`)
+### 216. ByteDance Seedance (`seedance`)
 - FrameStack Profile: https://framestack.tools/tools/seedance
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/seedance
 - Official URL: https://seed.bytedance.com/en/seedance
 - Alternatives: https://framestack.tools/alternatives/seedance
 - Live Badge SVG: https://framestack.tools/api/badge/seedance
@@ -1434,19 +2836,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 114. Cutback Selects (`cutback`)
-- FrameStack Profile: https://framestack.tools/tools/cutback
-- Official URL: https://cutback.video
-- Alternatives: https://framestack.tools/alternatives/cutback
-- Live Badge SVG: https://framestack.tools/api/badge/cutback
-- Summary: Headstart video edits with Selects and Premiere Assistant by Cutback. Boost productivity by 300% with automated video editing workflows. Auto-edit raw footage and multi-cam, transcribe and translate, remove silences.
-- Categories: nle-plugins
-- Evidence Receipts: 1 (verified_at: 2026-11-04)
-- Control Surfaces: not verified | Autonomy: copilot
-- Exports: not verified | Hosting: desktop
-- Pricing: subscription | Free Tier: yes | Open Source: no
-
-### 115. Mosaic (`mosaic`)
+### 217. Mosaic (`mosaic`)
 - FrameStack Profile: https://framestack.tools/tools/mosaic
 - Official URL: https://mosaic.so
 - Alternatives: https://framestack.tools/alternatives/mosaic
@@ -1458,8 +2848,9 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 116. Munch (`munch`)
+### 218. Munch (`munch`)
 - FrameStack Profile: https://framestack.tools/tools/munch
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/munch
 - Official URL: https://www.munchstudio.com
 - Alternatives: https://framestack.tools/alternatives/munch
 - Live Badge SVG: https://framestack.tools/api/badge/munch
@@ -1470,7 +2861,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 117. Video Jungle (`video-jungle`)
+### 219. Video Jungle (`video-jungle`)
 - FrameStack Profile: https://framestack.tools/tools/video-jungle
 - Official URL: https://www.video-jungle.com
 - Alternatives: https://framestack.tools/alternatives/video-jungle

@@ -1,4 +1,5 @@
 import toolsJson from "@/data/tools.json" with { type: "json" };
+import compareConfig from "@/data/compare-config.json" with { type: "json" };
 import { hubs } from "@/data/hubs";
 import { isAffiliateTool } from "@/lib/affiliates";
 import { marketIndexablePaths } from "@/lib/markets";
@@ -234,33 +235,7 @@ export function summaryFor(tool: Tool, locale: Locale): string {
 
 /* ---------- compare / alternatives ---------- */
 
-const pairSeeds: ComparePair[] = [
-  { a: "remotion", b: "hyperframes" },
-  { a: "remotion", b: "motion-canvas" },
-  { a: "moviepy", b: "remotion" },
-  { a: "descript", b: "opencut" },
-  { a: "opus-clip", b: "vizard" },
-  { a: "shotstack", b: "creatomate" },
-  { a: "autocut", b: "firecut" },
-  { a: "gling", b: "timebolt" },
-  { a: "eddie", b: "cardboard" },
-  { a: "descript", b: "riverside" },
-  { a: "davinci-resolve-mcp", b: "premiere-mcp" },
-  { a: "kinocut", b: "ffmpeg-mcp" },
-  { a: "video-use", b: "openmontage" },
-  { a: "submagic", b: "captions" },
-  { a: "runway-aleph", b: "kling-o1" },
-  { a: "auto-editor", b: "recut" },
-  { a: "google-veo", b: "kling-o1" },
-  { a: "runway-aleph", b: "google-veo" },
-  { a: "hailuo-ai", b: "kling-o1" },
-  { a: "elevenlabs", b: "heygen" },
-  { a: "synthesia", b: "heygen" },
-  { a: "akool", b: "heygen" },
-  { a: "fal-ai", b: "shotstack" },
-  { a: "comfyui-mcp", b: "fal-ai" },
-  { a: "mcp-for-blender", b: "manim-mcp" },
-];
+const pairSeeds: ComparePair[] = compareConfig.pairSeeds as ComparePair[];
 
 export const curatedComparePairs: ComparePair[] = pairSeeds.filter((p) => bySlug.has(p.a) && bySlug.has(p.b));
 const curatedPairSlugSet = new Set(curatedComparePairs.map((p) => compareSlug(p.a, p.b)));
@@ -269,35 +244,7 @@ export function isCuratedPair(slug: string): boolean {
   return curatedPairSlugSet.has(slug);
 }
 
-const PRIORITY_COMPARE_SLUGS = new Set([
-  "kling-o1",
-  "klap",
-  "vizard",
-  "submagic",
-  "opus-clip",
-  "kapwing",
-  "captions",
-  "remotion",
-  "hyperframes",
-  "motion-canvas",
-  "descript",
-  "riverside",
-  "eddie",
-  "runway-aleph",
-  "google-veo",
-  "hailuo-ai",
-  "heygen",
-  "akool",
-  "synthesia",
-  "shotstack",
-  "creatomate",
-  "davinci-resolve-mcp",
-  "premiere-mcp",
-  "ffmpeg-mcp",
-  "auto-editor",
-  "gling",
-  "timebolt",
-]);
+const PRIORITY_COMPARE_SLUGS = new Set<string>(compareConfig.prioritySlugs);
 
 const NLE_EXPORT_FORMATS = new Set(["xml-premiere", "fcpxml", "edl", "xml", "premiere", "resolve", "fcp", "avid"]);
 
