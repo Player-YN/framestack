@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CheckCircle2, FileSearch, Layers } from "lucide-react";
+import { AdSenseUnit } from "@/components/adsense-unit";
 import { AttrBadge, NotVerified } from "@/components/attr-badge";
 import { Crumbs } from "@/components/crumbs";
 import { DirectoryBrowser } from "@/components/directory-browser";
@@ -7,7 +8,9 @@ import { Faq1 } from "@/components/blocks/faq-1";
 import { Hero20 } from "@/components/blocks/hero-20";
 import { HubNav } from "@/components/hub-nav";
 import { SectionHeader } from "@/components/section-header";
+import { SponsorCard } from "@/components/sponsor-card";
 import { compareSlug, curatedComparePairs, facets, getTool, hasEvidence, toCompact, toolsInHub } from "@/lib/catalog";
+import { activeCategorySponsor } from "@/lib/sponsors";
 import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 import type { Hub, Locale } from "@/lib/types";
 
@@ -30,6 +33,7 @@ export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
   const hubComparisons = curatedComparePairs
     .filter((pair) => hubSlugs.has(pair.a) || hubSlugs.has(pair.b))
     .slice(0, 6);
+  const categorySponsor = activeCategorySponsor(hub.slug) ?? null;
   return (
     <div className="mx-auto flex min-w-0 max-w-content flex-col gap-12 px-4 py-8">
       <JsonLd
@@ -65,6 +69,24 @@ export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
           { value: api, label: "API" },
           { value: free, label: zh ? "确认免费档" : "Free tier confirmed" },
         ]}
+      />
+
+      {/* C1: Category Hub exclusive sponsor placement */}
+      <SponsorCard
+        variant="banner"
+        sponsor={categorySponsor}
+        locale={locale}
+        slotLabel={`category:${hub.slug}`}
+        houseCta={{
+          badge: zh ? "本分类独占赞助位" : "Exclusive Category Sponsor",
+          priceTag: "$89 / 30d",
+          title: zh ? `独占「${title}」顶部曝光位（屏蔽本页展示广告）` : `Own the exclusive top banner on ${title}`,
+          body: zh
+            ? "同步覆盖本分类 A vs B 对比页与竞品替代方案页。固定 30 天一次性买断，绝不自动续费。"
+            : "Includes matching /compare and /alternatives placements for 30 days (one-time pass, zero auto-renew).",
+          ctaLabel: zh ? "预订分类赞助 ($89)" : "Sponsor this hub ($89)",
+          href: `${p}/sponsor#category-sponsor`,
+        }}
       />
 
       <section aria-label={zh ? "选型核验清单" : "Evaluation checklist"} className="grid gap-3 md:grid-cols-3">
@@ -143,7 +165,14 @@ export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
 
       <section className="flex scroll-mt-20 flex-col gap-4">
         <SectionHeader id="filter" title={zh ? "筛选本分类" : "Filter this hub"} />
-        <DirectoryBrowser items={list.map((t) => toCompact(t, locale))} facets={facets} basePath={path} locale={locale} />
+        <DirectoryBrowser
+          items={list.map((t) => toCompact(t, locale))}
+          facets={facets}
+          basePath={path}
+          locale={locale}
+          sidebarSponsor={categorySponsor}
+          showLowerAd={false}
+        />
       </section>
 
       {hubComparisons.length ? (
@@ -200,6 +229,9 @@ export function HubView({ hub, locale }: { hub: Hub; locale: Locale }) {
           </Link>
         </div>
       </section>
+
+      {/* C4: Conditional lower-fold AdSense unit — suppressed whenever category sponsor is active */}
+      <AdSenseUnit slotKey="hub" suppressed={Boolean(categorySponsor)} locale={locale} />
 
       <section className="flex scroll-mt-20 flex-col gap-4">
         <SectionHeader title={zh ? "其他分类" : "Other hubs"} />

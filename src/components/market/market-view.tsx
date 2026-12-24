@@ -1,5 +1,9 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
+import { AdSenseUnit } from "@/components/adsense-unit";
+import { isAffiliateTool, outboundLink } from "@/lib/affiliates";
+import { getTool, hostOf, tools as catalogTools } from "@/lib/catalog";
 import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 import {
   getMarket,
@@ -10,9 +14,124 @@ import {
   type MarketLocale,
   type MarketTool,
 } from "@/lib/markets";
+import type { Tool } from "@/lib/types";
 
-function Discovery({ market, tool }: { market: MarketCopy; tool: MarketTool }) {
+const catalogByHost = new Map<string, Tool>(catalogTools.map((t) => [hostOf(t.url).toLowerCase(), t]));
+
+function matchCatalogTool(tool: MarketTool): Tool | undefined {
+  const bySlug = getTool(tool.slug);
+  if (bySlug) return bySlug;
+  return catalogByHost.get(hostOf(tool.officialUrl).toLowerCase());
+}
+
+function marketOutbound(tool: MarketTool, locale: MarketLocale): { href: string; rel: string; isAffiliate: boolean } {
+  const matched = matchCatalogTool(tool);
+  if (matched) {
+    const out = outboundLink(matched, "site", `market_${locale}`);
+    return { href: out.href, rel: out.rel, isAffiliate: out.isAffiliate };
+  }
+  return { href: tool.officialUrl, rel: "noopener noreferrer", isAffiliate: false };
+}
+
+const MARKET_PROMOTE_COPY: Record<
+  MarketLocale,
+  { eyebrow: string; title: string; body: string; cta: string; href: string }
+> = {
+  ja: {
+    eyebrow: "FrameStack 掲載・スポンサー",
+    title: "AI動画編集ツール・MCP・APIを5分以内に掲載",
+    body: "永久dofollowリンク・広告非表示プロフィール（$29/$49）、または月間スポンサー枠（$89〜）。",
+    cta: "掲載・プロモーションを見る",
+    href: "/sponsor",
+  },
+  ko: {
+    eyebrow: "FrameStack 등록 및 스폰서",
+    title: "AI 영상 편집 도구·MCP·API를 5분 만에 등록하세요",
+    body: "영구 dofollow 백링크·광고 없는 프로필($29/$49) 또는 30일 카테고리 스폰서($89~).",
+    cta: "프로모션 플랜 보기",
+    href: "/sponsor",
+  },
+  hi: {
+    eyebrow: "FrameStack पर लिस्ट या प्रमोट करें",
+    title: "अपना AI वीडियो एडिटर, MCP या API 5 मिनट में लाइव करें",
+    body: "स्थायी dofollow लिंक व विज्ञापन-मुक्त प्रोफ़ाइल ($29/$49) या 30-दिन स्पॉन्सर स्लॉट ($89 से)।",
+    cta: "प्रमोशन प्लान देखें",
+    href: "/sponsor",
+  },
+  "zh-Hant": {
+    eyebrow: "FrameStack 收錄與推廣",
+    title: "5 分鐘自助上架你的 AI 影片剪輯工具、MCP 或 API",
+    body: "永久 dofollow 外鏈與零廣告頁面（$29 / $49），或 30 天分類獨占贊助（$89 起）。",
+    cta: "查看推廣與收錄方案",
+    href: "/zh/sponsor",
+  },
+  es: {
+    eyebrow: "Promociona tu herramienta en FrameStack",
+    title: "Publica tu editor de video IA, MCP o API en <5 min",
+    body: "Enlace dofollow permanente y perfil sin anuncios ($29/$49), o patrocinio de categoría 30 días ($89+).",
+    cta: "Ver planes de promoción",
+    href: "/sponsor",
+  },
+  pt: {
+    eyebrow: "Divulgue sua ferramenta no FrameStack",
+    title: "Publique seu editor de vídeo IA, MCP ou API em <5 min",
+    body: "Link dofollow permanente e perfil sem anúncios ($29/$49), ou patrocínio de 30 dias ($89+).",
+    cta: "Ver planos de divulgação",
+    href: "/sponsor",
+  },
+  de: {
+    eyebrow: "Tool auf FrameStack listen oder bewerben",
+    title: "KI-Video-Editor, MCP oder API in <5 Min. veröffentlichen",
+    body: "Permanenter Dofollow-Link & werbefreies Profil ($29/$49) oder 30-Tage-Sponsoring ($89+).",
+    cta: "Promote-Optionen ansehen",
+    href: "/sponsor",
+  },
+  fr: {
+    eyebrow: "Promouvoir votre outil sur FrameStack",
+    title: "Publiez votre outil vidéo IA, MCP ou API en <5 min",
+    body: "Lien dofollow permanent & profil sans publicité ($29/$49), ou sponsoring 30 jours ($89+).",
+    cta: "Voir les offres Promote",
+    href: "/sponsor",
+  },
+  it: {
+    eyebrow: "Promuovi il tuo tool su FrameStack",
+    title: "Pubblica il tuo editor video IA, MCP o API in <5 min",
+    body: "Link dofollow permanente e profilo senza annunci ($29/$49), o sponsorizzazione 30 giorni ($89+).",
+    cta: "Scopri i piani Promote",
+    href: "/sponsor",
+  },
+  ar: {
+    eyebrow: "أضف أو روّج لأداتك على FrameStack",
+    title: "انشر أداة تحرير الفيديو بالذكاء الاصطناعي أو MCP خلال أقل من 5 دقائق",
+    body: "رابط dofollow دائم وصفحة بدون إعلانات ($29/$49) أو رعاية فئة لمدة 30 يوماً ($89+).",
+    cta: "عرض خطط الترويج",
+    href: "/sponsor",
+  },
+};
+
+function MarketPromoteBand({ locale }: { locale: MarketLocale }) {
+  const copy = MARKET_PROMOTE_COPY[locale];
+  return (
+    <section className="panel flex flex-wrap items-center justify-between gap-4 rounded-2xl border-primary/35 p-5 text-sm">
+      <div className="max-w-xl space-y-1">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">{copy.eyebrow}</p>
+        <h2 className="font-heading text-lg font-semibold text-foreground">{copy.title}</h2>
+        <p className="text-muted-foreground">{copy.body}</p>
+      </div>
+      <Link href={copy.href} className="btn-primary shrink-0 rounded-full px-5 py-2 text-sm">
+        {copy.cta}
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
+    </section>
+  );
+}
+
+function Discovery({ market, tool, locale }: { market: MarketCopy; tool: MarketTool; locale: MarketLocale }) {
   const item = tool.discovery;
+  const officialOut = marketOutbound(tool, locale);
+  const officialHref = item.officialUrl === tool.officialUrl ? officialOut.href : item.officialUrl;
+  const officialRel = item.officialUrl === tool.officialUrl ? officialOut.rel : "noopener noreferrer";
+
   return (
     <section className="flex flex-col gap-3 rounded-md border border-border p-4">
       <h2 className="font-heading text-2xl">{market.ui.provenance}</h2>
@@ -27,7 +146,7 @@ function Discovery({ market, tool }: { market: MarketCopy; tool: MarketTool }) {
       </a>
       <p>{item.foundNote}</p>
       <p className="text-sm text-muted-foreground">{market.ui.verified}</p>
-      <a href={item.officialUrl} className="break-all text-primary underline" target="_blank" rel="noopener noreferrer">
+      <a href={officialHref} className="break-all text-primary underline" target="_blank" rel={officialRel}>
         {item.officialLabel}
       </a>
       <p>{item.gap}</p>
@@ -111,6 +230,8 @@ export function MarketHome({ locale }: { locale: MarketLocale }) {
           ))}
         </ul>
       </section>
+      <MarketPromoteBand locale={locale} />
+      <AdSenseUnit slotKey="market" locale={locale === "zh-Hant" ? "zh" : "en"} />
     </article>
   );
 }
@@ -120,6 +241,11 @@ export function MarketToolPage({ locale, slug }: { locale: MarketLocale; slug: s
   const tool = getMarketTool(locale, slug);
   if (!tool) notFound();
   const others = market.tools.filter((item) => item.slug !== tool.slug);
+  const catalogMatch = matchCatalogTool(tool);
+  const officialOut = marketOutbound(tool, locale);
+  const suppressAd = Boolean(
+    catalogMatch && (catalogMatch.paidTier || catalogMatch.adFree || isAffiliateTool(catalogMatch.slug)),
+  );
   return (
     <article className="mx-auto flex max-w-reading flex-col gap-8 px-4 py-10">
       <JsonLd
@@ -138,7 +264,7 @@ export function MarketToolPage({ locale, slug }: { locale: MarketLocale; slug: s
         <h1 className="font-heading text-4xl">{tool.heading}</h1>
         <p>{tool.lede}</p>
         <p className="text-sm text-muted-foreground">{market.ui.checked}</p>
-        <a href={tool.officialUrl} className="break-all text-primary underline" target="_blank" rel="noopener noreferrer">
+        <a href={officialOut.href} className="break-all text-primary underline" target="_blank" rel={officialOut.rel}>
           {market.ui.official}
         </a>
       </header>
@@ -181,7 +307,7 @@ export function MarketToolPage({ locale, slug }: { locale: MarketLocale; slug: s
           ))}
         </ul>
       </section>
-      <Discovery market={market} tool={tool} />
+      <Discovery market={market} tool={tool} locale={locale} />
       <Sources title={market.ui.sources} sources={tool.sources} />
       <p className="flex flex-col gap-2 text-sm">
         {others.map((item) => (
@@ -193,6 +319,8 @@ export function MarketToolPage({ locale, slug }: { locale: MarketLocale; slug: s
           {market.ui.choose}
         </Link>
       </p>
+      <MarketPromoteBand locale={locale} />
+      <AdSenseUnit slotKey="market" suppressed={suppressAd} locale={locale === "zh-Hant" ? "zh" : "en"} />
     </article>
   );
 }
@@ -245,14 +373,16 @@ export function MarketComparePage({ locale }: { locale: MarketLocale }) {
           </li>
         ))}
       </ol>
-      <Discovery market={market} tool={left} />
-      <Discovery market={market} tool={right} />
+      <Discovery market={market} tool={left} locale={locale} />
+      <Discovery market={market} tool={right} locale={locale} />
       <section className="flex flex-col gap-3">
         <h2 className="font-heading text-2xl">{market.ui.choose}</h2>
         <p>{market.compare.chooseLeft}</p>
         <p>{market.compare.chooseRight}</p>
         <p>{market.compare.neither}</p>
       </section>
+      <MarketPromoteBand locale={locale} />
+      <AdSenseUnit slotKey="market" locale={locale === "zh-Hant" ? "zh" : "en"} />
     </article>
   );
 }

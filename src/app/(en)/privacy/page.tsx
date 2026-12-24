@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Crumbs } from "@/components/crumbs";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -35,10 +36,10 @@ export default function PrivacyPage() {
       <p>
         If you apply for a listing via <code>/submit</code>, your submission payload (tool name, website, category, pricing/demo URLs, technical capabilities, pitch, and contact email) is dispatched via{" "}
         <a className="underline" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> directly to our editorial inbox (<code>{operator.email}</code>). We use these records solely to verify eligibility against public vendor pages under our{" "}
-        <a className="text-primary underline" href="/terms#review-policy">Listing &amp; Editorial Review Policy</a>, follow up on missing documentation or status inquiries, and prevent spam submissions. If you join the newsletter, we store that email until newsletter dispatches launch. We never sell or rent submission emails to third parties.
+        <Link className="text-primary underline" href="/terms#review-policy">Listing &amp; Editorial Review Policy</Link>, follow up on missing documentation or status inquiries, and prevent spam submissions. If you join the newsletter, we store that email until newsletter dispatches launch. We never sell or rent submission emails to third parties.
       </p>
       <p>
-        Paid checkouts (Fast-Track &amp; Rich SEO/GEO Profile ($49), Featured Sponsor Slot ($149 / 30 days), and Pro Catalog Dataset &amp; Local MCP) are processed by{" "}
+        Paid checkouts (Express Dofollow &amp; Ad-Free, Launch &amp; GEO Pack, Category &amp; Featured Sponsor Slots, Launch Surge Bundle, Quarterly Pass, Agency 5-Pack, and Pro Catalog Dataset &amp; Local MCP) are processed by{" "}
         <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> under PCI-DSS standards. {operator.legalName} never receives or stores raw card numbers; we receive order confirmation metadata (order session ID, billing email, payment status, and selected plan) via Stripe webhooks solely to fulfill your order, issue receipts, enforce editorial eligibility checks, and handle support or refunds.
       </p>
       <p>
@@ -49,10 +50,10 @@ export default function PrivacyPage() {
         The host that serves this site may keep standard request logs, such as IP address, browser, and the page requested. A theme preference, if stored, stays in your browser.
       </p>
       <p>
-        We may use Google AdSense or similar advertising partners to show ads on this site. Those partners may use cookies or similar technologies to serve ads based on your prior visits to this or other websites. You can opt out of personalized advertising through{" "}
-        <a className="underline" href="https://www.google.com/settings/ads">Google Ads Settings</a>
-        {" "}or industry tools such as the{" "}
-        <a className="underline" href="https://optout.aboutads.info/">Digital Advertising Alliance</a>. Ads are not live yet; this notice applies when they are enabled.
+        We use Google AdSense (publisher ID <code>pub-1268086029305913</code>, declared in <code>/ads.txt</code>) exclusively in manual, lower-fold display slots on selected free directory, hub, comparison, alternatives, and regional guide pages (Auto Ads are disabled). Our homepage, checkout/submission/sponsor/data pages, legal pages, and paid, sponsored, or affiliate-partnered tool profiles are kept ad-free. Where enabled, Google and third-party ad partners may use cookies or local storage to serve personalized or non-personalized ads based on your prior visits. For visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland, we use a Google-certified IAB Transparency &amp; Consent Framework (TCF v2.2) Consent Management Platform (CMP) so you can grant, customize, or withdraw consent before ad storage or personalized advertising runs. You can also manage ad personalization via{" "}
+        <a className="underline" href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>
+        {" "}or the{" "}
+        <a className="underline" href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">Digital Advertising Alliance</a>.
       </p>
       <p>
         We use Vercel Web Analytics to count page views. It is cookieless: it does not set cookies or track you across sites. It records the page, referrer, country, browser, operating system, and device type, and counts visitors with a request hash that resets daily. See{" "}

@@ -13,7 +13,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, Search } from "lucide-react";
 import { LangSwitch } from "@/components/lang-switch";
 import { useStudio } from "@/components/studio-shell";
@@ -49,11 +49,13 @@ function Logo({ zh }: { zh: boolean }) {
 
 export function Navigation15({
   locale,
+  ribbon,
   links,
   submit,
   searchPlaceholder,
 }: {
   locale: "en" | "zh";
+  ribbon?: ReactNode;
   links: NavLinkItem[];
   submit: { href: string; label: string };
   searchPlaceholder?: string;
@@ -100,6 +102,7 @@ export function Navigation15({
       >
         {zh ? "跳到主要内容" : "Skip to content"}
       </a>
+      {ribbon}
       <div aria-hidden className="leader-bar" />
       <nav aria-label={zh ? "主导航" : "Primary"} className="mx-auto flex min-h-16 w-full min-w-0 max-w-content items-center gap-3 px-4 py-2.5">
         <Link href={home} className={cn("flex shrink-0 items-center gap-2.5 rounded-sm", focusRing)}>

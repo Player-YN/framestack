@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Crumbs } from "@/components/crumbs";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -35,10 +36,10 @@ export default function PrivacyPageZh() {
       <p>
         若你通过 <code>/zh/submit</code> 提交收录申请，你填写的工具名称、官网、分类、定价与演示链接、技术能力、简介及联系邮箱将通过{" "}
         <a className="underline" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> 直接投递至我们的审核收件箱（<code>{operator.email}</code>）。上述信息仅用于依据{" "}
-        <a className="text-primary underline" href="/zh/terms#review-policy">上架与审核细则</a> 对照公开官网完成资质审核、回复补充说明或状态问询，以及防垃圾拦截。若你加入邮件订阅，我们仅保存邮箱以便后续发信。我们绝不向任何第三方出售或出租提交邮箱。
+        <Link className="text-primary underline" href="/zh/terms#review-policy">上架与审核细则</Link> 对照公开官网完成资质审核、回复补充说明或状态问询，以及防垃圾拦截。若你加入邮件订阅，我们仅保存邮箱以便后续发信。我们绝不向任何第三方出售或出租提交邮箱。
       </p>
       <p>
-        付费服务（Fast-Track 快速收录与高权重详情包 $49、全站精选赞助位 $149 / 30 天、Pro 目录数据集与本地 MCP）的支付由{" "}
+        付费服务（Express Dofollow、Launch &amp; GEO 增长包、分类与全站精选赞助位、Launch Surge 全案、季度通票、工作室 5 席包以及 Pro 目录数据集与本地 MCP）的支付由{" "}
         <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> 按 PCI-DSS 合规标准处理。{operator.legalName} 不会接收或存储原始银行卡号，仅通过 Stripe Webhook 接收订单确认元数据（结账会话 ID、付款邮箱、支付状态及所购方案）用于交付、准入复核、开具发票与售后服务。
       </p>
       <p>
@@ -49,16 +50,15 @@ export default function PrivacyPageZh() {
         托管本站的服务商可能保留标准请求日志，例如 IP、浏览器与所请求页面。主题偏好若有存储，仅保存在你的浏览器本地。
       </p>
       <p>
-        我们可能使用 Google AdSense 或类似广告合作方在本站展示广告。这些合作方可能使用 Cookie
-        或类似技术，根据你对本站或其他网站的既往访问投放广告。你可通过{" "}
-        <a className="underline" href="https://www.google.com/settings/ads">
+        我们仅在部分免费目录页、分类页、对比页、替代方案页与地区指南页的下方手动展示位使用 Google AdSense（发布商编号 <code>pub-1268086029305913</code>，已在 <code>/ads.txt</code> 声明），且严格关闭自动广告（Auto Ads）。首页、提交页、推广/赞助页、数据集页、法律条款页以及所有付费、赞助或合作推广的工具详情页均保持零展示广告。启用广告展示时，Google 及第三方广告合作方可能使用 Cookie 或本地存储投放个性化或非个性化广告。针对欧洲经济区（EEA）、英国及瑞士访客，我们接入经 Google 认证的 IAB 透明度与同意框架（TCF v2.2）同意管理平台（CMP），在写入广告存储或展示个性化广告前征求你的明确选择，且你可随时修改或撤回同意。你也可通过{" "}
+        <a className="underline" href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">
           Google 广告设置
         </a>{" "}
-        或行业工具如{" "}
-        <a className="underline" href="https://optout.aboutads.info/">
+        或{" "}
+        <a className="underline" href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">
           Digital Advertising Alliance
         </a>{" "}
-        退出个性化广告。广告尚未上线；启用后本说明适用。
+        退出个性化广告。
       </p>
       <p>
         我们使用 Vercel Web Analytics 统计页面浏览。该服务无 Cookie：不设置 Cookie，也不跨站追踪。它记录页面、来源、国家、浏览器、操作系统与设备类型，并以每日重置的请求哈希统计访客。详见{" "}

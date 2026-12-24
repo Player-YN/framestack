@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ExternalLink, FileCheck2, GitCompareArrows, Scale } from "lucide-react";
 import { notFound } from "next/navigation";
+import { AdSenseUnit } from "@/components/adsense-unit";
 import { AttrBadge, fieldKind, NotVerified } from "@/components/attr-badge";
 import { Faq1 } from "@/components/blocks/faq-1";
 import { CompareCopyTable } from "@/components/compare-copy-table";
 import { Crumbs } from "@/components/crumbs";
+import { SponsorCard } from "@/components/sponsor-card";
 import { isAffiliateTool, outboundLink } from "@/lib/affiliates";
 import {
   cleanEvidenceSnippet,
@@ -31,6 +33,7 @@ import {
   openSourceCellText,
   type CompareAttributeField,
 } from "@/lib/page-faq";
+import { activeAlternativesSponsor } from "@/lib/sponsors";
 import { breadcrumbSchema, faqSchema, JsonLd } from "@/lib/structured-data";
 import type { Tool } from "@/lib/types";
 
@@ -237,6 +240,8 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
   const quotesB = extractVerifiedQuotes(b, 5);
   const markdownTable = buildMarkdownTable(a, b, pair);
   const relatedComparisons = relatedComparePairs(a, b, 8);
+  const sharedHubSlug = a.categories.find((c) => b.categories.includes(c)) ?? a.categories[0] ?? b.categories[0];
+  const compareSponsor = activeAlternativesSponsor(sharedHubSlug, [a.slug, b.slug]) ?? null;
   return (
     <div className="mx-auto flex max-w-content flex-col gap-8 px-4 py-8">
       <JsonLd
@@ -305,6 +310,22 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
           );
         })}
       </section>
+
+      {/* P1: Hub-matched Sponsored 3rd option */}
+      <SponsorCard
+        variant="banner"
+        sponsor={compareSponsor}
+        locale="en"
+        slotLabel={`compare:${sharedHubSlug ?? "global"}`}
+        houseCta={{
+          badge: "Sponsored 3rd Option · Open",
+          priceTag: "$89 / 30d",
+          title: `Comparing ${a.name} and ${b.name}? Feature your alternative right here`,
+          body: "Category Sponsors appear across every matching comparison and alternatives page for 30 days (one-time pass, zero auto-renew).",
+          ctaLabel: "Sponsor this category ($89)",
+          href: "/sponsor#category-sponsor",
+        }}
+      />
 
       <section aria-labelledby="verdict-cards-title" className="flex flex-col gap-3">
         <h2 id="verdict-cards-title" className="h2">Quick decision guide</h2>
@@ -556,6 +577,9 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
           <Link href="/sponsor" className="btn-primary rounded-full px-4 py-2 text-sm">Sponsor FrameStack</Link>
         </div>
       </section>
+
+      {/* P3: Conditional lower-fold AdSense unit (suppressed when sponsored) */}
+      <AdSenseUnit slotKey="compare" suppressed={Boolean(compareSponsor)} locale="en" />
 
       <Faq1 id="faq" title="FAQ" description="Answers repeat the comparison table on this page." items={faq} />
     </div>

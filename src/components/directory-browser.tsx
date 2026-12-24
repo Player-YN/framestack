@@ -11,8 +11,11 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { Check, LayoutGrid, Minus, Rows3, Search, X } from "lucide-react";
+import { AdSenseUnit } from "@/components/adsense-unit";
 import { AttrBadge, KindDot, Legend, NotVerified, type InfoKind } from "@/components/attr-badge";
+import { SponsorCard } from "@/components/sponsor-card";
 import { ToolCard } from "@/components/tool-card";
+import { outboundLink } from "@/lib/affiliates";
 import {
   buildFilterHref,
   canonicalToolsHref,
@@ -26,6 +29,7 @@ import {
   type FilterState,
 } from "@/lib/filter-core";
 import { vl } from "@/lib/labels";
+import type { Sponsor } from "@/lib/sponsors";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -70,6 +74,8 @@ interface Props {
   basePath: string;
   locale: Locale;
   pageSize?: number;
+  sidebarSponsor?: Sponsor | null;
+  showLowerAd?: boolean;
 }
 
 function isPlainClick(e: MouseEvent) {
@@ -185,6 +191,7 @@ function ToolTable({ rows, locale }: { rows: CompactTool[]; locale: Locale }) {
           <tbody>
             {rows.map((t) => {
               const ev = new Set(t.ev);
+              const out = outboundLink(t, "site", "table");
               return (
                 <tr key={t.slug} className="border-b border-border/50 align-top last:border-0 hover:bg-surface-2/50">
                   <th scope="row" className="sticky left-0 z-10 bg-card px-5 py-4 font-normal">
@@ -216,7 +223,7 @@ function ToolTable({ rows, locale }: { rows: CompactTool[]; locale: Locale }) {
                   <td className="px-4 py-4"><Status on={t.freeTier === true} label={t.freeTier === true ? (zh ? "有" : "Yes") : zh ? "未核验" : "Not verified"} /></td>
                   <td className="px-4 py-4"><Status on={t.openSource} label={t.openSource ? (t.license ?? (zh ? "是" : "Yes")) : zh ? "否/未声明" : "No / not stated"} /></td>
                   <td className="px-4 py-4">
-                    <a href={t.url} target="_blank" rel="noopener" className="whitespace-nowrap text-sm text-primary underline-offset-2 hover:underline">
+                    <a href={out.href} target="_blank" rel={out.rel} className="whitespace-nowrap text-sm text-primary underline-offset-2 hover:underline">
                       {zh ? "官网" : "Site"} ↗
                     </a>
                   </td>
@@ -236,6 +243,8 @@ function DirectoryView({
   basePath,
   locale,
   pageSize,
+  sidebarSponsor,
+  showLowerAd = true,
   state,
   view,
   page,
@@ -243,6 +252,7 @@ function DirectoryView({
   onQuery,
 }: Props & { pageSize: number; state: FilterState; view: View; page: number; nav?: Nav; onQuery?: (q: string) => void }) {
   const zh = locale === "zh";
+  const prefix = zh ? "/zh" : "";
   const [sort, setSort] = useState<SortMode>("evidence");
   const filtered = useMemo(() => filterList(items, state, facets), [items, state, facets]);
   const results = useMemo(() => {
@@ -270,16 +280,35 @@ function DirectoryView({
   return (
     <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
       <aside className="hidden lg:block" aria-label={zh ? "筛选" : "Filters"}>
-        <div className="sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col gap-3 overflow-y-auto rounded-2xl border border-border/70 bg-surface-1 p-3">
-          <div className="flex items-center justify-between px-1">
-            <p className="h3">{zh ? "筛选" : "Filters"}</p>
-            {active ? (
-              <NavLink href={buildFilterHref(basePath, {}, facets, viewExtra(view))} nav={nav} className="text-base text-primary hover:underline">
-                {zh ? "清除" : "Clear"} ({active})
-              </NavLink>
-            ) : null}
+        <div className="sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col gap-3 overflow-y-auto">
+          <div className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-surface-1 p-3">
+            <div className="flex items-center justify-between px-1">
+              <p className="h3">{zh ? "筛选" : "Filters"}</p>
+              {active ? (
+                <NavLink href={buildFilterHref(basePath, {}, facets, viewExtra(view))} nav={nav} className="text-base text-primary hover:underline">
+                  {zh ? "清除" : "Clear"} ({active})
+                </NavLink>
+              ) : null}
+            </div>
+            <FacetGroups items={items} facets={facets} state={state} view={view} basePath={basePath} locale={locale} nav={nav} />
           </div>
-          <FacetGroups items={items} facets={facets} state={state} view={view} basePath={basePath} locale={locale} nav={nav} />
+          {/* D1: Sticky left-rail native SponsorCard */}
+          <SponsorCard
+            variant="sidebar"
+            sponsor={sidebarSponsor ?? null}
+            locale={locale}
+            slotLabel="directory-rail"
+            houseCta={{
+              badge: zh ? "推广席位 · 限 2 席" : "Featured Slot · Max 2",
+              priceTag: "$199 / 30d",
+              title: zh ? "把你的 AI 视频工具置顶到筛选侧栏" : "Pin your tool in this directory rail",
+              body: zh
+                ? "锁定首页巨幅轮播 + 目录悬浮侧栏 + 分类页赞助，一次性 30 天不自动续费。"
+                : "Get pinned in the Hero Carousel, Directory sidebar, and your target hub — one-time 30d pass.",
+              ctaLabel: zh ? "查看推广方案" : "Book sponsor slot",
+              href: `${prefix}/sponsor#featured`,
+            }}
+          />
         </div>
       </aside>
       <div className="flex min-w-0 flex-col gap-4">
@@ -415,6 +444,10 @@ function DirectoryView({
             ? "带 ✓ 的筛选（控制方式、自主程度、导出、免费档）已逐项对照官网核验；其余来自官网扫描，尚未逐项核验。"
             : "Facets marked ✓ (control surface, autonomy, export formats, free tier) were checked value by value against official pages. The others come from an official-page scan and are not yet checked field by field."}
         </p>
+        {/* D4: Conditional lower-fold AdSense unit (suppressed when directory sponsor active or slots unconfigured) */}
+        {showLowerAd ? (
+          <AdSenseUnit slotKey="directory" suppressed={Boolean(sidebarSponsor)} locale={locale} />
+        ) : null}
       </div>
     </div>
   );

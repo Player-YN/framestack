@@ -5,6 +5,7 @@ import { Faq1 } from "@/components/blocks/faq-1";
 import { siteConfig } from "@/config/site";
 import { facets, hubs, tools, toCompact, toolsInHub } from "@/lib/catalog";
 import { toolsIndexPageFaq } from "@/lib/page-faq";
+import { activeFeaturedSponsors } from "@/lib/sponsors";
 import { breadcrumbSchema, faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 import type { Locale } from "@/lib/types";
 
@@ -19,6 +20,7 @@ export function ToolsIndexView({ locale }: { locale: Locale }) {
   const api = tools.filter((t) => t.controlSurface.includes("api")).length;
   const free = tools.filter((t) => t.freeTier === true).length;
   const faq = toolsIndexPageFaq(locale);
+  const sidebarSponsor = activeFeaturedSponsors()[0] ?? null;
   return (
     <div className="mx-auto flex min-w-0 max-w-content flex-col gap-6 px-4 py-6">
       <JsonLd
@@ -82,7 +84,7 @@ export function ToolsIndexView({ locale }: { locale: Locale }) {
 
       <section id="directory" aria-labelledby="directory-title" className="flex scroll-mt-24 flex-col gap-4">
         <h2 id="directory-title" className="sr-only">{zh ? "筛选目录" : "Filter the directory"}</h2>
-        <DirectoryBrowser items={items} facets={facets} basePath={basePath} locale={locale} />
+        <DirectoryBrowser items={items} facets={facets} basePath={basePath} locale={locale} sidebarSponsor={sidebarSponsor} />
       </section>
       <section aria-labelledby="az-title" className="flex flex-col gap-3 border-t border-border/60 pt-8">
         <h2 id="az-title" className="font-heading text-xl font-semibold">{zh ? "A–Z 全部工具" : "Every listing, A to Z"}</h2>
