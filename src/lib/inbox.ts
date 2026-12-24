@@ -1,7 +1,12 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import {
+  isBlobConfigured,
+  saveFreeSubmission,
+  saveNewsletterSubscription,
+} from "@/lib/order-store";
 
-export type ListingTier = "free";
+export type ListingTier = string;
 
 export type InboxRecord =
   | {
@@ -31,7 +36,7 @@ export type InboxRecord =
 
 export type InboxSave = {
   id: string;
-  stored: "file" | "webhook" | "email" | "file+webhook" | "mailto-fallback";
+  stored: "blob" | "file" | "webhook" | "email" | "file+webhook" | "mailto-fallback";
 };
 
 function inboxFile(): string {
@@ -41,6 +46,47 @@ function inboxFile(): string {
 
 function isEphemeralServerless(): boolean {
   return Boolean(process.env.VERCEL && !process.env.SUBMISSIONS_FILE);
+}
+
+async function writeBlobRecord(record: InboxRecord): Promise<boolean> {
+  if (!isBlobConfigured()) return false;
+  try {
+    if (record.kind === "listing") {
+      await saveFreeSubmission({
+        id: record.id,
+        status: record.tier === "free" ? "pending" : "upgraded",
+        name: record.name,
+        website: record.website,
+        category: record.category,
+        pricingUrl: record.pricingUrl,
+        demoUrl: record.demoUrl,
+        controlSurface: record.controlSurface,
+        exports: record.exports,
+        hosting: record.hosting,
+        pricingModel: record.pricingModel,
+        freeTier: record.freeTier,
+        pitch: record.pitch,
+        email: record.email,
+        tier: record.tier,
+        createdAt: record.createdAt,
+        updatedAt: record.createdAt,
+      });
+    } else {
+      await saveNewsletterSubscription({
+        id: record.id,
+        email: record.email,
+        createdAt: record.createdAt,
+      });
+    }
+    return true;
+  } catch (error) {
+    console.error("[framestack] blob inbox write failed", {
+      id: record.id,
+      kind: record.kind,
+      message: error instanceof Error ? error.message : "unknown",
+    });
+    return false;
+  }
 }
 
 async function writeRecord(record: InboxRecord): Promise<boolean> {
@@ -81,11 +127,12 @@ async function sendInboxEmail(record: InboxRecord): Promise<boolean> {
   if (!apiKey) return false;
   const isListing = record.kind === "listing";
   const subject = isListing
-    ? `[FrameStack Submit] ${record.name} (${record.category})`
+    ? `[FrameStack Submit${record.tier !== "free" ? ` · ${record.tier}` : ""}] ${record.name} (${record.category})`
     : `[FrameStack Newsletter] ${record.email}`;
   const text = isListing
     ? [
         `Submission ID: ${record.id}`,
+        `Tier: ${record.tier}`,
         `Submitted at: ${record.createdAt}`,
         `Tool: ${record.name}`,
         `Website: ${record.website}`,
@@ -135,25 +182,25 @@ async function sendInboxEmail(record: InboxRecord): Promise<boolean> {
 async function sendSubmitterAckEmail(record: Extract<InboxRecord, { kind: "listing" }>): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) return;
+  const fastTrackHref = `https://framestack.tools/sponsor?sub=${encodeURIComponent(record.id)}#fast-track`;
   const text = [
     `Hi ${record.name} team,`,
     "",
     `We received your submission for ${record.name} (${record.website}) on FrameStack (Submission ID: ${record.id}).`,
     "",
-    "What happens next — Free Queue vs. Fast-Track ($49):",
+    "What happens next — Free Queue vs. Instant Launch & GEO Pack ($49):",
     "1) Free Editorial Queue (monthly batches, no guaranteed ETA): Submissions are screened against our 3-point rubric:",
     "   • Verifiable agent/programmatic interface (MCP, API, CLI, SDK, Skill, NLE plugin) or dedicated editor with documented capabilities & exports",
     "   • Public, login-free docs and pricing page (or open-source license) supporting >= 3 primary-source checks",
     "   • Approved free listings receive a standard English card with rel=\"nofollow ugc\".",
-    "   Tip: Adding an optional Listed on FrameStack badge (https://framestack.tools/badge) moves eligible free listings to the weekly review queue.",
+    "   Tip: Adding an optional Listed on FrameStack badge (https://framestack.tools/badge) moves eligible free listings to the daily/weekly fast-lane review queue.",
     "",
-    "2) Launching now or want 48h priority + dofollow SEO? Fast-Track ($49 one-time, zero auto-renew):",
-    "   • 48-business-hour editorial review & publish SLA (100% refund if ineligible)",
-    "   • Permanent dofollow backlink (rel=\"noopener\"), bilingual EN + ZH rich card, MCP/CLI setup block, A vs B inclusion, and instant IndexNow ping",
-    "   • Details: https://framestack.tools/sponsor#fast-track",
-    "   • Direct Stripe checkout ($49): https://buy.stripe.com/bJe5kC0P0a2oe2H13p3AY05",
+    "2) Launching now or want <5 min automated verification + permanent dofollow SEO? Launch & GEO Pack ($49 one-time, zero auto-renew):",
+    "   • Automated verification & live publish in <5 min (or 48h manual editorial SLA; 100% refund if ineligible)",
+    "   • Permanent dofollow backlink (rel=\"noopener\"), Ad-Free profile, bilingual EN + ZH rich card, MCP/CLI setup block, A vs B inclusion, framestack-mcp sync & instant IndexNow ping",
+    `   • One-click upgrade (prefilled with your submission): ${fastTrackHref}`,
     "",
-    "3) Want homepage top-of-funnel visibility? Check our 5-slide TV spotlight Sponsor Slot ($149 / 30 days, max 2 site-wide):",
+    "3) Want homepage top-of-funnel visibility? Check our Featured Sponsor Slot (max 2 site-wide):",
     "   • https://framestack.tools/sponsor#featured",
     "",
     "Best regards,",
@@ -172,7 +219,7 @@ async function sendSubmitterAckEmail(record: Extract<InboxRecord, { kind: "listi
         from: "FrameStack Team <contact@framestack.tools>",
         to: [record.email],
         reply_to: "contact@framestack.tools",
-        subject: `Received: ${record.name} — FrameStack Free Queue vs. 48h Fast-Track ($49)`,
+        subject: `Received: ${record.name} — FrameStack Free Queue vs. Instant Launch Pack ($49)`,
         text,
       }),
       signal: AbortSignal.timeout(8000),
@@ -186,6 +233,8 @@ async function sendSubmitterAckEmail(record: Extract<InboxRecord, { kind: "listi
 }
 
 export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
+  const wroteBlob = await writeBlobRecord(record);
+
   let wroteWebhook = false;
   if (process.env.SUBMISSIONS_WEBHOOK_URL) {
     try {
@@ -198,17 +247,16 @@ export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
       });
     }
   }
-  const wroteFile = await writeRecord(record);
-  const sentEmail = !wroteFile && !wroteWebhook ? await sendInboxEmail(record) : false;
 
-  if (sentEmail && record.kind === "listing") {
+  const wroteFile = !wroteBlob ? await writeRecord(record) : false;
+  const shouldNotifyEmail = record.kind === "newsletter" || record.tier === "free";
+  const sentEmail = shouldNotifyEmail && (!wroteFile && !wroteWebhook) ? await sendInboxEmail(record) : false;
+
+  if ((wroteBlob || sentEmail) && record.kind === "listing" && record.tier === "free") {
     await sendSubmitterAckEmail(record);
   }
 
-  if (!wroteFile && !wroteWebhook && !sentEmail) {
-    // On Vercel without SUBMISSIONS_WEBHOOK_URL or RESEND_API_KEY, do NOT pretend durable persistence
-    // into ephemeral /tmp. Return a transparent mailto-fallback state so the UI
-    // gives the submitter a prefilled email + copyable payload directly.
+  if (!wroteBlob && !wroteFile && !wroteWebhook && !sentEmail) {
     console.warn("[framestack] durable inbox unconfigured; returning mailto-fallback", {
       id: record.id,
       kind: record.kind,
@@ -216,7 +264,15 @@ export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
     return { id: record.id, stored: "mailto-fallback" };
   }
 
-  const stored = wroteFile && wroteWebhook ? "file+webhook" : wroteWebhook ? "webhook" : sentEmail ? "email" : "file";
+  const stored = wroteBlob
+    ? "blob"
+    : wroteFile && wroteWebhook
+      ? "file+webhook"
+      : wroteWebhook
+        ? "webhook"
+        : sentEmail
+          ? "email"
+          : "file";
   console.info("[framestack] submission stored", {
     id: record.id,
     kind: record.kind,
