@@ -1025,12 +1025,12 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   assert.ok(pro && annual);
   assert.deepEqual([pro.amount, annual.amount], [4900, 12900]);
   assert.deepEqual(
-    ["featured-sponsor-30d"].map((id) => sponsorPlans.find((plan) => plan.id === id)?.amount),
-    [14900],
+    ["featured-sponsor-30d", "category-sponsor-30d"].map((id) => sponsorPlans.find((plan) => plan.id === id)?.amount),
+    [19900, 8900],
   );
   assert.deepEqual(
-    ["fast-track-profile"].map((id) => verificationPlans.find((plan) => plan.id === id)?.amount),
-    [4900],
+    ["fast-track-profile", "launch-geo-pack", "express-dofollow"].map((id) => verificationPlans.find((plan) => plan.id === id)?.amount),
+    [4900, 4900, 2900],
   );
 
   for (const locale of ["en", "zh"] as const) {
@@ -1098,29 +1098,27 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   assertPhrase(pricingView, "Get instant access — $49");
   assertPhrase(pricingView, "Buy annual pass — $129");
 
-  assert.equal(answer(sponsorEn, "What does the 30-day Featured Sponsor Slot include?").includes("$149"), true);
-  assert.equal(answer(sponsorZh, "30 天精选赞助位包含什么，多少钱？").includes("$149"), true);
-  assert.match(answer(sponsorEn, "What does the $49 Fast-Track & Rich SEO/GEO Profile include?"), /\$49 one-time/);
-  assert.match(answer(sponsorZh, "$49 快速收录 + 高权重详情包包含什么？"), /\$49 一次性/);
+  assert.equal(answer(sponsorEn, "What do the 30-day Featured and Category Sponsor slots include?").includes("$199"), true);
+  assert.equal(answer(sponsorEn, "What do the 30-day Featured and Category Sponsor slots include?").includes("$89"), true);
+  assert.equal(answer(sponsorZh, "30 天全站精选与分类独占赞助包含什么？").includes("$199"), true);
+  assert.equal(answer(sponsorZh, "30 天全站精选与分类独占赞助包含什么？").includes("$89"), true);
+  assert.match(answer(sponsorEn, "What do the $49 Launch & GEO Pack and $19/$29 Express Dofollow include?"), /\$49 one-time/);
+  assert.match(answer(sponsorZh, "$49 Launch & GEO 增长包与 $19/$29 极速 Dofollow 包含什么？"), /\$49 一次性/);
   for (const phrase of [
-    "Fast-Track Profile or Featured Sponsor Slot",
-    "$49",
-    "Fast-Track + dofollow",
-    "$149",
-    "30d Sponsor (max 2)",
-    "Trending #1 never for sale",
-    "Paid share of first screen",
-    "An inquiry does not take payment or hold the slot.",
+    "Launch Your AI Video Tool, MCP, or Render API",
+    "Put your AI video editor, MCP server, or rendering API in front of builders actively comparing stacks",
+    "Every SKU is one-time payment with zero auto-renew. 100% full refund if ineligible or pre-launch creative is rejected.",
+    "Featured capped at 2 sitewide · Category capped at 1 per hub",
+    "Save $66–$137 with bundled launch, 90-day, and agency packs",
     "Paid entries take at most 30% of the first screen; unsold slots show organic results.",
     "Paid plans never change official evidence checkmarks, organic ranking, or MCP/API output.",
     "Creative or tool eligibility is reviewed before launch; ineligible submissions receive a 100% refund within 3 business days.",
     "Just want a free listing?",
-    "快速收录详情包或精选赞助位",
-    "快速收录 + dofollow",
-    "30 天精选赞助（限 2 席）",
-    "热门第一永不出售",
-    "首屏付费占比上限",
-    "咨询不会扣款，也不自动锁定档期。",
+    "发布收录、永久 Dofollow 与高意向原生赞助",
+    "一次性买断 · 不自动续费 · 5 分钟自助交付",
+    "全部方案均为一次性付费，绝不自动扣费；不符合准入或未上线 100% 原路退款。",
+    "全站精选严格限 2 席 · 分类独占每类限 1 席",
+    "打包直省 $66–$137，一站锁定发布期全站增长",
     "付费内容最多占首屏 30%；未售出的位置显示自然结果。",
     "赞助与快速收录均不改变工具页官网证据、自然排序或 MCP/API 输出。",
     "投放或审核前如不符合准入主题，3 个工作日内 100% 原路退款。",
@@ -1139,13 +1137,14 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   assert.equal(sponsorInquiryCta(sponsorPlans[0], "en").label, "Inquire about this slot");
   assert.equal(sponsorInquiryCta(sponsorPlans[0], "zh").label, "预约此档期 / 发邮件咨询");
   const sponsorOpen = sponsorPageFaq("en", true).map((item) => item.a).join(" ");
-  assert.match(sponsorOpen, /Book 30 days — \$149\. One-time 30-day pass, no auto-renew/);
+  assert.match(sponsorOpen, /Book Featured Sponsor 30d — \$199/);
 
   const submitPages = `${submitEnPage}\n${submitZhPage}\n${form}`;
   for (const phrase of [
     "Free listing",
     "Submit a listing",
-    "List an AI agent video editing tool for free. Every attribute is checked against your official pages before it appears as verified.",
+    "List an AI agent video editing tool for free",
+    "Every attribute is checked against your official pages before it appears as verified.",
     "Listing fee",
     "Vendor pages",
     "Verified against",
@@ -1164,7 +1163,8 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
     "Choose a hub",
     "免费收录",
     "提交收录",
-    "免费提交 AI Agent 视频剪辑工具。每个属性都会对照官网证据核验后，才会标记为已核验。",
+    "免费提交 AI Agent 视频剪辑工具",
+    "每个属性都会对照官网证据核验后，才会标记为已核验。",
     "收录费用",
     "官网证据",
     "核验方式",
@@ -1201,6 +1201,8 @@ test("pricing, sponsor, and submit FAQs repeat the prices and rules already on t
   assert.match(pricingView, /\{faq\}/);
   assert.match(read("app/(en)/pricing/page.tsx"), /<PricingWithFaq locale="en" \/>/);
   assert.match(read("app/(zh)/zh/pricing/page.tsx"), /<PricingWithFaq locale="zh" \/>/);
+  assert.match(read("app/(en)/data/page.tsx"), /<PricingWithFaq locale="en" \/>/);
+  assert.match(read("app/(zh)/zh/data/page.tsx"), /<PricingWithFaq locale="zh" \/>/);
   assert.match(sponsorWrap, /sponsorPageFaq\(locale, stripeConfigured\)/);
   assert.match(sponsorWrap, /faqSchema\(faq\)/);
   assert.match(sponsorWrap, /<Faq1 id="faq" title=\{zh \? "常见问题" : "FAQ"\} items=\{faq\} \/>/);

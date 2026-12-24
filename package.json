@@ -27,7 +27,7 @@
     "catalog": "node scripts/check-catalog.mjs",
     "audit:freshness": "node scripts/audit-freshness.mjs",
     "lint": "eslint .",
-    "test": "node --experimental-strip-types --import ./scripts/register-alias.mjs --test src/lib/sponsor-inquiry.test.ts src/lib/agent-inquiry.test.ts src/lib/dirty-path.test.ts src/lib/carousel-index.test.ts src/lib/filter-core.test.ts src/lib/locale-href.test.ts src/lib/search-rank.test.ts src/lib/affiliates.test.ts src/lib/page-faq.test.ts src/lib/sitemap-lastmod.test.ts src/lib/order-store.test.ts src/lib/stripe-prices.test.ts"
+    "test": "node --experimental-strip-types --import ./scripts/register-alias.mjs --test src/lib/sponsor-inquiry.test.ts src/lib/agent-inquiry.test.ts src/lib/dirty-path.test.ts src/lib/carousel-index.test.ts src/lib/carousel-shuffle.test.ts src/lib/filter-core.test.ts src/lib/locale-href.test.ts src/lib/search-rank.test.ts src/lib/affiliates.test.ts src/lib/page-faq.test.ts src/lib/sitemap-lastmod.test.ts src/lib/order-store.test.ts src/lib/stripe-prices.test.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",

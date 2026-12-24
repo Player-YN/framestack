@@ -4,8 +4,8 @@ import { cardAutonomyValue, cardControlValues, cardExportValues, cardFreeTierCop
 import { compareIndexSections, compareSlug, facets, getTool, hubs, tools, toolsInHub } from "@/lib/catalog";
 import { countFacet, type FacetKey } from "@/lib/filter-core";
 import { fl, ui, vl } from "@/lib/labels";
-import { plans, sponsorPlans, verificationPlans } from "@/lib/plans";
-import { sponsorInquiryCta, sponsorInquiryTerms } from "@/lib/sponsor-inquiry";
+import { bundlePlans, launchPlans, plans, sponsorPlans } from "@/lib/plans";
+import { sponsorInquiryTerms } from "@/lib/sponsor-inquiry";
 import type { Locale, Tool } from "@/lib/types";
 
 export type { CardFactTool };
@@ -626,18 +626,30 @@ export function pricingPageFaq(locale: Locale, stripeConfigured = false): FaqIte
 
 function sponsorSlotsAnswer(locale: Locale) {
   const zh = locale === "zh";
-  const plan = sponsorPlans[0];
+  const featured = sponsorPlans[0];
+  const category = sponsorPlans[1];
   return zh
-    ? `${plan.nameZh} ${usd(plan.amount)} / 30 天（一次性）：首页精选行 + 1 个目标核心分类页顶部 + 对应替代方案页清晰「Sponsored」曝光，固定 30 天绝不自动续费，全站严格限 2 席。`
-    : `${plan.name} ${usd(plan.amount)} / 30 days once: Clearly labeled Sponsored placement on Homepage Featured row + 1 target Category Hub + relevant /alternatives pages, strictly capped at 2 slots site-wide with zero auto-renew.`;
+    ? `${featured.nameZh} ${usd(featured.amount)} / 30 天（一次性）：锁定首页 5 档巨幅轮播第 1/2 席 + 首页精选行 + 目录悬浮侧栏 + 1 个目标分类页 + 对应替代方案页，全站严格限 2 席。${category.nameZh} ${usd(category.amount)} / 30 天（一次性）：独占目标分类页顶部横幅 + 对应对比与替代方案页，每分类仅 1 独占席位。`
+    : `${featured.name} ${usd(featured.amount)} / 30 days once: Pinned slot #1/#2 in Homepage Hero Carousel + Featured row + Directory rail + 1 target Category Hub + matching /alternatives pages, strictly capped at 2 slots sitewide. ${category.name} ${usd(category.amount)} / 30 days once: Exclusive top Sponsored banner on 1 Category Hub + matching /compare & /alternatives pages (1 exclusive slot per hub).`;
 }
 
 function sponsorExpressAnswer(locale: Locale) {
   const zh = locale === "zh";
-  const fastTrack = verificationPlans[0];
+  const express = launchPlans[0];
+  const launch = launchPlans[1];
   return zh
-    ? `${fastTrack.nameZh} ${usd(fastTrack.amount)} 一次性：48 个工作小时内完成审核与上线，含永久 dofollow 外链、中英双语富媒体卡片、MCP/CLI 配置块、framestack-mcp 与 AI 数据集优先同步，以及 1 年内 1 次免费规格更新。不符合准入或超时 100% 退款；绝不售卖准入与自然排名。`
-    : `${fastTrack.name} ${usd(fastTrack.amount)} one-time: Guaranteed review & publish within 48 business hours, permanent dofollow backlink, bilingual EN+ZH rich profile (embedded demo + MCP/CLI setup block), priority sync into framestack-mcp & open AI datasets, plus 1 free spec update within 12 months. 100% refund if ineligible or 48h SLA is missed; never buys approval or organic rank.`;
+    ? `${launch.nameZh} ${usd(launch.amount)} 一次性：5 分钟内自动化审核与上线，含永久 dofollow 外链、工具详情页永久零广告、中英双语富媒体详情页、优先写入 llms.txt 与 framestack-mcp，以及 12 个月内 1 次免费规格更新。${express.nameZh} ${usd(express.amount)} 一次性（已收录认领特惠 $19）：5 分钟解锁永久 dofollow 与永久零广告主页。`
+    : `${launch.name} ${usd(launch.amount)} one-time: under 5 min automated publish & verification SLA, permanent dofollow backlink, Ad-Free tool profile forever, bilingual EN+ZH rich card, priority llms.txt & framestack-mcp GEO citation, plus 1 free spec refresh within 12 months. ${express.name} ${usd(express.amount)} one-time ($19 claim rate for already-listed tools): under 5 min permanent dofollow + Ad-Free profile forever.`;
+}
+
+function sponsorBundlesAnswer(locale: Locale) {
+  const zh = locale === "zh";
+  const surge = bundlePlans[0];
+  const quarterly = bundlePlans[1];
+  const agency = bundlePlans[2];
+  return zh
+    ? `打包直省 $66–$137，一站锁定发布期全站增长。${surge.nameZh} ${usd(surge.amount)} 一次性（立省 $137）：含 Launch & GEO 包 ($49) + 30 天全站精选 ($199) + 30 天分类独占 ($89) + 7 天全站顶部公告栏。${quarterly.nameZh} ${usd(quarterly.amount)} / 90 天一次性（立省 $98）。${agency.nameZh} ${usd(agency.amount)} 一次性（5 席额度永不过期）。全部方案均为一次性付费，绝不自动扣费；不符合准入或未上线 100% 原路退款。`
+    : `Save $66–$137 with bundled launch, 90-day, and agency packs. ${surge.name} ${usd(surge.amount)} one-time (save $137): Launch & GEO Pack ($49) + 30d Featured Sponsor ($199) + 30d Category Sponsor ($89) + 7d Top Ribbon. ${quarterly.name} ${usd(quarterly.amount)} / 90 days once (save $98). ${agency.name} ${usd(agency.amount)} one-time (5 credits, never expire). Every SKU is one-time payment with zero auto-renew. 100% full refund if ineligible or pre-launch creative is rejected.`;
 }
 
 function sponsorRulesAnswer(locale: Locale) {
@@ -655,54 +667,49 @@ function sponsorRulesAnswer(locale: Locale) {
 /** Facts already rendered on /sponsor and /zh/sponsor. Checkout copy follows whether live Stripe Payment Links are configured. */
 export function sponsorPageFaq(locale: Locale, stripeConfigured = false): FaqItem[] {
   const zh = locale === "zh";
-  const inquiry = sponsorInquiryCta(sponsorPlans[0], locale).label;
-  const fastTrack = verificationPlans[0];
-  const sponsor = sponsorPlans[0];
+  const launch = launchPlans[1];
+  const featured = sponsorPlans[0];
   const action = stripeConfigured
     ? zh
-      ? `立即购买快速收录 — ${usd(fastTrack.amount)}。预订 30 天精选位 — ${usd(sponsor.amount)}。一次性 30 天付费，不自动续费；上线前审核素材。`
-      : `Get Fast-Track Profile — ${usd(fastTrack.amount)}. Book 30 days — ${usd(sponsor.amount)}. One-time 30-day pass, no auto-renew; creative reviewed before launch.`
+      ? `立即开通 ${launch.shortNameZh} — ${usd(launch.amount)}。立即预订 ${featured.shortNameZh} — ${usd(featured.amount)}。全部方案均为一次性付费，绝不自动扣费；不符合准入或未上线 100% 原路退款。`
+      : `Get ${launch.shortName} — ${usd(launch.amount)}. Book ${featured.shortName} — ${usd(featured.amount)}. Every SKU is one-time payment with zero auto-renew. 100% full refund if ineligible or pre-launch creative is rejected.`
     : zh
-      ? `${inquiry}。咨询不会扣款，也不自动锁定档期。`
-      : `${inquiry}. An inquiry does not take payment or hold the slot.`;
+      ? `立即开通 ${launch.shortNameZh} — ${usd(launch.amount)}，或点击各方案按钮填写资料后结账/预约。全部方案均为一次性付费，绝不自动扣费；不符合准入或未上线 100% 原路退款。`
+      : `Get ${launch.shortName} — ${usd(launch.amount)}, or open any plan to enter tool details before checkout or direct invoice. Every SKU is one-time payment with zero auto-renew. 100% full refund if ineligible or pre-launch creative is rejected.`;
   return [
     {
-      q: zh ? "本页怎么介绍两档合作方案？" : "What does this page say the two paid offers do?",
+      q: zh ? "本页提供哪些发布与赞助方案？" : "What launch and sponsorship options does this page offer?",
       a: zh
-        ? "快速收录详情包或精选赞助位。把你的 AI 视频工具、MCP 服务器或渲染 API 放在正在选型的开发者面前。所有赞助位明确标注「Sponsored」，绝不影响自然排名、官网证据或 MCP/API 数据。"
-        : "Fast-Track Profile or Featured Sponsor Slot. Put your AI video editor, MCP server, or rendering API in front of engineers and creators actively comparing stacks. Every paid slot is labeled “Sponsored” and never alters organic ranking, evidence quotes, or MCP/API output.",
+        ? "发布收录、永久 Dofollow 与高意向原生赞助。一次性买断 · 不自动续费 · 5 分钟自助交付。把你的产品精准呈现给正在对比 MCP 服务器、渲染 API 与剪辑工作流的开发团队与 AI 搜索引擎。所有付费位明确标注「Sponsored」，绝不改变自然排名或官网原文证据。"
+        : "Launch Your AI Video Tool, MCP, or Render API. One-time transparent pricing, zero auto-renew, and under 5 min delivery. Put your AI video editor, MCP server, or rendering API in front of builders actively comparing stacks — plus structured llms.txt & framestack-mcp GEO citation. Every sponsor slot is labeled “Sponsored” and never alters organic rank or evidence.",
     },
     {
-      q: zh ? "本页显示哪些关键数字与限制？" : "What placement limits and rates does this page show?",
+      q: zh ? "本页的席位限制与价格档位是什么？" : "What placement limits and rates does this page show?",
       a: zh
-        ? "$49 快速收录 + dofollow。$149 30 天精选赞助（限 2 席）。#1 热门第一永不出售。≤30% 首屏付费占比上限。"
-        : "$49 Fast-Track + dofollow. $149 30d Sponsor (max 2). #1 Trending #1 never for sale. ≤30% Paid share of first screen.",
+        ? "全站精选严格限 2 席 · 分类独占每类限 1 席。Launch & GEO 包 $49（极速 Dofollow $29 / 认领特惠 $19）；分类独占赞助 $89 / 30 天；全站精选赞助 $199 / 30 天；Launch Surge 全案 $299；季度通行证 $499；工作室 5 席包 $179。"
+        : "Featured capped at 2 sitewide · Category capped at 1 per hub. Launch & GEO Pack $49 (Express Dofollow $29 / $19 claim rate); Category Sponsor $89 / 30d; Featured Sponsor $199 / 30d; Launch Surge Bundle $299; Quarterly Pass $499; Agency 5-Pack $179.",
     },
     {
-      q: zh ? "30 天精选赞助位包含什么，多少钱？" : "What does the 30-day Featured Sponsor Slot include?",
+      q: zh ? "30 天全站精选与分类独占赞助包含什么？" : "What do the 30-day Featured and Category Sponsor slots include?",
       a: sponsorSlotsAnswer(locale),
     },
     {
-      q: zh ? "$49 快速收录 + 高权重详情包包含什么？" : "What does the $49 Fast-Track & Rich SEO/GEO Profile include?",
+      q: zh ? "$49 Launch & GEO 增长包与 $19/$29 极速 Dofollow 包含什么？" : "What do the $49 Launch & GEO Pack and $19/$29 Express Dofollow include?",
       a: sponsorExpressAnswer(locale),
     },
     {
-      q: stripeConfigured
-        ? zh
-          ? "购买与预订按钮怎么说，会自动续费吗？"
-          : "What do the checkout buttons say, and do plans auto-renew?"
-        : zh
-          ? "预约咨询按钮怎么说，会扣款或自动锁档吗？"
-          : "What does the inquiry button say, and does an inquiry take payment?",
-      a: action,
+      q: zh ? "组合全案包、结账方式与自动续费规则是什么？" : "What bundles are available, and do plans auto-renew?",
+      a: `${sponsorBundlesAnswer(locale)} ${action}`,
     },
     {
       q: zh ? "规则与退款保障列出什么？" : "What rules and refund terms does this page list?",
       a: sponsorRulesAnswer(locale),
     },
     {
-      q: zh ? "怎样改为免费收录？" : "How does this page offer a free listing instead?",
-      a: zh ? "只想免费收录？提交收录。" : "Just want a free listing? Submit a listing.",
+      q: zh ? "怎样改为免费收录或查看开发者数据集？" : "How do I submit for free or view developer datasets?",
+      a: zh
+        ? "只想免费收录？提交收录。需要离线目录数据集（JSON/CSV）与本地 framestack-mcp？查看 /data 数据集方案（$49 / $129）。"
+        : "Just want a free listing? Submit a listing. Need the verified JSON/CSV catalog dataset & local framestack-mcp? Explore /data packs ($49 / $129).",
     },
   ];
 }
@@ -716,11 +723,11 @@ export function submitPageFaq(locale: Locale): FaqItem[] {
     return [
       {
         q: "本页怎么介绍提交收录？",
-        a: "免费收录。提交收录。免费提交 AI Agent 视频剪辑工具。每个属性都会对照官网证据核验后，才会标记为已核验。",
+        a: "免费收录 · 或 5 分钟极速上线。提交收录。免费提交 AI Agent 视频剪辑工具，或选择 Launch & GEO 包 5 分钟极速上线并解锁永久 dofollow 与零广告主页。每个属性都会对照官网证据核验后，才会标记为已核验。",
       },
       {
         q: "收录费用是什么，属性如何核验？",
-        a: "收录费用 免费。核验方式 官网证据。勾选的属性将根据官网原文逐项审核，确认后才标记为已核验。",
+        a: "收录费用 免费 / $49。核验方式 官网证据。勾选的属性将根据官网原文逐项审核，确认后才标记为已核验。",
       },
       {
         q: "哪些字段是必填的？",
@@ -740,11 +747,11 @@ export function submitPageFaq(locale: Locale): FaqItem[] {
   return [
     {
       q: "What does this page say about submitting a listing?",
-      a: "Free listing. Submit a listing. List an AI agent video editing tool for free. Every attribute is checked against your official pages before it appears as verified.",
+      a: "Free listing, or automated launch in under 5 min. Submit a listing. List an AI agent video editing tool for free, or launch live in under 5 min with permanent dofollow and an Ad-Free profile. Every attribute is checked against your official pages before it appears as verified.",
     },
     {
       q: "What is the listing fee, and when is an attribute verified?",
-      a: "Listing fee Free. Verified against Vendor pages. Every attribute you select is checked against official pages before it appears as verified.",
+      a: "Listing fee Free / $49. Verified against Vendor pages. Every attribute you select is checked against official pages before it appears as verified.",
     },
     {
       q: "Which fields are required?",

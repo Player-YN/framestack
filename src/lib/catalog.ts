@@ -481,6 +481,8 @@ export function allSitePaths(): SitePath[] {
     { path: "/zh", priority: 0.9, changeFrequency: "daily" },
     { path: "/sponsor", priority: 0.6, changeFrequency: "monthly" },
     { path: "/zh/sponsor", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/data", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/zh/data", priority: 0.6, changeFrequency: "monthly" },
     { path: "/compare", priority: 0.6, changeFrequency: "weekly" },
     { path: "/zh/compare", priority: 0.6, changeFrequency: "weekly" },
     { path: "/tools", priority: 0.9, changeFrequency: "weekly" },
