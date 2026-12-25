@@ -5,12 +5,12 @@
 
 ## Catalog Overview & Verified Counts
 
-- Total cataloged tools: 219 (216 with verified official-page receipts; 794 verbatim evidence snippets total)
-- Control surfaces: MCP (114), API (75), CLI (74), Agent Skills (60), SDK (31), NLE Plugins (23)
+- Total cataloged tools: 225 (222 with verified official-page receipts; 819 verbatim evidence snippets total)
+- Control surfaces: MCP (116), API (76), CLI (74), Agent Skills (61), SDK (31), NLE Plugins (23)
 - NLE export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid): 36
 - Open-source (OSS): 102
-- Confirmed free tier: 148
-- Bilingual Simplified Chinese tool pages (/zh/tools/{slug}): 151
+- Confirmed free tier: 154
+- Bilingual Simplified Chinese tool pages (/zh/tools/{slug}): 157
 
 ## Official Integrations, MCP & Dynamic Badge API
 
@@ -28,21 +28,21 @@
   - Editors where you type what you want ("cut the ums", "make it vertical", "tighten the intro") and the AI applies the edit to a real timeline or transcript you can still adjust by hand.
 - **Agent-native video editors** (25 tools) — https://framestack.tools/category/agent-native-editors (ZH: https://framestack.tools/zh/category/agent-native-editors)
   - Editors built so that an AI agent — Claude Code, Codex, Cursor, ChatGPT — can read and change the timeline directly, usually over MCP, with a human-visible editor for review.
-- **Video editing MCP servers** (86 tools) — https://framestack.tools/category/mcp-servers (ZH: https://framestack.tools/zh/category/mcp-servers)
+- **Video editing MCP servers** (88 tools) — https://framestack.tools/category/mcp-servers (ZH: https://framestack.tools/zh/category/mcp-servers)
   - MCP servers that let an AI agent operate Premiere Pro, DaVinci Resolve, CapCut, FFmpeg or a cloud editing API through typed tool calls.
-- **Video skills for Claude Code, Codex & Cursor** (46 tools) — https://framestack.tools/category/agent-skills (ZH: https://framestack.tools/zh/category/agent-skills)
+- **Video skills for Claude Code, Codex & Cursor** (47 tools) — https://framestack.tools/category/agent-skills (ZH: https://framestack.tools/zh/category/agent-skills)
   - Installable skills and CLI toolkits that teach a coding agent to transcribe, cut, caption and render footage on your machine.
 - **Programmatic video frameworks** (22 tools) — https://framestack.tools/category/code-frameworks (ZH: https://framestack.tools/zh/category/code-frameworks)
   - Libraries where the video is code — React, HTML, TypeScript, Python or JSON — which makes them the natural output format for an agent that writes software.
-- **Video editing APIs & SDKs** (40 tools) — https://framestack.tools/category/video-apis (ZH: https://framestack.tools/zh/category/video-apis)
+- **Video editing APIs & SDKs** (41 tools) — https://framestack.tools/category/video-apis (ZH: https://framestack.tools/zh/category/video-apis)
   - Cloud render APIs, embeddable editor SDKs and video-understanding APIs that a backend or agent can call to build edits at scale.
 - **AI assistants for Premiere, Resolve & Final Cut** (25 tools) — https://framestack.tools/category/nle-plugins (ZH: https://framestack.tools/zh/category/nle-plugins)
   - Plugins, panels and companion apps that automate work inside a professional NLE — silence cuts, multicam, captions, selects — or hand an AI rough cut back as XML.
-- **Silence & filler removal / automated rough cut** (13 tools) — https://framestack.tools/category/silence-cutters (ZH: https://framestack.tools/zh/category/silence-cutters)
+- **Silence & filler removal / automated rough cut** (14 tools) — https://framestack.tools/category/silence-cutters (ZH: https://framestack.tools/zh/category/silence-cutters)
   - Tools that detect silences, filler words and bad takes and produce a jump-cut rough edit in seconds, often as an editable NLE timeline.
-- **Auto captions, clipping & reframe** (40 tools) — https://framestack.tools/category/captions-shorts (ZH: https://framestack.tools/zh/category/captions-shorts)
+- **Auto captions, clipping & reframe** (43 tools) — https://framestack.tools/category/captions-shorts (ZH: https://framestack.tools/zh/category/captions-shorts)
   - Autopilot tools that turn a long video, podcast or stream into captioned, reframed vertical clips — many now with APIs and MCP servers for agents.
-- **Prompt-to-video agents (B-roll + voice-over)** (29 tools) — https://framestack.tools/category/prompt-to-video (ZH: https://framestack.tools/zh/category/prompt-to-video)
+- **Prompt-to-video agents (B-roll + voice-over)** (31 tools) — https://framestack.tools/category/prompt-to-video (ZH: https://framestack.tools/zh/category/prompt-to-video)
   - Agents that take a prompt, script, URL or slides and assemble a full edit — scenes, B-roll, voice-over and captions — that you then refine.
 - **Generative video editing (in-shot edits)** (31 tools) — https://framestack.tools/category/generative-edit (ZH: https://framestack.tools/zh/category/generative-edit)
   - Models and apps that change what is inside a shot — remove objects, relight, new angle, extend a clip — from a text prompt, without masks or keyframes.
@@ -90,7 +90,7 @@
 - **LosslessCut vs auto-editor**: https://framestack.tools/compare/losslesscut-vs-auto-editor (LosslessCut: 3 receipts | auto-editor: 8 receipts)
 - **Topaz Video vs CleanPlate AI**: https://framestack.tools/compare/topaz-video-vs-cleanplate-ai (Topaz Video: 2 receipts | CleanPlate AI: 4 receipts)
 
-## Complete Directory of All 219 Tools
+## Complete Directory of All 225 Tools
 
 Sorted by verified evidence receipt count (descending), then alphabetically by tool name.
 
@@ -487,7 +487,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere, resolve | Hosting: plugin
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 32. Captions (Mirage) (`captions`)
+### 32. Callmodels (`callmodels`)
+- FrameStack Profile: https://framestack.tools/tools/callmodels
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/callmodels
+- Official URL: https://callmodels.dev/
+- Alternatives: https://framestack.tools/alternatives/callmodels
+- Live Badge SVG: https://framestack.tools/api/badge/callmodels
+- Summary: Pay-as-you-go AI media hub and hosted OAuth 2.1 MCP server (https://mcp.callmodels.dev/mcp) connecting Claude, ChatGPT, Codex, and Cursor to synced-audio video (Seedance), image, music (Suno), and voice (Seed Audio, IndexTTS) models with no monthly subscription and zero charge on failed runs.
+- Categories: mcp-servers, video-apis, prompt-to-video
+- Evidence Receipts: 5 (verified_at: 2026-12-25)
+- Control Surfaces: mcp, api, app, chat | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud
+- Pricing: credits, usage-based | Free Tier: yes | Open Source: no
+
+### 33. Captions (Mirage) (`captions`)
 - FrameStack Profile: https://framestack.tools/tools/captions
 - Official URL: https://www.captions.ai
 - Alternatives: https://framestack.tools/alternatives/captions
@@ -499,7 +512,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 33. Choppity (`choppity`)
+### 34. Choppity (`choppity`)
 - FrameStack Profile: https://framestack.tools/tools/choppity
 - Official URL: https://www.choppity.com
 - Alternatives: https://framestack.tools/alternatives/choppity
@@ -511,7 +524,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 34. DaVinci Resolve (Neural Engine) (`resolve`)
+### 35. DaVinci Resolve (Neural Engine) (`resolve`)
 - FrameStack Profile: https://framestack.tools/tools/resolve
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/resolve
 - Official URL: https://www.blackmagicdesign.com/products/davinciresolve
@@ -524,7 +537,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: resolve | Hosting: local-desktop
 - Pricing: freemium, one-time | Free Tier: yes | Open Source: no
 
-### 35. Diffio (`diffio`)
+### 36. Diffio (`diffio`)
 - FrameStack Profile: https://framestack.tools/tools/diffio
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/diffio
 - Official URL: https://diffio.ai/api-overview/
@@ -537,7 +550,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: no | Open Source: no
 
-### 36. Exemplary AI (`exemplary-ai`)
+### 37. Exemplary AI (`exemplary-ai`)
 - FrameStack Profile: https://framestack.tools/tools/exemplary-ai
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/exemplary-ai
 - Official URL: https://exemplary.ai/
@@ -550,7 +563,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, subscription | Free Tier: yes | Open Source: no
 
-### 37. FireCut (`firecut`)
+### 38. FireCut (`firecut`)
 - FrameStack Profile: https://framestack.tools/tools/firecut
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/firecut
 - Official URL: https://firecut.ai
@@ -563,7 +576,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere, resolve | Hosting: plugin
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 38. FrameCompose (`framecompose`)
+### 39. FrameCompose (`framecompose`)
 - FrameStack Profile: https://framestack.tools/tools/framecompose
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/framecompose
 - Official URL: https://www.framecompose.com/
@@ -576,7 +589,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, subscription, credits | Free Tier: yes | Open Source: no
 
-### 39. Gling (`gling`)
+### 40. Gling (`gling`)
 - FrameStack Profile: https://framestack.tools/tools/gling
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/gling
 - Official URL: https://www.gling.ai
@@ -589,7 +602,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, xml-premiere, premiere, resolve, fcp | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 40. HeyGen (`heygen`)
+### 41. HeyGen (`heygen`)
 - FrameStack Profile: https://framestack.tools/tools/heygen
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/heygen
 - Official URL: https://www.heygen.com
@@ -602,7 +615,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 41. HyperFrames (`hyperframes`)
+### 42. HyperFrames (`hyperframes`)
 - FrameStack Profile: https://framestack.tools/tools/hyperframes
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/hyperframes
 - Official URL: https://hyperframes.heygen.com
@@ -615,7 +628,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes
 
-### 42. Kling AI (`kling-o1`)
+### 43. Kling AI (`kling-o1`)
 - FrameStack Profile: https://framestack.tools/tools/kling-o1
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/kling-o1
 - Official URL: https://kling.ai
@@ -628,7 +641,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: credits | Free Tier: not verified | Open Source: no
 
-### 43. OpenMontage (`openmontage`)
+### 44. OpenMontage (`openmontage`)
 - FrameStack Profile: https://framestack.tools/tools/openmontage
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/openmontage
 - Official URL: https://github.com/OpenMontageInc/OpenMontage
@@ -641,7 +654,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (AGPL-3.0)
 
-### 44. Pictory (`pictory`)
+### 45. Pictory (`pictory`)
 - FrameStack Profile: https://framestack.tools/tools/pictory
 - Official URL: https://pictory.ai
 - Alternatives: https://framestack.tools/alternatives/pictory
@@ -653,7 +666,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 45. Remotion (`remotion`)
+### 46. Remotion (`remotion`)
 - FrameStack Profile: https://framestack.tools/tools/remotion
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/remotion
 - Official URL: https://www.remotion.dev
@@ -666,7 +679,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host, cloud
 - Pricing: source-available-license | Free Tier: not verified | Open Source: yes
 
-### 46. Riverside (Co-Creator) (`riverside`)
+### 47. Riverside (Co-Creator) (`riverside`)
 - FrameStack Profile: https://framestack.tools/tools/riverside
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/riverside
 - Official URL: https://riverside.com
@@ -679,7 +692,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 47. video-use (`video-use`)
+### 48. urlvideoai (`urlvideoai`)
+- FrameStack Profile: https://framestack.tools/tools/urlvideoai
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/urlvideoai
+- Official URL: https://urlvideoai.com/
+- Alternatives: https://framestack.tools/alternatives/urlvideoai
+- Live Badge SVG: https://framestack.tools/api/badge/urlvideoai
+- Summary: Converts any public website or GitHub repository URL into a 12, 20, or 30-second promo video with editable music and captions or a PNG poster, with built-in MCP support so AI assistants can check credit balance, find saved projects, and generate promo videos from chat.
+- Categories: prompt-to-video, mcp-servers
+- Evidence Receipts: 5 (verified_at: 2026-12-25)
+- Control Surfaces: app, mcp | Autonomy: agentic
+- Exports: mp4, webm | Hosting: cloud
+- Pricing: credits, one-time | Free Tier: yes | Open Source: no
+
+### 49. video-use (`video-use`)
 - FrameStack Profile: https://framestack.tools/tools/video-use
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/video-use
 - Official URL: https://github.com/browser-use/video-use
@@ -692,7 +718,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, edl | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (MIT)
 
-### 48. Vizard (`vizard`)
+### 50. Vizard (`vizard`)
 - FrameStack Profile: https://framestack.tools/tools/vizard
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/vizard
 - Official URL: https://vizard.ai
@@ -705,7 +731,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 49. Adobe Premiere Pro MCP (hetpatel-11) (`premiere-pro-mcp-hetpatel`)
+### 51. Adobe Premiere Pro MCP (hetpatel-11) (`premiere-pro-mcp-hetpatel`)
 - FrameStack Profile: https://framestack.tools/tools/premiere-pro-mcp-hetpatel
 - Official URL: https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP
 - Alternatives: https://framestack.tools/alternatives/premiere-pro-mcp-hetpatel
@@ -717,7 +743,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere | Hosting: local-desktop, plugin
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 50. Banuba Video Editor SDK (`banuba`)
+### 52. Banuba Video Editor SDK (`banuba`)
 - FrameStack Profile: https://framestack.tools/tools/banuba
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/banuba
 - Official URL: https://www.banuba.com/video-editor-sdk
@@ -730,7 +756,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: embedded
 - Pricing: enterprise | Free Tier: not verified | Open Source: no
 
-### 51. Cardboard (`cardboard`)
+### 53. Cardboard (`cardboard`)
 - FrameStack Profile: https://framestack.tools/tools/cardboard
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/cardboard
 - Official URL: https://www.cardboard.ai
@@ -743,7 +769,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, premiere, resolve, fcp | Hosting: cloud, desktop
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 52. CleanPlate AI (`cleanplate-ai`)
+### 54. CleanPlate AI (`cleanplate-ai`)
 - FrameStack Profile: https://framestack.tools/tools/cleanplate-ai
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/cleanplate-ai
 - Official URL: https://cleanplate.valerlabs.com/?lang=en
@@ -756,7 +782,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: resolve | Hosting: local-desktop, plugin
 - Pricing: one-time | Free Tier: yes | Open Source: no
 
-### 53. Cloudinary Video (`cloudinary-video`)
+### 55. Cloudinary Video (`cloudinary-video`)
 - FrameStack Profile: https://framestack.tools/tools/cloudinary-video
 - Official URL: https://cloudinary.com/products/video
 - Alternatives: https://framestack.tools/alternatives/cloudinary-video
@@ -768,7 +794,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: not verified | Free Tier: not verified | Open Source: no
 
-### 54. Clueso (`clueso`)
+### 56. Clueso (`clueso`)
 - FrameStack Profile: https://framestack.tools/tools/clueso
 - Official URL: https://www.clueso.io
 - Alternatives: https://framestack.tools/alternatives/clueso
@@ -780,7 +806,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, subscription, credits, enterprise | Free Tier: yes | Open Source: no
 
-### 55. Concat (`concat`)
+### 57. Concat (`concat`)
 - FrameStack Profile: https://framestack.tools/tools/concat
 - Official URL: https://github.com/jub0t/Concat
 - Alternatives: https://framestack.tools/alternatives/concat
@@ -792,7 +818,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
 
-### 56. Cutback Selects (`cutback`)
+### 58. Cutback Selects (`cutback`)
 - FrameStack Profile: https://framestack.tools/tools/cutback
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/cutback
 - Official URL: https://tryselects.com/
@@ -805,7 +831,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere, resolve, fcp, avid, fcpxml, mp4 | Hosting: cloud, desktop
 - Pricing: freemium, subscription | Free Tier: yes | Open Source: no
 
-### 57. Editframe (`editframe`)
+### 59. Editframe (`editframe`)
 - FrameStack Profile: https://framestack.tools/tools/editframe
 - Official URL: https://www.editframe.com
 - Alternatives: https://framestack.tools/alternatives/editframe
@@ -817,7 +843,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 58. Editly (`editly`)
+### 60. Editly (`editly`)
 - FrameStack Profile: https://framestack.tools/tools/editly
 - Official URL: https://github.com/mifi/editly
 - Alternatives: https://framestack.tools/alternatives/editly
@@ -829,7 +855,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 59. EggAPI (`eggapi`)
+### 61. EggAPI (`eggapi`)
 - FrameStack Profile: https://framestack.tools/tools/eggapi
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/eggapi
 - Official URL: https://eggapi.ai/
@@ -842,7 +868,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based, credits | Free Tier: no | Open Source: no
 
-### 60. FFmpeg MCP (video-creator) (`ffmpeg-mcp`)
+### 62. FFmpeg MCP (video-creator) (`ffmpeg-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/ffmpeg-mcp
 - Official URL: https://github.com/video-creator/ffmpeg-mcp
 - Alternatives: https://framestack.tools/alternatives/ffmpeg-mcp
@@ -854,7 +880,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (MIT)
 
-### 61. Final Cut Pro (`final-cut-pro`)
+### 63. Final Cut Pro (`final-cut-pro`)
 - FrameStack Profile: https://framestack.tools/tools/final-cut-pro
 - Official URL: https://www.apple.com/final-cut-pro/
 - Alternatives: https://framestack.tools/alternatives/final-cut-pro
@@ -866,7 +892,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop
 - Pricing: one-time, subscription | Free Tier: not verified | Open Source: no
 
-### 62. FireRed-OpenStoryline (`firered-openstoryline`)
+### 64. FireRed-OpenStoryline (`firered-openstoryline`)
 - FrameStack Profile: https://framestack.tools/tools/firered-openstoryline
 - Official URL: https://github.com/FireRedTeam/FireRed-OpenStoryline
 - Alternatives: https://framestack.tools/alternatives/firered-openstoryline
@@ -878,7 +904,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 63. Imagera MCP (`imagera-mcp`)
+### 65. Imagera MCP (`imagera-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/imagera-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/imagera-mcp
 - Official URL: https://imagera.ai/mcp
@@ -891,7 +917,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription, credits | Free Tier: not verified | Open Source: no
 
-### 64. MakeMyClip Editor (`makemyclip-editor`)
+### 66. MakeMyClip Editor (`makemyclip-editor`)
 - FrameStack Profile: https://framestack.tools/tools/makemyclip-editor
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/makemyclip-editor
 - Official URL: https://github.com/MakeMyClip/editor
@@ -904,7 +930,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, premiere, resolve, fcp | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 65. Nexrender (`nexrender`)
+### 67. Nexrender (`nexrender`)
 - FrameStack Profile: https://framestack.tools/tools/nexrender
 - Official URL: https://www.nexrender.com
 - Alternatives: https://framestack.tools/alternatives/nexrender
@@ -916,7 +942,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, self-host
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 66. OpenChatCut (`openchatcut`)
+### 68. OpenChatCut (`openchatcut`)
 - FrameStack Profile: https://framestack.tools/tools/openchatcut
 - Official URL: https://github.com/0xsline/OpenChatCut
 - Alternatives: https://framestack.tools/alternatives/openchatcut
@@ -928,7 +954,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, fcpxml, json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
 
-### 67. Pireel (`pireel`)
+### 69. Pireel (`pireel`)
 - FrameStack Profile: https://framestack.tools/tools/pireel
 - Official URL: https://github.com/pireel/pireel
 - Alternatives: https://framestack.tools/alternatives/pireel
@@ -940,7 +966,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
 
-### 68. Pogclip (`pogclip`)
+### 70. Pogclip (`pogclip`)
 - FrameStack Profile: https://framestack.tools/tools/pogclip
 - Official URL: https://pogclip.com/tools/youtube-video-clipper
 - Alternatives: https://framestack.tools/alternatives/pogclip
@@ -952,7 +978,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
 
-### 69. Rendi (`rendi`)
+### 71. Rendi (`rendi`)
 - FrameStack Profile: https://framestack.tools/tools/rendi
 - Official URL: https://www.rendi.dev
 - Alternatives: https://framestack.tools/alternatives/rendi
@@ -964,7 +990,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, gif, webm | Hosting: cloud
 - Pricing: freemium, usage-based | Free Tier: yes | Open Source: no
 
-### 70. Replicate (`replicate`)
+### 72. Replicate (`replicate`)
 - FrameStack Profile: https://framestack.tools/tools/replicate
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/replicate
 - Official URL: https://replicate.com
@@ -977,7 +1003,33 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: yes | Open Source: no
 
-### 71. Submagic (`submagic`)
+### 73. Sekans (`sekans`)
+- FrameStack Profile: https://framestack.tools/tools/sekans
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/sekans
+- Official URL: https://sekansmedia.com/
+- Alternatives: https://framestack.tools/alternatives/sekans
+- Live Badge SVG: https://framestack.tools/api/badge/sekans
+- Summary: Windows 10/11 desktop AI video editor built for long recordings such as streams, gameplay, and podcasts. Automatically removes silences and pauses while keeping every cut restorable in one click, suggests highlights and chapters, adds editable word-by-word captions, and exports watermark-free on the free tier.
+- Categories: silence-cutters, captions-shorts
+- Evidence Receipts: 4 (verified_at: 2026-12-25)
+- Control Surfaces: app | Autonomy: autopilot
+- Exports: mp4 | Hosting: desktop
+- Pricing: freemium, subscription | Free Tier: yes | Open Source: no
+
+### 74. SkillRuns (`skillruns`)
+- FrameStack Profile: https://framestack.tools/tools/skillruns
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/skillruns
+- Official URL: https://skillruns.com/
+- Alternatives: https://framestack.tools/alternatives/skillruns
+- Live Badge SVG: https://framestack.tools/api/badge/skillruns
+- Summary: Directory and live browser workbench for discovering, testing, and benchmarking AI Agent Skills (SKILL.md) for Claude Code, Cursor, Codex, and Antigravity with verified execution replays, raw AI diffs, 46 MIT open-source skills, and Pro cloud runs supporting AI MP4 video rendering.
+- Categories: agent-skills
+- Evidence Receipts: 4 (verified_at: 2026-12-25)
+- Control Surfaces: skill, app | Autonomy: agentic
+- Exports: mp4 | Hosting: cloud, open-source-self-host
+- Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
+
+### 75. Submagic (`submagic`)
 - FrameStack Profile: https://framestack.tools/tools/submagic
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/submagic
 - Official URL: https://www.submagic.co
@@ -990,7 +1042,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 72. VibeFrame (`vibeframe`)
+### 76. VibeFrame (`vibeframe`)
 - FrameStack Profile: https://framestack.tools/tools/vibeframe
 - Official URL: https://github.com/vericontext/vibeframe
 - Alternatives: https://framestack.tools/alternatives/vibeframe
@@ -1002,7 +1054,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: byok | Free Tier: yes | Open Source: no
 
-### 73. VideoDB (`videodb`)
+### 77. VideoDB (`videodb`)
 - FrameStack Profile: https://framestack.tools/tools/videodb
 - Official URL: https://videodb.io
 - Alternatives: https://framestack.tools/alternatives/videodb
@@ -1014,7 +1066,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: not verified | Free Tier: not verified | Open Source: no
 
-### 74. WayinVideo (`wayinvideo`)
+### 78. VoxSave Clip Maker (`voxsave-clip-maker`)
+- FrameStack Profile: https://framestack.tools/tools/voxsave-clip-maker
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/voxsave-clip-maker
+- Official URL: https://en.voxsave.net/clip-maker/
+- Alternatives: https://framestack.tools/alternatives/voxsave-clip-maker
+- Live Badge SVG: https://framestack.tools/api/badge/voxsave-clip-maker
+- Summary: Local-first browser clip maker that turns long-video transcripts or SRT/VTT subtitles into scored Shorts moments with hooks, titles, thumbnail text, and captions. Cuts chosen clips directly in the browser as WebM without uploading your video and exports JSON/TXT clip packs with offline ffmpeg commands.
+- Categories: captions-shorts
+- Evidence Receipts: 4 (verified_at: 2026-12-25)
+- Control Surfaces: app | Autonomy: assist
+- Exports: webm | Hosting: local-desktop, cloud
+- Pricing: freemium | Free Tier: yes | Open Source: no
+
+### 79. WayinVideo (`wayinvideo`)
 - FrameStack Profile: https://framestack.tools/tools/wayinvideo
 - Official URL: https://wayin.ai
 - Alternatives: https://framestack.tools/alternatives/wayinvideo
@@ -1026,7 +1091,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: not verified | Free Tier: not verified | Open Source: no
 
-### 75. WeftCut (`weftcut`)
+### 80. WeftCut (`weftcut`)
 - FrameStack Profile: https://framestack.tools/tools/weftcut
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/weftcut
 - Official URL: https://github.com/WeftCut/WeftCut
@@ -1039,7 +1104,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host, desktop
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 76. ZapCap (`zapcap`)
+### 81. ZapCap (`zapcap`)
 - FrameStack Profile: https://framestack.tools/tools/zapcap
 - Official URL: https://zapcap.ai
 - Alternatives: https://framestack.tools/alternatives/zapcap
@@ -1051,7 +1116,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits | Free Tier: yes | Open Source: no
 
-### 77. After Effects MCP (DaxPerera) (`after-effects-mcp`)
+### 82. After Effects MCP (DaxPerera) (`after-effects-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/after-effects-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/after-effects-mcp
 - Official URL: https://github.com/DaxPerera/after-effects-mcp
@@ -1064,7 +1129,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 78. AgentReel (`agentreel`)
+### 83. AgentReel (`agentreel`)
 - FrameStack Profile: https://framestack.tools/tools/agentreel
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/agentreel
 - Official URL: https://agentreel.ai/
@@ -1077,7 +1142,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, premiere, resolve, fcp | Hosting: cloud, desktop
 - Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
 
-### 79. Alibaba Wan (Wan Video) (`wan-video`)
+### 84. Alibaba Wan (Wan Video) (`wan-video`)
 - FrameStack Profile: https://framestack.tools/tools/wan-video
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/wan-video
 - Official URL: https://wan.video
@@ -1090,7 +1155,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, open-source-self-host
 - Pricing: freemium, credits, free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 80. AnimGen (`animgen`)
+### 85. AnimGen (`animgen`)
 - FrameStack Profile: https://framestack.tools/tools/animgen
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/animgen
 - Official URL: https://animgen.com/developers
@@ -1103,7 +1168,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, webm, gif | Hosting: cloud
 - Pricing: credits, subscription | Free Tier: no | Open Source: no
 
-### 81. AutoClip (`autoclip`)
+### 86. AutoClip (`autoclip`)
 - FrameStack Profile: https://framestack.tools/tools/autoclip
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/autoclip
 - Official URL: https://github.com/zhouxiaoka/autoclip
@@ -1116,7 +1181,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 82. Autopod (`autopod`)
+### 87. Autopod (`autopod`)
 - FrameStack Profile: https://framestack.tools/tools/autopod
 - Official URL: https://www.autopod.fm
 - Alternatives: https://framestack.tools/alternatives/autopod
@@ -1128,7 +1193,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere | Hosting: plugin
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 83. AVE Online (`ave-online`)
+### 88. AVE Online (`ave-online`)
 - FrameStack Profile: https://framestack.tools/tools/ave-online
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/ave-online
 - Official URL: https://www.aivideoeditor.app/online-video-editor/
@@ -1141,7 +1206,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, desktop
 - Pricing: freemium, subscription, one-time | Free Tier: yes | Open Source: no
 
-### 84. BibiGPT MCP & Skill (`bibigpt-skill`)
+### 89. BibiGPT MCP & Skill (`bibigpt-skill`)
 - FrameStack Profile: https://framestack.tools/tools/bibigpt-skill
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/bibigpt-skill
 - Official URL: https://github.com/JimmyLv/bibigpt-skill
@@ -1154,7 +1219,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: cloud, local-desktop, open-source-self-host
 - Pricing: free-oss, freemium | Free Tier: yes | Open Source: yes (MIT)
 
-### 85. CapCut (`capcut`)
+### 90. CapCut (`capcut`)
 - FrameStack Profile: https://framestack.tools/tools/capcut
 - Official URL: https://www.capcut.com
 - Alternatives: https://framestack.tools/alternatives/capcut
@@ -1166,7 +1231,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, desktop
 - Pricing: freemium | Free Tier: not verified | Open Source: no
 
-### 86. CartCut (`cartcut`)
+### 91. CartCut (`cartcut`)
 - FrameStack Profile: https://framestack.tools/tools/cartcut
 - Official URL: https://github.com/cartesiancs/cartcut
 - Alternatives: https://framestack.tools/alternatives/cartcut
@@ -1178,7 +1243,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 87. ChatCut Agent Plugin & MCP (`chatcut-agent-plugin`)
+### 92. ChatCut Agent Plugin & MCP (`chatcut-agent-plugin`)
 - FrameStack Profile: https://framestack.tools/tools/chatcut-agent-plugin
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/chatcut-agent-plugin
 - Official URL: https://github.com/ChatCut-Inc/agent-plugin
@@ -1191,7 +1256,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, open-source-self-host
 - Pricing: free-oss, freemium | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 88. Claude Animated Shorts (`claude-animated-shorts`)
+### 93. Claude Animated Shorts (`claude-animated-shorts`)
 - FrameStack Profile: https://framestack.tools/tools/claude-animated-shorts
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-animated-shorts
 - Official URL: https://github.com/mromidev/claude-animated-shorts
@@ -1204,7 +1269,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 89. Claude Code Video Toolkit (`claude-code-video-toolkit`)
+### 94. Claude Code Video Toolkit (`claude-code-video-toolkit`)
 - FrameStack Profile: https://framestack.tools/tools/claude-code-video-toolkit
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-code-video-toolkit
 - Official URL: https://github.com/digitalsamba/agent-video-toolkit
@@ -1217,7 +1282,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 90. Claude Remotion Skill (`claude-remotion-skill`)
+### 95. Claude Remotion Skill (`claude-remotion-skill`)
 - FrameStack Profile: https://framestack.tools/tools/claude-remotion-skill
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-remotion-skill
 - Official URL: https://github.com/haidrrrry/claude-remotion-skill
@@ -1230,7 +1295,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 91. claude-motion-design (`claude-motion-design`)
+### 96. claude-motion-design (`claude-motion-design`)
 - FrameStack Profile: https://framestack.tools/tools/claude-motion-design
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-motion-design
 - Official URL: https://github.com/howseen-ai/claude-motion-design
@@ -1243,7 +1308,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 92. claude-shorts (`claude-shorts`)
+### 97. claude-shorts (`claude-shorts`)
 - FrameStack Profile: https://framestack.tools/tools/claude-shorts
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/claude-shorts
 - Official URL: https://github.com/AgriciDaniel/claude-shorts
@@ -1256,7 +1321,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 93. code-video-showcase (`code-video-showcase`)
+### 98. code-video-showcase (`code-video-showcase`)
 - FrameStack Profile: https://framestack.tools/tools/code-video-showcase
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/code-video-showcase
 - Official URL: https://github.com/Moessif/code-video-showcase
@@ -1269,7 +1334,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 94. ComeCut (`comecut`)
+### 99. ComeCut (`comecut`)
 - FrameStack Profile: https://framestack.tools/tools/comecut
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/comecut
 - Official URL: https://github.com/juntaosun/ComeCut
@@ -1282,7 +1347,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
 
-### 95. ComfyUI (`comfyui-mcp`)
+### 100. ComfyUI (`comfyui-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/comfyui-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/comfyui-mcp
 - Official URL: https://comfy.org
@@ -1295,7 +1360,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host, cloud
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (GPL-3.0)
 
-### 96. ComfyUI Agent Kit (`comfyui-agent-kit`)
+### 101. ComfyUI Agent Kit (`comfyui-agent-kit`)
 - FrameStack Profile: https://framestack.tools/tools/comfyui-agent-kit
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/comfyui-agent-kit
 - Official URL: https://github.com/SlavaSexton/ComfyUI-Agent-Kit
@@ -1308,7 +1373,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 97. ComfyUI Control Plane MCP (`artokun-comfyui-mcp`)
+### 102. ComfyUI Control Plane MCP (`artokun-comfyui-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/artokun-comfyui-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/artokun-comfyui-mcp
 - Official URL: https://github.com/artokun/comfyui-mcp
@@ -1321,7 +1386,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 98. ContentSkills (Blotato) (`contentskills`)
+### 103. ContentSkills (Blotato) (`contentskills`)
 - FrameStack Profile: https://framestack.tools/tools/contentskills
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/contentskills
 - Official URL: https://github.com/blotato/contentskills
@@ -1334,7 +1399,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 99. cutcli (`cutcli`)
+### 104. cutcli (`cutcli`)
 - FrameStack Profile: https://framestack.tools/tools/cutcli
 - Official URL: https://github.com/xuliang2024/cutcli-cookbook
 - Alternatives: https://framestack.tools/alternatives/cutcli
@@ -1346,7 +1411,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: capcut-draft, mp4 | Hosting: local-desktop, cloud
 - Pricing: free-oss | Free Tier: not verified | Open Source: no
 
-### 100. DaVinci Resolve AI Bridge MCP (`davinci-resolve-ai-bridge-mcp`)
+### 105. DaVinci Resolve AI Bridge MCP (`davinci-resolve-ai-bridge-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/davinci-resolve-ai-bridge-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/davinci-resolve-ai-bridge-mcp
 - Official URL: https://github.com/flamexnreal/davinci-resolve-ai-bridge-mcp
@@ -1359,7 +1424,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: resolve | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 101. Director (VideoDB) (`director-videodb`)
+### 106. Director (VideoDB) (`director-videodb`)
 - FrameStack Profile: https://framestack.tools/tools/director-videodb
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/director-videodb
 - Official URL: https://github.com/video-db/Director
@@ -1372,7 +1437,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 102. EasyClippers (`easyclippers`)
+### 107. EasyClippers (`easyclippers`)
 - FrameStack Profile: https://framestack.tools/tools/easyclippers
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/easyclippers
 - Official URL: https://easyclippers.com/
@@ -1385,7 +1450,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, subscription | Free Tier: yes | Open Source: no
 
-### 103. ElevenLabs (`elevenlabs`)
+### 108. ElevenLabs (`elevenlabs`)
 - FrameStack Profile: https://framestack.tools/tools/elevenlabs
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/elevenlabs
 - Official URL: https://elevenlabs.io
@@ -1398,7 +1463,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: freemium, credits, usage-based | Free Tier: yes | Open Source: no
 
-### 104. Explainer Video Skill (`explainer-video-skill`)
+### 109. Explainer Video Skill (`explainer-video-skill`)
 - FrameStack Profile: https://framestack.tools/tools/explainer-video-skill
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/explainer-video-skill
 - Official URL: https://github.com/doorlessai/explainer-video
@@ -1411,7 +1476,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 105. FableCut (`fablecut`)
+### 110. FableCut (`fablecut`)
 - FrameStack Profile: https://framestack.tools/tools/fablecut
 - Official URL: https://github.com/ronak-create/FableCut
 - Alternatives: https://framestack.tools/alternatives/fablecut
@@ -1423,7 +1488,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 106. fcp-mcp-server (`fcp-mcp-server`)
+### 111. fcp-mcp-server (`fcp-mcp-server`)
 - FrameStack Profile: https://framestack.tools/tools/fcp-mcp-server
 - Official URL: https://github.com/DareDev256/fcp-mcp-server
 - Alternatives: https://framestack.tools/alternatives/fcp-mcp-server
@@ -1435,7 +1500,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: fcpxml, fcp | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 107. ffmpeg-skill (`ffmpeg-skill`)
+### 112. ffmpeg-skill (`ffmpeg-skill`)
 - FrameStack Profile: https://framestack.tools/tools/ffmpeg-skill
 - Official URL: https://github.com/kajisho5/ffmpeg-skill
 - Alternatives: https://framestack.tools/alternatives/ffmpeg-skill
@@ -1447,7 +1512,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 108. genmedia-mcp (`genmedia-mcp`)
+### 113. genmedia-mcp (`genmedia-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/genmedia-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/genmedia-mcp
 - Official URL: https://github.com/Hikhakk/genmedia-mcp
@@ -1460,7 +1525,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, cloud, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 109. gflow (Google Flow MCP) (`gflow-cli`)
+### 114. gflow (Google Flow MCP) (`gflow-cli`)
 - FrameStack Profile: https://framestack.tools/tools/gflow-cli
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/gflow-cli
 - Official URL: https://github.com/ffroliva/gflow-cli
@@ -1473,7 +1538,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 110. ghost-editor (`ghost-editor`)
+### 115. ghost-editor (`ghost-editor`)
 - FrameStack Profile: https://framestack.tools/tools/ghost-editor
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/ghost-editor
 - Official URL: https://github.com/kurbaitaev/ghost-editor
@@ -1486,7 +1551,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 111. Kapwing (`kapwing`)
+### 116. Kapwing (`kapwing`)
 - FrameStack Profile: https://framestack.tools/tools/kapwing
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/kapwing
 - Official URL: https://www.kapwing.com
@@ -1499,7 +1564,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, gif | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 112. Kopi Video (`kopi-video`)
+### 117. Kopi Video (`kopi-video`)
 - FrameStack Profile: https://framestack.tools/tools/kopi-video
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/kopi-video
 - Official URL: https://kopi.video/
@@ -1512,7 +1577,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits | Free Tier: yes | Open Source: no
 
-### 113. LosslessCut (`losslesscut`)
+### 118. LosslessCut (`losslesscut`)
 - FrameStack Profile: https://framestack.tools/tools/losslesscut
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/losslesscut
 - Official URL: https://github.com/mifi/lossless-cut
@@ -1525,7 +1590,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, webm, edl | Hosting: local-desktop, desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (GPL-2.0)
 
-### 114. LTX-Video (Lightricks) (`ltx-video`)
+### 119. LTX-Video (Lightricks) (`ltx-video`)
 - FrameStack Profile: https://framestack.tools/tools/ltx-video
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/ltx-video
 - Official URL: https://github.com/Lightricks/LTX-Video
@@ -1538,7 +1603,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 115. Manim Community (`manim`)
+### 120. Manim Community (`manim`)
 - FrameStack Profile: https://framestack.tools/tools/manim
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/manim
 - Official URL: https://www.manim.community
@@ -1551,7 +1616,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, gif, webm | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 116. Manim Skill (`manim-skill`)
+### 121. Manim Skill (`manim-skill`)
 - FrameStack Profile: https://framestack.tools/tools/manim-skill
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/manim-skill
 - Official URL: https://github.com/adithya-s-k/manim_skill
@@ -1564,7 +1629,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 117. mcp-aftereffects (TypeScript) (`mcp-aftereffects`)
+### 122. mcp-aftereffects (TypeScript) (`mcp-aftereffects`)
 - FrameStack Profile: https://framestack.tools/tools/mcp-aftereffects
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-aftereffects
 - Official URL: https://github.com/kumoproductions/mcp-aftereffects
@@ -1577,7 +1642,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 118. mcp-video-analyzer (`mcp-video-analyzer`)
+### 123. mcp-video-analyzer (`mcp-video-analyzer`)
 - FrameStack Profile: https://framestack.tools/tools/mcp-video-analyzer
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-video-analyzer
 - Official URL: https://github.com/guimatheus92/mcp-video-analyzer
@@ -1590,7 +1655,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 119. mcp-youtube-transcript (jkawamoto) (`mcp-youtube-transcript`)
+### 124. mcp-youtube-transcript (jkawamoto) (`mcp-youtube-transcript`)
 - FrameStack Profile: https://framestack.tools/tools/mcp-youtube-transcript
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-youtube-transcript
 - Official URL: https://github.com/jkawamoto/mcp-youtube-transcript
@@ -1603,7 +1668,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 120. MiniMax MCP (`minimax-mcp`)
+### 125. MiniMax MCP (`minimax-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/minimax-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/minimax-mcp
 - Official URL: https://github.com/MiniMax-AI/MiniMax-MCP
@@ -1616,7 +1681,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, cloud, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 121. MoneyPrinterTurbo (`moneyprinter-turbo`)
+### 126. MoneyPrinterTurbo (`moneyprinter-turbo`)
 - FrameStack Profile: https://framestack.tools/tools/moneyprinter-turbo
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/moneyprinter-turbo
 - Official URL: https://github.com/harry0703/MoneyPrinterTurbo
@@ -1629,7 +1694,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 122. Motion Skills (iArt) (`motion-skills`)
+### 127. Motion Skills (iArt) (`motion-skills`)
 - FrameStack Profile: https://framestack.tools/tools/motion-skills
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/motion-skills
 - Official URL: https://github.com/iart-ai/motion-skills
@@ -1642,7 +1707,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 123. MoviePy (`moviepy`)
+### 128. MoviePy (`moviepy`)
 - FrameStack Profile: https://framestack.tools/tools/moviepy
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/moviepy
 - Official URL: https://zulko.github.io/moviepy/
@@ -1655,7 +1720,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, webm | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes
 
-### 124. Mux (@mux/mcp) (`mux-mcp`)
+### 129. Mux (@mux/mcp) (`mux-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/mux-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/mux-mcp
 - Official URL: https://www.mux.com
@@ -1668,7 +1733,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, usage-based | Free Tier: yes | Open Source: no
 
-### 125. Nitro Clips (`nitro-clips`)
+### 130. Nitro Clips (`nitro-clips`)
 - FrameStack Profile: https://framestack.tools/tools/nitro-clips
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/nitro-clips
 - Official URL: https://nitroclips.io/
@@ -1681,7 +1746,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
 
-### 126. OBS MCP Server (`obs-mcp`)
+### 131. OBS MCP Server (`obs-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/obs-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/obs-mcp
 - Official URL: https://github.com/royshil/obs-mcp
@@ -1694,7 +1759,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (GPL-2.0)
 
-### 127. Oh My Cassette (`oh-my-cassette`)
+### 132. Oh My Cassette (`oh-my-cassette`)
 - FrameStack Profile: https://framestack.tools/tools/oh-my-cassette
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/oh-my-cassette
 - Official URL: https://github.com/Cassette-Editor/oh-my-cassette
@@ -1707,7 +1772,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 128. OpenCreator (formerly KrillinAI) (`opencreator`)
+### 133. OpenCreator (formerly KrillinAI) (`opencreator`)
 - FrameStack Profile: https://framestack.tools/tools/opencreator
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/opencreator
 - Official URL: https://github.com/krillinai/OpenCreator
@@ -1720,7 +1785,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 129. OpenMotion (`openmotion`)
+### 134. OpenMotion (`openmotion`)
 - FrameStack Profile: https://framestack.tools/tools/openmotion
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/openmotion
 - Official URL: https://github.com/nexu-io/openmotion
@@ -1733,7 +1798,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, local-desktop, open-source-self-host
 - Pricing: free-oss, freemium | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 130. OpenShorts (`openshorts`)
+### 135. OpenShorts (`openshorts`)
 - FrameStack Profile: https://framestack.tools/tools/openshorts
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/openshorts
 - Official URL: https://github.com/mutonby/openshorts
@@ -1746,7 +1811,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host, cloud
 - Pricing: free-oss, freemium | Free Tier: yes | Open Source: yes (MIT)
 
-### 131. OpenVFX (`openvfx`)
+### 136. OpenVFX (`openvfx`)
 - FrameStack Profile: https://framestack.tools/tools/openvfx
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/openvfx
 - Official URL: https://openvfx.ai/
@@ -1759,7 +1824,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: open-source-self-host, cloud
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Zlib)
 
-### 132. Palmier Pro (`palmier`)
+### 137. Palmier Pro (`palmier`)
 - FrameStack Profile: https://framestack.tools/tools/palmier
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/palmier
 - Official URL: https://github.com/palmier-io/palmier-pro
@@ -1772,7 +1837,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host, desktop
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (GPL-3.0)
 
-### 133. PiAPI MCP Server (`piapi-mcp-server`)
+### 138. PiAPI MCP Server (`piapi-mcp-server`)
 - FrameStack Profile: https://framestack.tools/tools/piapi-mcp-server
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/piapi-mcp-server
 - Official URL: https://github.com/apinetwork/piapi-mcp-server
@@ -1785,7 +1850,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 134. Pika (`pika`)
+### 139. Pika (`pika`)
 - FrameStack Profile: https://framestack.tools/tools/pika
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/pika
 - Official URL: https://pika.art
@@ -1798,7 +1863,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription, credits | Free Tier: yes | Open Source: no
 
-### 135. PixVerse AI (`pixverse`)
+### 140. PixVerse AI (`pixverse`)
 - FrameStack Profile: https://framestack.tools/tools/pixverse
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/pixverse
 - Official URL: https://pixverse.ai/en
@@ -1811,7 +1876,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, subscription, credits | Free Tier: yes | Open Source: no
 
-### 136. podcli (`podcli`)
+### 141. podcli (`podcli`)
 - FrameStack Profile: https://framestack.tools/tools/podcli
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/podcli
 - Official URL: https://github.com/nmbrthirteen/podcli
@@ -1824,7 +1889,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (AGPL-3.0)
 
-### 137. Product Launch Motion (`product-launch-motion`)
+### 142. Product Launch Motion (`product-launch-motion`)
 - FrameStack Profile: https://framestack.tools/tools/product-launch-motion
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/product-launch-motion
 - Official URL: https://github.com/AbubakrChan/product-launch-motion
@@ -1837,7 +1902,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 138. Quickture (`quickture`)
+### 143. Quickture (`quickture`)
 - FrameStack Profile: https://framestack.tools/tools/quickture
 - Official URL: https://www.quickture.com
 - Alternatives: https://framestack.tools/alternatives/quickture
@@ -1849,7 +1914,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: premiere, avid | Hosting: plugin
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 139. Reelpeat (`reelpeat`)
+### 144. Reelpeat (`reelpeat`)
 - FrameStack Profile: https://framestack.tools/tools/reelpeat
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/reelpeat
 - Official URL: https://www.reelpeat.com/
@@ -1862,7 +1927,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: credits | Free Tier: not verified | Open Source: no
 
-### 140. Resolve Claude MCP (`resolve-claude-mcp`)
+### 145. Resolve Claude MCP (`resolve-claude-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/resolve-claude-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/resolve-claude-mcp
 - Official URL: https://github.com/barckley75/resolve-claude-mcp
@@ -1875,7 +1940,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: resolve | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 141. Revid AI (`revid`)
+### 146. Revid AI (`revid`)
 - FrameStack Profile: https://framestack.tools/tools/revid
 - Official URL: https://www.revid.ai
 - Alternatives: https://framestack.tools/alternatives/revid
@@ -1887,7 +1952,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription, credits | Free Tier: not verified | Open Source: no
 
-### 142. Revideo (`revideo`)
+### 147. Revideo (`revideo`)
 - FrameStack Profile: https://framestack.tools/tools/revideo
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/revideo
 - Official URL: https://github.com/midrender/revideo
@@ -1900,7 +1965,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (MIT)
 
-### 143. Scenario Agent Skills (`scenario-skills`)
+### 148. Scenario Agent Skills (`scenario-skills`)
 - FrameStack Profile: https://framestack.tools/tools/scenario-skills
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/scenario-skills
 - Official URL: https://github.com/scenario-labs/skills
@@ -1913,7 +1978,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 144. Scenario for Blender MCP (`scenario-blender-mcp`)
+### 149. Scenario for Blender MCP (`scenario-blender-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/scenario-blender-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/scenario-blender-mcp
 - Official URL: https://github.com/scenario-labs/blender-plugin
@@ -1926,7 +1991,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, plugin, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (GPL-3.0)
 
-### 145. Seedance 2.0 Prompt Skill (`seedance2-skill`)
+### 150. Seedance 2.0 Prompt Skill (`seedance2-skill`)
 - FrameStack Profile: https://framestack.tools/tools/seedance2-skill
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/seedance2-skill
 - Official URL: https://github.com/dexhunter/seedance2-skill
@@ -1939,7 +2004,20 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 146. Shorts Studio Skills (`shorts-studio-skills`)
+### 151. Short.now (`short-now`)
+- FrameStack Profile: https://framestack.tools/tools/short-now
+- FrameStack Profile (ZH): https://framestack.tools/zh/tools/short-now
+- Official URL: https://short.now/
+- Alternatives: https://framestack.tools/alternatives/short-now
+- Live Badge SVG: https://framestack.tools/api/badge/short-now
+- Summary: AI clip maker that turns long YouTube videos and podcasts into captioned 9:16 vertical Shorts automatically. Paste a link or upload footage to detect highlight moments, generate captions, and export watermark-free clips on the free tier (3 free videos upfront, then 1 per week).
+- Categories: captions-shorts
+- Evidence Receipts: 3 (verified_at: 2026-12-25)
+- Control Surfaces: app | Autonomy: autopilot
+- Exports: mp4 | Hosting: cloud
+- Pricing: freemium, subscription | Free Tier: yes | Open Source: no
+
+### 152. Shorts Studio Skills (`shorts-studio-skills`)
 - FrameStack Profile: https://framestack.tools/tools/shorts-studio-skills
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/shorts-studio-skills
 - Official URL: https://github.com/fahniazz/shorts-studio-skills
@@ -1952,7 +2030,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 147. Shotcut MCP (`shotcut-mcp`)
+### 153. Shotcut MCP (`shotcut-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/shotcut-mcp
 - Official URL: https://github.com/matrodrigs/shotcut-mcp
 - Alternatives: https://framestack.tools/alternatives/shotcut-mcp
@@ -1964,7 +2042,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: shotcut, mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 148. Shuffle (`shuffle`)
+### 154. Shuffle (`shuffle`)
 - FrameStack Profile: https://framestack.tools/tools/shuffle
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/shuffle
 - Official URL: https://www.textshuffle.com/
@@ -1977,7 +2055,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits, subscription | Free Tier: no | Open Source: no
 
-### 149. Siu (`siu`)
+### 155. Siu (`siu`)
 - FrameStack Profile: https://framestack.tools/tools/siu
 - Official URL: https://siu.siuwork.com/en/
 - Alternatives: https://framestack.tools/alternatives/siu
@@ -1989,7 +2067,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, xml-premiere | Hosting: desktop
 - Pricing: one-time, freemium | Free Tier: yes | Open Source: no
 
-### 150. Sonicmatch MCP (`sonic-match-mcp`)
+### 156. Sonicmatch MCP (`sonic-match-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/sonic-match-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/sonic-match-mcp
 - Official URL: https://github.com/js713-lab/sonic-match-mcp
@@ -2002,7 +2080,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 151. SpliceKit (`splicekit`)
+### 157. SpliceKit (`splicekit`)
 - FrameStack Profile: https://framestack.tools/tools/splicekit
 - Official URL: https://github.com/elliotttate/SpliceKit
 - Alternatives: https://framestack.tools/alternatives/splicekit
@@ -2014,7 +2092,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: fcp | Hosting: local-desktop, plugin
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 152. Stickman Video Director (`stickman-video-director`)
+### 158. Stickman Video Director (`stickman-video-director`)
 - FrameStack Profile: https://framestack.tools/tools/stickman-video-director
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/stickman-video-director
 - Official URL: https://github.com/doorlessai/stickman-video-director
@@ -2027,7 +2105,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 153. Sum Video to Text Converter (`sum-video-to-text`)
+### 159. Sum Video to Text Converter (`sum-video-to-text`)
 - FrameStack Profile: https://framestack.tools/tools/sum-video-to-text
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/sum-video-to-text
 - Official URL: https://sumtranscribe.com/video-to-text
@@ -2040,7 +2118,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: cloud
 - Pricing: freemium, subscription | Free Tier: yes | Open Source: no
 
-### 154. Swiftia (`swiftia`)
+### 160. Swiftia (`swiftia`)
 - FrameStack Profile: https://framestack.tools/tools/swiftia
 - Official URL: https://swiftia.io
 - Alternatives: https://framestack.tools/alternatives/swiftia
@@ -2052,7 +2130,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: not verified | Free Tier: not verified | Open Source: no
 
-### 155. Sync (sync. labs) (`sync-labs`)
+### 161. Sync (sync. labs) (`sync-labs`)
 - FrameStack Profile: https://framestack.tools/tools/sync-labs
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/sync-labs
 - Official URL: https://sync.so
@@ -2065,7 +2143,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4, premiere, resolve | Hosting: cloud, plugin
 - Pricing: usage-based, subscription | Free Tier: not verified | Open Source: no
 
-### 156. Tesseract (Mirage) (`tesseract-mirage`)
+### 162. Tesseract (Mirage) (`tesseract-mirage`)
 - FrameStack Profile: https://framestack.tools/tools/tesseract-mirage
 - Official URL: https://github.com/mirage-hq/Tesseract
 - Alternatives: https://framestack.tools/alternatives/tesseract-mirage
@@ -2077,7 +2155,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop
 - Pricing: free-oss | Free Tier: not verified | Open Source: no
 
-### 157. Transloadit (`transloadit`)
+### 163. Transloadit (`transloadit`)
 - FrameStack Profile: https://framestack.tools/tools/transloadit
 - Official URL: https://transloadit.com
 - Alternatives: https://framestack.tools/alternatives/transloadit
@@ -2089,7 +2167,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, usage-based | Free Tier: yes | Open Source: no
 
-### 158. Tuoyuan AI Plugin (`tuoyuan-ai-plugin`)
+### 164. Tuoyuan AI Plugin (`tuoyuan-ai-plugin`)
 - FrameStack Profile: https://framestack.tools/tools/tuoyuan-ai-plugin
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/tuoyuan-ai-plugin
 - Official URL: https://tuoyuanai.com/guides/agent-plugin
@@ -2102,7 +2180,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: free-oss, usage-based | Free Tier: not verified | Open Source: yes (MIT)
 
-### 159. unofficial-davinci-mcp (`unofficial-davinci-mcp`)
+### 165. unofficial-davinci-mcp (`unofficial-davinci-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/unofficial-davinci-mcp
 - Official URL: https://github.com/wassermanproductions/unofficial-davinci-mcp
 - Alternatives: https://framestack.tools/alternatives/unofficial-davinci-mcp
@@ -2114,7 +2192,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: fcpxml, resolve | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 160. Velorn (`velorn`)
+### 166. Velorn (`velorn`)
 - FrameStack Profile: https://framestack.tools/tools/velorn
 - Official URL: https://github.com/VelornLabs/velorn
 - Alternatives: https://framestack.tools/alternatives/velorn
@@ -2126,7 +2204,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (GPL-3.0)
 
-### 161. video-shotcraft (`video-shotcraft`)
+### 167. video-shotcraft (`video-shotcraft`)
 - FrameStack Profile: https://framestack.tools/tools/video-shotcraft
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/video-shotcraft
 - Official URL: https://github.com/Vincentwei1021/video-shotcraft
@@ -2139,7 +2217,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 162. VideoLingo (`videolingo`)
+### 168. VideoLingo (`videolingo`)
 - FrameStack Profile: https://framestack.tools/tools/videolingo
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/videolingo
 - Official URL: https://github.com/Huanshere/VideoLingo
@@ -2152,7 +2230,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 163. VideoVenture (`videoventure`)
+### 169. VideoVenture (`videoventure`)
 - FrameStack Profile: https://framestack.tools/tools/videoventure
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/videoventure
 - Official URL: https://www.videoventure.ai/
@@ -2165,7 +2243,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
 
-### 164. Vidu AI (`vidu`)
+### 170. Vidu AI (`vidu`)
 - FrameStack Profile: https://framestack.tools/tools/vidu
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/vidu
 - Official URL: https://www.vidu.com
@@ -2178,7 +2256,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, subscription, credits | Free Tier: yes | Open Source: no
 
-### 165. Visla (`visla`)
+### 171. Visla (`visla`)
 - FrameStack Profile: https://framestack.tools/tools/visla
 - Official URL: https://www.visla.us
 - Alternatives: https://framestack.tools/alternatives/visla
@@ -2190,7 +2268,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 166. Vox Director (`vox-director`)
+### 172. Vox Director (`vox-director`)
 - FrameStack Profile: https://framestack.tools/tools/vox-director
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/vox-director
 - Official URL: https://github.com/Alisa0808/vox-director
@@ -2203,7 +2281,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 167. WaveSpeedAI (`wavespeed-ai`)
+### 173. WaveSpeedAI (`wavespeed-ai`)
 - FrameStack Profile: https://framestack.tools/tools/wavespeed-ai
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/wavespeed-ai
 - Official URL: https://wavespeed.ai
@@ -2216,7 +2294,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud, desktop
 - Pricing: usage-based, freemium | Free Tier: yes | Open Source: no
 
-### 168. WhisperX (`whisperx`)
+### 174. WhisperX (`whisperx`)
 - FrameStack Profile: https://framestack.tools/tools/whisperx
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/whisperx
 - Official URL: https://github.com/m-bain/whisperX
@@ -2229,7 +2307,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (BSD-2-Clause)
 
-### 169. Wisecut (`wisecut`)
+### 175. Wisecut (`wisecut`)
 - FrameStack Profile: https://framestack.tools/tools/wisecut
 - Official URL: https://www.wisecut.ai
 - Alternatives: https://framestack.tools/alternatives/wisecut
@@ -2241,7 +2319,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 170. WM AI Editor (`wm-ai-editor`)
+### 176. WM AI Editor (`wm-ai-editor`)
 - FrameStack Profile: https://framestack.tools/tools/wm-ai-editor
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/wm-ai-editor
 - Official URL: https://wemaide.com/products/wm-ai-editor
@@ -2254,7 +2332,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, desktop
 - Pricing: one-time | Free Tier: no | Open Source: no
 
-### 171. YouTube Clipper Skill (`youtube-clipper-skill`)
+### 177. YouTube Clipper Skill (`youtube-clipper-skill`)
 - FrameStack Profile: https://framestack.tools/tools/youtube-clipper-skill
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/youtube-clipper-skill
 - Official URL: https://github.com/op7418/Youtube-clipper-skill
@@ -2267,7 +2345,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 172. yutu (YouTube MCP & CLI) (`yutu`)
+### 178. yutu (YouTube MCP & CLI) (`yutu`)
 - FrameStack Profile: https://framestack.tools/tools/yutu
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/yutu
 - Official URL: https://github.com/eat-pray-ai/yutu
@@ -2280,7 +2358,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 173. 24fps (`24fps`)
+### 179. 24fps (`24fps`)
 - FrameStack Profile: https://framestack.tools/tools/24fps
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/24fps
 - Official URL: https://24fps.dev
@@ -2293,7 +2371,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: freemium | Free Tier: not verified | Open Source: no
 
-### 174. AI Video Expander (`ai-video-expander`)
+### 180. AI Video Expander (`ai-video-expander`)
 - FrameStack Profile: https://framestack.tools/tools/ai-video-expander
 - Official URL: https://aivideoexpander.net/
 - Alternatives: https://framestack.tools/alternatives/ai-video-expander
@@ -2305,7 +2383,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits | Free Tier: no | Open Source: no
 
-### 175. anything2explainer (`anything2explainer`)
+### 181. anything2explainer (`anything2explainer`)
 - FrameStack Profile: https://framestack.tools/tools/anything2explainer
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/anything2explainer
 - Official URL: https://github.com/Vincentwei1021/anything2explainer
@@ -2318,7 +2396,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes
 
-### 176. Blender MCP (`mcp-for-blender`)
+### 182. Blender MCP (`mcp-for-blender`)
 - FrameStack Profile: https://framestack.tools/tools/mcp-for-blender
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-for-blender
 - Official URL: https://github.com/ahujasid/mcp-for-blender
@@ -2331,7 +2409,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host, local-desktop
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 177. capcut-ai-editor (SmartCut) (`capcut-ai-editor`)
+### 183. capcut-ai-editor (SmartCut) (`capcut-ai-editor`)
 - FrameStack Profile: https://framestack.tools/tools/capcut-ai-editor
 - Official URL: https://github.com/mrbuslov/capcut-ai-editor
 - Alternatives: https://framestack.tools/alternatives/capcut-ai-editor
@@ -2343,7 +2421,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: capcut-draft | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 178. fal.ai (`fal-ai`)
+### 184. fal.ai (`fal-ai`)
 - FrameStack Profile: https://framestack.tools/tools/fal-ai
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/fal-ai
 - Official URL: https://fal.ai
@@ -2356,7 +2434,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 179. FirstCut Studio (`firstcut-studio`)
+### 185. FirstCut Studio (`firstcut-studio`)
 - FrameStack Profile: https://framestack.tools/tools/firstcut-studio
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/firstcut-studio
 - Official URL: https://firstcutstudio.xyz/
@@ -2369,7 +2447,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits | Free Tier: yes | Open Source: no
 
-### 180. Google Veo (3.1 & Flow) (`google-veo`)
+### 186. Google Veo (3.1 & Flow) (`google-veo`)
 - FrameStack Profile: https://framestack.tools/tools/google-veo
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/google-veo
 - Official URL: https://deepmind.google/models/veo/
@@ -2382,7 +2460,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 181. HappyWan Model (`happywan-model`)
+### 187. HappyWan Model (`happywan-model`)
 - FrameStack Profile: https://framestack.tools/tools/happywan-model
 - Official URL: https://happywanmodel.com/
 - Alternatives: https://framestack.tools/alternatives/happywan-model
@@ -2394,7 +2472,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits | Free Tier: no | Open Source: no
 
-### 182. Hedra (`hedra`)
+### 188. Hedra (`hedra`)
 - FrameStack Profile: https://framestack.tools/tools/hedra
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/hedra
 - Official URL: https://www.hedra.com
@@ -2407,7 +2485,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits | Free Tier: yes | Open Source: no
 
-### 183. Herk Edit Kit (`herk-edit-kit`)
+### 189. Herk Edit Kit (`herk-edit-kit`)
 - FrameStack Profile: https://framestack.tools/tools/herk-edit-kit
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/herk-edit-kit
 - Official URL: https://github.com/nateherkai/herk-edit-kit
@@ -2420,7 +2498,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes
 
-### 184. Imagivid (`imagivid`)
+### 190. Imagivid (`imagivid`)
 - FrameStack Profile: https://framestack.tools/tools/imagivid
 - Official URL: https://imagivid.com/
 - Alternatives: https://framestack.tools/alternatives/imagivid
@@ -2432,7 +2510,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits | Free Tier: no | Open Source: no
 
-### 185. invideo AI (`invideo`)
+### 191. invideo AI (`invideo`)
 - FrameStack Profile: https://framestack.tools/tools/invideo
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/invideo
 - Official URL: https://invideo.io
@@ -2445,7 +2523,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 186. JianYing MCP (`jianying-mcp`)
+### 192. JianYing MCP (`jianying-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/jianying-mcp
 - Official URL: https://github.com/hey-jian-wei/jianying-mcp
 - Alternatives: https://framestack.tools/alternatives/jianying-mcp
@@ -2457,7 +2535,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: capcut-draft | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (Apache-2.0)
 
-### 187. LTX Studio (`ltx-studio`)
+### 193. LTX Studio (`ltx-studio`)
 - FrameStack Profile: https://framestack.tools/tools/ltx-studio
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/ltx-studio
 - Official URL: https://ltx.io/studio
@@ -2470,7 +2548,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 188. Luma AI (Dream Machine & Ray) (`luma-ray`)
+### 194. Luma AI (Dream Machine & Ray) (`luma-ray`)
 - FrameStack Profile: https://framestack.tools/tools/luma-ray
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/luma-ray
 - Official URL: https://lumalabs.ai
@@ -2483,7 +2561,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits, usage-based | Free Tier: yes | Open Source: no
 
-### 189. LyricFast (`lyricfast`)
+### 195. LyricFast (`lyricfast`)
 - FrameStack Profile: https://framestack.tools/tools/lyricfast
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/lyricfast
 - Official URL: https://lyricfast.com/
@@ -2496,7 +2574,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits, subscription | Free Tier: yes | Open Source: no
 
-### 190. Manim MCP (`manim-mcp`)
+### 196. Manim MCP (`manim-mcp`)
 - FrameStack Profile: https://framestack.tools/tools/manim-mcp
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/manim-mcp
 - Official URL: https://github.com/paulnegz/manim-mcp
@@ -2509,7 +2587,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: open-source-self-host, local-desktop
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 191. mcp-kdenlive (`mcp-kdenlive`)
+### 197. mcp-kdenlive (`mcp-kdenlive`)
 - FrameStack Profile: https://framestack.tools/tools/mcp-kdenlive
 - Official URL: https://github.com/D-Ogi/mcp-kdenlive
 - Alternatives: https://framestack.tools/alternatives/mcp-kdenlive
@@ -2521,7 +2599,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: no
 
-### 192. Microsoft Clipchamp (`clipchamp`)
+### 198. Microsoft Clipchamp (`clipchamp`)
 - FrameStack Profile: https://framestack.tools/tools/clipchamp
 - Official URL: https://clipchamp.com/en/
 - Alternatives: https://framestack.tools/alternatives/clipchamp
@@ -2533,7 +2611,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: freemium, subscription | Free Tier: yes | Open Source: no
 
-### 193. MiniMax Hailuo AI (`hailuo-ai`)
+### 199. MiniMax Hailuo AI (`hailuo-ai`)
 - FrameStack Profile: https://framestack.tools/tools/hailuo-ai
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/hailuo-ai
 - Official URL: https://hailuoai.video
@@ -2546,7 +2624,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits, usage-based | Free Tier: not verified | Open Source: no
 
-### 194. Motion Canvas (`motion-canvas`)
+### 200. Motion Canvas (`motion-canvas`)
 - FrameStack Profile: https://framestack.tools/tools/motion-canvas
 - Official URL: https://motioncanvas.io
 - Alternatives: https://framestack.tools/alternatives/motion-canvas
@@ -2558,7 +2636,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: not verified | Open Source: yes (MIT)
 
-### 195. OpenCut (`opencut`)
+### 201. OpenCut (`opencut`)
 - FrameStack Profile: https://framestack.tools/tools/opencut
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/opencut
 - Official URL: https://github.com/OpenCut-app/OpenCut
@@ -2571,7 +2649,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 196. Plainly (`plainly`)
+### 202. Plainly (`plainly`)
 - FrameStack Profile: https://framestack.tools/tools/plainly
 - Official URL: https://www.plainlyvideos.com
 - Alternatives: https://framestack.tools/alternatives/plainly
@@ -2583,7 +2661,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 197. quso.ai (vidyo.ai) (`quso`)
+### 203. quso.ai (vidyo.ai) (`quso`)
 - FrameStack Profile: https://framestack.tools/tools/quso
 - Official URL: https://quso.ai
 - Alternatives: https://framestack.tools/alternatives/quso
@@ -2595,7 +2673,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: yes | Open Source: no
 
-### 198. SceneMixer (`scenemixer`)
+### 204. SceneMixer (`scenemixer`)
 - FrameStack Profile: https://framestack.tools/tools/scenemixer
 - Official URL: https://scenemixer.com/
 - Alternatives: https://framestack.tools/alternatives/scenemixer
@@ -2607,7 +2685,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits | Free Tier: not verified | Open Source: no
 
-### 199. Social Charm (`social-charm`)
+### 205. Social Charm (`social-charm`)
 - FrameStack Profile: https://framestack.tools/tools/social-charm
 - Official URL: https://socialcharm.io/use-cases/video-podcast-to-clips
 - Alternatives: https://framestack.tools/alternatives/social-charm
@@ -2619,7 +2697,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium | Free Tier: yes | Open Source: no
 
-### 200. Synthesia (`synthesia`)
+### 206. Synthesia (`synthesia`)
 - FrameStack Profile: https://framestack.tools/tools/synthesia
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/synthesia
 - Official URL: https://www.synthesia.io
@@ -2632,7 +2710,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, subscription, enterprise | Free Tier: yes | Open Source: no
 
-### 201. Tago Movie (`tago-movie`)
+### 207. Tago Movie (`tago-movie`)
 - FrameStack Profile: https://framestack.tools/tools/tago-movie
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/tago-movie
 - Official URL: https://tago.movie/
@@ -2645,7 +2723,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: credits | Free Tier: not verified | Open Source: no
 
-### 202. Tencent HunyuanVideo (`hunyuan-video`)
+### 208. Tencent HunyuanVideo (`hunyuan-video`)
 - FrameStack Profile: https://framestack.tools/tools/hunyuan-video
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/hunyuan-video
 - Official URL: https://github.com/Tencent-Hunyuan/HunyuanVideo
@@ -2658,7 +2736,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes
 
-### 203. Topaz Video (`topaz-video`)
+### 209. Topaz Video (`topaz-video`)
 - FrameStack Profile: https://framestack.tools/tools/topaz-video
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/topaz-video
 - Official URL: https://www.topazlabs.com/topaz-video
@@ -2671,7 +2749,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: desktop, local-desktop, plugin
 - Pricing: subscription, one-time | Free Tier: not verified | Open Source: no
 
-### 204. TweenSlopVideo (`tweenslopvideo`)
+### 210. TweenSlopVideo (`tweenslopvideo`)
 - FrameStack Profile: https://framestack.tools/tools/tweenslopvideo
 - Official URL: https://tweenslopvideo.com/
 - Alternatives: https://framestack.tools/alternatives/tweenslopvideo
@@ -2683,7 +2761,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits | Free Tier: no | Open Source: no
 
-### 205. Twelve Labs (`twelvelabs`)
+### 211. Twelve Labs (`twelvelabs`)
 - FrameStack Profile: https://framestack.tools/tools/twelvelabs
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/twelvelabs
 - Official URL: https://www.twelvelabs.io
@@ -2696,7 +2774,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: usage-based | Free Tier: yes | Open Source: no
 
-### 206. UseLipSync (`uselipsync`)
+### 212. UseLipSync (`uselipsync`)
 - FrameStack Profile: https://framestack.tools/tools/uselipsync
 - Official URL: https://uselipsync.com/
 - Alternatives: https://framestack.tools/alternatives/uselipsync
@@ -2708,7 +2786,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: credits | Free Tier: not verified | Open Source: no
 
-### 207. VEED (`veed`)
+### 213. VEED (`veed`)
 - FrameStack Profile: https://framestack.tools/tools/veed
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/veed
 - Official URL: https://www.veed.io
@@ -2721,7 +2799,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 208. Video Delivery Brief (`video-delivery-brief`)
+### 214. Video Delivery Brief (`video-delivery-brief`)
 - FrameStack Profile: https://framestack.tools/tools/video-delivery-brief
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/video-delivery-brief
 - Official URL: https://github.com/Joshua-Stapleton/video-delivery-brief
@@ -2734,7 +2812,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop
 - Pricing: source-available-license | Free Tier: yes | Open Source: no
 
-### 209. video-talkcraft (`video-talkcraft`)
+### 215. video-talkcraft (`video-talkcraft`)
 - FrameStack Profile: https://framestack.tools/tools/video-talkcraft
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/video-talkcraft
 - Official URL: https://github.com/Vincentwei1021/video-talkcraft
@@ -2747,7 +2825,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes
 
-### 210. Vimezzo Studio (`vimezzo-studio`)
+### 216. Vimezzo Studio (`vimezzo-studio`)
 - FrameStack Profile: https://framestack.tools/tools/vimezzo-studio
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/vimezzo-studio
 - Official URL: https://vimezzo.com/en-us
@@ -2760,7 +2838,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, desktop
 - Pricing: one-time | Free Tier: no | Open Source: no
 
-### 211. ViNano AI (`vinano-ai`)
+### 217. ViNano AI (`vinano-ai`)
 - FrameStack Profile: https://framestack.tools/tools/vinano-ai
 - Official URL: https://vinano.ai/
 - Alternatives: https://framestack.tools/alternatives/vinano-ai
@@ -2772,7 +2850,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: freemium, credits | Free Tier: yes | Open Source: no
 
-### 212. Vlog Auto Edit skill (`vlog-auto-edit-skill`)
+### 218. Vlog Auto Edit skill (`vlog-auto-edit-skill`)
 - FrameStack Profile: https://framestack.tools/tools/vlog-auto-edit-skill
 - Official URL: https://github.com/znyupup/ai-video-editing-skill
 - Alternatives: https://framestack.tools/alternatives/vlog-auto-edit-skill
@@ -2784,7 +2862,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss, byok | Free Tier: yes | Open Source: yes (MIT)
 
-### 213. YouTube MCP Server (`youtube-mcp-server`)
+### 219. YouTube MCP Server (`youtube-mcp-server`)
 - FrameStack Profile: https://framestack.tools/tools/youtube-mcp-server
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/youtube-mcp-server
 - Official URL: https://github.com/ZubeidHendricks/youtube-mcp-server
@@ -2797,7 +2875,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 214. YouTube Transcript MCP (kimtaeyoon83) (`mcp-server-youtube-transcript`)
+### 220. YouTube Transcript MCP (kimtaeyoon83) (`mcp-server-youtube-transcript`)
 - FrameStack Profile: https://framestack.tools/tools/mcp-server-youtube-transcript
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/mcp-server-youtube-transcript
 - Official URL: https://github.com/kimtaeyoon83/mcp-server-youtube-transcript
@@ -2810,7 +2888,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: json | Hosting: local-desktop, open-source-self-host
 - Pricing: free-oss | Free Tier: yes | Open Source: yes (MIT)
 
-### 215. Adobe Firefly Video Editor (`firefly-video`)
+### 221. Adobe Firefly Video Editor (`firefly-video`)
 - FrameStack Profile: https://framestack.tools/tools/firefly-video
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/firefly-video
 - Official URL: https://www.adobe.com/products/firefly/features/ai-video-editor.html
@@ -2823,7 +2901,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: subscription, credits | Free Tier: not verified | Open Source: no
 
-### 216. ByteDance Seedance (`seedance`)
+### 222. ByteDance Seedance (`seedance`)
 - FrameStack Profile: https://framestack.tools/tools/seedance
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/seedance
 - Official URL: https://seed.bytedance.com/en/seedance
@@ -2836,7 +2914,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: mp4 | Hosting: cloud
 - Pricing: usage-based | Free Tier: not verified | Open Source: no
 
-### 217. Mosaic (`mosaic`)
+### 223. Mosaic (`mosaic`)
 - FrameStack Profile: https://framestack.tools/tools/mosaic
 - Official URL: https://mosaic.so
 - Alternatives: https://framestack.tools/alternatives/mosaic
@@ -2848,7 +2926,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 218. Munch (`munch`)
+### 224. Munch (`munch`)
 - FrameStack Profile: https://framestack.tools/tools/munch
 - FrameStack Profile (ZH): https://framestack.tools/zh/tools/munch
 - Official URL: https://www.munchstudio.com
@@ -2861,7 +2939,7 @@ Sorted by verified evidence receipt count (descending), then alphabetically by t
 - Exports: not verified | Hosting: cloud
 - Pricing: subscription | Free Tier: not verified | Open Source: no
 
-### 219. Video Jungle (`video-jungle`)
+### 225. Video Jungle (`video-jungle`)
 - FrameStack Profile: https://framestack.tools/tools/video-jungle
 - Official URL: https://www.video-jungle.com
 - Alternatives: https://framestack.tools/alternatives/video-jungle
