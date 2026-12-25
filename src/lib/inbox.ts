@@ -249,10 +249,16 @@ export async function saveInboxRecord(record: InboxRecord): Promise<InboxSave> {
   }
 
   const wroteFile = !wroteBlob ? await writeRecord(record) : false;
-  const shouldNotifyEmail = record.kind === "newsletter" || record.tier === "free";
-  const sentEmail = shouldNotifyEmail && (!wroteFile && !wroteWebhook) ? await sendInboxEmail(record) : false;
 
-  if ((wroteBlob || sentEmail) && record.kind === "listing" && record.tier === "free") {
+  // Resend 100/day Free Quota Shield:
+  // When durable storage (Vercel Blob / file / webhook) succeeded, NEVER spend Resend emails
+  // on free submissions or newsletter signups — reserve 100% of Resend quota for paying Stripe buyers.
+  const hasDurableStorage = wroteBlob || wroteFile || wroteWebhook;
+  const shouldFallbackToEmail = !hasDurableStorage && (record.kind === "newsletter" || record.tier === "free");
+  const sentEmail = shouldFallbackToEmail ? await sendInboxEmail(record) : false;
+
+  // Never send submitter ack emails via Resend for free tier when Blob stored cleanly (0 emails spent).
+  if (!wroteBlob && sentEmail && record.kind === "listing" && record.tier !== "free") {
     await sendSubmitterAckEmail(record);
   }
 

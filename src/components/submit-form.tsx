@@ -1,9 +1,9 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { ArrowRight, Check, ExternalLink, Loader2, Mail, ShieldCheck, Sparkles, Zap } from "lucide-react";
-import { useState } from "react";
-import { applyForListing } from "@/app/actions/submissions";
+import { ArrowRight, Check, ExternalLink, Link2, Loader2, Mail, RefreshCw, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { useEffect, useState } from "react";
+import { applyForListing, type ActionErrorCode } from "@/app/actions/submissions";
 import { CopyButton } from "@/components/copy-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +20,13 @@ import { cn } from "@/lib/utils";
 
 const fieldClass =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
+const BACKLINK_TEXT_HTML =
+  '<a href="https://framestack.tools" target="_blank" rel="noopener">Listed on FrameStack</a>';
+const BACKLINK_BADGE_HTML =
+  '<a href="https://framestack.tools" target="_blank" rel="noopener"><img src="https://framestack.tools/badges/listed-on-framestack-dark.svg" alt="Listed on FrameStack" width="180" height="48" /></a>';
+
+type FreeSubmissionPayload = Parameters<typeof applyForListing>[0];
 
 type SubmitTier = "free" | "instant-skip" | "launch-geo-pack" | "launch-surge-bundle";
 
@@ -46,7 +53,15 @@ export function SubmitForm({
   const zh = locale === "zh";
   const p = localePrefix(locale);
   const [tier, setTier] = useState<SubmitTier>("free");
+  const [formToken, setFormToken] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<ActionErrorCode | null>(null);
+  const [backlinkGate, setBacklinkGate] = useState<{
+    message: string;
+    detail?: string;
+    brief: SubmittedBrief;
+    payload: FreeSubmissionPayload;
+  } | null>(null);
   const [pending, setPending] = useState(false);
   const [otoPending, setOtoPending] = useState<PlanId | null>(null);
   const [checkoutFallback, setCheckoutFallback] = useState<
@@ -58,6 +73,19 @@ export function SubmitForm({
     summaryText?: string;
     brief: SubmittedBrief;
   } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/form-token", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { token?: string } | null) => {
+        if (!cancelled && data?.token) setFormToken(data.token);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const tierOptions: Array<{
     id: SubmitTier;
@@ -71,13 +99,13 @@ export function SubmitForm({
   }> = [
     {
       id: "free",
-      badge: zh ? "标准通道" : "Standard",
+      badge: zh ? "免费 · 需首页回链" : "Free · Backlink-Gated",
       title: zh ? "免费收录" : "Free Listing",
       price: "$0",
-      sub: zh ? "按月批次审核" : "Monthly batch review",
+      sub: zh ? "需挂 Dofollow 徽章/链接" : "Requires homepage badge",
       points: zh
-        ? ["基础英文档案", "rel=\"nofollow ugc\" 外链", "标准广告支持页面"]
-        : ["Basic English card", "rel=\"nofollow ugc\" link", "Standard ad-supported page"],
+        ? ["提交前需在官网首页添加 FrameStack Dofollow 链接/徽章", "按周批次人工核验 · 基础英文档案", "rel=\"nofollow ugc\" 外链 · 含展示广告"]
+        : ["Requires dofollow 'Listed on FrameStack' link/badge on homepage", "Batch editorial review · Basic English card", "rel=\"nofollow ugc\" link · Ad-supported page"],
     },
     {
       id: "instant-skip",
@@ -148,12 +176,68 @@ export function SubmitForm({
     setCheckoutFallback(res);
   }
 
+  async function runFreeSubmission(payload: FreeSubmissionPayload, brief: SubmittedBrief) {
+    setPending(true);
+    setError(null);
+    setErrorCode(null);
+    setBacklinkGate(null);
+    const result = await applyForListing({
+      ...payload,
+      formToken: formToken || payload.formToken,
+    });
+    setPending(false);
+    if (!result.ok) {
+      if (result.code === "BACKLINK_REQUIRED") {
+        setBacklinkGate({
+          message: result.error,
+          detail: result.detail,
+          brief,
+          payload,
+        });
+        track("submit_backlink_gate_hit", { locale });
+        return;
+      }
+      setError(result.error);
+      setErrorCode(result.code ?? null);
+      return;
+    }
+
+    const enrichedBrief: SubmittedBrief = { ...brief, submissionId: result.id };
+
+    if (result.stored === "mailto-fallback") {
+      const lines = [
+        `Tool: ${payload.name}`,
+        `Website: ${payload.website}`,
+        `Hub: ${payload.category}`,
+        payload.pricingUrl ? `Pricing URL: ${payload.pricingUrl}` : null,
+        payload.demoUrl ? `Demo URL: ${payload.demoUrl}` : null,
+        payload.controlSurface?.length ? `Control surface: ${payload.controlSurface.join(", ")}` : null,
+        payload.exports?.length ? `Exports: ${payload.exports.join(", ")}` : null,
+        payload.hosting?.length ? `Hosting: ${payload.hosting.join(", ")}` : null,
+        payload.pricingModel ? `Pricing model: ${payload.pricingModel}` : null,
+        `Free tier: ${payload.freeTier}`,
+        `Contact email: ${payload.email}`,
+        "",
+        `Pitch: ${payload.pitch}`,
+      ].filter((line): line is string => line !== null);
+      const body = lines.join("\n");
+      const subject = zh ? `FrameStack 工具收录提交：${payload.name}` : `FrameStack listing submission: ${payload.name}`;
+      const mailto = `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setDone({ fallback: true, mailto, summaryText: body, brief: enrichedBrief });
+      return;
+    }
+
+    setDone({ fallback: false, brief: enrichedBrief });
+  }
+
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+    setErrorCode(null);
+    setBacklinkGate(null);
     setCheckoutFallback(null);
     const form = new FormData(event.currentTarget);
-    const payload = {
+    const payload: FreeSubmissionPayload = {
       name: String(form.get("name") ?? "").trim(),
       website: String(form.get("website") ?? "").trim(),
       category: String(form.get("category") ?? "").trim(),
@@ -167,14 +251,16 @@ export function SubmitForm({
       pitch: String(form.get("pitch") ?? "").trim(),
       email: String(form.get("email") ?? "").trim(),
       tier: "free",
+      companyFax: String(form.get("companyFax") ?? ""),
+      formToken,
     };
 
     const brief: SubmittedBrief = {
       name: payload.name,
       website: payload.website,
       category: payload.category,
-      pricingUrl: payload.pricingUrl,
-      demoUrl: payload.demoUrl,
+      pricingUrl: payload.pricingUrl ?? "",
+      demoUrl: payload.demoUrl ?? "",
       pitch: payload.pitch,
       email: payload.email,
     };
@@ -207,41 +293,8 @@ export function SubmitForm({
       return;
     }
 
-    // Free tier -> store submission via existing Server Action
-    setPending(true);
-    const result = await applyForListing(payload);
-    setPending(false);
-    if (!result.ok) {
-      setError(result.error);
-      return;
-    }
-
-    const enrichedBrief: SubmittedBrief = { ...brief, submissionId: result.id };
-
-    if (result.stored === "mailto-fallback") {
-      const lines = [
-        `Tool: ${payload.name}`,
-        `Website: ${payload.website}`,
-        `Hub: ${payload.category}`,
-        payload.pricingUrl ? `Pricing URL: ${payload.pricingUrl}` : null,
-        payload.demoUrl ? `Demo URL: ${payload.demoUrl}` : null,
-        payload.controlSurface.length ? `Control surface: ${payload.controlSurface.join(", ")}` : null,
-        payload.exports.length ? `Exports: ${payload.exports.join(", ")}` : null,
-        payload.hosting.length ? `Hosting: ${payload.hosting.join(", ")}` : null,
-        payload.pricingModel ? `Pricing model: ${payload.pricingModel}` : null,
-        `Free tier: ${payload.freeTier}`,
-        `Contact email: ${payload.email}`,
-        "",
-        `Pitch: ${payload.pitch}`,
-      ].filter((line): line is string => line !== null);
-      const body = lines.join("\n");
-      const subject = zh ? `FrameStack 工具收录提交：${payload.name}` : `FrameStack listing submission: ${payload.name}`;
-      const mailto = `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setDone({ fallback: true, mailto, summaryText: body, brief: enrichedBrief });
-      return;
-    }
-
-    setDone({ fallback: false, brief: enrichedBrief });
+    // Free tier -> backlink-gated Server Action with anti-bot shields
+    await runFreeSubmission(payload, brief);
   }
 
   // Post-submit screen (BOTH stored & mailto-fallback show the 1-Click OTO Funnel with zero re-typing!)
@@ -488,7 +541,17 @@ export function SubmitForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-6">
+    <form onSubmit={onSubmit} className="relative flex flex-col gap-6">
+      {/* Anti-bot honeypot field — off-screen and unreachable via keyboard */}
+      <input
+        type="text"
+        name="companyFax"
+        defaultValue=""
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
       {/* Interactive 4-Tier Selector */}
       <fieldset id="tiers" className="flex scroll-mt-24 flex-col gap-3">
         <legend className="text-sm font-semibold text-foreground">
@@ -557,6 +620,67 @@ export function SubmitForm({
           })}
         </div>
       </fieldset>
+
+      {/* Backlink-Gated Free Notice & Copyable HTML Snippets (shown before submit on Free tier) */}
+      {tier === "free" ? (
+        <section
+          aria-label={zh ? "免费队列回链要求" : "Free queue backlink requirement"}
+          className="flex flex-col gap-3 rounded-2xl border border-primary/35 bg-surface-1/85 p-4 text-xs sm:p-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+              <Link2 className="size-3.5" aria-hidden />
+              {zh ? "免费队列反垃圾校验 · 提交前请添加首页回链" : "Backlink-Gated Free Queue · Add Homepage Link Before Submit"}
+            </p>
+            <button
+              type="button"
+              onClick={() => setTier("instant-skip")}
+              className="font-mono text-xs font-semibold text-primary underline underline-offset-4 hover:text-foreground"
+            >
+              {zh ? "不想挂徽章？改用 $9 5 分钟直通 →" : "Skip the badge — $9 Instant Skip-Queue →"}
+            </button>
+          </div>
+          <p className="leading-relaxed text-muted-foreground">
+            {zh
+              ? "为拦截自动化垃圾站点，免费队列会在提交时自动核验你的官网首页是否包含指向 https://framestack.tools 的 dofollow 链接（不可含 rel=\"nofollow\"）。复制下方任一代码粘贴至官网页脚即可："
+              : "To keep AI wrapper spam bots out, the $0 free queue automatically checks your homepage for a dofollow link to https://framestack.tools (no rel=\"nofollow\"). Paste either snippet below into your site footer:"}
+          </p>
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="flex flex-col gap-2 rounded-xl border border-border/70 bg-background/70 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold text-foreground/90">
+                  {zh ? "选项 A · 纯文字链接 HTML" : "Option A · Text Link HTML"}
+                </span>
+                <CopyButton
+                  text={BACKLINK_TEXT_HTML}
+                  label={zh ? "复制 HTML" : "Copy HTML"}
+                  copiedLabel={zh ? "已复制" : "Copied"}
+                  className="rounded-full"
+                />
+              </div>
+              <pre className="overflow-x-auto rounded-lg bg-surface-1 px-2.5 py-2 font-mono text-[11px] text-foreground/85">
+                {BACKLINK_TEXT_HTML}
+              </pre>
+            </div>
+            <div className="flex flex-col gap-2 rounded-xl border border-border/70 bg-background/70 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold text-foreground/90">
+                  {zh ? "选项 B · 暗色 SVG 徽章 HTML" : "Option B · Dark SVG Badge HTML"}
+                </span>
+                <CopyButton
+                  text={BACKLINK_BADGE_HTML}
+                  label={zh ? "复制徽章 HTML" : "Copy Badge HTML"}
+                  copiedLabel={zh ? "已复制" : "Copied"}
+                  className="rounded-full"
+                />
+              </div>
+              <pre className="overflow-x-auto rounded-lg bg-surface-1 px-2.5 py-2 font-mono text-[11px] text-foreground/85">
+                {BACKLINK_BADGE_HTML}
+              </pre>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-2">
@@ -660,10 +784,117 @@ export function SubmitForm({
         {zh ? "勾选的属性将根据官网原文逐项审核，确认后才标记为已核验。" : "Every attribute you select is checked against official pages before it appears as verified."}
       </p>
 
+      {backlinkGate ? (
+        <section
+          role="alert"
+          aria-label={zh ? "免费队列需要首页回链或一键跳过" : "Backlink required for free queue"}
+          className="flex flex-col gap-4 rounded-2xl border border-primary/60 bg-[linear-gradient(180deg,hsl(36_28%_13%),hsl(30_21%_11%))] p-5 text-sm shadow-[0_18px_46px_-28px_hsl(40_79%_35%)]"
+        >
+          <div className="space-y-1">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              {zh ? "未检测到官网 Dofollow 回链" : "Homepage Dofollow Link Not Detected"}
+            </p>
+            <p className="font-medium text-foreground">{backlinkGate.message}</p>
+            {backlinkGate.detail ? (
+              <p className="font-mono text-xs text-muted-foreground">{backlinkGate.detail}</p>
+            ) : null}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <CopyButton
+              text={BACKLINK_BADGE_HTML}
+              label={zh ? "复制徽章 HTML" : "Copy Badge HTML"}
+              copiedLabel={zh ? "已复制" : "Copied"}
+              className="rounded-full"
+            />
+            <CopyButton
+              text={BACKLINK_TEXT_HTML}
+              label={zh ? "复制纯文字链接" : "Copy Text Link"}
+              copiedLabel={zh ? "已复制" : "Copied"}
+              className="rounded-full"
+            />
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => runFreeSubmission(backlinkGate.payload, backlinkGate.brief)}
+              className="btn-secondary min-h-9 rounded-full px-4 text-xs disabled:opacity-60"
+            >
+              <RefreshCw className={cn("size-3.5", pending && "animate-spin")} aria-hidden />
+              {zh ? "重新核验免费提交" : "Retry Free Verification"}
+            </button>
+          </div>
+
+          <div className="grid gap-2.5 border-t border-border/60 pt-3.5 sm:grid-cols-2">
+            <button
+              type="button"
+              disabled={otoPending !== null}
+              onClick={() => triggerOneClickCheckout("instant-skip", backlinkGate.brief, false)}
+              className="btn-primary min-h-11 w-full rounded-full px-4 text-xs font-semibold disabled:opacity-60"
+            >
+              {otoPending === "instant-skip" ? (
+                <>
+                  <Loader2 className="size-3.5 animate-spin" aria-hidden />
+                  {zh ? "正在跳转 Stripe…" : "Opening Stripe…"}
+                </>
+              ) : (
+                <>
+                  <Zap className="size-3.5 shrink-0" aria-hidden />
+                  <span>
+                    {zh
+                      ? "跳过徽章 — 5 分钟极速上线 + 永久 Dofollow ($9)"
+                      : "Skip badge — Go live in <5 min + Permanent Dofollow ($9)"}
+                  </span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              disabled={otoPending !== null}
+              onClick={() => triggerOneClickCheckout("launch-geo-pack", backlinkGate.brief, false)}
+              className="btn-secondary min-h-11 w-full rounded-full border-primary/55 px-4 text-xs font-semibold hover:border-primary disabled:opacity-60"
+            >
+              {otoPending === "launch-geo-pack" ? (
+                <>
+                  <Loader2 className="size-3.5 animate-spin" aria-hidden />
+                  {zh ? "正在跳转 Stripe…" : "Opening Stripe…"}
+                </>
+              ) : (
+                <>
+                  <Sparkles className="size-3.5 shrink-0 text-primary" aria-hidden />
+                  <span>
+                    {zh
+                      ? "22 语种 GEO + MCP + 永久无广告增长包 ($49)"
+                      : "22-Language GEO + MCP + Ad-Free Launch Pack ($49)"}
+                  </span>
+                </>
+              )}
+            </button>
+          </div>
+        </section>
+      ) : null}
+
       {error ? (
-        <p className="text-sm text-destructive" role="alert">
-          {error}
-        </p>
+        <div className="flex flex-col gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">
+          <p>{error}</p>
+          {errorCode === "RATE_LIMITED" ? (
+            <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setTier("instant-skip");
+                  setError(null);
+                  setErrorCode(null);
+                }}
+                className="text-primary underline underline-offset-4"
+              >
+                {zh ? "改用 $9 5 分钟直通 →" : "Use $9 Instant Skip-Queue →"}
+              </button>
+              <a href={`${p}/sponsor#agency-5-pack`} className="text-primary underline underline-offset-4">
+                {zh ? "查看 $179 工作室 5 席包 →" : "See $179 Agency 5-Pack →"}
+              </a>
+            </div>
+          ) : null}
+        </div>
       ) : null}
 
       {checkoutFallback ? (

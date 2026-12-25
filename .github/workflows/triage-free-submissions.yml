@@ -4,8 +4,6 @@ on:
   schedule:
     # Weekly full free-queue batch (Monday 07:00 UTC)
     - cron: "0 7 * * 1"
-    # Daily fast-lane check for badge-holding free submissions (13:00 UTC)
-    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       badge_only:
