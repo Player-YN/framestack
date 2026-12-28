@@ -2,7 +2,7 @@ import { SponsorWithFaq } from "@/components/views/sponsor-with-faq";
 import { buildHreflangMap } from "@/lib/i18n-indexation";
 import { pageMetadata } from "@/lib/metadata";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata = pageMetadata({
   title: "Promote & Launch Your AI Video Tool ($19–$299)",

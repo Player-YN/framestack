@@ -17,4 +17,4 @@ export default function HomePage() {
 }
 
 /** Static + ISR: hourly refresh keeps sponsor windows current. */
-export const revalidate = 3600;
+export const revalidate = 86400;

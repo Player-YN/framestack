@@ -1,7 +1,7 @@
 import { PricingWithFaq } from "@/components/views/pricing-with-faq";
 import { pageMetadata } from "@/lib/metadata";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata = pageMetadata({
   title: "Pro Catalog Dataset & Local MCP Pack",

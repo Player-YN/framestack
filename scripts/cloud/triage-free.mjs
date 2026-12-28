@@ -104,6 +104,10 @@ async function sendRejectionEmail(sub, reason) {
 }
 
 async function main() {
+  if (!process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
+    console.log("[triage-free] skipped: BLOB_READ_WRITE_TOKEN is not configured in GitHub Secrets.");
+    return;
+  }
   const badgeOnly = process.argv.includes("--badge-only");
   const maxBatch = Number.parseInt(process.env.FREE_TRIAGE_MAX_BATCH || "15", 10);
 

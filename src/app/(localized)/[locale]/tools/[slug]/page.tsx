@@ -9,7 +9,7 @@ import { getMarketTool, isMarketLocale } from "@/lib/markets";
 import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = true;
-export const revalidate = 86400;
+export const revalidate = false;
 
 export function generateStaticParams() {
   return LOCALIZED_LOCALES.flatMap((locale) =>
