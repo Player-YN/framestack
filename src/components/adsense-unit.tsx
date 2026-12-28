@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * Manual-only Google AdSense hybrid unit (Auto Ads strictly OFF).
  *
  * Strict revenue & trust guardrails:
- * - Loads `adsbygoogle.js` for `ca-pub-1268086029305913` lazily ONLY when
+ * - Loads `adsbygoogle.js` for `ca-pub-2800074976646707` lazily ONLY when
  *   `enabled && !suppressed && !isAdBlockedPath(pathname) && resolvedSlotId`.
  * - NEVER emits `adsbygoogle.js` on `/sponsor`, `/submit`, `/checkout`, `/data`,
  *   `/fulfill`, or `/dashboard` (across all 22 locales!).
@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  *   inlines them cleanly while staying 100% invisible until slots are configured.
  */
 
-export const ADSENSE_CLIENT_ID = "ca-pub-1268086029305913";
+export const ADSENSE_CLIENT_ID = "ca-pub-2800074976646707";
 const ADSENSE_SCRIPT_ID = "framestack-adsense-script";
 
 export const AD_BLOCKED_PREFIXES = [

@@ -541,7 +541,7 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             所有付费订单（极速 Dofollow、Launch &amp; GEO、分类/全站赞助、组合全案与 Pro 数据集，价格 $19–$499 一次性买断）均由 <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> 安全处理。{operator.legalName} 不存储任何银行卡信息。
           </p>
           <p>
-            我们仅在部分免费目录与对比页底部以手动方式展示 Google AdSense（<code>pub-1268086029305913</code>），首页、推广/提交/数据集与已付费或赞助页面保持无广告；并使用无 Cookie 的 Vercel Web Analytics 统计访问量。
+            我们仅在部分免费目录与对比页底部以手动方式展示 Google AdSense（<code>pub-2800074976646707</code>），首页、推广/提交/数据集与已付费或赞助页面保持无广告；并使用无 Cookie 的 Vercel Web Analytics 统计访问量。
           </p>
           <h2 className="mt-2 font-heading text-2xl font-semibold">隐私请求与联系</h2>
           <p>
@@ -570,7 +570,7 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             <a className="underline" href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> under PCI-DSS standards. {operator.legalName} never receives or stores raw card numbers.
           </p>
           <p>
-            We use Google AdSense (publisher ID <code>pub-1268086029305913</code>, declared in <code>/ads.txt</code>) exclusively in manual, lower-fold display slots on selected free directory, hub, comparison, and alternatives pages (Auto Ads are disabled). Our homepage, checkout/submission/sponsor/data pages, legal pages, and paid, sponsored, or affiliate-partnered tool profiles are kept ad-free. For visitors in the EEA, UK, and Switzerland, a Google-certified IAB TCF v2.2 CMP manages consent.
+            We use Google AdSense (publisher ID <code>pub-2800074976646707</code>, declared in <code>/ads.txt</code>) exclusively in manual, lower-fold display slots on selected free directory, hub, comparison, and alternatives pages (Auto Ads are disabled). Our homepage, checkout/submission/sponsor/data pages, legal pages, and paid, sponsored, or affiliate-partnered tool profiles are kept ad-free. For visitors in the EEA, UK, and Switzerland, a Google-certified IAB TCF v2.2 CMP manages consent.
           </p>
           <p>
             We use cookieless Vercel Web Analytics to count page views. Selected software vendors carry disclosed affiliate partner links (<code>rel=&quot;sponsored noopener&quot;</code> via <code>/go/[slug]</code>), which never affect organic rankings or verified catalog attributes.

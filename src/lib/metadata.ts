@@ -80,7 +80,7 @@ export function generateBaseMetadata(): Metadata {
       images: ["/og-default.png"],
     },
     other: {
-      "google-adsense-account": "ca-pub-1268086029305913",
+      "google-adsense-account": "ca-pub-2800074976646707",
     },
   };
 }
