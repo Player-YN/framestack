@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { stripLocalePrefix } from "@/i18n/config";
 import { toolTranslationUpdatedAt } from "@/i18n/tool-overlays";
+import { getBestCollection } from "@/lib/best-collections";
 import { alternativesFor, comparePairs, getHub, getPair, getTool, tools, toolsInHub } from "@/lib/catalog";
 import { marketLastmodInputs } from "@/lib/markets";
 
@@ -40,6 +41,9 @@ export const copyGroups: CopyGroup[] = [
   { id: "compareDetail", date: "2026-12-28", sources: ["src/app/(en)/compare/[pair]/page.tsx", "src/app/(localized)/[locale]/compare/[pair]/page.tsx", "src/components/compare-copy-table.tsx"] },
   { id: "compareIndex", date: "2026-12-24", sources: ["src/app/(en)/compare/page.tsx", "src/app/(localized)/[locale]/compare/page.tsx", "src/components/compare-picker.tsx"] },
   { id: "category", date: "2026-12-24", sources: ["src/components/views/hub-view.tsx", "src/data/hubs.ts", "src/app/(en)/category/[slug]/page.tsx", "src/app/(localized)/[locale]/category/[slug]/page.tsx"] },
+  { id: "bestIndex", date: "2026-12-28", sources: ["src/lib/best-collections.ts", "src/components/views/best-view.tsx", "src/app/(en)/best/page.tsx", "src/app/(localized)/[locale]/best/page.tsx"] },
+  { id: "bestDetail", date: "2026-12-28", sources: ["src/lib/best-collections.ts", "src/components/views/best-view.tsx", "src/app/(en)/best/[slug]/page.tsx", "src/app/(localized)/[locale]/best/[slug]/page.tsx"] },
+  { id: "recommend", date: "2026-12-28", sources: ["src/lib/recommend-engine.ts"] },
   { id: "sponsor", date: "2026-12-28", sources: ["src/components/views/sponsor-view.tsx", "src/components/views/sponsor-with-faq.tsx", "src/app/(en)/sponsor/page.tsx", "src/app/(localized)/[locale]/sponsor/page.tsx"] },
   { id: "data", date: "2026-12-28", sources: ["src/app/(en)/data/page.tsx", "src/app/(localized)/[locale]/data/page.tsx", "src/components/views/pricing-view.tsx"] },
   { id: "submit", date: "2026-12-24", sources: ["src/app/(en)/submit/page.tsx", "src/app/(localized)/[locale]/submit/page.tsx"] },
@@ -76,6 +80,8 @@ function verifiedDays(list: Array<{ verified_at: string }>): string[] {
 const STATIC_BARE_GROUP: Record<string, string> = {
   "/": "home",
   "/tools": "toolsIndex",
+  "/best": "bestIndex",
+  "/recommend": "recommend",
   "/alternatives": "alternativesIndex",
   "/compare": "compareIndex",
   "/sponsor": "sponsor",
@@ -103,7 +109,12 @@ export function lastmodForPath(path: string): string | null {
       ...(market ? [market.copyDay, ...market.sourceDays] : []),
     ]);
   }
-  if (staticId === "toolsIndex" || staticId === "alternativesIndex") {
+  if (
+    staticId === "toolsIndex" ||
+    staticId === "alternativesIndex" ||
+    staticId === "bestIndex" ||
+    staticId === "recommend"
+  ) {
     return latestDay([copyDay(staticId), ...verifiedDays(tools)]);
   }
   if (staticId === "compareIndex") {
@@ -175,6 +186,13 @@ export function lastmodForPath(path: string): string | null {
   if (hubSlug) {
     if (!getHub(hubSlug)) return null;
     return latestDay([copyDay("category"), ...verifiedDays(toolsInHub(hubSlug))]);
+  }
+
+  const bestSlug = /^\/best\/([^/]+)$/.exec(barePath)?.[1];
+  if (bestSlug) {
+    const collection = getBestCollection(bestSlug);
+    if (!collection) return null;
+    return latestDay([copyDay("bestDetail"), ...verifiedDays(collection.tools)]);
   }
 
   return null;

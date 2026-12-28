@@ -1,19 +1,19 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { ArrowRight, Check, ExternalLink, Loader2, Mail, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Check, ExternalLink, Loader2, Mail, Maximize2, ShieldCheck, Zap } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { localePrefix } from "@/i18n/config";
 import { startPreparedCheckout, type CheckoutFlowResult } from "@/lib/checkout-client";
+import { buildCheckoutHref, isZhLocale } from "@/lib/offer-matrix";
 import { formatUsd, type CommercialPlan } from "@/lib/plans";
 import type { Locale } from "@/lib/types";
 
-const selectClass =
-  "flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const inputClass =
+  "flex h-11 w-full rounded-xl border border-[#0F1115]/14 bg-[#FAF9F6] px-3.5 text-[14.5px] font-medium text-[#0F1115] placeholder:text-[#8E939E] focus-visible:border-[#0F1115] focus-visible:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#FF3D1F]/20";
 
 export interface HubOption {
   slug: string;
@@ -41,16 +41,12 @@ export function CheckoutIntakeModal({
   initialToolName?: string;
   initialWebsite?: string;
 }) {
-  const zh = locale === "zh";
+  const zh = isZhLocale(locale);
+  const prefix = localePrefix(locale);
   const [email, setEmail] = useState("");
   const [toolName, setToolName] = useState(initialToolName ?? "");
   const [website, setWebsite] = useState(initialWebsite ?? "");
   const [category, setCategory] = useState("");
-  const [pricingUrl, setPricingUrl] = useState("");
-  const [mcpUrl, setMcpUrl] = useState("");
-  const [demoUrl, setDemoUrl] = useState("");
-  const [tagline, setTagline] = useState("");
-  const [promoCode, setPromoCode] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fallback, setFallback] = useState<Extract<CheckoutFlowResult, { status: "fallback-mailto" }> | null>(null);
@@ -70,8 +66,8 @@ export function CheckoutIntakeModal({
   if (!plan) return null;
 
   const isDataset = plan.group === "dataset";
-  const isSponsorOrBundle = plan.group === "sponsor" || plan.group === "bundle";
   const isAgency = plan.id === "agency-5-pack";
+  const needsHub = plan.id === "category-sponsor-30d" || plan.id === "launch-surge-bundle";
   const effectiveCents = oto && plan.otoAmount ? plan.otoAmount : plan.amount;
   const displayPrice = formatUsd(effectiveCents);
   const anchorPrice = plan.anchorAmount && plan.anchorAmount > effectiveCents ? formatUsd(plan.anchorAmount) : null;
@@ -82,7 +78,7 @@ export function CheckoutIntakeModal({
     if (!plan) return;
     setError(null);
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError(zh ? "请输入有效的联系与收据邮箱。" : "Enter a valid email for receipt & delivery.");
+      setError(zh ? "请输入有效的收据邮箱。" : "Enter a valid email for receipt & delivery.");
       return;
     }
     if (!isDataset && !isAgency && (!toolName.trim() || !website.trim())) {
@@ -103,11 +99,6 @@ export function CheckoutIntakeModal({
         website: website || undefined,
         category: category || undefined,
         targetHub: category || undefined,
-        pricingUrl: pricingUrl || undefined,
-        mcpUrl: mcpUrl || undefined,
-        demoUrl: demoUrl || undefined,
-        tagline: tagline || undefined,
-        promoCode: promoCode || undefined,
       },
       paymentLinks,
     );
@@ -122,91 +113,113 @@ export function CheckoutIntakeModal({
     setFallback(res);
   }
 
+  const fullDeskHref = buildCheckoutHref(prefix, {
+    plan: plan.id,
+    oto,
+    name: toolName || undefined,
+    url: website || undefined,
+    email: email || undefined,
+    hub: category || undefined,
+  });
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto border-primary/40 bg-surface-1 sm:max-w-lg">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl border border-[#0F1115]/12 bg-white text-[#0F1115] shadow-[0_28px_72px_-26px_rgba(15,17,21,0.3)] sm:max-w-lg">
         <DialogHeader>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full border border-primary/50 bg-primary/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+          <div className="flex flex-wrap items-center justify-between gap-2 pe-6">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(185,122,0,0.3)] bg-[#FDF8EC] px-2.5 py-0.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#8F5E00]">
               <Zap className="size-3" aria-hidden />
-              {zh ? "先登记信息 · 付款后极速交付" : "Intake first · Instant delivery after payment"}
+              {zh ? "极速收款" : "Quick Checkout"}
             </span>
-            {oto ? (
-              <span className="rounded-full border border-info-verified/45 bg-info-verified/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-info-verified">
-                {zh ? "限时认领/特惠价" : "Special OTO rate"}
-              </span>
-            ) : null}
+            <Link
+              href={fullDeskHref}
+              onClick={() => onOpenChange(false)}
+              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#1E4DFF] underline underline-offset-4"
+            >
+              <Maximize2 className="size-3" aria-hidden />
+              {zh ? "打开全屏收款台 →" : "Open Full-Screen Launch Desk →"}
+            </Link>
           </div>
-          <DialogTitle className="mt-1 font-heading text-2xl">{title}</DialogTitle>
-          <DialogDescription className="text-sm text-muted-foreground">
+          <DialogTitle className="mt-1 font-display text-2xl font-bold text-[#0F1115]">{title}</DialogTitle>
+          <DialogDescription className="text-[14px] text-[#4A4F5A]">
             {zh ? plan.taglineZh : plan.tagline}
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-baseline justify-between rounded-xl border border-border/70 bg-background/50 px-4 py-3">
+        <div className="flex items-baseline justify-between rounded-2xl border border-[#0F1115]/10 bg-[#F8F6F1] px-4 py-3">
           <div className="flex items-baseline gap-2">
-            <span className="font-heading text-3xl font-semibold text-foreground">{displayPrice}</span>
+            <span className="font-display text-3xl font-bold text-[#0F1115] tabular-nums">{displayPrice}</span>
             {anchorPrice ? (
-              <span className="font-mono text-sm text-muted-foreground line-through">{anchorPrice}</span>
+              <span className="font-mono text-sm text-[#6B717E] line-through">{anchorPrice}</span>
             ) : null}
-            <span className="font-mono text-xs text-muted-foreground">
-              {plan.interval === "30-day"
-                ? zh
-                  ? "/ 30 天（一次性）"
-                  : "/ 30 days once"
-                : plan.interval === "90-day"
-                  ? zh
-                    ? "/ 90 天（一次性）"
-                    : "/ 90 days once"
-                  : plan.interval === "year"
-                    ? zh
-                      ? "/ 年（不自动续费）"
-                      : "/ year once"
-                    : zh
-                      ? "一次性买断"
-                      : "one-time"}
+            <span className="font-mono text-[11.5px] text-[#4A4F5A]">
+              {zh ? "一次性 · 无续费" : "one-time"}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-info-verified">
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0F8B5F]">
             <ShieldCheck className="size-3.5" aria-hidden />
-            {zh ? "不自动续费" : "Zero auto-renew"}
+            {zh ? "绝不自动续费" : "Zero auto-renew"}
           </span>
         </div>
 
         {fallback ? (
-          <div className="flex flex-col gap-3 rounded-xl border border-primary/45 bg-card p-4" role="status">
-            <p className="font-heading text-lg font-semibold text-foreground">
-              {zh ? "订单信息已就绪 — 点击邮件立即完成开通" : "Order brief ready — complete via direct desk"}
-            </p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              {zh
-                ? "Stripe 即时结账会话当前正在同步配置。你的提交信息已完整整理，点击下方直发邮件即可锁定当前价格并收到付款链接。"
-                : "Instant Stripe session checkout is currently initializing for this SKU. Your intake details are preserved below — click to dispatch and receive your direct Stripe invoice link immediately."}
+          <div className="flex flex-col gap-3 rounded-2xl border border-[rgba(185,122,0,0.35)] bg-[#FDF8EC] p-4" role="status">
+            <p className="font-display text-[17px] font-bold text-[#0F1115]">
+              {zh ? "订单已就绪 — 点击邮件立即完成" : "Order brief ready — dispatch via email"}
             </p>
             <div className="flex flex-wrap gap-2">
-              <a href={fallback.mailto} className="btn-primary min-h-10 flex-1 rounded-full px-4 text-xs">
+              <a href={fallback.mailto} className="fs-magnetic-btn h-10 flex-1 bg-[#FF3D1F] px-4 text-[13px] font-bold text-white">
                 <Mail className="size-3.5" aria-hidden />
-                {zh ? "发送订单预约邮件" : "Send Order Brief"}
+                {zh ? "发送订单邮件" : "Send Order Brief"}
                 <ExternalLink className="size-3.5" aria-hidden />
               </a>
               <CopyButton
                 text={fallback.summary}
-                label={zh ? "复制订单信息" : "Copy brief"}
+                label={zh ? "复制摘要" : "Copy brief"}
                 copiedLabel={zh ? "已复制" : "Copied"}
                 className="rounded-full"
               />
             </div>
-            <pre className="max-h-40 overflow-auto rounded-lg border border-border/60 bg-background/70 p-3 font-mono text-[11px] text-foreground/85">
-              {fallback.summary}
-            </pre>
           </div>
         ) : (
           <form onSubmit={onSubmit} className="flex flex-col gap-3.5">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="checkout-email">
-                {zh ? "联系与收据邮箱 *" : "Work email (for receipt & delivery) *"}
-              </Label>
-              <Input
+            {!isDataset ? (
+              <>
+                <div className="space-y-1">
+                  <label htmlFor="checkout-website" className="text-[13px] font-semibold text-[#0F1115]">
+                    {zh ? "官网 URL" : "Website URL"} {!isAgency ? "*" : ""}
+                  </label>
+                  <input
+                    id="checkout-website"
+                    type="url"
+                    required={!isAgency}
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    placeholder="https://yourtool.ai"
+                    className={inputClass}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="checkout-tool-name" className="text-[13px] font-semibold text-[#0F1115]">
+                    {isAgency ? (zh ? "工作室 / 首批工具名" : "Agency / first tool") : zh ? "工具名称 *" : "Tool name *"}
+                  </label>
+                  <input
+                    id="checkout-tool-name"
+                    required={!isAgency}
+                    value={toolName}
+                    onChange={(e) => setToolName(e.target.value)}
+                    placeholder="e.g. Remotion"
+                    className={inputClass}
+                  />
+                </div>
+              </>
+            ) : null}
+
+            <div className="space-y-1">
+              <label htmlFor="checkout-email" className="text-[13px] font-semibold text-[#0F1115]">
+                {zh ? "工作邮箱（收据与交付）*" : "Work email (receipt & delivery) *"}
+              </label>
+              <input
                 id="checkout-email"
                 type="email"
                 required
@@ -214,151 +227,33 @@ export function CheckoutIntakeModal({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="founder@yourtool.ai"
                 autoComplete="email"
+                className={inputClass}
               />
             </div>
 
-            {!isDataset ? (
-              <>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="checkout-tool-name">
-                      {isAgency
-                        ? zh
-                          ? "工作室 / 首批工具名"
-                          : "Agency / first tool name"
-                        : zh
-                          ? "工具名称 *"
-                          : "Tool name *"}
-                    </Label>
-                    <Input
-                      id="checkout-tool-name"
-                      required={!isAgency}
-                      value={toolName}
-                      onChange={(e) => setToolName(e.target.value)}
-                      placeholder="e.g. Klap, VidFlow MCP"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="checkout-website">
-                      {isAgency ? (zh ? "官网 URL" : "Website URL") : zh ? "官网 URL *" : "Website URL *"}
-                    </Label>
-                    <Input
-                      id="checkout-website"
-                      type="url"
-                      required={!isAgency}
-                      value={website}
-                      onChange={(e) => setWebsite(e.target.value)}
-                      placeholder="https://yourtool.ai"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="checkout-category">
-                      {isSponsorOrBundle
-                        ? zh
-                          ? "目标分类页（Hub）"
-                          : "Target Category Hub"
-                        : zh
-                          ? "所属分类"
-                          : "Primary Hub"}
-                    </Label>
-                    <select
-                      id="checkout-category"
-                      value={category}
-                      onChange={(e) => setCategory(e.target.value)}
-                      className={selectClass}
-                    >
-                      <option value="">{zh ? "选择分类（可选）" : "Choose a hub (optional)"}</option>
-                      {hubs.map((h) => (
-                        <option key={h.slug} value={h.slug}>
-                          {h.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {isSponsorOrBundle ? (
-                    <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="checkout-promo">
-                        {zh ? "专属优惠码（可选，展示在卡片上）" : "Partner promo code (optional)"}
-                      </Label>
-                      <Input
-                        id="checkout-promo"
-                        value={promoCode}
-                        onChange={(e) => setPromoCode(e.target.value)}
-                        placeholder="e.g. FRAMESTACK20"
-                        maxLength={32}
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="checkout-pricing">{zh ? "价格页 URL（可选）" : "Pricing page URL (optional)"}</Label>
-                      <Input
-                        id="checkout-pricing"
-                        type="url"
-                        value={pricingUrl}
-                        onChange={(e) => setPricingUrl(e.target.value)}
-                        placeholder="https://yourtool.ai/pricing"
-                      />
-                    </div>
-                  )}
-                </div>
-
-                {!isSponsorOrBundle ? (
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="checkout-mcp">{zh ? "MCP / 文档 URL（可选）" : "MCP / Docs URL (optional)"}</Label>
-                      <Input
-                        id="checkout-mcp"
-                        type="url"
-                        value={mcpUrl}
-                        onChange={(e) => setMcpUrl(e.target.value)}
-                        placeholder="https://docs.yourtool.ai/mcp"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="checkout-demo">{zh ? "官方演示视频 URL（可选）" : "Demo video URL (optional)"}</Label>
-                      <Input
-                        id="checkout-demo"
-                        type="url"
-                        value={demoUrl}
-                        onChange={(e) => setDemoUrl(e.target.value)}
-                        placeholder="https://youtube.com/watch?v=..."
-                      />
-                    </div>
-                  </div>
-                ) : null}
-
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="checkout-tagline">
-                    {isSponsorOrBundle
-                      ? zh
-                        ? "一句话推广卖点（展示在赞助卡片）"
-                        : "One-line sponsor tagline (shown on card)"
-                      : zh
-                        ? "一句话能力简介（可选）"
-                        : "One-line tagline / capabilities (optional)"}
-                  </Label>
-                  <Textarea
-                    id="checkout-tagline"
-                    rows={2}
-                    maxLength={220}
-                    value={tagline}
-                    onChange={(e) => setTagline(e.target.value)}
-                    placeholder={
-                      zh
-                        ? "例：面向 Claude Code 与 Premiere 的远程 MCP 视频自动剪辑引擎"
-                        : "e.g. Remote MCP server & cloud render API for automated rough cuts and captions"
-                    }
-                  />
-                </div>
-              </>
+            {needsHub && hubs.length > 0 ? (
+              <div className="space-y-1">
+                <label htmlFor="checkout-category" className="text-[13px] font-semibold text-[#0F1115]">
+                  {zh ? "目标分类 Hub" : "Target Category Hub"}
+                </label>
+                <select
+                  id="checkout-category"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className={inputClass}
+                >
+                  <option value="">{zh ? "选择分类…" : "Choose a hub…"}</option>
+                  {hubs.map((h) => (
+                    <option key={h.slug} value={h.slug}>
+                      {h.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             ) : null}
 
             {error ? (
-              <p className="text-xs font-medium text-destructive" role="alert">
+              <p className="rounded-xl bg-[#FFF1EE] px-3 py-2 text-[12.5px] font-semibold text-[#C82C13]" role="alert">
                 {error}
               </p>
             ) : null}
@@ -366,23 +261,23 @@ export function CheckoutIntakeModal({
             <button
               type="submit"
               disabled={submitting}
-              className="btn-primary mt-1 w-full rounded-full text-sm disabled:opacity-60"
+              className="fs-magnetic-btn mt-1 h-12 w-full cursor-pointer bg-[#FF3D1F] px-5 text-[14.5px] font-bold text-white shadow-[0_10px_22px_-10px_rgba(255,61,31,0.55)] hover:bg-[#DF2B10] disabled:opacity-60"
             >
               {submitting ? (
                 <>
                   <Loader2 className="size-4 animate-spin" aria-hidden />
-                  {zh ? "正在准备 Stripe 安全结账…" : "Preparing Stripe Checkout…"}
+                  {zh ? "正在准备 Stripe…" : "Preparing Stripe…"}
                 </>
               ) : (
                 <>
-                  {zh ? `前往 Stripe 安全结账 — ${displayPrice}` : `Continue to Stripe Checkout — ${displayPrice}`}
+                  {zh ? `前往 Stripe 支付 — ${displayPrice}` : `Pay ${displayPrice} with Stripe`}
                   <ArrowRight className="size-4" aria-hidden />
                 </>
               )}
             </button>
 
-            <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-muted-foreground">
-              <Check className="mt-0.5 size-3.5 shrink-0 text-info-verified" aria-hidden />
+            <p className="flex items-start gap-1.5 text-[12px] leading-snug text-[#4A4F5A]">
+              <Check className="mt-0.5 size-3.5 shrink-0 text-[#0F8B5F]" aria-hidden />
               <span>{zh ? plan.guaranteeZh : plan.guarantee}</span>
             </p>
           </form>

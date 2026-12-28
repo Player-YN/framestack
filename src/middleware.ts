@@ -1,9 +1,40 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import facetValues from "./data/facet-values.json";
 import { dirtyPathRedirect } from "./lib/dirty-path";
 import { reversedCompareRedirect } from "./lib/compare-redirect";
-import { facets } from "./lib/catalog";
 import { redirectHomeFilters } from "./lib/filter-core";
+
+/**
+ * Lightweight static facet allowlist for Edge Middleware so `src/data/tools.json` (507 KB)
+ * is NEVER bundled into middleware invocations.
+ */
+const MIDDLEWARE_FACETS: ReadonlyArray<{ key: string; values: readonly string[] }> = [
+  { key: "control", values: facetValues.control },
+  { key: "autonomy", values: ["agentic", "copilot", "autopilot", "assist", "programmatic"] },
+  {
+    key: "ops",
+    values: [
+      "captions",
+      "render",
+      "compose",
+      "generate",
+      "reframe",
+      "rough-cut",
+      "effects",
+      "timeline-edit",
+      "generative-edit",
+      "silence-removal",
+      "clipping",
+      "transcription",
+    ],
+  },
+  { key: "export", values: facetValues.export },
+  { key: "hosting", values: facetValues.hosting },
+  { key: "pricing", values: facetValues.pricing },
+  { key: "free", values: ["1"] },
+  { key: "oss", values: ["1"] },
+];
 
 /**
  * Broken trackers sometimes glue `&`, `=`, `?`, `#`, `+`, space, `,`, `:`,
@@ -28,7 +59,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  const redirectTo = redirectHomeFilters(request.nextUrl, facets);
+  const redirectTo = redirectHomeFilters(request.nextUrl, MIDDLEWARE_FACETS);
   if (redirectTo) return NextResponse.redirect(redirectTo, 308);
 
   const cleanPath = dirtyPathRedirect(request.nextUrl.pathname);

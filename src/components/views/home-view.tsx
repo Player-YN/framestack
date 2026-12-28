@@ -1,399 +1,331 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Cpu, Globe2, ShieldCheck, Zap } from "lucide-react";
-import { Cta12 } from "@/components/blocks/cta-12";
-import { Cta14 } from "@/components/blocks/cta-14";
+import { ArrowRight, Compass, Layers, Sparkles } from "lucide-react";
 import { Faq1 } from "@/components/blocks/faq-1";
-import { Features5 } from "@/components/blocks/features-5";
-import { Hero18 } from "@/components/blocks/hero-18";
+import { MethodologySummary } from "@/components/editorial-methodology-band";
 import { HomeBannerCarousel, type BannerSlide } from "@/components/home-banner-carousel";
-import { Showcase8, type TrendItem } from "@/components/blocks/showcase-8";
-import { EnterpriseAdvisoryCard, MethodologySummary } from "@/components/editorial-methodology-band";
-import { MarketSpotlightBand } from "@/components/market/market-view";
-import { SponsorCard } from "@/components/sponsor-card";
-import { ToolCard } from "@/components/tool-card";
-import { WorkflowTracks } from "@/components/workflow-tracks";
-import { siteConfig } from "@/config/site";
+import { KineticHero, type HeroFanTool } from "@/components/kinetic-hero";
+import type { WaterfallToolItem } from "@/components/tool-lightbox-modal";
+import { WaterfallFeed } from "@/components/waterfall-feed";
 import { localePrefix, localizePath } from "@/i18n/config";
-import { formatTemplate, getDictionary, getLocalizedHub } from "@/i18n/get-dictionary";
+import { getDictionary, getLocalizedHub } from "@/i18n/get-dictionary";
 import { getActiveAffiliate } from "@/lib/affiliates";
-import { facets, getHub, getTool, hostOf, hubs, score, summaryFor, thumbUrl, toCompact, tools, toolsInHub, clampWords } from "@/lib/catalog";
-import { vl } from "@/lib/labels";
-import { isMarketLocale } from "@/lib/markets";
+import { BEST_COLLECTION_SLUGS } from "@/lib/best-collections";
+import {
+  clampWords,
+  cleanEvidenceSnippet,
+  getHub,
+  getTool,
+  hostOf,
+  score,
+  summaryFor,
+  thumbUrl,
+  toCompact,
+  tools,
+} from "@/lib/catalog";
+import { fl, vl } from "@/lib/labels";
 import { homePageFaq } from "@/lib/page-faq";
-import { activeCarouselSponsors, firstScreen, type Entry } from "@/lib/sponsors";
-import { faqSchema, JsonLd, itemListSchema } from "@/lib/structured-data";
+import { activeCarouselSponsors, activeFeaturedSponsors } from "@/lib/sponsors";
+import { faqSchema, itemListSchema, JsonLd } from "@/lib/structured-data";
 import type { Locale, Tool } from "@/lib/types";
 
-const shortKeys = ["control", "autonomy", "free"] as const;
+const HERO_FAN_SLUGS = ["opus-clip", "captions", "descript"] as const;
 
-const ORGANIC_POOL_SLUGS = [
+const TV_BANNER_SLUGS = [
+  "cardboard",
+  "runway-aleph",
+  "opus-clip",
+  "captions",
+  "descript",
   "kling-o1",
   "klap",
   "vizard",
   "submagic",
   "remotion",
-  "opus-clip",
   "eddie",
-  "runway-aleph",
   "davinci-resolve-mcp",
   "shotstack",
-  "descript",
   "heygen",
-  "premiere-mcp",
-  "capcut-mcp",
   "timebolt",
   "akool",
   "imgly",
   "json2video",
-  "diffusion-studio",
   "auto-editor",
   "simonsays",
-  "reap",
-  "kinocut",
-  "orkas",
-  "recut",
-  "autocut",
-  "firecut",
-  "gling",
-  "captions",
-  "adobe-premiere",
 ] as const;
 
+const TV_TINTS = ["#FAF5EC", "#F1F4FC", "#F2F7F4", "#FCF4EE", "#F4F2FA"] as const;
+
 const BANNER_TAGLINES: Record<string, { en: string; zh: string }> = {
-  "kling-o1": { en: "Official MCP & plugins — Global & China", zh: "官方 MCP 与多端插件 · 全球与国内双区" },
-  klap: { en: "Long-to-short clipping via API & MCP", zh: "长视频自动切片 · 官方 API 与 MCP" },
-  vizard: { en: "Podcast & meeting clips with developer API", zh: "播客会议自动拆条与开发者 API" },
-  submagic: { en: "Dynamic captions, auto B-roll & API", zh: "爆款动态字幕、自动 B-Roll 与 API" },
-  remotion: { en: "Programmatic React video + official Agent Skills", zh: "React 程序化视频框架 + 官方 Agent Skills" },
+  cardboard: {
+    en: "Prompt-driven AI video studio built for rapid edits & creative velocity.",
+    zh: "面向高速剪辑与创意迭代的提示词驱动 AI 视频工作台。",
+  },
+  "runway-aleph": {
+    en: "Next-gen in-context video editing & generation for filmmakers and agents.",
+    zh: "面向影视创作者与 Agent 的新一代上下文视频生成与编辑引擎。",
+  },
+  "opus-clip": {
+    en: "Long-to-short viral clipping with official API, captions & multi-channel export.",
+    zh: "长视频智能切片爆款引擎，支持官方 API、动态字幕与多端导出。",
+  },
+  captions: {
+    en: "AI studio captions, avatars & automated editing for modern video teams.",
+    zh: "面向现代视频团队的 AI 字幕、数字人与自动化剪辑工作室。",
+  },
+  descript: {
+    en: "Edit video like a doc with transcript timelines, studio sound & Underlord AI.",
+    zh: "像改文档一样剪视频：字幕时间线、演播室音效与 Underlord AI。",
+  },
+  "kling-o1": {
+    en: "Official MCP & plugins — Global & China endpoints verified.",
+    zh: "官方 MCP 与多端插件 · 全球与国内双区独立端点。",
+  },
+  klap: {
+    en: "Long-to-short clipping via REST API & MCP server.",
+    zh: "长视频自动切片 · 官方 API 与 MCP 服务。",
+  },
+  vizard: {
+    en: "Podcast & meeting clips with developer API.",
+    zh: "播客会议自动拆条与开发者 API。",
+  },
+  submagic: {
+    en: "Dynamic captions, auto B-roll & programmatic API.",
+    zh: "爆款动态字幕、自动 B-Roll 与 API。",
+  },
+  remotion: {
+    en: "Programmatic React video framework + official Agent Skills.",
+    zh: "React 程序化视频框架 + 官方 Agent Skills。",
+  },
 };
 
 function faviconFor(host: string, size = 128): string {
   return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=${size}`;
 }
 
-function toOrganicSlide(tool: Tool, locale: Locale): BannerSlide {
+function cleanMedia(url?: string | null): string | null {
+  return url ? url.replaceAll("&amp;", "&") : null;
+}
+
+function extractYoutubeId(tool: Tool): string | null {
+  if (tool.demo?.type !== "youtube") return null;
+  const match = tool.demo.url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+  return match ? match[1] : null;
+}
+
+function buildMcpSnippet(tool: Tool): string | null {
+  const endpoint = tool.officialResources?.globalEndpoint;
+  if (endpoint) {
+    return JSON.stringify(
+      {
+        mcpServers: {
+          [tool.slug]: {
+            url: endpoint,
+          },
+        },
+      },
+      null,
+      2,
+    );
+  }
+  const firstCmd = tool.officialResources?.links?.find((l) => l.command)?.command;
+  if (firstCmd) return firstCmd;
+  if (tool.controlSurface.includes("mcp")) {
+    return `# Verified MCP integration — check official docs\n# Tool: ${tool.name} (${hostOf(tool.url)})\n# Docs: ${tool.url}`;
+  }
+  return null;
+}
+
+function buildWaterfallItems(locale: Locale): WaterfallToolItem[] {
+  const zh = locale === "zh" || locale === "zh-Hant";
+  const ordered = tools.toSorted((a, b) => {
+    const ta = thumbUrl(a) ? 1 : 0;
+    const tb = thumbUrl(b) ? 1 : 0;
+    if (ta !== tb) return tb - ta;
+    return score(b) - score(a) || a.name.localeCompare(b.name);
+  });
+
+  return ordered.map((tool) => {
+    const compact = toCompact(tool, locale);
+    const affiliate = getActiveAffiliate(tool.slug);
+    const receipts: Array<{ label: string; quote?: string; url?: string }> = [];
+
+    for (const [key, raw] of Object.entries(tool.evidence ?? {})) {
+      if (receipts.length >= 3) break;
+      const [field, value] = key.split(":");
+      const label = value ? `${fl(field, locale)} · ${vl(value, locale)}` : fl(field, locale);
+      const quote = cleanEvidenceSnippet(raw);
+      receipts.push({
+        label,
+        quote: quote ? clampWords(quote, 130) : undefined,
+        url: tool.url,
+      });
+    }
+
+    const firstReceiptParts: string[] = [];
+    if (tool.controlSurface.length) {
+      firstReceiptParts.push(
+        `${zh ? "控制" : "Control"}: ${tool.controlSurface.slice(0, 2).map((v) => vl(v, locale)).join(", ")}`,
+      );
+    }
+    if (tool.exports.length) {
+      firstReceiptParts.push(
+        `${zh ? "导出" : "Export"}: ${tool.exports.slice(0, 2).map((v) => vl(v, locale)).join(", ")}`,
+      );
+    }
+
+    return {
+      ...compact,
+      thumb: cleanMedia(compact.thumb),
+      youtubeId: extractYoutubeId(tool),
+      promoCode: affiliate?.promoCode ?? null,
+      adFree: Boolean(tool.adFree || tool.paidTier),
+      paidTier: tool.paidTier,
+      receipts,
+      receiptQuote: firstReceiptParts.length ? firstReceiptParts.join(" · ") : null,
+      mcpSnippet: buildMcpSnippet(tool),
+    };
+  });
+}
+
+function buildHeroFanTools(locale: Locale): HeroFanTool[] {
+  const picked: HeroFanTool[] = [];
+  for (const slug of HERO_FAN_SLUGS) {
+    const t = getTool(slug);
+    if (!t) continue;
+    picked.push({
+      slug: t.slug,
+      name: t.name,
+      host: hostOf(t.url),
+      thumb: cleanMedia(thumbUrl(t)),
+      receiptCount: score(t),
+      categories: t.categories,
+      controlSurface: t.controlSurface,
+    });
+  }
+  if (picked.length < 3) {
+    for (const t of tools) {
+      if (picked.length >= 3) break;
+      if (picked.some((p) => p.slug === t.slug) || !thumbUrl(t)) continue;
+      picked.push({
+        slug: t.slug,
+        name: t.name,
+        host: hostOf(t.url),
+        thumb: cleanMedia(thumbUrl(t)),
+        receiptCount: score(t),
+        categories: t.categories,
+        controlSurface: t.controlSurface,
+      });
+    }
+  }
+  // Respect locale parameter cleanly for future overrides
+  void locale;
+  return picked;
+}
+
+function toOrganicSlide(tool: Tool, locale: Locale, idx: number): BannerSlide {
   const dict = getDictionary(locale);
   const p = localePrefix(locale);
+  const zh = locale === "zh" || locale === "zh-Hant";
   const hub = getHub(tool.categories[0]);
   const domain = hostOf(tool.url);
   const affiliate = getActiveAffiliate(tool.slug);
-  const customTagline = locale === "en" || locale === "zh" ? BANNER_TAGLINES[tool.slug]?.[locale] : undefined;
+  const customTagline =
+    locale === "en" || locale === "zh" ? BANNER_TAGLINES[tool.slug]?.[locale] : undefined;
+
   return {
     id: tool.slug,
+    slug: tool.slug,
     badge: hub ? getLocalizedHub(hub, locale).title : dict.ui.verified,
     name: tool.name,
-    tagline: customTagline ?? clampWords(summaryFor(tool, locale), 76),
+    tagline: customTagline ?? clampWords(summaryFor(tool, locale), 108),
     href: `${p}/tools/${tool.slug}`,
-    ctaLabel: locale === "zh" ? `查看 ${tool.name}` : `Inspect ${tool.name}`,
+    ctaLabel: zh ? `查看详情` : `Inspect Tool`,
     domain,
     logoUrl: faviconFor(domain),
     tags: tool.controlSurface.slice(0, 3).map((v) => vl(v, locale)),
     evidenceCount: score(tool),
     promoCode: affiliate?.promoCode || undefined,
-    thumb: thumbUrl(tool),
+    thumb: cleanMedia(thumbUrl(tool)),
+    tint: TV_TINTS[idx % TV_TINTS.length],
+    isMcp: tool.controlSurface.includes("mcp"),
+    isDemo: tool.demo?.type === "youtube",
+    categories: tool.categories,
+    controlSurface: tool.controlSurface,
   };
 }
 
-function buildCarouselPools(locale: Locale): { pinnedSlides: BannerSlide[]; organicPool: BannerSlide[] } {
+function buildCarouselPools(locale: Locale): {
+  pinnedSlides: BannerSlide[];
+  organicPool: BannerSlide[];
+} {
   const dict = getDictionary(locale);
-  const zh = locale === "zh";
+  const zh = locale === "zh" || locale === "zh-Hant";
+
   const pinnedSlides: BannerSlide[] = activeCarouselSponsors().map((sponsor, idx) => {
     const domain = hostOf(sponsor.url);
+    const linkedTool = sponsor.toolSlug ? getTool(sponsor.toolSlug) : undefined;
     return {
       id: `sponsor-${idx}-${sponsor.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      slug: sponsor.toolSlug,
       badge: dict.nav.sponsored,
       name: sponsor.name,
-      tagline: clampWords(zh ? sponsor.taglineZh || sponsor.tagline : sponsor.tagline, 72),
+      tagline: clampWords(zh ? sponsor.taglineZh || sponsor.tagline : sponsor.tagline, 108),
       href: sponsor.url,
       external: true,
       sponsored: true,
-      ctaLabel: zh ? sponsor.ctaLabelZh || `访问 ${sponsor.name}` : sponsor.ctaLabel || `Visit ${sponsor.name}`,
+      ctaLabel: zh
+        ? sponsor.ctaLabelZh || `访问 ${sponsor.name}`
+        : sponsor.ctaLabel || `Visit ${sponsor.name}`,
       domain,
       logoUrl: sponsor.logoUrl || faviconFor(domain),
       tags: [dict.nav.sponsored],
+      evidenceCount: linkedTool ? score(linkedTool) : undefined,
       promoCode: sponsor.promoCode || undefined,
-      thumb: null,
+      thumb: linkedTool ? cleanMedia(thumbUrl(linkedTool)) : null,
+      tint: "#FDF8EC",
+      categories: linkedTool?.categories,
+      controlSurface: linkedTool?.controlSurface,
     };
   });
 
   const organicPool: BannerSlide[] = [];
   const seen = new Set<string>();
 
-  for (const slug of ORGANIC_POOL_SLUGS) {
+  TV_BANNER_SLUGS.forEach((slug, i) => {
     const tool = getTool(slug);
-    if (!tool || !thumbUrl(tool) || seen.has(tool.slug)) continue;
+    if (!tool || !thumbUrl(tool) || seen.has(tool.slug)) return;
     seen.add(tool.slug);
-    organicPool.push(toOrganicSlide(tool, locale));
-  }
+    organicPool.push(toOrganicSlide(tool, locale, i));
+  });
 
-  if (organicPool.length < 28) {
+  if (organicPool.length < 20) {
     for (const tool of tools) {
-      if (organicPool.length >= 28) break;
+      if (organicPool.length >= 20) break;
       if (seen.has(tool.slug) || !thumbUrl(tool) || score(tool) < 4) continue;
       seen.add(tool.slug);
-      organicPool.push(toOrganicSlide(tool, locale));
+      organicPool.push(toOrganicSlide(tool, locale, organicPool.length));
     }
   }
 
   return { pinnedSlides, organicPool };
 }
 
-function trendItems(locale: Locale): TrendItem[] {
-  const zh = locale === "zh";
-  const p = localePrefix(locale);
-  const { trending } = firstScreen();
-  const seen = new Set<string>();
-  const toItem = (tool: Tool, tag: string): TrendItem => {
-    seen.add(tool.slug);
-    const hub = getHub(tool.categories[0]);
-    return {
-      key: tool.slug,
-      href: `${p}/tools/${tool.slug}`,
-      name: tool.name,
-      meta: hub ? getLocalizedHub(hub, locale).title : hostOf(tool.url),
-      summary: clampWords(summaryFor(tool, locale), 120),
-      thumb: thumbUrl(tool),
-      tag,
-    };
-  };
-  const items: TrendItem[] = trending.map((entry: Entry, i) =>
-    entry.kind === "sponsored"
-      ? {
-          key: `sponsor-${i}`,
-          href: entry.sponsor.url,
-          sponsored: true,
-          name: entry.sponsor.name,
-          meta: hostOf(entry.sponsor.url),
-          summary: zh ? entry.sponsor.taglineZh || entry.sponsor.tagline : entry.sponsor.tagline,
-          thumb: null,
-          tag: "",
-        }
-      : toItem(entry.tool, `${zh ? "热门" : "Trending"} #${i + 1}`),
-  );
-  const fresh = tools
-    .filter((t) => t.agent_features_since && !seen.has(t.slug))
-    .sort((a, b) => (b.agent_features_since ?? "").localeCompare(a.agent_features_since ?? ""))
-    .slice(0, 5);
-  for (const t of fresh) items.push(toItem(t, `${zh ? "新增 Agent 功能" : "New agent features"} · ${t.agent_features_since}`));
-  return items;
-}
-
-function ProofBar({ locale }: { locale: Locale }) {
-  const dict = getDictionary(locale);
-  const zh = locale === "zh";
-  const mcpApiCount = tools.filter((t) => t.controlSurface.includes("mcp") || t.controlSurface.includes("api")).length;
-  const items = [
-    {
-      icon: ShieldCheck,
-      value: `${tools.length}+`,
-      label: dict.home.proofVerified,
-      tone: "text-info-verified",
-    },
-    {
-      icon: Cpu,
-      value: `${mcpApiCount}+`,
-      label: dict.home.proofMcp,
-      tone: "text-info-control",
-    },
-    {
-      icon: Globe2,
-      value: dict.home.proofGlobal,
-      label: "llms.txt + framestack-mcp",
-      tone: "text-info-autonomy",
-    },
-    {
-      icon: Zap,
-      value: zh ? "<5 分钟自助交付" : "<5 min delivery",
-      label: dict.home.proofDelivery,
-      tone: "text-primary",
-    },
-  ];
-
-  return (
-    <div
-      aria-label={dict.home.proofVerified}
-      className="grid grid-cols-2 gap-2.5 rounded-2xl border border-white/10 bg-surface-1/85 p-3 text-start backdrop-blur sm:grid-cols-4 sm:gap-3 sm:p-4"
-    >
-      {items.map((item) => {
-        const Icon = item.icon;
-        return (
-          <div key={item.label} className="flex items-start gap-2.5 rounded-xl bg-background/45 px-3 py-2.5">
-            <Icon className={`mt-0.5 size-4 shrink-0 ${item.tone}`} aria-hidden />
-            <div className="min-w-0">
-              <p className="truncate font-heading text-sm font-semibold text-foreground sm:text-base">{item.value}</p>
-              <p className="truncate font-mono text-[11px] text-muted-foreground">{item.label}</p>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-function FeaturedRow({ locale }: { locale: Locale }) {
-  const dict = getDictionary(locale);
-  const p = localePrefix(locale);
-  const { carousel } = firstScreen();
-  return (
-    <section aria-labelledby="featured-title" className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1">
-          <h2 id="featured-title" className="h2">{dict.home.featuredTitle}</h2>
-          <p className="text-sm text-muted-foreground">{dict.home.featuredDesc}</p>
-        </div>
-        <Link
-          href={`${p}/sponsor#featured`}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary/55 bg-primary/10 px-4 py-1.5 font-mono text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-        >
-          {dict.home.bookFeatured}
-          <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
-        </Link>
-      </div>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {carousel.map((entry, i) =>
-          entry.kind === "sponsored" ? (
-            <li key={`s-${i}`} className="min-w-0">
-              <SponsorCard variant="grid" sponsor={entry.sponsor} locale={locale} slotLabel="home-featured" />
-            </li>
-          ) : (
-            <li key={entry.tool.slug} className="min-w-0">
-              <ToolCard tool={toCompact(entry.tool, locale)} locale={locale} eagerThumb={i < 2} />
-            </li>
-          ),
-        )}
-      </ul>
-    </section>
-  );
-}
-
-/** H5: Elevated Free vs Launch comparison strip placed above Category Hubs. */
-function LaunchComparisonBand({ locale }: { locale: Locale }) {
-  const dict = getDictionary(locale);
-  const zh = locale === "zh";
-  const p = localePrefix(locale);
-  const tiers = [
-    {
-      name: zh ? "免费收录队列" : "Free Queue",
-      price: "$0",
-      sub: zh ? "按月批量审核" : "Monthly batch review",
-      bullets: zh
-        ? ["基础英文目录卡片", "rel=\"nofollow ugc\" 外链", "标准广告支持页面"]
-        : ["Basic English listing card", "rel=\"nofollow ugc\" outbound link", "Standard ad-supported profile"],
-      href: `${p}/submit`,
-      cta: dict.hub.submitFree,
-      primary: false,
-    },
-    {
-      name: zh ? "Launch & GEO 增长包" : "Launch & GEO Pack",
-      price: "$49",
-      anchor: "$79",
-      sub: zh ? "一次性 · 5 分钟极速上线" : "One-time · <5 min publish",
-      bullets: zh
-        ? ["永久 dofollow 外链 + 永久零广告主页", "全球多语种富媒体详情页 + MCP 配置块", "优先写入 llms.txt 与 framestack-mcp"]
-        : ["Permanent dofollow + Ad-Free profile forever", "Multilingual rich card + MCP/CLI setup block", "Priority llms.txt & framestack-mcp GEO sync"],
-      href: `${p}/sponsor#launch-packs`,
-      cta: zh ? "5 分钟极速上架 ($49)" : "Launch in <5 min ($49)",
-      primary: true,
-    },
-    {
-      name: zh ? "Launch Surge 爆发全案" : "Launch Surge Bundle",
-      price: "$299",
-      anchor: "$436",
-      sub: zh ? "省 $137 · 30 天全站霸屏" : "Save $137 · 30d full takeover",
-      bullets: zh
-        ? ["含完整 Launch & GEO 增长包 ($49)", "30 天全站精选轮播 + 分类独占赞助", "加赠 7 天全站顶部公告栏霸屏 ($99 价值)"]
-        : ["Full Launch & GEO Pack ($49 value)", "30d Featured Carousel + Category Sponsor", "Bonus 7d Global Top Ribbon ($99 value)"],
-      href: `${p}/sponsor#bundles`,
-      cta: zh ? "预订新品全案 ($299)" : "Book Launch Surge ($299)",
-      primary: false,
-    },
-  ];
-
-  return (
-    <section
-      aria-labelledby="launch-compare-title"
-      className="rounded-3xl border border-border/70 bg-surface-1/90 p-5 sm:p-7"
-    >
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="max-w-2xl space-y-1">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-            {dict.home.launchCompareEyebrow}
-          </p>
-          <h2 id="launch-compare-title" className="h2">
-            {dict.home.launchCompareTitle}
-          </h2>
-        </div>
-        <Link href={`${p}/sponsor`} className="font-mono text-xs text-primary underline underline-offset-4">
-          {dict.home.launchCompareAll}
-        </Link>
-      </div>
-      <div className="mt-5 grid gap-4 lg:grid-cols-3">
-        {tiers.map((tier) => (
-          <div
-            key={tier.name}
-            className={
-              tier.primary
-                ? "flex flex-col justify-between gap-4 rounded-2xl border border-primary bg-card p-5 shadow-[0_16px_42px_-26px_hsl(40_79%_35%)]"
-                : "flex flex-col justify-between gap-4 rounded-2xl border border-border/70 bg-background/50 p-5"
-            }
-          >
-            <div className="space-y-3">
-              <div className="flex items-baseline justify-between gap-2">
-                <h3 className="font-heading text-lg font-semibold text-foreground">{tier.name}</h3>
-                <span className="font-mono text-[11px] text-muted-foreground">{tier.sub}</span>
-              </div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-heading text-3xl font-semibold text-foreground">{tier.price}</span>
-                {tier.anchor ? (
-                  <span className="font-mono text-xs text-muted-foreground line-through">{tier.anchor}</span>
-                ) : null}
-              </div>
-              <ul className="space-y-1.5 text-sm text-foreground/85">
-                {tier.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Link
-              href={tier.href}
-              className={tier.primary ? "btn-primary w-full rounded-full text-sm" : "btn-secondary w-full rounded-full text-sm"}
-            >
-              {tier.cta}
-              <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
-            </Link>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export function HomeView({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
-  const zh = locale === "zh";
+  const zh = locale === "zh" || locale === "zh-Hant";
   const p = localePrefix(locale);
-  const toolsHref = `${p}/tools`;
-  const hubCards = hubs.map((h) => {
-    const loc = getLocalizedHub(h, locale);
-    return { slug: h.slug, href: `${p}/category/${h.slug}`, title: loc.title, keyword: loc.keyword, count: toolsInHub(h.slug).length };
-  });
-  const chips = hubCards.toSorted((a, b) => b.count - a.count).slice(0, 6).map((h) => ({ href: h.href, label: h.title, count: h.count }));
-  const results = tools.slice(0, 4).map((t) => {
-    const hub = getHub(t.categories[0]);
-    return { href: `${p}/tools/${t.slug}`, name: t.name, meta: hub ? getLocalizedHub(hub, locale).keyword : hostOf(t.url) };
-  });
-  const tags = [...new Set(hubs.map((h) => getLocalizedHub(h, locale).keyword).concat(facets.find((f) => f.key === "ops")?.values.slice(0, 8).map((v) => vl(v, locale)) ?? []))];
   const faq = homePageFaq(locale);
+
+  const receiptCount = tools.reduce((sum, t) => sum + score(t), 0);
+  const mcpCount = tools.filter((t) => t.controlSurface.includes("mcp")).length;
+  const fanTools = buildHeroFanTools(locale);
   const { pinnedSlides, organicPool } = buildCarouselPools(locale);
-  const questionMap: Record<(typeof shortKeys)[number], string> = {
-    control: dict.home.qControl,
-    autonomy: dict.home.qAutonomy,
-    free: dict.home.qFree,
-  };
+  const waterfallItems = buildWaterfallItems(locale);
+
+  const featuredSponsors = activeFeaturedSponsors();
+  const topSponsor = featuredSponsors[0] ?? null;
+  const sponsorTool = topSponsor?.toolSlug ? getTool(topSponsor.toolSlug) : undefined;
+  const sponsorCoverUrl = sponsorTool ? cleanMedia(thumbUrl(sponsorTool)) : null;
 
   return (
     <div className="flex min-w-0 flex-col">
@@ -408,156 +340,101 @@ export function HomeView({ locale }: { locale: Locale }) {
         ]}
       />
 
-      <Hero18
+      {/* 1. Balanced 56/44 Kinetic Variable-Font Hero + 3-Card Real-Product Cover Fan */}
+      <KineticHero
         locale={locale}
-        badge={formatTemplate(dict.home.badge, { date: siteConfig.verifiedOn, count: tools.length })}
-        title={
-          zh ? (
-            <>
-              <span className="inline-block">{dict.home.heroTitleLead}</span>
-              <br className="hidden sm:inline" />
-              <span className="text-primary">{dict.home.heroTitleAccent}</span>
-            </>
-          ) : (
-            <>
-              {dict.home.heroTitleLead}{" "}
-              <span className="text-primary">{dict.home.heroTitleAccent}</span>
-            </>
-          )
-        }
-        subtitle={dict.home.heroSubtitle}
-        spotlight={<HomeBannerCarousel pinnedSlides={pinnedSlides} organicPool={organicPool} slotCount={5} locale={locale} />}
-        proofBar={<ProofBar locale={locale} />}
-        chips={chips}
-        results={results}
-        allHref={toolsHref}
-        allLabel={formatTemplate(dict.home.browseAll, { count: tools.length })}
-        submitHref={`${p}/submit`}
-        submitLabel={dict.home.launchTool}
+        toolCount={tools.length}
+        receiptCount={receiptCount}
+        mcpCount={mcpCount}
+        fanTools={fanTools}
       />
 
-      <div className="mx-auto flex w-full min-w-0 max-w-content flex-col gap-20 px-4 pb-6 [&>*]:min-w-0">
-        {isMarketLocale(locale) ? <MarketSpotlightBand locale={locale} /> : null}
+      {/* 2. Bright Split-Stage Big-Logo TV-Commercial Carousel */}
+      <HomeBannerCarousel
+        pinnedSlides={pinnedSlides}
+        organicPool={organicPool}
+        slotCount={5}
+        locale={locale}
+      />
 
-        <WorkflowTracks locale={locale} />
+      {/* 3. Seamless Zero-Button Infinite Waterfall (all 225 tools + Split-Screen Lightbox) */}
+      <WaterfallFeed
+        tools={waterfallItems}
+        locale={locale}
+        activeSponsor={topSponsor}
+        sponsorCoverUrl={sponsorCoverUrl}
+        bookedSlots={featuredSponsors.length}
+      />
 
-        <FeaturedRow locale={locale} />
-
-        <Showcase8
-          title={dict.home.trendingTitle}
-          description={dict.home.trendingDesc}
-          items={trendItems(locale)}
-          labels={{
-            prev: zh ? "上一个" : "Previous",
-            next: zh ? "下一个" : "Next",
-            pause: zh ? "暂停自动轮播" : "Pause auto-rotation",
-            play: zh ? "继续自动轮播" : "Resume auto-rotation",
-            region: dict.home.trendingTitle,
-            sponsored: dict.nav.sponsored,
-            external: zh ? "在新标签页打开" : "opens in a new tab",
-            of: zh ? "第 {n} / {total} 个" : "{n} of {total}",
-          }}
-        />
-
-        <LaunchComparisonBand locale={locale} />
-
-        <div className="mwg-defer-section">
-          <Features5
-            id="hubs"
-            title={dict.home.pickHubTitle}
-            description={dict.home.pickHubDesc}
-            cards={hubCards}
-            all={{ href: toolsHref, title: dict.home.everyTool, description: dict.home.everyToolDesc }}
-            countLabel={dict.ui.tools}
-          />
-        </div>
-
-        <section id="questions" aria-labelledby="questions-title" className="mwg-defer-section grid scroll-mt-24 items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-          <div className="flex flex-col gap-5">
-            <div className="flex max-w-2xl flex-col gap-2">
-              <h2 id="questions-title" className="h2">{dict.home.questionsTitle}</h2>
-              <p className="text-lg leading-relaxed text-muted-foreground">{dict.home.questionsDesc}</p>
+      {/* 4. Compact Daylight Discovery Band: Buyer Guides (/best) & Stack Builder (/recommend) */}
+      <div className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-col gap-12 px-3.5 pb-12 sm:px-6 lg:px-8">
+        <section
+          aria-label={zh ? "精选选购指南与工具栈生成器" : "Buyer guides and stack builder"}
+          className="grid gap-4 md:grid-cols-2"
+        >
+          <Link
+            href={`${p}/best`}
+            className="group flex flex-col justify-between gap-4 rounded-3xl border border-[rgba(15,17,21,0.08)] bg-white p-6 shadow-[0_12px_32px_-18px_rgba(15,17,21,0.12)] transition-[transform,border-color,box-shadow] duration-250 hover:-translate-y-1 hover:border-[rgba(15,17,21,0.18)] hover:shadow-[0_22px_44px_-22px_rgba(15,17,21,0.2)] sm:p-7"
+          >
+            <div className="space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0F8B5F]/22 bg-[#E9F6F0] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F8B5F]">
+                <Layers className="size-3.5" aria-hidden />
+                <span>
+                  {zh
+                    ? `${BEST_COLLECTION_SLUGS.length} 份实证选购指南`
+                    : `${BEST_COLLECTION_SLUGS.length} Verified Buyer Guides`}
+                </span>
+              </span>
+              <h2 className="font-display text-[22px] font-bold leading-snug tracking-[-0.025em] text-[#0F1115] group-hover:text-[#FF3D1F]">
+                {zh
+                  ? "按场景直达最优解：MCP、静音粗剪、开源剪辑与 NLE 插件"
+                  : "Curated shortlists by workflow: MCP, silence cuts, OSS & NLE plugins"}
+              </h2>
+              <p className="text-[14.5px] leading-relaxed text-[#4A4F5A]">
+                {zh
+                  ? "每份榜单均由已核验属性与原文证据实时计算，零付费买榜。"
+                  : "Every shortlist is computed directly from verified attributes and public receipts—zero pay-to-rank."}
+              </p>
             </div>
-            {shortKeys.map((key) => {
-              const facet = facets.find((item) => item.key === key);
-              if (!facet) return null;
-              return (
-                <fieldset key={key} className="flex min-w-0 flex-col gap-2">
-                  <legend className="mb-2 text-lg font-semibold">{questionMap[key]}</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {facet.values.map((value) => {
-                      const n = tools.filter((t) => (key === "free" ? t.freeTier === true : key === "control" ? t.controlSurface.includes(value) : t.autonomy === value)).length;
-                      return (
-                        <a
-                          key={value}
-                          href={`${toolsHref}?${key}=${encodeURIComponent(value)}#directory`}
-                          rel="nofollow"
-                          className="facet-chip rounded-full border-border/70 bg-card text-muted-foreground hover:border-primary/70 hover:text-foreground"
-                        >
-                          {key === "free" ? dict.home.hasFreeTier : vl(value, locale)}
-                          <span className="font-mono tabular-nums text-muted-foreground/80">{n}</span>
-                        </a>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-              );
-            })}
-          </div>
-          <figure className="flex flex-col gap-3 overflow-hidden rounded-3xl border border-border/70 bg-surface-1 p-3">
-            <Image
-              src={zh ? "/how-to-zh.webp" : "/how-to.webp"}
-              width={640}
-              height={400}
-              sizes="(min-width: 1024px) 560px, 92vw"
-              loading="lazy"
-              alt={dict.home.walkthroughCaption}
-              className="aspect-[16/10] w-full rounded-2xl object-cover"
-            />
-            <figcaption className="px-2 pb-1 text-base leading-snug text-muted-foreground">
-              {dict.home.walkthroughCaption}
-            </figcaption>
-          </figure>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[12.5px] font-bold text-[#0F1115] group-hover:text-[#FF3D1F]">
+              <span>{zh ? "浏览全部指南" : "Browse all buyer guides"}</span>
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden />
+            </span>
+          </Link>
+
+          <Link
+            href={`${p}/recommend`}
+            className="group flex flex-col justify-between gap-4 rounded-3xl border border-[rgba(15,17,21,0.08)] bg-[linear-gradient(145deg,#FFFFFF_0%,#FDF8EC_100%)] p-6 shadow-[0_12px_32px_-18px_rgba(15,17,21,0.12)] transition-[transform,border-color,box-shadow] duration-250 hover:-translate-y-1 hover:border-[rgba(255,61,31,0.3)] hover:shadow-[0_22px_44px_-22px_rgba(255,61,31,0.16)] sm:p-7"
+          >
+            <div className="space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF3D1F]/22 bg-[#FFF1EE] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#C82C13]">
+                <Compass className="size-3.5" aria-hidden />
+                <span>{zh ? "AI 工具栈生成器" : "Interactive Stack Builder"}</span>
+              </span>
+              <h2 className="font-display text-[22px] font-bold leading-snug tracking-[-0.025em] text-[#0F1115] group-hover:text-[#FF3D1F]">
+                {zh
+                  ? "30 秒定制你的视频自动化管线与 Agent 工作流"
+                  : "Build your verified AI video stack in 30 seconds"}
+              </h2>
+              <p className="text-[14.5px] leading-relaxed text-[#4A4F5A]">
+                {zh
+                  ? "按 NLE 导出、预算与协议偏好，一键组合可直接落地的工具链。"
+                  : "Filter by NLE export, budget, and MCP/API protocol to assemble a compatible production stack."}
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[12.5px] font-bold text-[#FF3D1F]">
+              <Sparkles className="size-3.5" aria-hidden />
+              <span>{zh ? "开始组合工具栈" : "Launch Stack Builder"}</span>
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden />
+            </span>
+          </Link>
         </section>
 
-        <div className="mwg-defer-section">
-          <MethodologySummary locale={locale} />
-        </div>
+        {/* 5. Daylight Editorial Methodology Band */}
+        <MethodologySummary locale={locale} />
 
-        <div className="mwg-defer-section">
-          <Cta14
-            eyebrow={dict.home.ctaListEyebrow}
-            title={dict.home.ctaListTitle}
-            description={dict.home.ctaListDesc}
-            primary={{ href: `${p}/submit`, label: dict.home.ctaListPrimary }}
-            secondary={{ href: `${p}/badge`, label: dict.home.ctaListSecondary }}
-            points={[
-              { title: zh ? "免费或 5 分钟极速" : "Free or <5 min Launch", body: zh ? "免费队列按月核验，Launch 包 5 分钟自助上线。" : "Free queue reviewed monthly, or <5 min automated Launch Pack." },
-              { title: zh ? "证据优先" : "Evidence first", body: zh ? "控制方式、导出格式、免费档逐项对照官网。" : "Control surface, exports and free tier are checked value by value." },
-              { title: zh ? "赞助与收录分开" : "Sponsorship is separate", body: zh ? "赞助位单独标注，不改变自然排序或数据。" : "Sponsored slots are labeled and never change organic order or data." },
-            ]}
-            tags={tags}
-          />
-        </div>
-
-        <div className="mwg-defer-section">
-          <Cta12
-            eyebrow={dict.home.ctaPromoteEyebrow}
-            title={dict.home.ctaPromoteTitle}
-            description={dict.home.ctaPromoteDesc}
-            primary={{ href: `${p}/sponsor`, label: dict.home.ctaPromotePrimary }}
-            secondary={{ href: `${p}/data`, label: dict.home.ctaPromoteSecondary }}
-            terminal={dict.home.ctaPromoteTerminal}
-          />
-        </div>
-
-        <div className="mwg-defer-section">
-          <EnterpriseAdvisoryCard locale={locale} />
-        </div>
-
-        <div className="mwg-defer-section">
-          <Faq1 id="faq" title={dict.home.faqTitle} items={faq} />
-        </div>
+        {/* 6. Two-Column Archival FAQ */}
+        <Faq1 id="faq" title={dict.home.faqTitle} items={faq} />
       </div>
     </div>
   );

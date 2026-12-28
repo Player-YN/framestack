@@ -124,7 +124,7 @@ export function AboutView({ locale }: { locale: Locale }) {
             return (
               <div key={item.title} className="panel flex flex-col gap-3 rounded-2xl p-6">
                 <div className="flex items-center gap-2.5">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border/70 bg-surface-2 text-primary">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-[rgba(15,17,21,0.08)] bg-[#F8F6F1] text-[#FF3D1F]">
                     <Icon className="size-4" aria-hidden />
                   </span>
                   <h3 className="font-heading text-lg font-semibold text-foreground">{item.title}</h3>
@@ -188,33 +188,33 @@ export function AboutView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section aria-labelledby="operator-heading" className="grid gap-6 border-t border-border/60 pt-8 md:grid-cols-2">
-        <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-          <h2 id="operator-heading" className="font-heading text-2xl font-semibold text-foreground">
+      <section aria-labelledby="operator-heading" className="grid gap-6 border-t border-[rgba(15,17,21,0.08)] pt-8 md:grid-cols-2">
+        <div className="flex flex-col gap-2 text-sm text-[#4A4F5A]">
+          <h2 id="operator-heading" className="font-display text-2xl font-bold text-[#0F1115]">
             {zh ? "运营主体" : "Operator"}
           </h2>
           <p>
             FrameStack —{" "}
-            <a className="text-primary underline" href={operator.url} target="_blank" rel="noopener noreferrer">
+            <a className="text-[#1E4DFF] underline" href={operator.url} target="_blank" rel="noopener noreferrer">
               {operator.legalName}
             </a>{" "}
             ({operator.jurisdiction}).
           </p>
           <p>{operator.address.formatted}</p>
           <p>
-            <a dir="ltr" className="text-primary underline [unicode-bidi:isolate]" href={`mailto:${operator.email}`}>
+            <a dir="ltr" className="text-[#1E4DFF] underline [unicode-bidi:isolate]" href={`mailto:${operator.email}`}>
               {operator.email}
             </a>
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-          <h2 className="font-heading text-2xl font-semibold text-foreground">
+        <div className="flex flex-col gap-2 text-sm text-[#4A4F5A]">
+          <h2 className="font-display text-2xl font-bold text-[#0F1115]">
             {zh ? "开源基础" : "Open-source foundation"}
           </h2>
           <p>
             MIT-licensed{" "}
-            <a className="text-primary underline" href="https://github.com/rohanpatriot/nextjs-directory-boilerplate" target="_blank" rel="noopener noreferrer">
+            <a className="text-[#1E4DFF] underline" href="https://github.com/rohanpatriot/nextjs-directory-boilerplate" target="_blank" rel="noopener noreferrer">
               nextjs-directory-boilerplate
             </a>{" "}
             (Next.js, TypeScript, Tailwind CSS, shadcn/ui).
@@ -382,7 +382,7 @@ export function ContactView({ locale }: { locale: Locale }) {
             <div key={track.title} className="panel flex flex-col justify-between gap-4 rounded-2xl p-6">
               <div className="flex flex-col gap-2.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border/70 bg-surface-2 text-primary">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-[rgba(15,17,21,0.08)] bg-[#F8F6F1] text-[#FF3D1F]">
                     <Icon className="size-4" aria-hidden />
                   </span>
                   <h2 className="font-heading text-xl font-semibold text-foreground">{track.title}</h2>
@@ -416,14 +416,14 @@ export function ContactView({ locale }: { locale: Locale }) {
         })}
       </section>
 
-      <section aria-labelledby="operator-contact-heading" className="rounded-2xl border border-border/70 bg-surface-1 p-6 text-sm text-muted-foreground">
-        <h2 id="operator-contact-heading" className="font-heading text-lg font-semibold text-foreground">
+      <section aria-labelledby="operator-contact-heading" className="rounded-2xl border border-[rgba(15,17,21,0.08)] bg-white p-6 text-sm text-[#4A4F5A] shadow-[0_10px_26px_-18px_rgba(15,17,21,0.1)]">
+        <h2 id="operator-contact-heading" className="font-display text-lg font-bold text-[#0F1115]">
           {dict.footer.operatedBy} {operator.legalName}
         </h2>
         <p className="mt-1">{operator.jurisdiction}</p>
         <p className="mt-1">{operator.address.formatted}</p>
         <p className="mt-1">
-          <a dir="ltr" className="text-primary underline [unicode-bidi:isolate]" href={operator.url} target="_blank" rel="noopener noreferrer">
+          <a dir="ltr" className="text-[#1E4DFF] underline [unicode-bidi:isolate]" href={operator.url} target="_blank" rel="noopener noreferrer">
             {operator.url}
           </a>
         </p>
@@ -477,8 +477,8 @@ export function NewsletterView({ locale }: { locale: Locale }) {
         title={dict.staticPages.newsletterTitle}
         description={<p>{dict.staticPages.newsletterLead}</p>}
         aside={
-          <div className="rounded-2xl border border-border/70 bg-background/60 p-5">
-            <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-primary">
+          <div className="rounded-2xl border border-[rgba(15,17,21,0.08)] bg-[#F8F6F1] p-5">
+            <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FF3D1F]">
               {zh ? "加入早期候补名单" : "Reserve your spot"}
             </p>
             <NewsletterForm />
@@ -491,7 +491,7 @@ export function NewsletterView({ locale }: { locale: Locale }) {
           const Icon = pillar.icon;
           return (
             <div key={pillar.title} className="panel flex flex-col gap-2.5 rounded-2xl p-5">
-              <span className="grid size-8 place-items-center rounded-lg border border-border/70 bg-surface-2 text-primary">
+              <span className="grid size-8 place-items-center rounded-lg border border-[rgba(15,17,21,0.08)] bg-[#F8F6F1] text-[#FF3D1F]">
                 <Icon className="size-4" aria-hidden />
               </span>
               <h2 className="font-heading text-lg font-semibold text-foreground">{pillar.title}</h2>
@@ -518,7 +518,7 @@ export function PrivacyView({ locale }: { locale: Locale }) {
   const { operator } = siteConfig;
 
   return (
-    <article className="mx-auto flex max-w-reading flex-col gap-4 px-4 py-10">
+    <article className="mx-auto flex max-w-reading flex-col gap-4 rounded-3xl border border-[rgba(15,17,21,0.08)] bg-white p-6 shadow-[0_12px_32px_-18px_rgba(15,17,21,0.1)] my-8 sm:p-10">
       <JsonLd
         data={breadcrumbSchema([
           { name: dict.ui.directory, path: homePath },
@@ -597,7 +597,7 @@ export function TermsView({ locale }: { locale: Locale }) {
   const { operator } = siteConfig;
 
   return (
-    <article className="mx-auto flex max-w-reading flex-col gap-4 px-gutter py-10">
+    <article className="mx-auto flex max-w-reading flex-col gap-4 rounded-3xl border border-[rgba(15,17,21,0.08)] bg-white p-6 shadow-[0_12px_32px_-18px_rgba(15,17,21,0.1)] my-8 sm:p-10">
       <JsonLd
         data={breadcrumbSchema([
           { name: dict.ui.directory, path: homePath },

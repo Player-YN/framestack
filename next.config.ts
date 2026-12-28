@@ -7,6 +7,19 @@ const LOCALE_PATTERN = LOCALIZED_LOCALES.join("|");
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "ts", "tsx"],
   images: { unoptimized: true },
+  async headers() {
+    return [
+      {
+        source: "/search/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [{ source: "/sitemap.xml", destination: "/sitemap-index.xml" }];
   },

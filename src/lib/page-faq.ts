@@ -732,7 +732,7 @@ export function submitPageFaq(locale: Locale): FaqItem[] {
       },
       {
         q: "哪些字段是必填的？",
-        a: "必填：工具名称、官网、分类、联系邮箱和简介。",
+        a: "必填：官网 URL、工具名称和工作邮箱（免费队列另需选择分类 Hub）。简介、价格页和演示链接均为选填。",
       },
       {
         q: "表单还显示哪些字段？",
@@ -752,11 +752,11 @@ export function submitPageFaq(locale: Locale): FaqItem[] {
     },
     {
       q: "What is the listing fee, and when is an attribute verified?",
-      a: "Listing fee Free / $49. Verified against Vendor pages. Every attribute you select is checked against official pages before it appears as verified.",
+      a: "Listing fee Free / $49. Every attribute you select is checked against official pages before it appears as verified.",
     },
     {
       q: "Which fields are required?",
-      a: "Required: tool name, website, hub, contact email, and pitch.",
+      a: "Required: Website URL, Tool Name, and Work Email (Category Hub is required for the free queue). Pitch, pricing page, and demo URL are optional.",
     },
     {
       q: "Which other fields does the form show?",

@@ -1,14 +1,24 @@
 "use client";
 
-import { ArrowRight, Briefcase, Check, Code2, Database, FileCheck2, Filter, GitCommitHorizontal } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  Check,
+  Code2,
+  Database,
+  FileCheck2,
+  Filter,
+  GitCommitHorizontal,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
-import { CheckoutIntakeModal } from "@/components/checkout-intake-modal";
+import type { ReactNode } from "react";
 import { CopyButton } from "@/components/copy-button";
-import { Hero20 } from "@/components/blocks/hero-20";
+import { TerminalCodeBlock } from "@/components/terminal-code-block";
 import { siteConfig } from "@/config/site";
 import { localePrefix } from "@/i18n/config";
-import { plans, type CommercialPlan } from "@/lib/plans";
+import { buildCheckoutHref, isZhLocale } from "@/lib/offer-matrix";
+import { plans } from "@/lib/plans";
 import type { Locale } from "@/lib/types";
 
 export function PricingView({
@@ -28,123 +38,111 @@ export function PricingView({
   heroCopy?: { eyebrow: string; title: string; subtitle: string; usdBillingNote: string };
   faq: ReactNode;
 }) {
-  const zh = locale === "zh";
+  const zh = isZhLocale(locale);
   const prefix = localePrefix(locale);
   const hasAnyLiveLink = Object.values(paymentLinks).some(Boolean);
 
-  const waitlistSubject = zh
-    ? "FrameStack 托管 API 与实时 Webhook 早期访问名单"
-    : "FrameStack Hosted Metered API & Webhooks — Early Access Waitlist";
-  const waitlistBody = (
-    zh
-      ? [
-          "站点：FrameStack",
-          "需求：托管 API / 实时变更 Webhook 早期访问",
-          "预计月调用量与使用场景：",
-        ]
-      : [
-          "Site: FrameStack",
-          "Request: Hosted Metered API & live webhooks early access",
-          "Expected monthly call volume & use case:",
-        ]
-  ).join("\n");
-  const waitlistMailto = `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(waitlistSubject)}&body=${encodeURIComponent(waitlistBody)}`;
-
-  const advisorySubject = zh
-    ? "FrameStack 企业视频流水线与 MCP 架构咨询"
-    : "FrameStack Enterprise Video Pipeline & MCP Advisory";
-  const advisoryBody = (
-    zh
-      ? [
-          "站点：FrameStack",
-          "需求类型（企业视频 API 选型 / 自定义 MCP 架构 / 定制数据交付）：",
-          "公司或团队：",
-          "目标时间线与关键问题：",
-          "",
-          "这是咨询，不是结账。",
-        ]
-      : [
-          "Site: FrameStack",
-          "Scope (Video API stack selection / Custom MCP server architecture / Custom catalog feed):",
-          "Company / Team:",
-          "Timeline and technical requirements:",
-          "",
-          "This message is an inquiry, not a checkout.",
-        ]
-  ).join("\n");
-  const advisoryMailto = `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(advisorySubject)}&body=${encodeURIComponent(advisoryBody)}`;
+  const waitlistMailto = `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(
+    zh ? "FrameStack 托管 API 与实时 Webhook 早期访问名单" : "FrameStack Hosted Metered API & Webhooks — Early Access Waitlist",
+  )}`;
+  const advisoryMailto = `mailto:${siteConfig.operator.email}?subject=${encodeURIComponent(
+    zh ? "FrameStack 企业视频流水线与 MCP 架构咨询" : "FrameStack Enterprise Video Pipeline & MCP Advisory",
+  )}`;
 
   const proPlan = plans[0];
   const annualPlan = plans[1];
-  const [modalPlan, setModalPlan] = useState<CommercialPlan | null>(null);
-  const isSandboxLinks = Object.values(paymentLinks).some((u) => Boolean(u && /buy\.stripe\.com\/test_/i.test(u)));
+  const isSandboxLinks = Object.values(paymentLinks).some((u) =>
+    Boolean(u && /buy\.stripe\.com\/test_/i.test(u)),
+  );
 
   return (
-    <div className="mx-auto flex max-w-content flex-col gap-10 px-4 py-10">
+    <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 py-8 sm:px-6 sm:py-10">
       {isSandboxLinks ? (
         <div
           role="status"
-          className="rounded-2xl border border-amber-500/45 bg-amber-500/10 px-5 py-3.5 text-sm text-foreground"
+          className="rounded-2xl border border-[rgba(185,122,0,0.35)] bg-[#FDF8EC] px-5 py-3 text-[13.5px] font-medium text-[#8F5E00]"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-amber-400">
-            {zh ? "Stripe 沙盒测试模式 · 不产生真实扣费" : "Stripe Sandbox Test Mode · No real charge"}
-          </p>
-          <p className="mt-1 text-muted-foreground">
-            {zh
-              ? "当前结账按钮直连 Stripe 沙盒环境，可用测试卡 4242 4242 4242 4242（任意未来有效期与任意 3 位 CVC）测试完整支付、Webhook 回调与确认回信。切换正式 Stripe 链接后本提示自动隐藏。"
-              : "Checkout buttons currently target Stripe Sandbox. Test end-to-end payment, webhook callbacks, and Resend email receipts using card 4242 4242 4242 4242 (any future expiry & CVC). This banner hides automatically on live links."}
-          </p>
+          {zh
+            ? "Stripe 沙盒测试模式：无真实扣费，测试卡 4242 4242 4242 4242 可走通完整结账与回执。"
+            : "Stripe Sandbox Test Mode: Zero real charge. Test card 4242 4242 4242 4242 completes checkout end-to-end."}
         </div>
       ) : null}
-      <Hero20
-        eyebrow={heroCopy?.eyebrow ?? (zh ? "开发者数据与本地 MCP · 一次性买断，不自动续费" : "Developer Dataset & Local MCP · One-time purchase, no auto-renew")}
-        title={heroCopy?.title ?? (zh ? "Pro 目录数据集与本地 MCP 包" : "Pro Catalog Dataset & Local MCP Pack")}
-        description={
-          <div className="flex flex-col gap-3">
-            <p>
-              {heroCopy?.subtitle ??
-                (zh
-                  ? "目录浏览永久免费。需要离线分析、内部选型表或让 Claude Code / Cursor 无 API 限流直查全部核验数据的团队，可直接获取结构化数据集与本地 framestack-mcp 包。"
-                  : "Human directory browsing is always free. Teams building agent workflows or internal vendor evaluations can get the clean verified dataset (JSON/CSV) and local framestack-mcp stdio pack as a simple one-time purchase.")}
-            </p>
-            <p className="font-mono text-xs text-muted-foreground">
-              {heroCopy?.usdBillingNote ??
-                (hasAnyLiveLink
-                  ? zh
-                    ? "支持 Stripe 一次性安全结账并附带 PDF 收据；7 天内如数据与文档 Schema 不符可全额退款。"
-                    : "One-time Stripe checkout with automatic PDF invoice; 7-day refund if files don't match the documented schema."
-                  : zh
-                    ? "当前通过邮件发单交付（一次性买断，不自动续费）；7 天内如数据与文档 Schema 不符可全额退款。"
-                    : "Direct email fulfillment while live Stripe Payment Links are wired (one-time purchase, zero auto-renew); 7-day schema-match refund guarantee.")}
-            </p>
-          </div>
-        }
-        metrics={[
-          { value: toolCount, label: zh ? "核验工具记录" : "Verified tool records" },
-          { value: evidenceCount, label: zh ? "官网原文证据" : "Vendor-page receipts" },
-          { value: "JSON · CSV", label: zh ? "交付格式" : "Export formats" },
-          { value: "$0 / $49 / $129", label: zh ? "一次性方案（无自动续费）" : "One-time (no auto-renew)" },
-        ]}
-      />
 
-      <div className="grid gap-5 md:grid-cols-3">
-        <section className="panel flex min-w-0 flex-col gap-5 rounded-2xl p-6" aria-label={zh ? "免费目录" : "Free Directory"}>
-          <div className="space-y-1">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-              {zh ? "公开目录" : "Public web"}
-            </p>
-            <h2 className="h3 text-xl">{zh ? "目录浏览" : "Directory"}</h2>
+      {/* Bright Daylight Archival Header */}
+      <header className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(185,122,0,0.3)] bg-[#FDF8EC] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#8F5E00]">
+            <Sparkles className="size-3" aria-hidden />
+            {heroCopy?.eyebrow ??
+              (zh ? "开发者数据集与本地 MCP · 一次性买断" : "Developer Dataset & Local MCP · One-Time")}
+          </span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[12px] font-semibold text-[#4A4F5A] tabular-nums">
+            <span>
+              <strong className="text-[#0F1115]">{toolCount}</strong> {zh ? "工具记录" : "tools"}
+            </span>
+            <span>
+              <strong className="text-[#0F1115]">{evidenceCount}</strong> {zh ? "原文证据" : "receipts"}
+            </span>
+            <span>JSON · CSV · MCP</span>
           </div>
-          <p>
-            <span className="font-heading text-4xl font-semibold">$0</span>
-            <span className="ms-2 text-sm text-muted-foreground">{zh ? "永久免费" : "always free"}</span>
-          </p>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? `浏览全部 ${toolCount} 款 AI 视频与 MCP 工具` : `Browse all ${toolCount} AI video & MCP tools`}</span></li>
-            <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "查看所有官网原文证据片段与对比表" : "Inspect vendor receipts & comparison tables"}</span></li>
-            <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "免费提交工具收录与更正" : "Submit new listings & corrections for free"}</span></li>
-          </ul>
-          <Link href={`${prefix}/tools`} className="btn-secondary mt-auto rounded-full text-center text-sm">
+        </div>
+        <h1 className="max-w-4xl font-display text-[32px] font-bold leading-[1.06] tracking-[-0.035em] text-[#0F1115] sm:text-[44px]">
+          {heroCopy?.title ?? (zh ? "Pro 目录数据集与本地 MCP 包" : "Pro Catalog Dataset & Local MCP Pack")}
+        </h1>
+        <p className="max-w-3xl text-[16px] leading-relaxed text-[#4A4F5A]">
+          {heroCopy?.subtitle ??
+            (zh
+              ? "目录浏览永久免费。需要离线分析、内部选型表或让 Claude Code / Cursor 无 API 限流直查全部核验数据的团队，可一次性获取 JSON/CSV 数据集与本地 framestack-mcp 包。"
+              : "Human directory browsing is always free. Engineering teams can grab the normalized JSON/CSV dataset with verbatim vendor receipts and local framestack-mcp stdio pack as a simple one-time purchase.")}
+        </p>
+        <p className="font-mono text-[12px] text-[#6B717E]">
+          {heroCopy?.usdBillingNote ??
+            (hasAnyLiveLink
+              ? zh
+                ? "一次性 Stripe 安全结账并附 PDF 发票；7 天 Schema 不符全额退款。"
+                : "One-time Stripe checkout with PDF receipt; 7-day schema-match refund."
+              : zh
+                ? "当前通过邮件发单交付（一次性买断，不自动续费）；7 天内如数据与文档 Schema 不符可全额退款。"
+                : "Direct email fulfillment while live Stripe Payment Links are wired (one-time purchase, zero auto-renew); 7-day schema-match refund guarantee.")}
+        </p>
+      </header>
+
+      {/* 3-Column Bright Archival Pricing Cards */}
+      <div className="grid gap-5 md:grid-cols-3">
+        <section
+          className="flex min-w-0 flex-col justify-between gap-5 rounded-3xl border border-[#0F1115]/10 bg-white p-6 shadow-[0_12px_32px_-20px_rgba(15,17,21,0.12)]"
+          aria-label={zh ? "免费目录" : "Free Directory"}
+        >
+          <div className="space-y-4">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#4A4F5A]">
+              {zh ? "公开网页" : "Public Web"}
+            </span>
+            <h2 className="font-display text-[22px] font-bold text-[#0F1115]">
+              {zh ? "目录浏览" : "Directory"}
+            </h2>
+            <p className="flex items-baseline gap-2 border-b border-[#0F1115]/[0.08] pb-4">
+              <span className="font-display text-[44px] font-bold leading-none text-[#0F1115] tabular-nums">$0</span>
+              <span className="font-mono text-[12px] text-[#6B717E]">{zh ? "永久免费" : "always free"}</span>
+            </p>
+            <ul className="space-y-2.5 text-[14px] font-semibold text-[#0F1115]">
+              {[
+                zh ? `浏览全部 ${toolCount} 款 AI 视频与 MCP 工具` : `Browse all ${toolCount} AI video & MCP tools`,
+                zh ? "查看所有官网原文证据与对比表" : "Inspect vendor receipts & comparisons",
+                zh ? "免费提交工具收录与更正" : "Submit listings & corrections free",
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#0F8B5F] text-white">
+                    <Check className="size-3.5 stroke-[2.75]" aria-hidden />
+                  </span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Link
+            href={`${prefix}/tools`}
+            className="fs-magnetic-btn h-12 w-full border border-[#0F1115] bg-white px-5 text-[14px] font-bold text-[#0F1115] hover:bg-[#0F1115] hover:text-white"
+          >
             {zh ? "浏览全部工具" : "Browse all tools"}
           </Link>
         </section>
@@ -152,188 +150,224 @@ export function PricingView({
         <section
           data-plan={proPlan.id}
           data-featured="true"
-          className="panel flex min-w-0 flex-col gap-5 rounded-2xl border-primary p-6 shadow-[0_18px_48px_-28px_hsl(40_79%_35%)]"
+          className="flex min-w-0 flex-col justify-between gap-5 rounded-3xl border-2 border-[#FF3D1F] bg-[linear-gradient(180deg,#FDF8EC_0%,#FFFFFF_45%)] p-6 shadow-[0_22px_50px_-24px_rgba(255,61,31,0.3)]"
           aria-label={zh ? proPlan.nameZh : proPlan.name}
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-              {zh ? "推荐 · 一次性买断" : "Most popular · One-time"}
+          <div className="space-y-4">
+            <span className="inline-flex rounded-full bg-[#FF3D1F] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+              {zh ? "推荐 · 一次性买断" : "MOST POPULAR · ONE-TIME"}
             </span>
+            <h2 className="font-display text-[22px] font-bold text-[#0F1115]">
+              {zh ? proPlan.nameZh : proPlan.name}
+            </h2>
+            <p className="flex items-baseline gap-2 border-b border-[rgba(185,122,0,0.22)] pb-4">
+              <span className="font-display text-[48px] font-bold leading-none text-[#0F1115] tabular-nums">
+                ${proPlan.amount / 100}
+              </span>
+              <span className="font-mono text-[14px] text-[#6B717E] line-through">$79</span>
+              <span className="font-mono text-[12px] font-semibold text-[#8F5E00]">
+                {zh ? "一次性" : "one-time"}
+              </span>
+            </p>
+            <ul className="space-y-2.5 text-[14px] font-semibold text-[#0F1115]">
+              {[
+                zh ? `标准化 tools.json / CSV（${evidenceCount} 条证据）` : `Normalized tools.json & CSV (${evidenceCount} receipts)`,
+                zh ? "本地 framestack-mcp (stdio) 直连 Claude / Cursor" : "Local framestack-mcp stdio for Claude Code & Cursor",
+                zh ? "无 API 限流 · 无自动续费" : "Zero rate limits · Zero renewal",
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#0F8B5F] text-white">
+                    <Check className="size-3.5 stroke-[2.75]" aria-hidden />
+                  </span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <h2 className="h3 text-xl">{zh ? proPlan.nameZh : proPlan.name}</h2>
-          <p>
-            <span className="font-heading text-4xl font-semibold">${proPlan.amount / 100}</span>
-            <span className="ms-2 text-sm text-muted-foreground">{zh ? "一次性" : "one-time"}</span>
-          </p>
-          <ul className="space-y-2 text-sm text-foreground/85">
-            <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? `完整标准化 tools.json 与 tools.csv（含 ${evidenceCount} 条原文证据）` : `Normalized tools.json & tools.csv (${evidenceCount} verbatim receipts)`}</span></li>
-            <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "开箱即用的本地 framestack-mcp (stdio) 包，适配 Claude Code 与 Cursor" : "Ready-to-run local framestack-mcp stdio pack for Claude Code & Cursor"}</span></li>
-            <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "无 API 限流、无订阅扣费、含完整 Schema 文档" : "Zero rate limits, zero recurring billing, full schema docs"}</span></li>
-          </ul>
-          <button
-            type="button"
-            onClick={() => setModalPlan(proPlan)}
-            className="btn-primary mt-auto rounded-full text-center text-sm"
+          <Link
+            href={buildCheckoutHref(prefix, { plan: proPlan.id })}
+            className="fs-magnetic-btn h-12 w-full bg-[#FF3D1F] px-5 text-[14.5px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(255,61,31,0.55)] hover:bg-[#DF2B10]"
           >
             {zh ? "立即购买 — $49" : "Get instant access — $49"}
             <ArrowRight className="size-4" aria-hidden />
-          </button>
-          <p className="text-xs text-muted-foreground">
-            {zh ? "一次性买断，无自动续费；7 天 Schema 不符退款保障。" : "One-time purchase, no renewal; 7-day schema-match refund."}
-          </p>
+          </Link>
         </section>
 
         <section
           data-plan={annualPlan.id}
-          className="panel flex min-w-0 flex-col gap-5 rounded-2xl p-6"
+          className="flex min-w-0 flex-col justify-between gap-5 rounded-3xl border border-[#0F1115]/10 bg-white p-6 shadow-[0_12px_32px_-20px_rgba(15,17,21,0.12)]"
           aria-label={zh ? annualPlan.nameZh : annualPlan.name}
         >
-          <div className="space-y-1">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-              {zh ? "团队年度通行证（不自动续费）" : "Annual pass · No auto-renew"}
+          <div className="space-y-4">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#B97A00]">
+              {zh ? "年度通行证 · 无续费" : "Annual Pass · No Auto-Renew"}
+            </span>
+            <h2 className="font-display text-[22px] font-bold text-[#0F1115]">
+              {zh ? annualPlan.nameZh : annualPlan.name}
+            </h2>
+            <p className="flex items-baseline gap-2 border-b border-[#0F1115]/[0.08] pb-4">
+              <span className="font-display text-[44px] font-bold leading-none text-[#0F1115] tabular-nums">
+                ${annualPlan.amount / 100}
+              </span>
+              <span className="font-mono text-[12px] text-[#6B717E]">{zh ? "/ 年一次性" : "/ year once"}</span>
             </p>
-            <h2 className="h3 text-xl">{zh ? annualPlan.nameZh : annualPlan.name}</h2>
+            <ul className="space-y-2.5 text-[14px] font-semibold text-[#0F1115]">
+              {[
+                zh ? "含当前完整 Pro 数据集与 MCP 包" : "Includes full Pro Dataset & MCP pack",
+                zh ? "未来 4 次季度核验快照与 Diff 日志" : "4 quarterly verified drops + diff logs",
+                zh ? "团队内部研发选型商业许可" : "Internal commercial team license",
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#0F8B5F] text-white">
+                    <Check className="size-3.5 stroke-[2.75]" aria-hidden />
+                  </span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p>
-            <span className="font-heading text-4xl font-semibold">${annualPlan.amount / 100}</span>
-            <span className="ms-2 text-sm text-muted-foreground">{zh ? "/年（一次性）" : "/year once"}</span>
-          </p>
-          <ul className="space-y-2 text-sm text-foreground/85">
-            <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "包含当前完整 Pro 数据集与本地 MCP 包" : "Includes current Pro Dataset & local framestack-mcp pack"}</span></li>
-            <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "含未来 4 次季度核验快照与变更 Diff 日志" : "4 quarterly verified catalog drops + structured diff changelogs"}</span></li>
-            <li className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-info-verified" aria-hidden /><span>{zh ? "团队内部研发与选型商业使用许可" : "Internal commercial team license (no auto-renew)"}</span></li>
-          </ul>
-          <button
-            type="button"
-            onClick={() => setModalPlan(annualPlan)}
-            className="btn-secondary mt-auto rounded-full text-center text-sm hover:border-primary"
+          <Link
+            href={buildCheckoutHref(prefix, { plan: annualPlan.id })}
+            className="fs-magnetic-btn h-12 w-full bg-[#0F1115] px-5 text-[14px] font-bold text-white hover:bg-[#232730]"
           >
             {zh ? "购买年度通行证 — $129" : "Buy annual pass — $129"}
             <ArrowRight className="size-4" aria-hidden />
-          </button>
-          <p className="text-xs text-muted-foreground">
-            {zh ? "单次年度付费，不会自动扣款续订。" : "One-time annual pass; never auto-renews."}
-          </p>
+          </Link>
         </section>
       </div>
 
-      <section aria-labelledby="schema-preview-title" className="panel flex flex-col gap-4 rounded-2xl p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Light Archival TerminalCodeBlock JSON Preview */}
+      <section aria-labelledby="schema-preview-title" className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-1">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              <Code2 className="size-4" aria-hidden />
-              {zh ? "真实数据 Schema 预览" : "Live JSON schema preview"}
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#B97A00]">
+              <Code2 className="size-3.5" aria-hidden />
+              {zh ? "真实数据 Schema 预览" : "Live JSON Schema Preview"}
             </p>
-            <h2 id="schema-preview-title" className="font-heading text-2xl font-semibold text-foreground">
+            <h2 id="schema-preview-title" className="font-display text-2xl font-bold text-[#0F1115]">
               {zh ? "购买前直接检查真实字段结构" : "Inspect the exact record payload before you buy"}
             </h2>
           </div>
-          <CopyButton text={sampleJson} label={zh ? "复制示例 JSON" : "Copy sample JSON"} copiedLabel={zh ? "已复制" : "Copied"} className="rounded-full" />
         </div>
-        <pre dir="ltr" lang="en" className="max-h-80 overflow-auto rounded-xl border border-border/60 bg-background/70 p-4 font-mono text-xs leading-relaxed text-foreground/90 [unicode-bidi:isolate]">
-          {sampleJson}
-        </pre>
+        <TerminalCodeBlock
+          title="tools.json · verified sample"
+          code={sampleJson}
+          language="json"
+          copyLabel={zh ? "复制 JSON" : "Copy JSON"}
+          copiedLabel={zh ? "已复制" : "Copied"}
+        />
       </section>
 
-      <section aria-labelledby="agent-spec-title" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <h2 id="agent-spec-title" className="sr-only">{zh ? "结构化数据优势" : "Dataset capabilities"}</h2>
-        <div className="panel flex flex-col gap-2 rounded-2xl p-5">
-          <Database className="size-4 text-primary" aria-hidden />
-          <h3 className="font-heading text-base font-semibold text-foreground">{zh ? "统一工具 Schema" : "Normalized tool schema"}</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {zh ? "一致的字段覆盖控制面、自主程度、导出格式、托管方式与计费模式。" : "Consistent fields for control surface, autonomy, export formats, hosting, and pricing model."}
-          </p>
-        </div>
-        <div className="panel flex flex-col gap-2 rounded-2xl p-5">
-          <FileCheck2 className="size-4 text-info-verified" aria-hidden />
-          <h3 className="font-heading text-base font-semibold text-foreground">{zh ? "附带官网原文引文" : "Verbatim vendor receipts"}</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {zh ? "每个已核验属性均携带官网原文证据片段，让 Agent 选型可追溯。" : "Verified attributes carry archived sentences from official docs so agent reasoning stays auditable."}
-          </p>
-        </div>
-        <div className="panel flex flex-col gap-2 rounded-2xl p-5">
-          <Filter className="size-4 text-primary" aria-hidden />
-          <h3 className="font-heading text-base font-semibold text-foreground">{zh ? "本地零延迟检索" : "Zero-latency local MCP"}</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {zh ? "无需外部密钥或网络限流，直接在 Claude Code、Cursor 与 CI 中查询。" : "Query directly inside Claude Code, Cursor, or CI without external API keys or rate limits."}
-          </p>
-        </div>
-        <div className="panel flex flex-col gap-2 rounded-2xl p-5">
-          <GitCommitHorizontal className="size-4 text-primary" aria-hidden />
-          <h3 className="font-heading text-base font-semibold text-foreground">{zh ? "显式核验日期" : "Explicit verification stamps"}</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {zh ? "每条记录自带 verified_at 与空值标记，清楚区分“未核验”与“不支持”。" : "Every record carries verified_at and explicit blanks distinguishing Not verified from No."}
-          </p>
-        </div>
+      {/* Capabilities Strip */}
+      <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {[
+          {
+            icon: Database,
+            color: "text-[#FF3D1F]",
+            title: zh ? "统一工具 Schema" : "Normalized schema",
+            desc: zh ? "覆盖控制面、自主程度、导出格式与计费模式。" : "Consistent control, autonomy, export & pricing fields.",
+          },
+          {
+            icon: FileCheck2,
+            color: "text-[#0F8B5F]",
+            title: zh ? "官网原文证据" : "Verbatim receipts",
+            desc: zh ? "每条已核验属性均附官方原文引文。" : "Archived official-doc sentences for auditable decisions.",
+          },
+          {
+            icon: Filter,
+            color: "text-[#1E4DFF]",
+            title: zh ? "本地零延迟 MCP" : "Zero-latency MCP",
+            desc: zh ? "无需密钥或限流，直连 Claude Code / Cursor。" : "Query locally in Claude Code, Cursor or CI.",
+          },
+          {
+            icon: GitCommitHorizontal,
+            color: "text-[#B97A00]",
+            title: zh ? "显式核验日期" : "Explicit stamps",
+            desc: zh ? "清楚区分“未核验”与“不支持”。" : "Every record carries verified_at & explicit blanks.",
+          },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <div key={item.title} className="rounded-2xl border border-[#0F1115]/10 bg-white p-5 shadow-xs">
+              <Icon className={`size-4.5 ${item.color}`} aria-hidden />
+              <h3 className="mt-2.5 font-display text-[16px] font-bold text-[#0F1115]">{item.title}</h3>
+              <p className="mt-1 text-[13.5px] leading-relaxed text-[#4A4F5A]">{item.desc}</p>
+            </div>
+          );
+        })}
       </section>
 
-      <section id="hosted-api" className="panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
-        <div className="max-w-2xl space-y-1">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            {zh ? "即将推出 · 暂不收费" : "Roadmap · Waitlist only"}
-          </p>
-          <h2 className="h3 text-lg">{zh ? "需要托管计量 API 与实时变更 Webhook？" : "Need a hosted metered API & live change webhooks?"}</h2>
-          <p className="text-sm text-muted-foreground">
-            {zh
-              ? "托管计量 API 与实时 Webhook 仍在开发中，我们不会对未上线功能预收费用。欢迎登记候补名单。"
-              : "Hosted API metering and live webhooks are not billed until live. Join the early-access waitlist to be notified at launch."}
-          </p>
-        </div>
-        <a href={waitlistMailto} className="btn-secondary rounded-full px-5 text-sm">
-          {zh ? "加入托管 API 候补" : "Join Hosted API waitlist"}
-        </a>
-      </section>
-
-      <section aria-labelledby="advisory-block-title" className="panel flex flex-col justify-between gap-6 rounded-2xl p-6 lg:flex-row lg:items-center">
-        <div className="flex max-w-2xl flex-col gap-2">
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-            <Briefcase className="size-3.5" aria-hidden />
-            {zh ? "企业视频流水线与 MCP 咨询" : "Enterprise video pipeline & MCP advisory"}
-          </p>
-          <h2 id="advisory-block-title" className="font-heading text-2xl font-semibold text-foreground">
-            {zh ? "需要定制 MCP 集成或大规模视频渲染架构评估？" : "Need architecture guidance on AI video APIs or custom MCP pipelines?"}
-          </h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {zh
-              ? "ExGrowth LLC 面向工程与媒体团队提供独立的技术选型评审、Premiere/达芬奇/FFmpeg MCP 流水线设计与定制数据接入咨询。"
-              : "ExGrowth LLC advises technical teams on unbiased video API stack selection, Premiere/Resolve/FFmpeg MCP server architecture, and custom catalog integrations."}
-          </p>
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-          <a href={advisoryMailto} className="btn-primary rounded-full px-5 text-sm">
-            {zh ? "发起企业咨询" : "Inquire about advisory"}
-            <ArrowRight className="size-4" aria-hidden />
+      {/* Waitlist & Advisory Row */}
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section id="hosted-api" className="flex flex-col justify-between gap-4 rounded-3xl border border-[#0F1115]/10 bg-[#F8F6F1] p-6">
+          <div className="space-y-1.5">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#6B717E]">
+              {zh ? "路线图 · 暂不收费" : "Roadmap · Waitlist Only"}
+            </p>
+            <h2 className="font-display text-xl font-bold text-[#0F1115]">
+              {zh ? "托管计量 API 与实时 Webhook" : "Hosted Metered API & Webhooks"}
+            </h2>
+            <p className="text-[14px] text-[#4A4F5A]">
+              {zh
+                ? "托管计量 API 与实时 Webhook 仍在开发中，我们不会对未上线功能预收费用。欢迎登记候补名单。"
+                : "Hosted API metering and live webhooks are not billed until live. Join the early-access waitlist to be notified at launch."}
+            </p>
+          </div>
+          <a
+            href={waitlistMailto}
+            className="fs-magnetic-btn h-10 w-fit border border-[#0F1115]/20 bg-white px-4 text-[13px] font-semibold text-[#0F1115] hover:border-[#0F1115]"
+          >
+            {zh ? "加入候补名单" : "Join waitlist"}
           </a>
-          <CopyButton
-            text={siteConfig.operator.email}
-            label={zh ? "复制邮箱" : "Copy email"}
-            copiedLabel={zh ? "已复制" : "Copied"}
-            className="rounded-full"
-          />
-        </div>
-      </section>
+        </section>
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+        <section className="flex flex-col justify-between gap-4 rounded-3xl border border-[rgba(185,122,0,0.28)] bg-[#FDF8EC] p-6">
+          <div className="space-y-1.5">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#B97A00]">
+              <Briefcase className="size-3.5" aria-hidden />
+              {zh ? "企业咨询" : "Enterprise Advisory"}
+            </p>
+            <h2 className="font-display text-xl font-bold text-[#0F1115]">
+              {zh ? "定制 MCP 流水线与视频 API 选型" : "Video API & Custom MCP Advisory"}
+            </h2>
+            <p className="text-[14px] text-[#4A4F5A]">
+              {zh ? "由 ExGrowth LLC 提供独立架构评审与数据集成咨询。" : "Unbiased stack reviews & custom MCP integration by ExGrowth LLC."}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={advisoryMailto}
+              className="fs-magnetic-btn h-10 bg-[#0F1115] px-4 text-[13px] font-semibold text-white hover:bg-[#232730]"
+            >
+              {zh ? "发起咨询" : "Inquire"}
+              <ArrowRight className="size-3.5" aria-hidden />
+            </a>
+            <CopyButton
+              text={siteConfig.operator.email}
+              label={zh ? "复制邮箱" : "Copy email"}
+              copiedLabel={zh ? "已复制" : "Copied"}
+              className="rounded-full"
+            />
+          </div>
+        </section>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-[#4A4F5A]">
         <p>
           {zh ? "提交收录供人工审核始终免费。" : "Submitting a listing for review is always free."}{" "}
-          <Link href={`${prefix}/submit`} className="text-primary underline">{zh ? "提交收录" : "Submit a listing"}</Link>
+          <Link href={`${prefix}/submit`} className="font-semibold text-[#0F1115] underline underline-offset-4">
+            {zh ? "提交收录" : "Submit a listing"}
+          </Link>
         </p>
         <p>
           {zh ? "想推广你的工具或购买 $49 快速收录详情包？" : "Want to promote your tool or book a $49 Fast-Track profile?"}{" "}
-          <Link href={`${prefix}/sponsor`} className="text-primary underline">{zh ? "查看赞助与快速收录" : "View sponsor & Fast-Track slots"}</Link>
+          <Link href={`${prefix}/sponsor`} className="font-semibold text-[#1E4DFF] underline underline-offset-4">
+            {zh ? "查看赞助与快速收录" : "View sponsor & Fast-Track slots"}
+          </Link>
         </p>
       </div>
+
       {faq}
-      <CheckoutIntakeModal
-        open={Boolean(modalPlan)}
-        onOpenChange={(isOpen) => {
-          if (!isOpen) setModalPlan(null);
-        }}
-        plan={modalPlan}
-        locale={locale}
-        hubs={[]}
-        paymentLinks={paymentLinks}
-      />
     </div>
   );
 }

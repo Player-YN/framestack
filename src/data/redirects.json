@@ -1510,16 +1510,6 @@
     "statusCode": 301
   },
   {
-    "source": "/best",
-    "destination": "/",
-    "statusCode": 301
-  },
-  {
-    "source": "/best/:path*",
-    "destination": "/",
-    "statusCode": 301
-  },
-  {
     "source": "/works-with",
     "destination": "/category/agent-skills",
     "statusCode": 301

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { FrameStackBrandMark } from "@/components/blocks/navigation-15";
 import { useOptionalI18n } from "@/components/i18n-context";
 import { LangSwitch } from "@/components/lang-switch";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -11,7 +12,8 @@ import { localeHrefFor } from "@/lib/locale-href";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const focusRing = "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const focusRing =
+  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export function MobileNav({
   open,
@@ -34,46 +36,57 @@ export function MobileNav({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side={dir === "rtl" ? "left" : "right"} className="flex h-full flex-col overflow-hidden p-0">
-        <div className="border-b border-border/60 px-5 pb-4 pt-5">
+      <SheetContent
+        side={dir === "rtl" ? "left" : "right"}
+        className="flex h-full flex-col overflow-hidden border-[rgba(15,17,21,0.1)] bg-[#F5F3EE] p-0 text-[#0F1115]"
+      >
+        <div className="border-b border-[rgba(15,17,21,0.08)] bg-[#EFECE5] px-5 pb-4 pt-5">
           <SheetHeader>
-            <SheetTitle className="font-heading text-xl">FrameStack</SheetTitle>
+            <SheetTitle className="flex items-center">
+              <FrameStackBrandMark compact />
+            </SheetTitle>
           </SheetHeader>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="fs-scrollbar flex-1 overflow-y-auto px-5 py-4">
+          <p className="fs-overline text-[#6B717E]">
             {i18n?.dict.ui.menu ?? "Menu"}
           </p>
-          <div className="mt-1.5 flex flex-col">
-            {links.map((link) => (
-              <SheetClose key={link.href} asChild>
-                <Link
-                  href={link.href}
-                  aria-current={current === link.href ? "page" : undefined}
-                  className={cn(
-                    "group flex min-h-11 items-center justify-between border-b border-border/50 py-2.5",
-                    focusRing,
-                  )}
-                >
-                  <span
+          <div className="mt-2 flex flex-col divide-y divide-[rgba(15,17,21,0.08)]">
+            {links.map((link) => {
+              const active = current === link.href;
+              return (
+                <SheetClose key={link.href} asChild>
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "text-lg font-semibold tracking-tight group-hover:text-primary",
-                      current === link.href ? "text-primary" : "text-foreground",
+                      "group flex min-h-11 items-center justify-between py-2.5",
+                      focusRing,
                     )}
                   >
-                    {link.label}
-                  </span>
-                  <ChevronRight className="size-4 text-muted-foreground group-hover:text-primary rtl:rotate-180" aria-hidden />
-                </Link>
-              </SheetClose>
-            ))}
+                    <span
+                      className={cn(
+                        "font-display text-[16px] font-semibold tracking-tight transition-colors group-hover:text-[#FF3D1F]",
+                        active ? "text-[#FF3D1F]" : "text-[#0F1115]",
+                      )}
+                    >
+                      {link.label}
+                    </span>
+                    <ChevronRight
+                      className="size-4 text-[#6B717E] transition-colors group-hover:text-[#FF3D1F] rtl:rotate-180"
+                      aria-hidden
+                    />
+                  </Link>
+                </SheetClose>
+              );
+            })}
           </div>
 
-          <p className="mt-6 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="fs-overline mt-6 text-[#6B717E]">
             {i18n?.dict.ui.allLanguages ?? "Languages (22)"}
           </p>
-          <ul className="mt-2.5 grid grid-cols-2 gap-2">
+          <ul className="mt-2.5 grid grid-cols-2 gap-1.5">
             {SUPPORTED_LOCALES.map((code) => {
               const meta = LOCALE_META[code];
               const isCurrent = code === locale;
@@ -87,10 +100,10 @@ export function MobileNav({
                       dir={meta.dir}
                       aria-current={isCurrent ? "page" : undefined}
                       className={cn(
-                        "flex min-h-10 items-center justify-center whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium transition-colors hover:border-primary/60 hover:text-foreground",
+                        "flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors hover:border-[rgba(15,17,21,0.28)] hover:text-[#0F1115]",
                         isCurrent
-                          ? "border-primary/70 bg-surface-2 text-primary"
-                          : "border-white/10 bg-white/[0.03] text-foreground/85",
+                          ? "border-[#0F1115] bg-[#0F1115] font-semibold text-white"
+                          : "border-[rgba(15,17,21,0.1)] bg-white text-[#4A4F5A]",
                         focusRing,
                       )}
                     >
@@ -103,11 +116,15 @@ export function MobileNav({
           </ul>
         </div>
 
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border/70 bg-surface-1/95 px-5 py-4 backdrop-blur">
+        <div className="flex shrink-0 items-center justify-between gap-2.5 border-t border-[rgba(15,17,21,0.08)] bg-[#EFECE5] px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3.5">
           <LangSwitch />
           <SheetClose asChild>
-            <Link href={submit.href} className="btn-primary min-h-10 flex-1 rounded-full px-4 py-2 text-center text-sm">
-              {submit.label}
+            <Link
+              href={submit.href}
+              className="fs-magnetic-btn min-h-11 flex-1 bg-[#FF3D1F] px-4 py-2 text-center text-sm font-semibold text-white shadow-[0_10px_22px_-10px_rgba(255,61,31,0.55)] hover:bg-[#DF2B10]"
+            >
+              <span>{submit.label}</span>
+              <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </SheetClose>
         </div>

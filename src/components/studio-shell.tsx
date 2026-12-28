@@ -2,6 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { createContext, useContext, useEffect, useState } from "react";
+import { CompareProvider } from "@/components/compare/compare-context";
+import { CompareTrayDock } from "@/components/compare/compare-dock";
 import { I18nProvider } from "@/components/i18n-context";
 import type { ClientI18nPayload } from "@/i18n/types";
 import type { Locale } from "@/lib/types";
@@ -82,25 +84,28 @@ export function StudioShell({
 
   return (
     <I18nProvider locale={locale} i18n={i18n}>
-      <StudioContext.Provider value={{ openSearch, preloadSearch, openApply }}>
-        {children}
-        {searchMounted ? (
-          <SearchDialog
-            open={searchOpen}
-            onOpenChange={setSearchOpen}
-            toolCount={toolCount}
-            categories={categories}
-            locale={locale}
-            onApply={() => {
-              setSearchOpen(false);
-              openApply();
-            }}
-          />
-        ) : null}
-        {applyMounted ? (
-          <ApplySheet open={applyOpen} onOpenChange={setApplyOpen} categories={categories} locale={locale} />
-        ) : null}
-      </StudioContext.Provider>
+      <CompareProvider locale={locale}>
+        <StudioContext.Provider value={{ openSearch, preloadSearch, openApply }}>
+          {children}
+          <CompareTrayDock locale={locale} />
+          {searchMounted ? (
+            <SearchDialog
+              open={searchOpen}
+              onOpenChange={setSearchOpen}
+              toolCount={toolCount}
+              categories={categories}
+              locale={locale}
+              onApply={() => {
+                setSearchOpen(false);
+                openApply();
+              }}
+            />
+          ) : null}
+          {applyMounted ? (
+            <ApplySheet open={applyOpen} onOpenChange={setApplyOpen} categories={categories} locale={locale} />
+          ) : null}
+        </StudioContext.Provider>
+      </CompareProvider>
     </I18nProvider>
   );
 }

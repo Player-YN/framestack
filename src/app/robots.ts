@@ -1,8 +1,41 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
-const FACET_PARAMS = ["control", "autonomy", "ops", "export", "hosting", "pricing", "free", "oss", "q", "page", "view", "catalog"];
+const FACET_PARAMS = [
+  "q",
+  "ops",
+  "control",
+  "export",
+  "autonomy",
+  "hosting",
+  "pricing",
+  "free",
+  "oss",
+  "page",
+  "view",
+  "catalog",
+] as const;
 
+const DISALLOW_PATHS: string[] = [
+  "/api/",
+  "/go/",
+  "/dashboard",
+  "/dashboard/",
+  "/fulfill",
+  "/fulfill/",
+  ...FACET_PARAMS.map((k) => `/*?*${k}=`),
+];
+
+/** Explicit allowlists for search engines, AdSense, and AI search citation bots. */
+const ALLOWED_SEARCH_AND_AI_BOTS = [
+  "Googlebot",
+  "Mediapartners-Google",
+  "OAI-SearchBot",
+  "Claude-SearchBot",
+  "PerplexityBot",
+] as const;
+
+/** Aggressive scraper & bulk-SEO bots blocked from burning Edge/ISR quota. */
 const BLOCKED_SCRAPERS = [
   "Bytespider",
   "PetalBot",
@@ -15,17 +48,22 @@ const BLOCKED_SCRAPERS = [
   "DataForSeoBot",
   "Barkrowler",
   "CCBot",
-];
+] as const;
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      ...ALLOWED_SEARCH_AND_AI_BOTS.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow: DISALLOW_PATHS,
+      })),
       {
         userAgent: "*",
         allow: "/",
-        // Faceted/filter combinations are client views of the same static pages; keep crawlers on
-        // canonical URLs. Plain category, tool, compare and alternatives paths stay crawlable.
-        disallow: ["/go/", "/api/", ...FACET_PARAMS.flatMap((k) => [`/*?${k}=`, `/*&${k}=`])],
+        // Keep crawlers on canonical static pages; block serverless routes, redirects,
+        // founder dashboard, checkout fulfillment, and query-param facet permutations.
+        disallow: DISALLOW_PATHS,
       },
       ...BLOCKED_SCRAPERS.map((userAgent) => ({
         userAgent,

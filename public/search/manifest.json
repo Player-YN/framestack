@@ -1,0 +1,128 @@
+{
+  "version": 3,
+  "generatedAt": "2026-12-28T15:26:33.185Z",
+  "toolCount": 225,
+  "bitWords": 8,
+  "locales": {
+    "en": {
+      "file": "/search/index-en.json",
+      "hash": "f6f48f92d2",
+      "rawBytes": 207845,
+      "gzipBytes": 43281
+    },
+    "zh": {
+      "file": "/search/index-zh.json",
+      "hash": "64a6a142cb",
+      "rawBytes": 201688,
+      "gzipBytes": 44602
+    }
+  },
+  "overlays": {
+    "ja": {
+      "file": "/search/overlay-ja.json",
+      "hash": "3dc7a92e1b",
+      "gzipBytes": 3888
+    },
+    "ko": {
+      "file": "/search/overlay-ko.json",
+      "hash": "33fd2e9752",
+      "gzipBytes": 3695
+    },
+    "de": {
+      "file": "/search/overlay-de.json",
+      "hash": "b5e3067624",
+      "gzipBytes": 2857
+    },
+    "fr": {
+      "file": "/search/overlay-fr.json",
+      "hash": "cb23ebd2ad",
+      "gzipBytes": 2889
+    },
+    "es": {
+      "file": "/search/overlay-es.json",
+      "hash": "6bf514ea52",
+      "gzipBytes": 2806
+    },
+    "pt": {
+      "file": "/search/overlay-pt.json",
+      "hash": "5f0d50b333",
+      "gzipBytes": 2806
+    },
+    "zh-Hant": {
+      "file": "/search/overlay-zh-Hant.json",
+      "hash": "ecddb366e3",
+      "gzipBytes": 3371
+    },
+    "it": {
+      "file": "/search/overlay-it.json",
+      "hash": "0bffafd01f",
+      "gzipBytes": 2682
+    },
+    "ar": {
+      "file": "/search/overlay-ar.json",
+      "hash": "e91a305915",
+      "gzipBytes": 3311
+    },
+    "hi": {
+      "file": "/search/overlay-hi.json",
+      "hash": "7e515112f2",
+      "gzipBytes": 3407
+    },
+    "nl": {
+      "file": "/search/overlay-nl.json",
+      "hash": "fff0f0b159",
+      "gzipBytes": 2742
+    },
+    "pl": {
+      "file": "/search/overlay-pl.json",
+      "hash": "e4f3a56e82",
+      "gzipBytes": 2961
+    },
+    "sv": {
+      "file": "/search/overlay-sv.json",
+      "hash": "5dd45132da",
+      "gzipBytes": 2733
+    },
+    "tr": {
+      "file": "/search/overlay-tr.json",
+      "hash": "7be9fb38e2",
+      "gzipBytes": 2969
+    },
+    "vi": {
+      "file": "/search/overlay-vi.json",
+      "hash": "3a65418f80",
+      "gzipBytes": 3031
+    },
+    "id": {
+      "file": "/search/overlay-id.json",
+      "hash": "ede04e2d75",
+      "gzipBytes": 2650
+    },
+    "th": {
+      "file": "/search/overlay-th.json",
+      "hash": "c5e1f8b2d1",
+      "gzipBytes": 3387
+    },
+    "ms": {
+      "file": "/search/overlay-ms.json",
+      "hash": "f4fa21b1a1",
+      "gzipBytes": 2622
+    },
+    "ru": {
+      "file": "/search/overlay-ru.json",
+      "hash": "dcf16034f2",
+      "gzipBytes": 3434
+    },
+    "uk": {
+      "file": "/search/overlay-uk.json",
+      "hash": "28fa99ea94",
+      "gzipBytes": 3420
+    }
+  },
+  "neighbors": {
+    "file": "/search/neighbors.json",
+    "hash": "f5c3c162a3",
+    "gzipBytes": 14385
+  },
+  "hash": "6595b179bb"
+}

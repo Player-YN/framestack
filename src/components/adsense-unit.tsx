@@ -1,22 +1,34 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { stripLocalePrefix } from "@/i18n/config";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
  * Manual-only Google AdSense hybrid unit (Auto Ads strictly OFF).
  *
+ * Strict revenue & trust guardrails:
  * - Loads `adsbygoogle.js` for `ca-pub-1268086029305913` lazily ONLY when
- *   `enabled && !suppressed && resolvedSlotId` so ad-free routes (/, /zh, /sponsor,
- *   /submit, /data, /badge, /about, /contact, /privacy, /terms, and paid/sponsored/affiliate
- *   tool pages) NEVER load ad scripts or render empty broken boxes.
- * - Reads slot IDs from static `NEXT_PUBLIC_ADSENSE_SLOT_*` env vars so Next.js inlines them
- *   cleanly on the client while staying 100% invisible until slots are configured.
+ *   `enabled && !suppressed && !isAdBlockedPath(pathname) && resolvedSlotId`.
+ * - NEVER emits `adsbygoogle.js` on `/sponsor`, `/submit`, `/checkout`, `/data`,
+ *   `/fulfill`, or `/dashboard` (across all 22 locales!).
+ * - Reads slot IDs from static `NEXT_PUBLIC_ADSENSE_SLOT_*` env vars so Next.js
+ *   inlines them cleanly while staying 100% invisible until slots are configured.
  */
 
 export const ADSENSE_CLIENT_ID = "ca-pub-1268086029305913";
 const ADSENSE_SCRIPT_ID = "framestack-adsense-script";
+
+export const AD_BLOCKED_PREFIXES = [
+  "/sponsor",
+  "/submit",
+  "/checkout",
+  "/data",
+  "/fulfill",
+  "/dashboard",
+] as const;
 
 export type AdSenseSlotKey =
   | "directory"
@@ -39,6 +51,19 @@ declare global {
   interface Window {
     adsbygoogle?: unknown[];
   }
+}
+
+export function isAdBlockedPath(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  const { barePath } = stripLocalePrefix(pathname);
+  return AD_BLOCKED_PREFIXES.some(
+    (prefix) => barePath === prefix || barePath.startsWith(`${prefix}/`),
+  );
+}
+
+export function hasConfiguredAdSenseSlot(slotKey: AdSenseSlotKey, slotId?: string): boolean {
+  if (process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "false") return false;
+  return Boolean((slotId ?? SLOT_ENV[slotKey] ?? "").trim());
 }
 
 function ensureAdSenseScript(): void {
@@ -69,9 +94,12 @@ export function AdSenseUnit({
   format?: "auto" | "horizontal" | "rectangle";
   className?: string;
 }) {
+  const pathname = usePathname();
+  const blockedRoute = isAdBlockedPath(pathname);
   const globallyDisabled = process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "false";
   const resolvedSlotId = (slotId ?? SLOT_ENV[slotKey] ?? "").trim();
-  const active = enabled && !suppressed && !globallyDisabled && Boolean(resolvedSlotId);
+  const active =
+    enabled && !suppressed && !globallyDisabled && !blockedRoute && Boolean(resolvedSlotId);
   const pushedRef = useRef(false);
 
   useEffect(() => {
@@ -88,19 +116,19 @@ export function AdSenseUnit({
 
   if (!active) return null;
 
-  const zh = locale === "zh";
+  const zh = locale === "zh" || locale === "zh-Hant";
 
   return (
     <aside
       aria-label={zh ? "赞助广告" : "Advertisement"}
       data-adsense-slot={slotKey}
       className={cn(
-        "flex min-h-[100px] w-full flex-col justify-center overflow-hidden rounded-2xl border border-border/50 bg-surface-1/75 px-3 py-2.5 sm:min-h-[120px]",
+        "flex min-h-[104px] w-full flex-col justify-center overflow-hidden rounded-2xl border border-[rgba(15,17,21,0.08)] bg-white px-3.5 py-3 shadow-[0_1px_2px_rgba(15,17,21,0.03),0_10px_26px_-18px_rgba(15,17,21,0.12)] sm:min-h-[120px]",
         className,
       )}
     >
-      <div className="mb-1.5 flex items-center justify-between px-1">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/75">
+      <div className="mb-1.5 flex items-center justify-between px-0.5">
+        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#6B717E]">
           {zh ? "广告 · Advertisement" : "Advertisement"}
         </span>
       </div>

@@ -6,7 +6,7 @@ import { buildHreflangMap } from "@/lib/i18n-indexation";
 import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
-export const revalidate = 86400;
+export const revalidate = false;
 
 export function generateStaticParams() {
   return LOCALIZED_LOCALES.map((locale) => ({ locale }));

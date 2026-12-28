@@ -8,7 +8,7 @@ import { resolveAllPaymentLinks } from "@/lib/stripe";
 import { faqSchema, JsonLd } from "@/lib/structured-data";
 import type { Locale } from "@/lib/types";
 
-/** Shared by /sponsor and /zh/sponsor. FAQ, live availability, and Stripe Payment Links resolved on server. */
+/** Shared by /sponsor and /[locale]/sponsor. FAQ, live availability, and Stripe Payment Links resolved on server. */
 export function SponsorWithFaq({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const paymentLinks = resolveAllPaymentLinks();
@@ -21,6 +21,15 @@ export function SponsorWithFaq({ locale }: { locale: Locale }) {
     slug: h.slug,
     label: getLocalizedHub(h, locale).title,
   }));
+  const hubSlots = hubs.map((h) => {
+    const info = slotAvailability("category", h.slug);
+    return {
+      slug: h.slug,
+      label: getLocalizedHub(h, locale).title,
+      available: info.available,
+      nextOpen: info.nextOpen,
+    };
+  });
   const stripeConfigured = Object.values(paymentLinks).some(Boolean);
   const faq = sponsorPageFaq(locale, stripeConfigured);
   return (
@@ -28,6 +37,7 @@ export function SponsorWithFaq({ locale }: { locale: Locale }) {
       locale={locale}
       toolCount={tools.length}
       hubs={hubOptions}
+      hubSlots={hubSlots}
       paymentLinks={paymentLinks}
       availability={availability}
       heroCopy={{

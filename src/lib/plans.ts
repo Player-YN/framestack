@@ -473,3 +473,28 @@ export function getSponsorPlan(id: unknown) {
 export function formatUsd(cents: number): string {
   return `$${cents % 100 === 0 ? cents / 100 : (cents / 100).toFixed(2)}`;
 }
+
+/**
+ * Dynamic offer price range derived directly from active commercial plans so metadata
+ * and marketing copy never drift when pricing changes (e.g. "$9–$499").
+ */
+export function formatOfferRange(
+  scope: "sponsor-page" | "launch" | "sponsor" | "dataset" | "all" = "sponsor-page",
+): string {
+  const pool: readonly CommercialPlan[] =
+    scope === "launch"
+      ? launchPlans
+      : scope === "sponsor"
+        ? sponsorPlans
+        : scope === "dataset"
+          ? datasetPlans
+          : scope === "all"
+            ? [...launchPlans, ...sponsorPlans, ...bundlePlans, ...datasetPlans]
+            : [...launchPlans, ...sponsorPlans, ...bundlePlans];
+
+  const amounts = pool.map((p) => p.amount).filter((n) => Number.isFinite(n) && n > 0);
+  if (amounts.length === 0) return "$9–$499";
+  const min = Math.min(...amounts);
+  const max = Math.max(...amounts);
+  return min === max ? formatUsd(min) : `${formatUsd(min)}–${formatUsd(max)}`;
+}

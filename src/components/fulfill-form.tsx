@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { ArrowRight, Check, Loader2, ShieldCheck } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { useEffect, useState } from "react";
+import { FulfillmentStepper, fulfillmentStageFromStatus } from "@/components/checkout/fulfillment-stepper";
 
-const fieldClass =
-  "flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const inputClass =
+  "flex h-11 w-full rounded-xl border border-[#0F1115]/14 bg-[#FAF9F6] px-3.5 text-[14.5px] font-medium text-[#0F1115] placeholder:text-[#8E939E] focus-visible:border-[#0F1115] focus-visible:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#FF3D1F]/20";
 
 interface OrderSummary {
   orderId: string;
@@ -106,51 +104,58 @@ export function FulfillForm({ categories }: { categories: Array<{ slug: string; 
 
   if (loading) {
     return (
-      <div className="panel rounded-2xl p-6 text-sm text-muted-foreground">
+      <div className="flex items-center gap-3 rounded-3xl border border-[#0F1115]/10 bg-white p-6 text-[14.5px] font-medium text-[#4A4F5A] shadow-xs">
+        <Loader2 className="size-4 animate-spin text-[#FF3D1F]" aria-hidden />
         Verifying your secure FrameStack order link…
       </div>
     );
   }
 
   if (submitted || order?.status === "queued" || order?.status === "processing" || order?.status === "delivered") {
+    const stage = submitted ? 2 : fulfillmentStageFromStatus(order?.status);
     return (
-      <div className="panel flex flex-col gap-3 rounded-2xl border border-primary/50 p-6" role="status">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-          {order?.status === "delivered" ? "Published Live" : "Automated Verification Running"}
-        </p>
-        <h2 className="font-heading text-2xl">
-          {order?.status === "delivered"
-            ? "Your FrameStack listing is live."
-            : "Details received — cloud verification started (<5 min)."}
-        </h2>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Order <code className="font-mono text-foreground">{orderId}</code> is in our cloud auto-fulfillment pipeline.
-          You will receive an email from <code className="font-mono text-foreground">contact@framestack.tools</code> with
-          your live EN + ZH listing links, Verified Badge snippet, and IndexNow confirmation as soon as deployment finishes.
-        </p>
-        {order?.publishedUrls?.length ? (
-          <ul className="list-disc space-y-1 pl-5 text-sm">
-            {order.publishedUrls.map((url) => (
-              <li key={url}>
-                <a href={url} className="text-primary underline underline-offset-4">
-                  {url}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+      <div className="space-y-5" role="status">
+        <FulfillmentStepper activeStep={stage} />
+        <div className="rounded-3xl border border-[#0F8B5F]/30 bg-[#E9F6F0] p-6 text-[#0F1115]">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#0F8B5F]">
+            {stage === 4 ? "Published Live" : "Automated Verification Running"}
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-bold text-[#0F1115]">
+            {stage === 4
+              ? "Your FrameStack listing is live."
+              : "Details received — cloud verification started (<5 min)."}
+          </h2>
+          <p className="mt-2 text-[14.5px] leading-relaxed text-[#4A4F5A]">
+            Order <code className="font-mono font-semibold text-[#0F1115]">{orderId}</code> is moving through our
+            automated fulfillment pipeline. We will email your live EN + ZH links, Verified Badge snippet, and
+            IndexNow confirmation from{" "}
+            <code className="font-mono font-semibold text-[#0F1115]">contact@framestack.tools</code>.
+          </p>
+          {order?.publishedUrls?.length ? (
+            <ul className="mt-4 space-y-1.5 text-[14px] font-semibold">
+              {order.publishedUrls.map((url) => (
+                <li key={url}>
+                  <a href={url} className="inline-flex items-center gap-1.5 text-[#0F8B5F] underline underline-offset-4">
+                    <Check className="size-4" aria-hidden />
+                    {url}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
     );
   }
 
   if (!order) {
     return (
-      <div className="panel flex flex-col gap-3 rounded-2xl border border-destructive/40 p-6" role="alert">
-        <h2 className="font-heading text-xl">Unable to verify fulfillment link</h2>
-        <p className="text-sm text-muted-foreground">{error}</p>
-        <p className="text-sm text-muted-foreground">
+      <div className="rounded-3xl border border-[#DF2B10]/30 bg-[#FFF1EE] p-6 text-[#0F1115]" role="alert">
+        <h2 className="font-display text-xl font-bold text-[#C82C13]">Unable to verify fulfillment link</h2>
+        <p className="mt-1.5 text-[14px] text-[#4A4F5A]">{error}</p>
+        <p className="mt-2 text-[14px] text-[#4A4F5A]">
           Need help? Email{" "}
-          <a href="mailto:contact@framestack.tools" className="text-primary underline">
+          <a href="mailto:contact@framestack.tools" className="font-semibold text-[#0F1115] underline">
             contact@framestack.tools
           </a>{" "}
           with your Stripe receipt ID.
@@ -160,117 +165,163 @@ export function FulfillForm({ categories }: { categories: Array<{ slug: string; 
   }
 
   return (
-    <form onSubmit={onSubmit} className="panel flex flex-col gap-5 rounded-2xl p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-4">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Paid Order Verified</p>
-          <p className="text-sm text-muted-foreground">
-            Order <code className="font-mono text-foreground">{order.orderId}</code> · Plan{" "}
-            <code className="font-mono text-foreground">{order.sku}</code>
-          </p>
+    <div className="space-y-5">
+      <FulfillmentStepper activeStep={1} />
+      <form
+        onSubmit={onSubmit}
+        className="space-y-5 rounded-3xl border border-[#0F1115]/10 bg-white p-6 shadow-[0_14px_38px_-22px_rgba(15,17,21,0.14)]"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0F1115]/[0.08] pb-4">
+          <div>
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#0F8B5F]">
+              <ShieldCheck className="size-3.5" aria-hidden />
+              Paid Order Verified
+            </p>
+            <p className="mt-0.5 text-[13.5px] text-[#4A4F5A]">
+              Order <code className="font-mono font-semibold text-[#0F1115]">{order.orderId}</code> · Plan{" "}
+              <code className="font-mono font-semibold text-[#0F1115]">{order.sku}</code>
+            </p>
+          </div>
         </div>
-      </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="fulfill-tool-name">Tool or Brand Name *</Label>
-          <Input
-            id="fulfill-tool-name"
-            name="toolName"
-            required
-            minLength={2}
-            maxLength={100}
-            defaultValue={order.toolName}
-            placeholder="e.g. Remotion"
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="fulfill-website">Official Website (https://) *</Label>
-          <Input
-            id="fulfill-website"
-            name="website"
-            type="url"
-            required
-            defaultValue={order.website}
-            placeholder="https://yourtool.com"
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="fulfill-category">Primary Category Hub *</Label>
-          <select id="fulfill-category" name="category" required defaultValue={order.category} className={fieldClass}>
-            <option value="" disabled>
-              Choose a hub
-            </option>
-            {categories.map((cat) => (
-              <option key={cat.slug} value={cat.slug}>
-                {cat.name}
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="space-y-1.5">
+            <label htmlFor="fulfill-tool-name" className="text-[13.5px] font-semibold text-[#0F1115]">
+              Tool or Brand Name <span className="text-[#FF3D1F]">*</span>
+            </label>
+            <input
+              id="fulfill-tool-name"
+              name="toolName"
+              required
+              minLength={2}
+              maxLength={100}
+              defaultValue={order.toolName}
+              placeholder="e.g. Remotion"
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="fulfill-website" className="text-[13.5px] font-semibold text-[#0F1115]">
+              Official Website (https://) <span className="text-[#FF3D1F]">*</span>
+            </label>
+            <input
+              id="fulfill-website"
+              name="website"
+              type="url"
+              required
+              defaultValue={order.website}
+              placeholder="https://yourtool.com"
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="fulfill-category" className="text-[13.5px] font-semibold text-[#0F1115]">
+              Primary Category Hub <span className="text-[#FF3D1F]">*</span>
+            </label>
+            <select id="fulfill-category" name="category" required defaultValue={order.category} className={inputClass}>
+              <option value="" disabled>
+                Choose a hub
               </option>
-            ))}
-          </select>
+              {categories.map((cat) => (
+                <option key={cat.slug} value={cat.slug}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="fulfill-email" className="text-[13.5px] font-semibold text-[#0F1115]">
+              Delivery Notification Email <span className="text-[#FF3D1F]">*</span>
+            </label>
+            <input
+              id="fulfill-email"
+              name="email"
+              type="email"
+              required
+              defaultValue={order.email}
+              placeholder="founder@yourtool.com"
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="fulfill-pricing" className="text-[13.5px] font-semibold text-[#4A4F5A]">
+              Pricing Page URL (optional)
+            </label>
+            <input
+              id="fulfill-pricing"
+              name="pricingUrl"
+              type="url"
+              defaultValue={order.pricingUrl}
+              placeholder="https://yourtool.com/pricing"
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="fulfill-mcp" className="text-[13.5px] font-semibold text-[#4A4F5A]">
+              MCP / API Docs URL (optional)
+            </label>
+            <input
+              id="fulfill-mcp"
+              name="mcpUrl"
+              type="url"
+              defaultValue={order.mcpUrl}
+              placeholder="https://yourtool.com/docs/mcp"
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1.5 md:col-span-2">
+            <label htmlFor="fulfill-demo" className="text-[13.5px] font-semibold text-[#4A4F5A]">
+              Official Demo URL — YouTube / Vimeo (optional)
+            </label>
+            <input
+              id="fulfill-demo"
+              name="demoUrl"
+              type="url"
+              defaultValue={order.demoUrl}
+              placeholder="https://www.youtube.com/watch?v=..."
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1.5 md:col-span-2">
+            <label htmlFor="fulfill-tagline" className="text-[13.5px] font-semibold text-[#4A4F5A]">
+              One-line Tagline / Sponsor Copy (optional)
+            </label>
+            <textarea
+              id="fulfill-tagline"
+              name="tagline"
+              rows={2}
+              maxLength={200}
+              defaultValue={order.tagline}
+              placeholder="Short factual summary or sponsor headline (max 200 chars)"
+              className="w-full rounded-xl border border-[#0F1115]/14 bg-[#FAF9F6] px-3.5 py-2.5 text-[14.5px] text-[#0F1115] focus-visible:border-[#0F1115] focus-visible:bg-white focus-visible:outline-hidden"
+            />
+          </div>
         </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="fulfill-email">Delivery Notification Email *</Label>
-          <Input
-            id="fulfill-email"
-            name="email"
-            type="email"
-            required
-            defaultValue={order.email}
-            placeholder="founder@yourtool.com"
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="fulfill-pricing">Pricing Page URL (optional)</Label>
-          <Input
-            id="fulfill-pricing"
-            name="pricingUrl"
-            type="url"
-            defaultValue={order.pricingUrl}
-            placeholder="https://yourtool.com/pricing"
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="fulfill-mcp">MCP / API Docs URL (optional)</Label>
-          <Input
-            id="fulfill-mcp"
-            name="mcpUrl"
-            type="url"
-            defaultValue={order.mcpUrl}
-            placeholder="https://yourtool.com/docs/mcp"
-          />
-        </div>
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <Label htmlFor="fulfill-demo">Official Demo URL — YouTube / Vimeo (optional)</Label>
-          <Input
-            id="fulfill-demo"
-            name="demoUrl"
-            type="url"
-            defaultValue={order.demoUrl}
-            placeholder="https://www.youtube.com/watch?v=..."
-          />
-        </div>
-      </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="fulfill-tagline">One-line Tagline / Sponsor Copy (optional)</Label>
-        <Textarea
-          id="fulfill-tagline"
-          name="tagline"
-          maxLength={200}
-          defaultValue={order.tagline}
-          placeholder="Short factual summary or sponsor headline (max 200 chars)"
-        />
-      </div>
+        {error ? (
+          <p className="rounded-xl bg-[#FFF1EE] px-4 py-2.5 text-[13.5px] font-semibold text-[#C82C13]" role="alert">
+            {error}
+          </p>
+        ) : null}
 
-      {error ? (
-        <p className="text-sm text-destructive" role="alert">
-          {error}
-        </p>
-      ) : null}
-
-      <Button type="submit" disabled={submitting} className="w-fit rounded-full px-6">
-        {submitting ? "Starting cloud verification…" : "Submit & Publish Live (<5 min)"}
-      </Button>
-    </form>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="fs-magnetic-btn h-12 cursor-pointer bg-[#FF3D1F] px-6 text-[14.5px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(255,61,31,0.55)] hover:bg-[#DF2B10] disabled:opacity-60"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="size-4 animate-spin" aria-hidden />
+              Starting cloud verification…
+            </>
+          ) : (
+            <>
+              Submit &amp; Publish Live (&lt;5 min)
+              <ArrowRight className="size-4" aria-hidden />
+            </>
+          )}
+        </button>
+      </form>
+    </div>
   );
 }

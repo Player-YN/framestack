@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { lookup as dnsLookup } from "node:dns/promises";
 import { isIP } from "node:net";
 
 const BLOCKED_HOSTNAMES = new Set([
@@ -177,4 +178,154 @@ export function verifyHmacSha256(payload: string, signatureHeader: string | null
   if (!/^[0-9a-f]{64}$/.test(normalized)) return false;
   const expected = signHmacSha256(payload, secret);
   return timingSafeEqual(Buffer.from(expected, "utf8"), Buffer.from(normalized, "utf8"));
+}
+
+export interface DnsLookupAddress {
+  address: string;
+  family: number;
+}
+
+export type SafeFetchTargetResult =
+  | { ok: true; url: string; hostname: string; addresses: string[] }
+  | { ok: false; reason: string; code: "INVALID_URL" | "DNS_FAILED" | "PRIVATE_IP_BLOCKED" };
+
+/**
+ * Full SSRF & DNS-rebinding defense for server-side fetches:
+ * 1. Validates strict public https:// URL via `validateSafeHttpsUrl()`.
+ * 2. Resolves ALL A/AAAA DNS records (`dns.lookup(..., { all: true })`).
+ * 3. Rejects the target if ANY resolved IP belongs to loopback, RFC1918, link-local,
+ *    cloud metadata (169.254.169.254), CGNAT, ULA, or reserved space.
+ */
+export async function assertSafeFetchTarget(
+  rawUrl: unknown,
+  options: {
+    maxLength?: number;
+    lookupImpl?: (hostname: string) => Promise<DnsLookupAddress[]>;
+  } = {},
+): Promise<SafeFetchTargetResult> {
+  const safeUrl = validateSafeHttpsUrl(rawUrl, options.maxLength ?? 500);
+  if (!safeUrl) {
+    return {
+      ok: false,
+      code: "INVALID_URL",
+      reason: "URL must be a public https:// address with a valid hostname.",
+    };
+  }
+
+  const parsed = new URL(safeUrl);
+  const hostname = parsed.hostname.toLowerCase().replace(/\.$/, "");
+
+  const resolveHost =
+    options.lookupImpl ??
+    (async (host: string) => {
+      const records = await dnsLookup(host, { all: true, verbatim: true });
+      return records.map((r) => ({ address: r.address, family: r.family }));
+    });
+
+  let records: DnsLookupAddress[];
+  try {
+    records = await resolveHost(hostname);
+  } catch {
+    return {
+      ok: false,
+      code: "DNS_FAILED",
+      reason: "Could not resolve target hostname via DNS.",
+    };
+  }
+
+  if (!Array.isArray(records) || records.length === 0) {
+    return {
+      ok: false,
+      code: "DNS_FAILED",
+      reason: "Target hostname returned no DNS records.",
+    };
+  }
+
+  const addresses: string[] = [];
+  for (const record of records) {
+    const addr = record?.address?.trim();
+    if (!addr || isPrivateOrReservedIp(addr)) {
+      return {
+        ok: false,
+        code: "PRIVATE_IP_BLOCKED",
+        reason: "Target hostname resolves to a private, loopback, link-local, or reserved IP address.",
+      };
+    }
+    addresses.push(addr);
+  }
+
+  return { ok: true, url: safeUrl, hostname, addresses };
+}
+
+export interface SameOriginResult {
+  ok: boolean;
+  reason?: string;
+}
+
+/**
+ * CSRF & cross-site abuse guard for mutating and telemetry API routes.
+ * Allows same-origin browser requests (`Origin` or `Referer` matching request host / site host)
+ * and rejects `Sec-Fetch-Site: cross-site`.
+ */
+export function assertSameOrigin(
+  request: Request,
+  options: { allowMissingOrigin?: boolean; extraAllowedHosts?: readonly string[] } = {},
+): SameOriginResult {
+  const secFetchSite = request.headers.get("sec-fetch-site")?.trim().toLowerCase();
+  if (secFetchSite === "cross-site") {
+    return { ok: false, reason: "Cross-site requests are not allowed." };
+  }
+
+  const allowedHosts = new Set<string>(["framestack.tools", "www.framestack.tools"]);
+  try {
+    const reqHost = new URL(request.url).hostname.toLowerCase();
+    if (reqHost) allowedHosts.add(reqHost);
+  } catch {
+    // ignore malformed request.url in unit tests
+  }
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (siteUrl) {
+    try {
+      allowedHosts.add(new URL(siteUrl).hostname.toLowerCase());
+    } catch {
+      // ignore
+    }
+  }
+  for (const host of options.extraAllowedHosts ?? []) {
+    if (host) allowedHosts.add(host.toLowerCase());
+  }
+
+  const originHeader = request.headers.get("origin")?.trim();
+  const refererHeader = request.headers.get("referer")?.trim();
+  const candidate = originHeader || refererHeader;
+
+  if (!candidate) {
+    if (secFetchSite === "same-origin" || secFetchSite === "none") return { ok: true };
+    if (options.allowMissingOrigin) return { ok: true };
+    return { ok: false, reason: "Missing Origin header." };
+  }
+
+  try {
+    const parsed = new URL(candidate);
+    const host = parsed.hostname.toLowerCase();
+    const isLocalDev = host === "localhost" || host === "127.0.0.1";
+    if (allowedHosts.has(host) || (isLocalDev && (allowedHosts.has("localhost") || allowedHosts.has("127.0.0.1")))) {
+      return { ok: true };
+    }
+    if (host.endsWith(".vercel.app") && allowedHosts.has(host)) {
+      return { ok: true };
+    }
+    return { ok: false, reason: "Origin mismatch." };
+  } catch {
+    return { ok: false, reason: "Invalid Origin header." };
+  }
+}
+
+const BOT_UA_RE =
+  /bot|crawl|spider|slurp|gptbot|claudebot|oai-searchbot|perplexitybot|bytespider|petalbot|ahrefs|semrush|mj12bot|dotbot|blexbot|dataforseo|barkrowler|ccbot|headless|playwright|puppeteer|selenium|phantomjs|curl\/|wget\/|python-requests|python-urllib|httpx|aiohttp|go-http-client|scrapy|axios\/|node-fetch|undici/i;
+
+/** Returns true when a User-Agent clearly belongs to an automated crawler, headless browser, or HTTP script. */
+export function isBotUserAgent(userAgent: string | null | undefined): boolean {
+  if (!userAgent) return false;
+  return BOT_UA_RE.test(userAgent);
 }

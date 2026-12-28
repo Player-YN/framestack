@@ -3,18 +3,35 @@
 > Authoritative, evidence-backed directory of AI agent video editing tools: MCP servers, video editing APIs, programmatic video frameworks, agent skills, and studio NLE plugins. Canonical site: https://framestack.tools
 > Operated by ExGrowth LLC (https://exgrowth.tech), a Wyoming Limited Liability Company, USA. Principal Office: 447 Broadway, 2nd Floor 3595, New York, NY 10013, United States.
 
-FrameStack catalogs 225 tools across 11 workflow hubs, backed by 819 verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Across the catalog: 116 MCP servers, 76 APIs, 74 CLIs, 61 agent skills, 31 SDKs, 23 NLE plugins, 36 NLE-export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid), 102 open-source (OSS) projects, and 154 tools with confirmed free tiers.
+FrameStack catalogs 225 tools across 11 workflow hubs and 12 audited 2026 buyer guides (`/best/*`), backed by 819 verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Across the catalog: 116 MCP servers, 76 APIs, 74 CLIs, 61 agent skills, 31 SDKs, 23 NLE plugins, 36 NLE-export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid), 102 open-source (OSS) projects, and 154 tools with confirmed free tiers.
 
 Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored cards carry `rel="sponsored noopener"`).
 
-The primary catalog is English and Simplified Chinese (`/zh`, with 157 dedicated `/zh/tools/{slug}` pages). Regional market guides exist in 10 additional languages (`/es`, `/pt`, `/de`, `/fr`, `/it`, `/ar`, `/ja`, `/ko`, `/hi`, `/zh-Hant`).
+The primary catalog is English and Simplified Chinese (`/zh`, with 157 dedicated `/zh/tools/{slug}` pages and 12 `/zh/best/{slug}` buyer guides). Regional market guides exist in 10 additional languages (`/es`, `/pt`, `/de`, `/fr`, `/it`, `/ar`, `/ja`, `/ko`, `/hi`, `/zh-Hant`).
 
 ## Full index, MCP & dynamic badges
 
-- [Full Catalog Index (llms-full.txt)](https://framestack.tools/llms-full.txt): Complete structured summary of all 225 tools, evidence receipt counts, control surfaces, exports, licensing, categories, and top comparisons.
+- [Full Catalog Index (llms-full.txt)](https://framestack.tools/llms-full.txt): Complete structured summary of all 225 tools, all 12 /best/* buyer guides with quotable Quick-Verdicts, evidence receipt counts, control surfaces, exports, licensing, categories, and top comparisons.
 - [Player-YN/framestack-mcp](https://github.com/Player-YN/framestack-mcp): Open-source Model Context Protocol (MCP) server exposing the FrameStack verified tool catalog for Claude Code, Codex, Cursor, and MCP-compatible agents.
 - [Live Dynamic Evidence Badge API](https://framestack.tools/api/badge/{slug}): Dynamic shields.io-style SVG badge endpoint (`?theme=dark` default or `?theme=light`) rendering verified receipt counts and top 2 control surfaces (e.g., `FrameStack Verified | 11 receipts · MCP · API`).
 - [Badge Builder](https://framestack.tools/badge): Generator for live dynamic evidence badges and static Listed on FrameStack badges with `?tool={slug}` deep-linking. Chinese: https://framestack.tools/zh/badge
+
+## Buyer Guides & Best-of Collections (/best)
+
+Audited 2026 buyer guides derived strictly from official-page receipts (English index: https://framestack.tools/best | Chinese index: https://framestack.tools/zh/best | Stack Builder: https://framestack.tools/recommend):
+
+- [Best MCP Servers for Video Editing (2026)](https://framestack.tools/best/best-mcp-servers-for-video-editing) (116 tools, 480 receipts): Across 116 audited video editing MCP servers backed by 480 official-page receipts, Eddie AI, OpusClip, TimeBolt lead on verified protocol depth. 86 confirm a free tier and 59 are open source—giving Claude Code, Cursor, and Codex teams verifiable local NLE control or cloud rendering over MCP.
+- [Best Free AI Silence Cutters & Jump-Cut Editors (2026)](https://framestack.tools/best/best-free-silence-cutters) (24 tools, 98 receipts): All 24 silence cutters here verify a free tier on official vendor pages (98 total receipts). TimeBolt, auto-editor, Gling lead for automated dead-air and bad-take removal, with 13 open-source tools, 15 MCP integrations, and 11 direct Premiere, Resolve, or FCPXML timeline exporters.
+- [Best DaVinci Resolve AI Plugins & MCP Bridges (2026)](https://framestack.tools/best/best-davinci-resolve-ai-plugins) (21 tools, 125 receipts): FrameStack verifies 21 AI plugins, MCP bridges, and timeline exporters for DaVinci Resolve (125 receipts). DaVinci Resolve MCP, Eddie AI, Simon Says top the list across native scripting, rough cuts, and transcription, with 10 MCP-controllable bridges, 16 free tiers, and 6 open-source integrations.
+- [Best Open-Source AI Video Editors, CLIs & Frameworks (2026)](https://framestack.tools/best/best-open-source-ai-video-editors) (102 tools, 347 receipts): FrameStack audits 102 open-source AI video editing tools backed by 347 repository and official-page receipts. auto-editor, DaVinci Resolve MCP, Diffusion Studio lead on verified capabilities, spanning 59 MCP servers, 19 developer APIs, and 15 NLE timeline exporters that teams can self-host without vendor lock-in.
+- [Best AI Shorts Clippers & Long-to-Short Tools (2026)](https://framestack.tools/best/best-ai-shorts-clippers) (42 tools, 150 receipts): Across 42 audited AI shorts clippers (150 verified receipts), OpusClip, Reap, Klap rank highest for automated long-to-short clipping, 9:16 reframing, and captions. 29 verify a free tier, 19 expose an MCP server, and 18 provide a clipping API for batch creator pipelines.
+- [Best Local & Self-Hosted Offline Video AI Tools (2026)](https://framestack.tools/best/best-local-offline-video-ai) (117 tools, 405 receipts): FrameStack verifies 117 local-desktop and self-hostable AI video tools (405 receipts). DaVinci Resolve MCP, SilenceCut Caption, Jumper lead for privacy-safe on-device editing and footage search, with 100 open-source packages, 62 local MCP servers, and 96 confirmed free-tier or free-OSS options.
+- [Best AI Avatar, Talking-Head & Lip-Sync APIs (2026)](https://framestack.tools/best/best-ai-avatar-lip-sync-apis) (11 tools, 43 receipts): FrameStack audits 11 AI avatar and lip-sync platforms backed by 43 official-page receipts. Akool, HeyGen, TalkPix lead across API, MCP, and studio lip-sync capabilities, with 6 verified developer APIs, 6 MCP connectors, and 7 confirmed free tiers for testing.
+- [Best Adobe Premiere Pro AI Plugins & MCP Tools (2026)](https://framestack.tools/best/best-premiere-pro-ai-plugins) (23 tools, 134 receipts): FrameStack verifies 23 AI plugins, MCP servers, and XML exporters for Adobe Premiere Pro (134 receipts). Eddie AI, Simon Says, Premiere Pro MCP (adb-mcp) lead for automated rough cuts, transcription, and direct timeline control, with 10 MCP integrations, 14 free tiers, and 5 open-source bridges.
+- [Best Programmatic Video Editing APIs, SDKs & Code Frameworks (2026)](https://framestack.tools/best/best-programmatic-video-apis) (68 tools, 237 receipts): Across 68 audited programmatic video APIs and code frameworks (237 receipts), IMG.LY CE.SDK, JSON2Video, Shotstack lead for template rendering, embedded SDKs, and JSON/React composition. 42 confirm a free tier, 29 are open source, and 31 also expose official or community MCP servers.
+- [Best AI Auto-Caption & Subtitle Video Tools (2026)](https://framestack.tools/best/best-auto-caption-tools) (116 tools, 449 receipts): FrameStack catalogs 116 video tools with verified captioning support (449 receipts). OpusClip, Simon Says, SilenceCut Caption lead across animated shorts subtitles, studio NLE transcription, and batch caption workflows—with 81 free tiers, 48 open-source tools, and 61 MCP-automatable caption pipelines.
+- [Best Claude Code Video Editing Skills, CLIs & MCPs (2026)](https://framestack.tools/best/best-claude-code-video-tools) (88 tools, 337 receipts): FrameStack indexes 88 Claude Code skills, CLIs, and Claude-ready MCP video tools (337 receipts). Kunavo for Claude Code, Akool, Showtime lead for agent-native editing and terminal rendering—with 59 open-source repos, 54 MCP connectors, and 68 confirmed free-tier or free-OSS tools.
+- [Best Free AI Video Generators & Generative Edit Tools (2026)](https://framestack.tools/best/best-free-ai-video-generators) (49 tools, 163 receipts): All 49 AI video generators in this guide confirm a free tier on official vendor pages (163 receipts). Akool, ZSky AI, Callmodels lead on verified capabilities, with 25 open-source generators, 28 MCP-enabled model gateways, and 24 developer APIs for automated video generation.
 
 ## Workflow architecture tracks
 
@@ -28,12 +45,14 @@ The primary catalog is English and Simplified Chinese (`/zh`, with 157 dedicated
 
 - [Home](https://framestack.tools/): Directory home with workflow architecture selector
 - [Chinese Home](https://framestack.tools/zh): Simplified Chinese mirror of the home page
+- [Best Guides Hub (2026)](https://framestack.tools/best): Index of all 12 high-intent programmatic buyer guides (Chinese: https://framestack.tools/zh/best)
+- [AI Stack Builder](https://framestack.tools/recommend): Grounded workflow recommender matching verified tools from the catalog
 - [Tools Index](https://framestack.tools/tools): Full filterable 225-tool index. Individual tool evidence page: `/tools/{slug}`
 - [Tools Index (zh)](https://framestack.tools/zh/tools): Chinese tool index. Individual Chinese tool page: `/zh/tools/{slug}`
 - [Alternatives Hub](https://framestack.tools/alternatives): Side-by-side alternatives index across all 225 tools (`/alternatives/{slug}`)
-- [Alternatives Hub (zh)](https://framestack.tools/zh/alternatives): Chinese alternatives index (per-tool alternatives pages are English only)
+- [Alternatives Hub (zh)](https://framestack.tools/zh/alternatives): Chinese alternatives index
 - [Compare Hub](https://framestack.tools/compare): Head-to-head comparison index (`/compare/{a}-vs-{b}`), featuring 40 curated matchups plus deterministic same-hub pairings
-- [Compare Hub (zh)](https://framestack.tools/zh/compare): Chinese comparison index (pair pages are English only)
+- [Compare Hub (zh)](https://framestack.tools/zh/compare): Chinese comparison index
 - [Sitemap](https://framestack.tools/sitemap.xml): Canonical indexable URLs
 
 ### Featured comparisons

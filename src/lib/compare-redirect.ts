@@ -1,13 +1,14 @@
+import comparePairsLite from "@/data/compare-pairs-lite.json" with { type: "json" };
 import { LOCALIZED_LOCALES } from "@/i18n/config";
-import { comparePairs, compareSlug } from "@/lib/catalog";
 import { getMarket, isMarketLocale } from "@/lib/markets";
 
-const canonicalCompareSet = new Set(comparePairs.map((pair) => compareSlug(pair.a, pair.b)));
+const pairs = comparePairsLite as Array<[string, string]>;
+const canonicalCompareSet = new Set(pairs.map(([a, b]) => `${a}-vs-${b}`));
 const reversedCompareMap = new Map<string, string>();
 
-for (const pair of comparePairs) {
-  const canonical = compareSlug(pair.a, pair.b);
-  const reversed = `${pair.b}-vs-${pair.a}`;
+for (const [a, b] of pairs) {
+  const canonical = `${a}-vs-${b}`;
+  const reversed = `${b}-vs-${a}`;
   if (reversed !== canonical && !canonicalCompareSet.has(reversed)) {
     reversedCompareMap.set(reversed, canonical);
   }

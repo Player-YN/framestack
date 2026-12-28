@@ -16,5 +16,5 @@ export default function HomePage() {
   return <HomeView locale="en" />;
 }
 
-/** Static + ISR: hourly refresh keeps sponsor windows current. */
-export const revalidate = 86400;
+/** Pure static Edge CDN cache; invalidated on-demand via revalidateTag() instead of timed ISR churn. */
+export const revalidate = false;

@@ -4,6 +4,7 @@
  *   - src/data/tools.json
  *   - src/data/hubs.ts
  *   - src/data/compare-config.json
+ *   - src/lib/best-collections.ts
  *
  * Usage: node scripts/generate-llms.mjs
  */
@@ -16,22 +17,30 @@ const require = createRequire(import.meta.url);
 const root = new URL("../", import.meta.url);
 const read = (rel) => readFileSync(new URL(rel, root), "utf8");
 
-function loadTs(rel) {
+function loadTs(rel, customModules = {}) {
   const mod = { exports: {} };
   const code = ts.transpileModule(read(rel), {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2020,
+      target: ts.ScriptTarget.ES2022,
       esModuleInterop: true,
     },
   }).outputText;
-  runInNewContext(code, { module: mod, exports: mod.exports, require, URL, URLSearchParams });
+  const localRequire = (specifier) => {
+    if (Object.prototype.hasOwnProperty.call(customModules, specifier)) {
+      return customModules[specifier];
+    }
+    return require(specifier);
+  };
+  runInNewContext(code, { module: mod, exports: mod.exports, require: localRequire, URL, URLSearchParams });
   return mod.exports;
 }
 
 const rawTools = JSON.parse(read("src/data/tools.json"));
 const compareConfig = JSON.parse(read("src/data/compare-config.json"));
 const { hubs } = loadTs("src/data/hubs.ts");
+const i18nConfig = loadTs("src/i18n/config.ts");
+const labelsMod = loadTs("src/lib/labels.ts");
 
 const receiptCount = (tool) => Object.keys(tool.evidence ?? {}).length;
 
@@ -39,6 +48,59 @@ const tools = [...rawTools].sort(
   (a, b) => receiptCount(b) - receiptCount(a) || a.name.localeCompare(b.name),
 );
 const bySlug = new Map(tools.map((t) => [t.slug, t]));
+
+const curatedPairs = (compareConfig.pairSeeds ?? []).filter(
+  (p) => bySlug.has(p.a) && bySlug.has(p.b),
+);
+
+function compareSlug(a, b) {
+  return `${a}-vs-${b}`;
+}
+
+function cleanEvidenceSnippet(raw) {
+  if (!raw) return undefined;
+  let s = String(raw).replace(/\s+/g, " ").trim();
+  if (s.length < 48) return undefined;
+  if (/\b\d{1,2}:\s*\d{2}\b/.test(s)) return undefined;
+  if (/(Features|Pricing|Resources|Login|Sign Up)(?:\s+\1|\s+(?:Features|Pricing|Resources|Login))/i.test(s)) return undefined;
+  if (/\b[\w-]+\.(?:mp4|mov|mxf|webm)\b/i.test(s)) return undefined;
+  if (/Dubbing\s+Transcription|Work anywhere\s+Web app/i.test(s)) return undefined;
+  const brands = "(?:Codex|Cursor|ChatGPT|Claude(?: Code)?|GitHub Copilot|OpenAI|Devin|API)";
+  if (new RegExp(`^${brands}(?:[ ,&+]+${brands}){2,}\\b`).test(s)) return undefined;
+  const brandCount = s.match(new RegExp(`\\b${brands}\\b`, "g"))?.length ?? 0;
+  if (brandCount >= 3 && !/\b(?:is|are|can|will|has|have|use|uses|supports?|works?|connects?|edits?|exports?|calls?)\b/i.test(s)) return undefined;
+  const titleRun = s.match(/^(?:[A-Z][\w'-]*[ ,&+]+){4,}[A-Z][\w'-]*\b/);
+  if (titleRun && !/\b(?:Is|Are|Can|Will|Has|Have|Use|Uses|Supports|Works|Edit|Export)\b/.test(titleRun[0])) return undefined;
+  if (/^[a-z]/.test(s)) return undefined;
+  if (!/[.!?。！？]$/.test(s)) return undefined;
+  if (s.length > 220) {
+    const m = s.slice(0, 220).match(/^(.+[.!?。！？])(?:\s|$)/);
+    if (!m) return undefined;
+    s = m[1];
+  }
+  return s;
+}
+
+function hasEvidence(tool, field, value) {
+  const key = value ? `${field}:${value}` : field;
+  return cleanEvidenceSnippet(tool.evidence?.[key]);
+}
+
+const bestCollectionsMod = loadTs("src/lib/best-collections.ts", {
+  "@/config/site": { siteConfig: { url: "https://framestack.tools" } },
+  "@/i18n/config": i18nConfig,
+  "@/lib/labels": labelsMod,
+  "@/lib/catalog": {
+    compareSlug,
+    curatedComparePairs: curatedPairs,
+    getTool: (slug) => bySlug.get(slug),
+    hasEvidence,
+    score: receiptCount,
+    tools,
+  },
+});
+
+const bestCollections = bestCollectionsMod.getAllBestCollections();
 
 const NLE_EXPORTS = new Set([
   "xml-premiere",
@@ -71,10 +133,6 @@ const hubCounts = hubs.map((hub) => ({
 }));
 const hubCountsDesc = [...hubCounts].sort(
   (a, b) => b.count - a.count || a.hub.title.localeCompare(b.hub.title),
-);
-
-const curatedPairs = (compareConfig.pairSeeds ?? []).filter(
-  (p) => bySlug.has(p.a) && bySlug.has(p.b),
 );
 
 const featuredPairNotes = new Map([
@@ -116,23 +174,48 @@ const featuredLines = curatedPairs
     return `- [${a.name} vs ${b.name}](https://framestack.tools/compare/${slug}): ${featuredPairNotes.get(slug)}`;
   });
 
+const bestConciseLines = bestCollections.map(
+  (col) =>
+    `- [${col.title}](https://framestack.tools/best/${col.slug}) (${col.stats.total} tools, ${col.stats.receiptTotal} receipts): ${cleanOneLine(col.quickVerdict)}`,
+);
+
+const bestFullBlocks = bestCollections.map((col, idx) => {
+  const topFive = col.tools
+    .slice(0, 5)
+    .map((t) => `${t.name} (${receiptCount(t)} receipts)`)
+    .join(", ");
+  return [
+    `### ${idx + 1}. ${col.title} (\`/best/${col.slug}\`)`,
+    `- Canonical URL: https://framestack.tools/best/${col.slug} (ZH: https://framestack.tools/zh/best/${col.slug})`,
+    `- Verified Counts: ${col.stats.total} tools | ${col.stats.mcpCount} MCP | ${col.stats.apiCount} API | ${col.stats.freeCount} free tier | ${col.stats.ossCount} OSS | ${col.stats.receiptTotal} receipts`,
+    `- Quick Verdict (Quotable): ${cleanOneLine(col.quickVerdict)}`,
+    `- Top 5 Verified Leaders: ${topFive}`,
+  ].join("\n");
+});
+
 const llmsTxt = `# FrameStack
 
 > Authoritative, evidence-backed directory of AI agent video editing tools: MCP servers, video editing APIs, programmatic video frameworks, agent skills, and studio NLE plugins. Canonical site: https://framestack.tools
 > Operated by ExGrowth LLC (https://exgrowth.tech), a Wyoming Limited Liability Company, USA. Principal Office: 447 Broadway, 2nd Floor 3595, New York, NY 10013, United States.
 
-FrameStack catalogs ${totalTools} tools across ${hubs.length} workflow hubs, backed by ${totalReceipts} verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Across the catalog: ${mcpCount} MCP servers, ${apiCount} APIs, ${cliCount} CLIs, ${skillCount} agent skills, ${sdkCount} SDKs, ${pluginCount} NLE plugins, ${nleExportCount} NLE-export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid), ${ossCount} open-source (OSS) projects, and ${freeCount} tools with confirmed free tiers.
+FrameStack catalogs ${totalTools} tools across ${hubs.length} workflow hubs and ${bestCollections.length} audited 2026 buyer guides (\`/best/*\`), backed by ${totalReceipts} verbatim evidence snippets from official vendor homepages, documentation, pricing pages, and GitHub READMEs. Across the catalog: ${mcpCount} MCP servers, ${apiCount} APIs, ${cliCount} CLIs, ${skillCount} agent skills, ${sdkCount} SDKs, ${pluginCount} NLE plugins, ${nleExportCount} NLE-export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid), ${ossCount} open-source (OSS) projects, and ${freeCount} tools with confirmed free tiers.
 
 Verified attributes (control surface, export formats, autonomy, free tier, API pricing) carry a ✓ only when confirmed on the vendor's own page; unconfirmed fields remain labeled Not verified. Organic rankings, attributes, and verification status are strictly separated from paid sponsorships (#1 is never for sale; sponsored cards carry \`rel="sponsored noopener"\`).
 
-The primary catalog is English and Simplified Chinese (\`/zh\`, with ${zhPagesCount} dedicated \`/zh/tools/{slug}\` pages). Regional market guides exist in 10 additional languages (\`/es\`, \`/pt\`, \`/de\`, \`/fr\`, \`/it\`, \`/ar\`, \`/ja\`, \`/ko\`, \`/hi\`, \`/zh-Hant\`).
+The primary catalog is English and Simplified Chinese (\`/zh\`, with ${zhPagesCount} dedicated \`/zh/tools/{slug}\` pages and ${bestCollections.length} \`/zh/best/{slug}\` buyer guides). Regional market guides exist in 10 additional languages (\`/es\`, \`/pt\`, \`/de\`, \`/fr\`, \`/it\`, \`/ar\`, \`/ja\`, \`/ko\`, \`/hi\`, \`/zh-Hant\`).
 
 ## Full index, MCP & dynamic badges
 
-- [Full Catalog Index (llms-full.txt)](https://framestack.tools/llms-full.txt): Complete structured summary of all ${totalTools} tools, evidence receipt counts, control surfaces, exports, licensing, categories, and top comparisons.
+- [Full Catalog Index (llms-full.txt)](https://framestack.tools/llms-full.txt): Complete structured summary of all ${totalTools} tools, all ${bestCollections.length} /best/* buyer guides with quotable Quick-Verdicts, evidence receipt counts, control surfaces, exports, licensing, categories, and top comparisons.
 - [Player-YN/framestack-mcp](https://github.com/Player-YN/framestack-mcp): Open-source Model Context Protocol (MCP) server exposing the FrameStack verified tool catalog for Claude Code, Codex, Cursor, and MCP-compatible agents.
 - [Live Dynamic Evidence Badge API](https://framestack.tools/api/badge/{slug}): Dynamic shields.io-style SVG badge endpoint (\`?theme=dark\` default or \`?theme=light\`) rendering verified receipt counts and top 2 control surfaces (e.g., \`FrameStack Verified | 11 receipts · MCP · API\`).
 - [Badge Builder](https://framestack.tools/badge): Generator for live dynamic evidence badges and static Listed on FrameStack badges with \`?tool={slug}\` deep-linking. Chinese: https://framestack.tools/zh/badge
+
+## Buyer Guides & Best-of Collections (/best)
+
+Audited 2026 buyer guides derived strictly from official-page receipts (English index: https://framestack.tools/best | Chinese index: https://framestack.tools/zh/best | Stack Builder: https://framestack.tools/recommend):
+
+${bestConciseLines.join("\n")}
 
 ## Workflow architecture tracks
 
@@ -146,12 +229,14 @@ The primary catalog is English and Simplified Chinese (\`/zh\`, with ${zhPagesCo
 
 - [Home](https://framestack.tools/): Directory home with workflow architecture selector
 - [Chinese Home](https://framestack.tools/zh): Simplified Chinese mirror of the home page
+- [Best Guides Hub (2026)](https://framestack.tools/best): Index of all ${bestCollections.length} high-intent programmatic buyer guides (Chinese: https://framestack.tools/zh/best)
+- [AI Stack Builder](https://framestack.tools/recommend): Grounded workflow recommender matching verified tools from the catalog
 - [Tools Index](https://framestack.tools/tools): Full filterable ${totalTools}-tool index. Individual tool evidence page: \`/tools/{slug}\`
 - [Tools Index (zh)](https://framestack.tools/zh/tools): Chinese tool index. Individual Chinese tool page: \`/zh/tools/{slug}\`
 - [Alternatives Hub](https://framestack.tools/alternatives): Side-by-side alternatives index across all ${totalTools} tools (\`/alternatives/{slug}\`)
-- [Alternatives Hub (zh)](https://framestack.tools/zh/alternatives): Chinese alternatives index (per-tool alternatives pages are English only)
+- [Alternatives Hub (zh)](https://framestack.tools/zh/alternatives): Chinese alternatives index
 - [Compare Hub](https://framestack.tools/compare): Head-to-head comparison index (\`/compare/{a}-vs-{b}\`), featuring ${curatedPairs.length} curated matchups plus deterministic same-hub pairings
-- [Compare Hub (zh)](https://framestack.tools/zh/compare): Chinese comparison index (pair pages are English only)
+- [Compare Hub (zh)](https://framestack.tools/zh/compare): Chinese comparison index
 - [Sitemap](https://framestack.tools/sitemap.xml): Canonical indexable URLs
 
 ### Featured comparisons
@@ -236,6 +321,7 @@ const llmsFullTxt = `# FrameStack — Full Verified Catalog Reference (llms-full
 ## Catalog Overview & Verified Counts
 
 - Total cataloged tools: ${totalTools} (${toolsWithReceipts} with verified official-page receipts; ${totalReceipts} verbatim evidence snippets total)
+- Audited 2026 Buyer Guides (\`/best/*\`): ${bestCollections.length} high-intent programmatic collections (EN + ZH)
 - Control surfaces: MCP (${mcpCount}), API (${apiCount}), CLI (${cliCount}), Agent Skills (${skillCount}), SDK (${sdkCount}), NLE Plugins (${pluginCount})
 - NLE export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid): ${nleExportCount}
 - Open-source (OSS): ${ossCount}
@@ -246,11 +332,17 @@ const llmsFullTxt = `# FrameStack — Full Verified Catalog Reference (llms-full
 
 - **Open-Source MCP Server (\`Player-YN/framestack-mcp\`)**: https://github.com/Player-YN/framestack-mcp — Local stdio MCP server for Claude Code, Codex, Cursor, and MCP clients to query FrameStack verified tools, control surfaces, exports, and evidence snippets.
 - **Live Dynamic Evidence Badge API**: \`https://framestack.tools/api/badge/<slug>?theme=dark|light\` — Returns a shields.io-style SVG badge (\`image/svg+xml\`) showing \`FrameStack Verified | <N> receipts · <Top 2 Control Surfaces>\` (or \`FrameStack | AI Video Directory\` fallback). Interactive builder: https://framestack.tools/badge
-- **Comparison & Alternatives Hubs**:
+- **Buyer Guides, Comparison & Alternatives Hubs**:
+  - Best Guides Hub (2026): https://framestack.tools/best (ZH: https://framestack.tools/zh/best)
+  - AI Stack Builder: https://framestack.tools/recommend (ZH: https://framestack.tools/zh/recommend)
   - Compare Hub: https://framestack.tools/compare (ZH: https://framestack.tools/zh/compare)
   - Alternatives Hub: https://framestack.tools/alternatives (ZH: https://framestack.tools/zh/alternatives)
   - Full Filterable Directory: https://framestack.tools/tools (ZH: https://framestack.tools/zh/tools)
   - Canonical XML Sitemap: https://framestack.tools/sitemap.xml
+
+## Buyer Guides & Quotable Verdicts (${bestCollections.length} /best/* Collections)
+
+${bestFullBlocks.join("\n\n")}
 
 ## Category Hubs (${hubs.length} Workflow Hubs)
 
@@ -270,5 +362,5 @@ ${toolEntries.join("\n\n")}
 writeFileSync(new URL("public/llms.txt", root), llmsTxt, "utf8");
 writeFileSync(new URL("public/llms-full.txt", root), llmsFullTxt, "utf8");
 console.log(
-  `Generated public/llms.txt and public/llms-full.txt (${totalTools} tools, ${totalReceipts} receipts, ${curatedPairs.length} curated pairs).`,
+  `Generated public/llms.txt and public/llms-full.txt (${totalTools} tools, ${totalReceipts} receipts, ${bestCollections.length} /best guides, ${curatedPairs.length} curated pairs).`,
 );

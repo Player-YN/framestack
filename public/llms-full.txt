@@ -6,6 +6,7 @@
 ## Catalog Overview & Verified Counts
 
 - Total cataloged tools: 225 (222 with verified official-page receipts; 819 verbatim evidence snippets total)
+- Audited 2026 Buyer Guides (`/best/*`): 12 high-intent programmatic collections (EN + ZH)
 - Control surfaces: MCP (116), API (76), CLI (74), Agent Skills (61), SDK (31), NLE Plugins (23)
 - NLE export workflows (Premiere XML, FCPXML, EDL, Resolve, FCP, Avid): 36
 - Open-source (OSS): 102
@@ -16,11 +17,87 @@
 
 - **Open-Source MCP Server (`Player-YN/framestack-mcp`)**: https://github.com/Player-YN/framestack-mcp — Local stdio MCP server for Claude Code, Codex, Cursor, and MCP clients to query FrameStack verified tools, control surfaces, exports, and evidence snippets.
 - **Live Dynamic Evidence Badge API**: `https://framestack.tools/api/badge/<slug>?theme=dark|light` — Returns a shields.io-style SVG badge (`image/svg+xml`) showing `FrameStack Verified | <N> receipts · <Top 2 Control Surfaces>` (or `FrameStack | AI Video Directory` fallback). Interactive builder: https://framestack.tools/badge
-- **Comparison & Alternatives Hubs**:
+- **Buyer Guides, Comparison & Alternatives Hubs**:
+  - Best Guides Hub (2026): https://framestack.tools/best (ZH: https://framestack.tools/zh/best)
+  - AI Stack Builder: https://framestack.tools/recommend (ZH: https://framestack.tools/zh/recommend)
   - Compare Hub: https://framestack.tools/compare (ZH: https://framestack.tools/zh/compare)
   - Alternatives Hub: https://framestack.tools/alternatives (ZH: https://framestack.tools/zh/alternatives)
   - Full Filterable Directory: https://framestack.tools/tools (ZH: https://framestack.tools/zh/tools)
   - Canonical XML Sitemap: https://framestack.tools/sitemap.xml
+
+## Buyer Guides & Quotable Verdicts (12 /best/* Collections)
+
+### 1. Best MCP Servers for Video Editing (2026) (`/best/best-mcp-servers-for-video-editing`)
+- Canonical URL: https://framestack.tools/best/best-mcp-servers-for-video-editing (ZH: https://framestack.tools/zh/best/best-mcp-servers-for-video-editing)
+- Verified Counts: 116 tools | 116 MCP | 51 API | 86 free tier | 59 OSS | 480 receipts
+- Quick Verdict (Quotable): Across 116 audited video editing MCP servers backed by 480 official-page receipts, Eddie AI, OpusClip, TimeBolt lead on verified protocol depth. 86 confirm a free tier and 59 are open source—giving Claude Code, Cursor, and Codex teams verifiable local NLE control or cloud rendering over MCP.
+- Top 5 Verified Leaders: Eddie AI (11 receipts), OpusClip (12 receipts), TimeBolt (11 receipts), Akool (9 receipts), DaVinci Resolve MCP (9 receipts)
+
+### 2. Best Free AI Silence Cutters & Jump-Cut Editors (2026) (`/best/best-free-silence-cutters`)
+- Canonical URL: https://framestack.tools/best/best-free-silence-cutters (ZH: https://framestack.tools/zh/best/best-free-silence-cutters)
+- Verified Counts: 24 tools | 15 MCP | 2 API | 24 free tier | 13 OSS | 98 receipts
+- Quick Verdict (Quotable): All 24 silence cutters here verify a free tier on official vendor pages (98 total receipts). TimeBolt, auto-editor, Gling lead for automated dead-air and bad-take removal, with 13 open-source tools, 15 MCP integrations, and 11 direct Premiere, Resolve, or FCPXML timeline exporters.
+- Top 5 Verified Leaders: TimeBolt (11 receipts), auto-editor (8 receipts), Gling (5 receipts), MakeMyClip Editor (4 receipts), ghost-editor (3 receipts)
+
+### 3. Best DaVinci Resolve AI Plugins & MCP Bridges (2026) (`/best/best-davinci-resolve-ai-plugins`)
+- Canonical URL: https://framestack.tools/best/best-davinci-resolve-ai-plugins (ZH: https://framestack.tools/zh/best/best-davinci-resolve-ai-plugins)
+- Verified Counts: 21 tools | 10 MCP | 4 API | 16 free tier | 6 OSS | 125 receipts
+- Quick Verdict (Quotable): FrameStack verifies 21 AI plugins, MCP bridges, and timeline exporters for DaVinci Resolve (125 receipts). DaVinci Resolve MCP, Eddie AI, Simon Says top the list across native scripting, rough cuts, and transcription, with 10 MCP-controllable bridges, 16 free tiers, and 6 open-source integrations.
+- Top 5 Verified Leaders: DaVinci Resolve MCP (9 receipts), Eddie AI (11 receipts), Simon Says (10 receipts), DaVinci Resolve (Neural Engine) (5 receipts), DaVinci Resolve AI Bridge MCP (3 receipts)
+
+### 4. Best Open-Source AI Video Editors, CLIs & Frameworks (2026) (`/best/best-open-source-ai-video-editors`)
+- Canonical URL: https://framestack.tools/best/best-open-source-ai-video-editors (ZH: https://framestack.tools/zh/best/best-open-source-ai-video-editors)
+- Verified Counts: 102 tools | 59 MCP | 19 API | 90 free tier | 102 OSS | 347 receipts
+- Quick Verdict (Quotable): FrameStack audits 102 open-source AI video editing tools backed by 347 repository and official-page receipts. auto-editor, DaVinci Resolve MCP, Diffusion Studio lead on verified capabilities, spanning 59 MCP servers, 19 developer APIs, and 15 NLE timeline exporters that teams can self-host without vendor lock-in.
+- Top 5 Verified Leaders: auto-editor (8 receipts), DaVinci Resolve MCP (9 receipts), Diffusion Studio (6 receipts), WordCut (6 receipts), Orkas VideoStudio (8 receipts)
+
+### 5. Best AI Shorts Clippers & Long-to-Short Tools (2026) (`/best/best-ai-shorts-clippers`)
+- Canonical URL: https://framestack.tools/best/best-ai-shorts-clippers (ZH: https://framestack.tools/zh/best/best-ai-shorts-clippers)
+- Verified Counts: 42 tools | 19 MCP | 18 API | 29 free tier | 11 OSS | 150 receipts
+- Quick Verdict (Quotable): Across 42 audited AI shorts clippers (150 verified receipts), OpusClip, Reap, Klap rank highest for automated long-to-short clipping, 9:16 reframing, and captions. 29 verify a free tier, 19 expose an MCP server, and 18 provide a clipping API for batch creator pipelines.
+- Top 5 Verified Leaders: OpusClip (12 receipts), Reap (7 receipts), Klap (6 receipts), Choppity (5 receipts), Exemplary AI (5 receipts)
+
+### 6. Best Local & Self-Hosted Offline Video AI Tools (2026) (`/best/best-local-offline-video-ai`)
+- Canonical URL: https://framestack.tools/best/best-local-offline-video-ai (ZH: https://framestack.tools/zh/best/best-local-offline-video-ai)
+- Verified Counts: 117 tools | 62 MCP | 21 API | 96 free tier | 100 OSS | 405 receipts
+- Quick Verdict (Quotable): FrameStack verifies 117 local-desktop and self-hostable AI video tools (405 receipts). DaVinci Resolve MCP, SilenceCut Caption, Jumper lead for privacy-safe on-device editing and footage search, with 100 open-source packages, 62 local MCP servers, and 96 confirmed free-tier or free-OSS options.
+- Top 5 Verified Leaders: DaVinci Resolve MCP (9 receipts), SilenceCut Caption (7 receipts), Jumper (6 receipts), auto-editor (8 receipts), Orkas VideoStudio (8 receipts)
+
+### 7. Best AI Avatar, Talking-Head & Lip-Sync APIs (2026) (`/best/best-ai-avatar-lip-sync-apis`)
+- Canonical URL: https://framestack.tools/best/best-ai-avatar-lip-sync-apis (ZH: https://framestack.tools/zh/best/best-ai-avatar-lip-sync-apis)
+- Verified Counts: 11 tools | 6 MCP | 6 API | 7 free tier | 0 OSS | 43 receipts
+- Quick Verdict (Quotable): FrameStack audits 11 AI avatar and lip-sync platforms backed by 43 official-page receipts. Akool, HeyGen, TalkPix lead across API, MCP, and studio lip-sync capabilities, with 6 verified developer APIs, 6 MCP connectors, and 7 confirmed free tiers for testing.
+- Top 5 Verified Leaders: Akool (9 receipts), HeyGen (5 receipts), TalkPix (6 receipts), Hedra (2 receipts), Clueso (4 receipts)
+
+### 8. Best Adobe Premiere Pro AI Plugins & MCP Tools (2026) (`/best/best-premiere-pro-ai-plugins`)
+- Canonical URL: https://framestack.tools/best/best-premiere-pro-ai-plugins (ZH: https://framestack.tools/zh/best/best-premiere-pro-ai-plugins)
+- Verified Counts: 23 tools | 10 MCP | 5 API | 14 free tier | 5 OSS | 134 receipts
+- Quick Verdict (Quotable): FrameStack verifies 23 AI plugins, MCP servers, and XML exporters for Adobe Premiere Pro (134 receipts). Eddie AI, Simon Says, Premiere Pro MCP (adb-mcp) lead for automated rough cuts, transcription, and direct timeline control, with 10 MCP integrations, 14 free tiers, and 5 open-source bridges.
+- Top 5 Verified Leaders: Eddie AI (11 receipts), Simon Says (10 receipts), Premiere Pro MCP (adb-mcp) (6 receipts), Adobe Premiere (5 receipts), Adobe Premiere Pro MCP (hetpatel-11) (4 receipts)
+
+### 9. Best Programmatic Video Editing APIs, SDKs & Code Frameworks (2026) (`/best/best-programmatic-video-apis`)
+- Canonical URL: https://framestack.tools/best/best-programmatic-video-apis (ZH: https://framestack.tools/zh/best/best-programmatic-video-apis)
+- Verified Counts: 68 tools | 31 MCP | 43 API | 42 free tier | 29 OSS | 237 receipts
+- Quick Verdict (Quotable): Across 68 audited programmatic video APIs and code frameworks (237 receipts), IMG.LY CE.SDK, JSON2Video, Shotstack lead for template rendering, embedded SDKs, and JSON/React composition. 42 confirm a free tier, 29 are open source, and 31 also expose official or community MCP servers.
+- Top 5 Verified Leaders: IMG.LY CE.SDK (8 receipts), JSON2Video (8 receipts), Shotstack (8 receipts), Creatomate (6 receipts), Remotion (5 receipts)
+
+### 10. Best AI Auto-Caption & Subtitle Video Tools (2026) (`/best/best-auto-caption-tools`)
+- Canonical URL: https://framestack.tools/best/best-auto-caption-tools (ZH: https://framestack.tools/zh/best/best-auto-caption-tools)
+- Verified Counts: 116 tools | 61 MCP | 35 API | 81 free tier | 48 OSS | 449 receipts
+- Quick Verdict (Quotable): FrameStack catalogs 116 video tools with verified captioning support (449 receipts). OpusClip, Simon Says, SilenceCut Caption lead across animated shorts subtitles, studio NLE transcription, and batch caption workflows—with 81 free tiers, 48 open-source tools, and 61 MCP-automatable caption pipelines.
+- Top 5 Verified Leaders: OpusClip (12 receipts), Simon Says (10 receipts), SilenceCut Caption (7 receipts), Captions (Mirage) (5 receipts), Exemplary AI (5 receipts)
+
+### 11. Best Claude Code Video Editing Skills, CLIs & MCPs (2026) (`/best/best-claude-code-video-tools`)
+- Canonical URL: https://framestack.tools/best/best-claude-code-video-tools (ZH: https://framestack.tools/zh/best/best-claude-code-video-tools)
+- Verified Counts: 88 tools | 54 MCP | 22 API | 68 free tier | 59 OSS | 337 receipts
+- Quick Verdict (Quotable): FrameStack indexes 88 Claude Code skills, CLIs, and Claude-ready MCP video tools (337 receipts). Kunavo for Claude Code, Akool, Showtime lead for agent-native editing and terminal rendering—with 59 open-source repos, 54 MCP connectors, and 68 confirmed free-tier or free-OSS tools.
+- Top 5 Verified Leaders: Kunavo for Claude Code (6 receipts), Akool (9 receipts), Showtime (6 receipts), Orkas VideoStudio (8 receipts), Claude Code Video Toolkit (3 receipts)
+
+### 12. Best Free AI Video Generators & Generative Edit Tools (2026) (`/best/best-free-ai-video-generators`)
+- Canonical URL: https://framestack.tools/best/best-free-ai-video-generators (ZH: https://framestack.tools/zh/best/best-free-ai-video-generators)
+- Verified Counts: 49 tools | 28 MCP | 24 API | 49 free tier | 25 OSS | 163 receipts
+- Quick Verdict (Quotable): All 49 AI video generators in this guide confirm a free tier on official vendor pages (163 receipts). Akool, ZSky AI, Callmodels lead on verified capabilities, with 25 open-source generators, 28 MCP-enabled model gateways, and 24 developer APIs for automated video generation.
+- Top 5 Verified Leaders: Akool (9 receipts), ZSky AI (6 receipts), Callmodels (5 receipts), urlvideoai (5 receipts), Runway (Gen-4.5 & Aleph) (7 receipts)
 
 ## Category Hubs (11 Workflow Hubs)
 

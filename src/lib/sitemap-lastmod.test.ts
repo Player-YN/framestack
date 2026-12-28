@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { siteConfig } from "../config/site.ts";
 import { SUPPORTED_LOCALES } from "../i18n/config.ts";
+import { BEST_COLLECTION_SLUGS, getBestCollection } from "./best-collections.ts";
 import { alternativesFor, getPair, getTool, hubs, tools, toolsInHub } from "./catalog.ts";
 import { allLocalizedSitePaths, allSitePathsForLocale } from "./i18n-indexation.ts";
 import { MARKET_COPY_DAY, marketIndexablePaths } from "./markets.ts";
@@ -93,6 +94,26 @@ test("sitemap lastmod is the later of page copy and the listings that page rende
   assert.equal(lastmodForPath("/contact"), copyDay("contact"));
   assert.equal(lastmodForPath("/newsletter"), copyDay("newsletter"));
   assert.equal(lastmodForPath("/badge"), copyDay("badge"));
+
+  // Wave B4 programmatic /best & /recommend routes + transactional exclusions
+  const expectedBestIndexDay = latestDay([copyDay("bestIndex"), ...tools.map((entry) => entry.verified_at)]);
+  assert.equal(lastmodForPath("/best"), expectedBestIndexDay);
+  assert.equal(lastmodForPath("/zh/best"), expectedBestIndexDay);
+  const expectedRecommendDay = latestDay([copyDay("recommend"), ...tools.map((entry) => entry.verified_at)]);
+  assert.equal(lastmodForPath("/recommend"), expectedRecommendDay);
+  assert.equal(lastmodForPath("/zh/recommend"), expectedRecommendDay);
+  assert.equal(BEST_COLLECTION_SLUGS.length, 12);
+  for (const slug of BEST_COLLECTION_SLUGS) {
+    const col = getBestCollection(slug);
+    assert.ok(col, slug);
+    const expectedBestDay = latestDay([copyDay("bestDetail"), ...col.tools.map((entry) => entry.verified_at)]);
+    assert.equal(lastmodForPath(`/best/${slug}`), expectedBestDay, slug);
+    assert.equal(lastmodForPath(`/zh/best/${slug}`), expectedBestDay, `zh:${slug}`);
+  }
+  assert.equal(lastmodForPath("/best/not-a-real-collection"), null);
+  assert.equal(lastmodForPath("/checkout"), null);
+  assert.equal(lastmodForPath("/dashboard"), null);
+  assert.equal(lastmodForPath("/fulfill"), null);
 });
 
 test("legal lastmod matches the date printed on the shared legal views", () => {

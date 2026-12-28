@@ -2,7 +2,7 @@ import { PricingWithFaq } from "@/components/views/pricing-with-faq";
 import { buildHreflangMap } from "@/lib/i18n-indexation";
 import { pageMetadata } from "@/lib/metadata";
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 export const metadata = pageMetadata({
   title: "Pro Catalog Dataset & Local MCP Pack",

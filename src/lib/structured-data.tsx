@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { vl } from "@/lib/labels";
 import type { Tool } from "@/lib/types";
 
 export function JsonLd({ data }: { data: object | object[] }) {
@@ -83,30 +84,130 @@ export function breadcrumbSchema(items: Array<{ name: string; path: string }>) {
   };
 }
 
-export function itemListSchema(name: string, path: string, entries: Array<{ name: string; path: string }>) {
+export interface ItemListEntry {
+  name: string;
+  url: string;
+  description?: string;
+}
+
+function toAbsoluteUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  const normalized = pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`;
+  return normalized === "/" ? siteConfig.url : `${siteConfig.url}${normalized}`;
+}
+
+export function itemListSchema(
+  name: string,
+  path: string,
+  entries: Array<{ name: string; path: string; description?: string }>,
+): Record<string, unknown>;
+export function itemListSchema(
+  items: ItemListEntry[],
+  name?: string,
+): Record<string, unknown>;
+export function itemListSchema(
+  nameOrItems: string | ItemListEntry[],
+  pathOrName?: string,
+  entries?: Array<{ name: string; path: string; description?: string }>,
+): Record<string, unknown> {
+  if (Array.isArray(nameOrItems)) {
+    const listName = pathOrName;
+    return {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      ...(listName ? { name: listName } : {}),
+      numberOfItems: nameOrItems.length,
+      itemListElement: nameOrItems.map((entry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: entry.name,
+        url: toAbsoluteUrl(entry.url),
+        ...(entry.description ? { description: entry.description } : {}),
+      })),
+    };
+  }
+
+  const resolvedEntries = entries ?? [];
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name,
-    url: `${siteConfig.url}${path}`,
-    numberOfItems: entries.length,
-    itemListElement: entries.map((entry, index) => ({ "@type": "ListItem", position: index + 1, name: entry.name, url: `${siteConfig.url}${entry.path}` })),
+    name: nameOrItems,
+    ...(pathOrName ? { url: toAbsoluteUrl(pathOrName) } : {}),
+    numberOfItems: resolvedEntries.length,
+    itemListElement: resolvedEntries.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      url: toAbsoluteUrl(entry.path),
+      ...(entry.description ? { description: entry.description } : {}),
+    })),
   };
 }
 
 export { faqPageLd as faqSchema } from "@/lib/page-faq";
 
+const HOSTING_OS_MAP: Record<string, string> = {
+  cloud: "Web",
+  "local-desktop": "Desktop (Local)",
+  desktop: "Desktop",
+  "open-source-self-host": "Self-hosted",
+  "self-host": "Self-hosted",
+  embedded: "Embedded SDK",
+  plugin: "NLE Plugin Host",
+};
+
+function deriveOperatingSystem(hosting: string[]): string | undefined {
+  if (!hosting.length) return undefined;
+  const mapped: string[] = [];
+  for (const h of hosting) {
+    const label = HOSTING_OS_MAP[h];
+    if (label && !mapped.includes(label)) mapped.push(label);
+  }
+  return mapped.length ? mapped.join(", ") : undefined;
+}
+
+function deriveFeatureList(tool: Tool): string[] | undefined {
+  const seen = new Set<string>();
+  const features: string[] = [];
+  const push = (label: string) => {
+    const clean = label.trim();
+    if (!clean || seen.has(clean)) return;
+    seen.add(clean);
+    features.push(clean);
+  };
+
+  for (const cs of tool.controlSurface) push(vl(cs, "en"));
+  for (const op of tool.editOps) push(vl(op, "en"));
+  for (const exp of tool.exports) push(`Export: ${vl(exp, "en").replace(/^→\s*/, "")}`);
+
+  return features.length ? features : undefined;
+}
+
 export function softwareSchema(tool: Tool, description: string) {
+  const operatingSystem = deriveOperatingSystem(tool.hosting);
+  const featureList = deriveFeatureList(tool);
+  const offers =
+    tool.freeTier === true
+      ? {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          ...(tool.pricingUrl ? { url: tool.pricingUrl } : {}),
+        }
+      : undefined;
+
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: tool.name,
     applicationCategory: "MultimediaApplication",
-    operatingSystem: tool.hosting.includes("cloud") ? "Web" : undefined,
+    ...(operatingSystem ? { operatingSystem } : {}),
     description,
     url: tool.url,
     dateModified: tool.verified_at,
     isAccessibleForFree: tool.openSource || tool.freeTier === true || undefined,
+    ...(featureList ? { featureList } : {}),
+    ...(offers ? { offers } : {}),
     license: tool.license ?? undefined,
   };
 }

@@ -1,26 +1,46 @@
+import { Bricolage_Grotesque, Instrument_Serif } from "next/font/google";
 import localFont from "next/font/local";
 
-/** Film-credit serif for titles. Latin only; CJK falls through the stack in tailwind.config. */
+/**
+ * FrameStack v3 Pure Warm Daylight Archival Gallery Typography System:
+ * - Kinetic Display = Bricolage Grotesque (variable wght/opsz/wdth)
+ * - Editorial Italic Accent = Instrument Serif (italic 400)
+ * - Clean UI / Heading Fallback = Geist Variable (100–900, local)
+ * - Telemetry / Code Monospace = Geist Mono Variable (100–900, local)
+ */
+export const fontDisplay = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
+  weight: "variable",
+  axes: ["opsz", "wdth"],
+  display: "swap",
+  variable: "--font-display",
+});
+
+export const fontSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  variable: "--font-serif",
+});
+
 export const fontHeading = localFont({
-  src: "../app/fonts/fraunces-latin-wght-normal.woff2",
+  src: "../app/fonts/GeistVF.woff",
   variable: "--font-heading",
   display: "swap",
   weight: "100 900",
 });
 
 export const fontBody = localFont({
-  src: "../app/fonts/source-sans-3-latin-wght-normal.woff2",
+  src: "../app/fonts/GeistVF.woff",
   variable: "--font-body",
   display: "swap",
   weight: "100 900",
 });
 
-/** Receipt lines, counts, and hostnames — measurement, not a costume. */
 export const fontMono = localFont({
-  src: [
-    { path: "../app/fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../app/fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
+  src: "../app/fonts/GeistMonoVF.woff",
   variable: "--font-mono",
   display: "swap",
+  weight: "100 900",
 });
