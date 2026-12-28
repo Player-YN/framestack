@@ -79,6 +79,9 @@ export function generateBaseMetadata(): Metadata {
       description: siteConfig.description,
       images: ["/og-default.png"],
     },
+    other: {
+      "google-adsense-account": "ca-pub-1268086029305913",
+    },
   };
 }
 
