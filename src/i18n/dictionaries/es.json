@@ -371,11 +371,11 @@
     "sponsorBody": "Los patrocinadores de categoría aparecen en las páginas /alternatives y /compare correspondientes durante 30 días."
   },
   "sponsor": {
-    "metaTitle": "Promocionar, Packs Launch y Espacios Patrocinados ($19–$299)",
-    "metaDescription": "Publicación en <5 min ($19–$49 único), Patrocinador de Categoría ($89/30d), Featured ($199/30d, máx. 2) y Launch Surge ($299). Sin renovación automática.",
+    "metaTitle": "Promocionar, Packs Launch y Espacios Patrocinados ($9–$499)",
+    "metaDescription": "Publicación en <5 min ($9–$49 único), Patrocinador de Categoría ($89/30d), Featured ($199/30d, máx. 2) y Launch Surge ($299). Sin renovación automática.",
     "eyebrow": "Promocionar en FrameStack · Sin renovación automática",
     "title": "Packs Launch y Espacios Patrocinados",
-    "subtitle": "Precios únicos en USD ($19–$299 vía Stripe). Nunca vendemos rankings orgánicos ni verificaciones.",
+    "subtitle": "Precios únicos en USD ($9–$499 vía Stripe). Nunca vendemos rankings orgánicos ni verificaciones.",
     "usdBillingNote": "Todos los planes son pagos únicos en USD vía Stripe Checkout con interfaz en español y recibo instantáneo.",
     "faqTitle": "Preguntas frecuentes"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Recursos para proveedores · Insignias SVG",
     "badgeLead": "Inserta una insignia verificada en tu documentación, README de GitHub o página de lanzamiento.",
     "contactTitle": "Contacto, patrocinios y asesoría empresarial",
-    "contactDesc": "Contacta con FrameStack (ExGrowth LLC) para correcciones, Packs Launch ($19–$49), Featured ($199/30d), Launch Surge ($299) o asesoría.",
+    "contactDesc": "Contacta con FrameStack (ExGrowth LLC) para correcciones, Packs Launch ($9–$49), Featured ($199/30d), Launch Surge ($299) o asesoría.",
     "contactEyebrow": "Contacto directo · ExGrowth LLC",
     "contactLead": "Escríbenos directamente para correcciones, patrocinios, lanzamientos rápidos o asesoría de pipelines de video.",
     "newsletterTitle": "FrameStack Dispatch — Boletín",
@@ -419,7 +419,7 @@
     "privacyTitle": "Política de privacidad",
     "privacyDesc": "Cómo ExGrowth LLC (FrameStack) gestiona envíos, boletín, pagos Stripe, analítica y enlaces de socios.",
     "termsTitle": "Términos de servicio",
-    "termsDesc": "Términos de FrameStack (ExGrowth LLC): independencia editorial, planes únicos ($19–$299) y garantías de reembolso.",
+    "termsDesc": "Términos de FrameStack (ExGrowth LLC): independencia editorial, planes únicos ($9–$499) y garantías de reembolso.",
     "notFoundTitle": "Página no encontrada en el directorio",
     "notFoundDesc": "Esa herramienta, categoría o comparativa no figura en FrameStack.",
     "backToTools": "Volver a herramientas",

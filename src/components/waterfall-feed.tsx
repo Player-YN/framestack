@@ -70,7 +70,7 @@ const CATEGORIES: CategoryDef[] = [
     match: (t) =>
       Boolean(
         t.categories?.some((c) =>
-          ["generative-video", "talking-head-avatars", "programmatic-video"].includes(c),
+          ["generative-edit", "prompt-to-video", "code-frameworks"].includes(c),
         ),
       ),
   },
@@ -80,18 +80,14 @@ const CATEGORIES: CategoryDef[] = [
     labelZh: "静音粗剪",
     match: (t) =>
       t.editOps.some((o) => ["cut", "silence-removal", "trim", "filler-removal"].includes(o)) ||
-      Boolean(t.categories?.includes("podcast-longform-cut")),
+      Boolean(t.categories?.includes("silence-cutters")),
   },
   {
     key: "captions-shorts",
     labelEn: "Captions & Shorts",
     labelZh: "字幕与切片",
     match: (t) =>
-      Boolean(
-        t.categories?.some((c) =>
-          ["captions-clipping-reframe", "auto-captions", "shorts-repurposing"].includes(c),
-        ),
-      ) || t.editOps.includes("captions"),
+      Boolean(t.categories?.includes("captions-shorts")) || t.editOps.includes("captions"),
   },
   {
     key: "nle-plugins",
@@ -99,11 +95,7 @@ const CATEGORIES: CategoryDef[] = [
     labelZh: "NLE 插件",
     match: (t) =>
       t.controlSurface.includes("plugin") ||
-      Boolean(
-        t.categories?.some((c) =>
-          ["nle-plugins", "premiere-resolve-plugins", "desktop-nle-ai"].includes(c),
-        ),
-      ) ||
+      Boolean(t.categories?.includes("nle-plugins")) ||
       t.exports.some((e) => ["xml-premiere", "fcpxml", "edl", "resolve", "premiere", "fcp"].includes(e)),
   },
   {

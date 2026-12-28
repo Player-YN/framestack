@@ -371,11 +371,11 @@
     "sponsorBody": "Categorie-sponsors verschijnen 30 dagen op bijbehorende /alternatives- en /compare-pagina's."
   },
   "sponsor": {
-    "metaTitle": "Promoten, Launch-pakketten & Sponsorplekken ($19–$299)",
-    "metaDescription": "Live in <5 min ($19–$49 eenmalig), Categorie-sponsor ($89/30d), Featured ($199/30d, max. 2) en Launch Surge ($299). Geen automatische verlenging.",
+    "metaTitle": "Promoten, Launch-pakketten & Sponsorplekken ($9–$499)",
+    "metaDescription": "Live in <5 min ($9–$49 eenmalig), Categorie-sponsor ($89/30d), Featured ($199/30d, max. 2) en Launch Surge ($299). Geen automatische verlenging.",
     "eyebrow": "Promoten op FrameStack · Geen automatische verlenging",
     "title": "Launch-pakketten & Sponsorplekken",
-    "subtitle": "Transparante eenmalige USD-prijzen ($19–$299 via Stripe). Rankings en verificatie zijn nooit te koop.",
+    "subtitle": "Transparante eenmalige USD-prijzen ($9–$499 via Stripe). Rankings en verificatie zijn nooit te koop.",
     "usdBillingNote": "Alle pakketten zijn eenmalige USD-aankopen via Stripe Checkout met Nederlandse interface en factuur.",
     "faqTitle": "Veelgestelde vragen"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Leveranciersassets · SVG-badges",
     "badgeLead": "Voeg een geverifieerde badge toe aan je documentatie, GitHub README of lanceringspagina.",
     "contactTitle": "Contact, sponsoring & enterprise-advies",
-    "contactDesc": "Bereik FrameStack (ExGrowth LLC) voor correcties, Launch-pakketten ($19–$49), Featured ($199/30d) of pipeline-advies.",
+    "contactDesc": "Bereik FrameStack (ExGrowth LLC) voor correcties, Launch-pakketten ($9–$49), Featured ($199/30d) of pipeline-advies.",
     "contactEyebrow": "Direct contact · ExGrowth LLC",
     "contactLead": "Neem rechtstreeks contact op voor correcties, sponsoring of advies over AI-videopipelines.",
     "newsletterTitle": "FrameStack Dispatch — Nieuwsbrief",
@@ -419,7 +419,7 @@
     "privacyTitle": "Privacybeleid",
     "privacyDesc": "Hoe ExGrowth LLC (FrameStack) inzendingen, nieuwsbrief, Stripe-betalingen en analytics verwerkt.",
     "termsTitle": "Gebruiksvoorwaarden",
-    "termsDesc": "Voorwaarden van FrameStack (ExGrowth LLC): onafhankelijkheid, eenmalige pakketten ($19–$299) en terugbetaling.",
+    "termsDesc": "Voorwaarden van FrameStack (ExGrowth LLC): onafhankelijkheid, eenmalige pakketten ($9–$499) en terugbetaling.",
     "notFoundTitle": "Pagina niet in het overzicht",
     "notFoundDesc": "Deze tool, categorie of vergelijking staat niet op FrameStack.",
     "backToTools": "Terug naar tools",

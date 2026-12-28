@@ -371,11 +371,11 @@
     "sponsorBody": "Penaja kategori dipaparkan pada halaman /alternatives dan /compare yang sepadan selama 30 hari."
   },
   "sponsor": {
-    "metaTitle": "Promosi, Pek Launch & Slot Tajaan ($19–$299)",
-    "metaDescription": "Siar <5 min ($19–$49 sekali), Penaja Kategori ($89/30h), Featured ($199/30h) dan Launch Surge ($299). Tiada pembaharuan automatik.",
+    "metaTitle": "Promosi, Pek Launch & Slot Tajaan ($9–$499)",
+    "metaDescription": "Siar <5 min ($9–$49 sekali), Penaja Kategori ($89/30h), Featured ($199/30h) dan Launch Surge ($299). Tiada pembaharuan automatik.",
     "eyebrow": "Promosi di FrameStack · Tiada pembaharuan automatik",
     "title": "Pek Launch & Slot Tajaan",
-    "subtitle": "Harga USD sekali bayar yang telus ($19–$299 melalui Stripe). Kedudukan organik tidak pernah dijual.",
+    "subtitle": "Harga USD sekali bayar yang telus ($9–$499 melalui Stripe). Kedudukan organik tidak pernah dijual.",
     "usdBillingNote": "Semua pelan dibayar sekali dalam USD melalui Stripe Checkout dengan antara muka Bahasa Melayu dan resit segera.",
     "faqTitle": "Soalan Lazim"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Aset vendor · Lencana SVG",
     "badgeLead": "Tambah lencana disahkan pada dokumentasi, GitHub README atau halaman pelancaran anda.",
     "contactTitle": "Hubungi, penajaan & khidmat nasihat",
-    "contactDesc": "Hubungi FrameStack (ExGrowth LLC) untuk pembetulan, Pek Launch ($19–$49), Featured ($199/30h) atau nasihat.",
+    "contactDesc": "Hubungi FrameStack (ExGrowth LLC) untuk pembetulan, Pek Launch ($9–$49), Featured ($199/30h) atau nasihat.",
     "contactEyebrow": "Hubungan terus · ExGrowth LLC",
     "contactLead": "Hubungi pasukan FrameStack terus untuk pembetulan, penajaan atau nasihat saluran video.",
     "newsletterTitle": "FrameStack Dispatch — Surat berita",
@@ -419,7 +419,7 @@
     "privacyTitle": "Dasar Privasi",
     "privacyDesc": "Cara ExGrowth LLC (FrameStack) mengendalikan penghantaran, surat berita, Stripe dan analitik.",
     "termsTitle": "Terma Perkhidmatan",
-    "termsDesc": "Terma FrameStack (ExGrowth LLC): kebebasan editorial, pelan bayaran sekali ($19–$299) dan bayaran balik.",
+    "termsDesc": "Terma FrameStack (ExGrowth LLC): kebebasan editorial, pelan bayaran sekali ($9–$499) dan bayaran balik.",
     "notFoundTitle": "Halaman tiada dalam direktori",
     "notFoundDesc": "Alat, kategori atau perbandingan tersebut tidak tersenarai di FrameStack.",
     "backToTools": "Kembali ke alat",

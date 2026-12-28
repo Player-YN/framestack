@@ -371,11 +371,11 @@
     "sponsorBody": "Kategorie-Sponsoren erscheinen 30 Tage auf passenden /alternatives- und /compare-Seiten (Einmalzahlung)."
   },
   "sponsor": {
-    "metaTitle": "Promote, Launch-Pakete & Sponsor-Plätze ($19–$299)",
-    "metaDescription": "Live in <5 Min. ($19–$49 einmalig) oder Kategorie-Sponsor ($89/30T), Featured-Sponsor ($199/30T, max. 2) & Launch Surge ($299). Kein Abo.",
+    "metaTitle": "Promote, Launch-Pakete & Sponsor-Plätze ($9–$499)",
+    "metaDescription": "Live in <5 Min. ($9–$49 einmalig) oder Kategorie-Sponsor ($89/30T), Featured-Sponsor ($199/30T, max. 2) & Launch Surge ($299). Kein Abo.",
     "eyebrow": "Auf FrameStack werben · Keine automatische Verlängerung",
     "title": "Launch-Pakete & Sponsor-Plätze",
-    "subtitle": "Transparente Einmalpreise in USD ($19–$299 über Stripe). Organische Rankings und Prüfungen sind unverkäuflich.",
+    "subtitle": "Transparente Einmalpreise in USD ($9–$499 über Stripe). Organische Rankings und Prüfungen sind unverkäuflich.",
     "usdBillingNote": "Alle Pakete sind einmalige USD-Zahlungen über Stripe Checkout mit deutscher Oberfläche und sofortiger Rechnung.",
     "faqTitle": "Häufige Fragen"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Anbieter-Assets · Live- & statische SVG-Badges",
     "badgeLead": "Für Dokumentation, GitHub-README oder Launch-Seite — dynamisch oder statisch als SVG.",
     "contactTitle": "Kontakt, Sponsoring & Enterprise-Beratung",
-    "contactDesc": "Kontaktiere FrameStack (ExGrowth LLC) für Korrekturen, Launch-Pakete ($19–$49), Featured-Sponsor ($199/30T) oder Pipeline-Beratung.",
+    "contactDesc": "Kontaktiere FrameStack (ExGrowth LLC) für Korrekturen, Launch-Pakete ($9–$49), Featured-Sponsor ($199/30T) oder Pipeline-Beratung.",
     "contactEyebrow": "Direktkontakt · ExGrowth LLC",
     "contactLead": "Erreiche das FrameStack-Team direkt für Korrekturen, Sponsoring, Launch-Pakete oder Video-Pipeline-Beratung.",
     "newsletterTitle": "FrameStack Dispatch — Newsletter",
@@ -419,7 +419,7 @@
     "privacyTitle": "Datenschutzerklärung",
     "privacyDesc": "Wie ExGrowth LLC (FrameStack) Einreichungen, Newsletter, Stripe-Zahlungen, Analytics und Partner-Links verarbeitet.",
     "termsTitle": "Nutzungsbedingungen",
-    "termsDesc": "Nutzungsbedingungen für FrameStack (ExGrowth LLC): redaktionelle Unabhängigkeit, Einmalpreise ($19–$299) und Erstattungen.",
+    "termsDesc": "Nutzungsbedingungen für FrameStack (ExGrowth LLC): redaktionelle Unabhängigkeit, Einmalpreise ($9–$499) und Erstattungen.",
     "notFoundTitle": "Seite nicht im Verzeichnis",
     "notFoundDesc": "Dieses Tool, diese Kategorie oder dieser Vergleich ist nicht auf FrameStack gelistet.",
     "backToTools": "Zurück zu allen Tools",

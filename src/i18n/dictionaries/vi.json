@@ -371,11 +371,11 @@
     "sponsorBody": "Tài trợ danh mục hiển thị trên các trang /alternatives và /compare phù hợp trong 30 ngày."
   },
   "sponsor": {
-    "metaTitle": "Quảng bá, Gói Ra Mắt & Vị Trí Tài Trợ ($19–$299)",
-    "metaDescription": "Lên sóng trong <5 phút ($19–$49 một lần), Tài trợ Danh mục ($89/30 ngày), Featured ($199/30 ngày) và Launch Surge ($299). Không tự động gia hạn.",
+    "metaTitle": "Quảng bá, Gói Ra Mắt & Vị Trí Tài Trợ ($9–$499)",
+    "metaDescription": "Lên sóng trong <5 phút ($9–$49 một lần), Tài trợ Danh mục ($89/30 ngày), Featured ($199/30 ngày) và Launch Surge ($299). Không tự động gia hạn.",
     "eyebrow": "Quảng bá trên FrameStack · Không tự động gia hạn",
     "title": "Gói Ra Mắt & Vị Trí Tài Trợ",
-    "subtitle": "Giá USD thanh toán một lần minh bạch ($19–$299 qua Stripe). Thứ hạng tự nhiên không bao giờ bán.",
+    "subtitle": "Giá USD thanh toán một lần minh bạch ($9–$499 qua Stripe). Thứ hạng tự nhiên không bao giờ bán.",
     "usdBillingNote": "Tất cả gói thanh toán một lần bằng USD qua Stripe Checkout, có giao diện tiếng Việt và hóa đơn tức thì.",
     "faqTitle": "Câu hỏi thường gặp"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Tài nguyên nhà cung cấp · Huy hiệu SVG",
     "badgeLead": "Thêm huy hiệu đã xác minh vào tài liệu, GitHub README hoặc trang giới thiệu sản phẩm.",
     "contactTitle": "Liên hệ, tài trợ & tư vấn doanh nghiệp",
-    "contactDesc": "Liên hệ FrameStack (ExGrowth LLC) để chỉnh sửa, mua gói ra mắt ($19–$49), Featured ($199/30 ngày) hoặc tư vấn.",
+    "contactDesc": "Liên hệ FrameStack (ExGrowth LLC) để chỉnh sửa, mua gói ra mắt ($9–$49), Featured ($199/30 ngày) hoặc tư vấn.",
     "contactEyebrow": "Liên hệ trực tiếp · ExGrowth LLC",
     "contactLead": "Nhắn trực tiếp đội ngũ FrameStack để cập nhật thông tin, tài trợ hoặc tư vấn pipeline video.",
     "newsletterTitle": "FrameStack Dispatch — Bản tin",
@@ -419,7 +419,7 @@
     "privacyTitle": "Chính sách bảo mật",
     "privacyDesc": "Cách ExGrowth LLC (FrameStack) xử lý dữ liệu gửi công cụ, bản tin, thanh toán Stripe và phân tích.",
     "termsTitle": "Điều khoản dịch vụ",
-    "termsDesc": "Điều khoản của FrameStack (ExGrowth LLC): độc lập biên tập, gói trả một lần ($19–$299) và hoàn tiền.",
+    "termsDesc": "Điều khoản của FrameStack (ExGrowth LLC): độc lập biên tập, gói trả một lần ($9–$499) và hoàn tiền.",
     "notFoundTitle": "Không tìm thấy trang trong danh bạ",
     "notFoundDesc": "Công cụ, danh mục hoặc trang so sánh này không có trên FrameStack.",
     "backToTools": "Quay lại danh sách công cụ",

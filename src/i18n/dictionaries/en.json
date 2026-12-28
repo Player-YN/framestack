@@ -371,11 +371,11 @@
     "sponsorBody": "Category Sponsors appear across matching /alternatives and /compare pages for 30 days (one-time pass, zero auto-renew)."
   },
   "sponsor": {
-    "metaTitle": "Promote, Launch Packs & Sponsor Slots ($19–$299)",
-    "metaDescription": "Launch in <5 min ($19–$49 one-time) or book Category ($89/30d), Featured ($199/30d, max 2), and Launch Surge ($299) sponsor placements on FrameStack. Zero auto-renew.",
+    "metaTitle": "Promote, Launch Packs & Sponsor Slots ($9–$499)",
+    "metaDescription": "Launch in <5 min ($9–$49 one-time) or book Category ($89/30d), Featured ($199/30d, max 2), and Launch Surge ($299) sponsor placements on FrameStack. Zero auto-renew.",
     "eyebrow": "Promote on FrameStack · Zero auto-renew",
     "title": "Launch Packs & Sponsor Slots",
-    "subtitle": "Fixed one-time pricing ($19–$299, billed in USD via Stripe). Editorial rankings and vendor verification are never for sale.",
+    "subtitle": "Fixed one-time pricing ($9–$499, billed in USD via Stripe). Editorial rankings and vendor verification are never for sale.",
     "usdBillingNote": "All plans are one-time USD purchases via Stripe Checkout with localized interface and instant receipt.",
     "faqTitle": "FAQ"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Vendor assets · Live & static SVG badges",
     "badgeLead": "Embed a live dynamic evidence badge or classic static badge on your documentation, GitHub README, or launch page.",
     "contactTitle": "Contact, sponsorships & enterprise advisory",
-    "contactDesc": "Reach FrameStack and its operator ExGrowth LLC for listing corrections, Launch Packs ($19–$49), Featured Sponsor slots ($199/30d), or Launch Surge bundles ($299).",
+    "contactDesc": "Reach FrameStack and its operator ExGrowth LLC for listing corrections, Launch Packs ($9–$49), Featured Sponsor slots ($199/30d), or Launch Surge bundles ($299).",
     "contactEyebrow": "Direct desk · ExGrowth LLC",
     "contactLead": "Reach the FrameStack team directly for listing corrections, sponsorships, Launch Packs, or enterprise video pipeline advisory.",
     "newsletterTitle": "FrameStack Dispatch — Newsletter",
@@ -419,7 +419,7 @@
     "privacyTitle": "Privacy Policy",
     "privacyDesc": "How ExGrowth LLC (operator of FrameStack) handles listing submissions, newsletter signups, Stripe checkout & Resend order emails, analytics, and affiliate disclosures.",
     "termsTitle": "Terms of Service",
-    "termsDesc": "Terms of Service for using the FrameStack directory, operated by ExGrowth LLC. Covers editorial firewall, pricing ($19–$299 one-time), and refund guarantees.",
+    "termsDesc": "Terms of Service for using the FrameStack directory, operated by ExGrowth LLC. Covers editorial firewall, pricing ($9–$499 one-time), and refund guarantees.",
     "notFoundTitle": "Page not in the directory",
     "notFoundDesc": "That tool, hub, or comparison is not listed on FrameStack.",
     "backToTools": "Back to tools",

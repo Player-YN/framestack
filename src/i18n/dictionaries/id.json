@@ -371,11 +371,11 @@
     "sponsorBody": "Sponsor kategori tampil di halaman /alternatives dan /compare yang relevan selama 30 hari."
   },
   "sponsor": {
-    "metaTitle": "Promosi, Paket Launch & Slot Sponsor ($19–$299)",
-    "metaDescription": "Tayang <5 menit ($19–$49 sekali bayar), Sponsor Kategori ($89/30h), Featured ($199/30h), dan Launch Surge ($299). Tanpa perpanjangan otomatis.",
+    "metaTitle": "Promosi, Paket Launch & Slot Sponsor ($9–$499)",
+    "metaDescription": "Tayang <5 menit ($9–$49 sekali bayar), Sponsor Kategori ($89/30h), Featured ($199/30h), dan Launch Surge ($299). Tanpa perpanjangan otomatis.",
     "eyebrow": "Promosi di FrameStack · Tanpa perpanjangan otomatis",
     "title": "Paket Launch & Slot Sponsor",
-    "subtitle": "Harga USD sekali bayar yang transparan ($19–$299 via Stripe). Peringkat organik tidak pernah dijual.",
+    "subtitle": "Harga USD sekali bayar yang transparan ($9–$499 via Stripe). Peringkat organik tidak pernah dijual.",
     "usdBillingNote": "Semua paket dibayar sekali dalam USD via Stripe Checkout dengan antarmuka bahasa Indonesia dan tanda terima instan.",
     "faqTitle": "Pertanyaan Umum"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Aset vendor · Lencana SVG",
     "badgeLead": "Tambahkan lencana terverifikasi pada dokumentasi, GitHub README, atau halaman produk Anda.",
     "contactTitle": "Kontak, sponsor & konsultasi enterprise",
-    "contactDesc": "Hubungi FrameStack (ExGrowth LLC) untuk koreksi, Paket Launch ($19–$49), Featured ($199/30h), atau konsultasi.",
+    "contactDesc": "Hubungi FrameStack (ExGrowth LLC) untuk koreksi, Paket Launch ($9–$49), Featured ($199/30h), atau konsultasi.",
     "contactEyebrow": "Kontak langsung · ExGrowth LLC",
     "contactLead": "Hubungi tim FrameStack langsung untuk koreksi, sponsor, atau konsultasi pipeline video.",
     "newsletterTitle": "FrameStack Dispatch — Buletin",
@@ -419,7 +419,7 @@
     "privacyTitle": "Kebijakan Privasi",
     "privacyDesc": "Cara ExGrowth LLC (FrameStack) mengelola pengiriman alat, buletin, pembayaran Stripe, dan analitik.",
     "termsTitle": "Ketentuan Layanan",
-    "termsDesc": "Ketentuan FrameStack (ExGrowth LLC): independensi editorial, paket sekali bayar ($19–$299), dan pengembalian dana.",
+    "termsDesc": "Ketentuan FrameStack (ExGrowth LLC): independensi editorial, paket sekali bayar ($9–$499), dan pengembalian dana.",
     "notFoundTitle": "Halaman tidak ditemukan di direktori",
     "notFoundDesc": "Alat, kategori, atau perbandingan tersebut tidak terdaftar di FrameStack.",
     "backToTools": "Kembali ke daftar alat",

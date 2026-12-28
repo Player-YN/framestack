@@ -371,11 +371,11 @@
     "sponsorBody": "カテゴリスポンサーは該当の代替・比較ページ上部に 30 日間買い切りで表示されます。"
   },
   "sponsor": {
-    "metaTitle": "掲載・即時公開パック & スポンサー枠 ($19–$299)",
-    "metaDescription": "5 分以内の即時掲載パック ($19–$49 買い切り) やカテゴリ独占 ($89/30日)・注目スポンサー ($199/30日)・Launch Surge ($299)。自動更新なし。",
+    "metaTitle": "掲載・即時公開パック & スポンサー枠 ($9–$499)",
+    "metaDescription": "5 分以内の即時掲載パック ($9–$49 買い切り) やカテゴリ独占 ($89/30日)・注目スポンサー ($199/30日)・Launch Surge ($299)。自動更新なし。",
     "eyebrow": "FrameStack プロモーション · 自動更新なし",
     "title": "即時掲載パック & スポンサー枠",
-    "subtitle": "明確な買い切り USD 料金（$19–$299、Stripe 決済）。自然順位や検証結果は一切販売しません。",
+    "subtitle": "明確な買い切り USD 料金（$9–$499、Stripe 決済）。自然順位や検証結果は一切販売しません。",
     "usdBillingNote": "全プランは Stripe Checkout 経由の USD 一括払いです（日本語決済画面・領収書発行対応）。",
     "faqTitle": "よくある質問"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "ベンダー向けアセット · SVG バッジ",
     "badgeLead": "ドキュメントや GitHub README、ローンチページに認証バッジを埋め込めます。",
     "contactTitle": "お問い合わせ・スポンサー・エンタープライズ相談",
-    "contactDesc": "掲載情報の修正、即時掲載パック ($19–$49)、注目スポンサー ($199/30日)、Launch Surge ($299)、パイプライン相談はこちら。",
+    "contactDesc": "掲載情報の修正、即時掲載パック ($9–$49)、注目スポンサー ($199/30日)、Launch Surge ($299)、パイプライン相談はこちら。",
     "contactEyebrow": "ダイレクト窓口 · ExGrowth LLC",
     "contactLead": "掲載修正、スポンサー予約、エンタープライズ動画パイプライン相談は FrameStack チームへ直接ご連絡ください。",
     "newsletterTitle": "FrameStack Dispatch — ニュースレター",
@@ -419,7 +419,7 @@
     "privacyTitle": "プライバシーポリシー",
     "privacyDesc": "ExGrowth LLC（FrameStack 運営元）による掲載申請、ニュースレター、Stripe 決済、解析データの取り扱い。",
     "termsTitle": "利用規約",
-    "termsDesc": "ExGrowth LLC が運営する FrameStack の利用規約。編集独立性、買い切りプラン ($19–$299)、返金規定を記載。",
+    "termsDesc": "ExGrowth LLC が運営する FrameStack の利用規約。編集独立性、買い切りプラン ($9–$499)、返金規定を記載。",
     "notFoundTitle": "ページが見つかりません",
     "notFoundDesc": "指定されたツール・カテゴリ・比較ページは FrameStack に掲載されていません。",
     "backToTools": "ツール一覧へ戻る",

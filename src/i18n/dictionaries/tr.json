@@ -371,11 +371,11 @@
     "sponsorBody": "Kategori sponsorları ilgili /alternatives ve /compare sayfalarında 30 gün boyunca görünür."
   },
   "sponsor": {
-    "metaTitle": "Tanıtım, Launch Paketleri ve Sponsorluk ($19–$299)",
-    "metaDescription": "<5 dk hızlı yayın ($19–$49 tek seferlik), Kategori Sponsoru ($89/30g), Featured ($199/30g) ve Launch Surge ($299). Otomatik yenileme yok.",
+    "metaTitle": "Tanıtım, Launch Paketleri ve Sponsorluk ($9–$499)",
+    "metaDescription": "<5 dk hızlı yayın ($9–$49 tek seferlik), Kategori Sponsoru ($89/30g), Featured ($199/30g) ve Launch Surge ($299). Otomatik yenileme yok.",
     "eyebrow": "FrameStack Tanıtım · Otomatik yenileme yok",
     "title": "Launch Paketleri ve Sponsorluk Alanları",
-    "subtitle": "Şeffaf tek seferlik USD fiyatlandırma ($19–$299, Stripe üzerinden). Sıralama asla satılmaz.",
+    "subtitle": "Şeffaf tek seferlik USD fiyatlandırma ($9–$499, Stripe üzerinden). Sıralama asla satılmaz.",
     "usdBillingNote": "Tüm planlar Stripe Checkout üzerinden tek seferlik USD ödemesidir; Türkçe arayüz ve anında fatura sunar.",
     "faqTitle": "Sıkça Sorulan Sorular"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Üretici kaynakları · SVG rozetleri",
     "badgeLead": "Dokümantasyonunuza, GitHub README dosyanıza veya ürün sayfanıza doğrulanmış rozet ekleyin.",
     "contactTitle": "İletişim, sponsorluk ve kurumsal danışmanlık",
-    "contactDesc": "Düzeltmeler, Launch Paketleri ($19–$49), Featured ($199/30g) veya pipeline danışmanlığı için ulaşın.",
+    "contactDesc": "Düzeltmeler, Launch Paketleri ($9–$49), Featured ($199/30g) veya pipeline danışmanlığı için ulaşın.",
     "contactEyebrow": "Doğrudan iletişim · ExGrowth LLC",
     "contactLead": "Listeleme düzeltmeleri, sponsorluk veya kurumsal video pipeline danışmanlığı için bize yazın.",
     "newsletterTitle": "FrameStack Dispatch — Bülten",
@@ -419,7 +419,7 @@
     "privacyTitle": "Gizlilik Politikası",
     "privacyDesc": "ExGrowth LLC (FrameStack) gönderimleri, bülteni, Stripe ödemelerini ve analitiği nasıl işler.",
     "termsTitle": "Hizmet Koşulları",
-    "termsDesc": "FrameStack (ExGrowth LLC) koşulları: editoryal bağımsızlık, tek seferlik planlar ($19–$299) ve iade politikası.",
+    "termsDesc": "FrameStack (ExGrowth LLC) koşulları: editoryal bağımsızlık, tek seferlik planlar ($9–$499) ve iade politikası.",
     "notFoundTitle": "Sayfa dizinde bulunamadı",
     "notFoundDesc": "Bu araç, kategori veya karşılaştırma FrameStack'te yer almıyor.",
     "backToTools": "Araçlara dön",

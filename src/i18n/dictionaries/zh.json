@@ -371,11 +371,11 @@
     "sponsorBody": "分类赞助同步展示在匹配的替代页与对比页，30 天一次性买断、不自动续费。"
   },
   "sponsor": {
-    "metaTitle": "推广方案、极速收录与赞助席位（$19–$299）",
-    "metaDescription": "FrameStack 5 分钟极速收录（$19–$49 一次性）、分类独占赞助（$89/30天）、全站精选赞助位（$199/30天，限 2 席）与 Launch Surge 全案（$299），均不自动续费。",
+    "metaTitle": "推广方案、极速收录与赞助席位（$9–$499）",
+    "metaDescription": "FrameStack 5 分钟极速收录（$9–$49 一次性）、分类独占赞助（$89/30天）、全站精选赞助位（$199/30天，限 2 席）与 Launch Surge 全案（$299），均不自动续费。",
     "eyebrow": "推广与极速收录 · 一次性买断不自动续费",
     "title": "推广方案与精选赞助席位",
-    "subtitle": "透明一次性美元定价（$19–$299，通过 Stripe 结算）。自然排名与官网核验永不售卖。",
+    "subtitle": "透明一次性美元定价（$9–$499，通过 Stripe 结算）。自然排名与官网核验永不售卖。",
     "usdBillingNote": "所有方案均通过 Stripe Checkout 按美元一次性结算，支持本地化结账界面并自动开具收据。",
     "faqTitle": "常见问题"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "厂商徽章 · 实时动态与静态 SVG",
     "badgeLead": "已被 FrameStack 收录？一键生成实时核验证据徽章或经典静态品牌徽章。",
     "contactTitle": "联系我们、赞助合作与企业架构咨询",
-    "contactDesc": "就工具收录与更正、极速收录包（$19–$49）、精选赞助位（$199/30天）、新品全案（$299）或企业视频流水线咨询联系 FrameStack。",
+    "contactDesc": "就工具收录与更正、极速收录包（$9–$49）、精选赞助位（$199/30天）、新品全案（$299）或企业视频流水线咨询联系 FrameStack。",
     "contactEyebrow": "直连团队 · ExGrowth LLC",
     "contactLead": "如需工具信息更正、赞助合作、极速上架或企业视频流水线架构咨询，请直接联系 FrameStack 团队。",
     "newsletterTitle": "FrameStack Dispatch — 邮件订阅",
@@ -419,7 +419,7 @@
     "privacyTitle": "隐私政策",
     "privacyDesc": "ExGrowth LLC（FrameStack 运营方）如何处理收录提交、订阅邮箱、Stripe 支付与数据分析。",
     "termsTitle": "服务条款",
-    "termsDesc": "使用由 ExGrowth LLC 运营的 FrameStack 目录的服务条款，含编辑防火墙、一次性方案定价（$19–$299）与退款保障。",
+    "termsDesc": "使用由 ExGrowth LLC 运营的 FrameStack 目录的服务条款，含编辑防火墙、一次性方案定价（$9–$499）与退款保障。",
     "notFoundTitle": "未找到该页面",
     "notFoundDesc": "该工具、分类或对比页面未收录在 FrameStack 目录中。",
     "backToTools": "返回工具目录",

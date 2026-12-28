@@ -371,11 +371,11 @@
     "sponsorBody": "Kategorisponsorer visas på matchande /alternatives- och /compare-sidor i 30 dagar."
   },
   "sponsor": {
-    "metaTitle": "Marknadsför, Launch-paket & Sponsorplatser ($19–$299)",
-    "metaDescription": "Live på <5 min ($19–$49 engångs), Kategorisponsor ($89/30d), Featured ($199/30d) och Launch Surge ($299). Ingen autoförnyelse.",
+    "metaTitle": "Marknadsför, Launch-paket & Sponsorplatser ($9–$499)",
+    "metaDescription": "Live på <5 min ($9–$49 engångs), Kategorisponsor ($89/30d), Featured ($199/30d) och Launch Surge ($299). Ingen autoförnyelse.",
     "eyebrow": "Marknadsför på FrameStack · Ingen autoförnyelse",
     "title": "Launch-paket & Sponsorplatser",
-    "subtitle": "Tydliga engångspriser i USD ($19–$299 via Stripe). Ranking och verifiering är aldrig till salu.",
+    "subtitle": "Tydliga engångspriser i USD ($9–$499 via Stripe). Ranking och verifiering är aldrig till salu.",
     "usdBillingNote": "Alla paket betalas en gång i USD via Stripe Checkout med svenskt gränssnitt och kvitto.",
     "faqTitle": "Vanliga frågor"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Leverantörsmaterial · SVG-märken",
     "badgeLead": "Lägg till ett verifierat märke i dokumentationen, GitHub README eller på produktsidan.",
     "contactTitle": "Kontakt, sponsring & rådgivning",
-    "contactDesc": "Kontakta FrameStack (ExGrowth LLC) för rättelser, Launch-paket ($19–$49), Featured ($199/30d) eller rådgivning.",
+    "contactDesc": "Kontakta FrameStack (ExGrowth LLC) för rättelser, Launch-paket ($9–$49), Featured ($199/30d) eller rådgivning.",
     "contactEyebrow": "Direktkontakt · ExGrowth LLC",
     "contactLead": "Hör av dig direkt för rättelser, sponsring eller rådgivning om AI-videopipelines.",
     "newsletterTitle": "FrameStack Dispatch — Nyhetsbrev",
@@ -419,7 +419,7 @@
     "privacyTitle": "Integritetspolicy",
     "privacyDesc": "Hur ExGrowth LLC (FrameStack) hanterar inskick, nyhetsbrev, Stripe-betalningar och analys.",
     "termsTitle": "Användarvillkor",
-    "termsDesc": "Villkor för FrameStack (ExGrowth LLC): oberoende, engångsplaner ($19–$299) och återbetalning.",
+    "termsDesc": "Villkor för FrameStack (ExGrowth LLC): oberoende, engångsplaner ($9–$499) och återbetalning.",
     "notFoundTitle": "Sidan finns inte i katalogen",
     "notFoundDesc": "Verktyget, kategorin eller jämförelsen är inte listad på FrameStack.",
     "backToTools": "Tillbaka till verktyg",

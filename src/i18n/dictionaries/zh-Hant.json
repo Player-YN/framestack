@@ -371,11 +371,11 @@
     "sponsorBody": "分類贊助涵蓋對應 /alternatives 與 /compare 頁面 30 天，不自動續約。"
   },
   "sponsor": {
-    "metaTitle": "推廣方案、極速上架與贊助席位 ($19–$299)",
-    "metaDescription": "5 分鐘極速上架 ($19–$49 一次性)、分類獨占 ($89/30天)、精選贊助 ($199/30天，限 2 席) 與 Launch Surge ($299)，不自動續訂。",
+    "metaTitle": "推廣方案、極速上架與贊助席位 ($9–$499)",
+    "metaDescription": "5 分鐘極速上架 ($9–$49 一次性)、分類獨占 ($89/30天)、精選贊助 ($199/30天，限 2 席) 與 Launch Surge ($299)，不自動續訂。",
     "eyebrow": "FrameStack 推廣 · 不自動續約",
     "title": "極速上架包與贊助席位",
-    "subtitle": "透明一次性美元定價 ($19–$299，透過 Stripe 結帳)。自然排序與核驗結果絕不出售。",
+    "subtitle": "透明一次性美元定價 ($9–$499，透過 Stripe 結帳)。自然排序與核驗結果絕不出售。",
     "usdBillingNote": "所有方案皆透過 Stripe Checkout 以美元一次性結算，提供繁體中文介面與即時收據。",
     "faqTitle": "常見問題"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "廠商素材 · 動態與靜態 SVG 徽章",
     "badgeLead": "在你的官方文件、GitHub README 或發布頁輕鬆嵌入核驗徽章。",
     "contactTitle": "聯絡我們、贊助與企業顧問",
-    "contactDesc": "聯絡 FrameStack (ExGrowth LLC) 辦理更正、極速上架 ($19–$49)、精選贊助 ($199/30天) 或管線諮詢。",
+    "contactDesc": "聯絡 FrameStack (ExGrowth LLC) 辦理更正、極速上架 ($9–$49)、精選贊助 ($199/30天) 或管線諮詢。",
     "contactEyebrow": "直接聯絡 · ExGrowth LLC",
     "contactLead": "如需工具更正、贊助預訂、極速上架或企業影片管線諮詢，歡迎直接聯繫團隊。",
     "newsletterTitle": "FrameStack Dispatch — 電子報",
@@ -419,7 +419,7 @@
     "privacyTitle": "隱私權政策",
     "privacyDesc": "ExGrowth LLC（FrameStack 營運方）處理提交資料、電子報、Stripe 結帳與分析之說明。",
     "termsTitle": "服務條款",
-    "termsDesc": "ExGrowth LLC 營運之 FrameStack 服務條款，含編輯防火牆、一次性方案 ($19–$299) 與退款保障。",
+    "termsDesc": "ExGrowth LLC 營運之 FrameStack 服務條款，含編輯防火牆、一次性方案 ($9–$499) 與退款保障。",
     "notFoundTitle": "目錄中找不到此頁面",
     "notFoundDesc": "該工具、分類或比較頁面未收錄於 FrameStack。",
     "backToTools": "返回全部工具",

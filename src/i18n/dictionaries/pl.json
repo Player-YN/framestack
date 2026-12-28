@@ -371,11 +371,11 @@
     "sponsorBody": "Sponsorzy kategorii wyświetlają się na stronach /alternatives i /compare przez 30 dni."
   },
   "sponsor": {
-    "metaTitle": "Promocja, Pakiety Launch i Sloty Sponsorowane ($19–$299)",
-    "metaDescription": "Publikacja w <5 min ($19–$49 jednorazowo), Sponsor Kategorii ($89/30d), Featured ($199/30d) i Launch Surge ($299). Bez automatycznego odnawiania.",
+    "metaTitle": "Promocja, Pakiety Launch i Sloty Sponsorowane ($9–$499)",
+    "metaDescription": "Publikacja w <5 min ($9–$49 jednorazowo), Sponsor Kategorii ($89/30d), Featured ($199/30d) i Launch Surge ($299). Bez automatycznego odnawiania.",
     "eyebrow": "Promuj w FrameStack · Bez auto-odnawiania",
     "title": "Pakiety Launch i Sloty Sponsorowane",
-    "subtitle": "Przejrzyste ceny jednorazowe w USD ($19–$299 przez Stripe). Rankingi nigdy nie są na sprzedaż.",
+    "subtitle": "Przejrzyste ceny jednorazowe w USD ($9–$499 przez Stripe). Rankingi nigdy nie są na sprzedaż.",
     "usdBillingNote": "Wszystkie plany to jednorazowe płatności w USD przez Stripe Checkout z polskim interfejsem i fakturą.",
     "faqTitle": "FAQ"
   },
@@ -409,7 +409,7 @@
     "badgeEyebrow": "Zasoby dla twórców · Odznaki SVG",
     "badgeLead": "Dodaj zweryfikowaną odznakę do dokumentacji, GitHub README lub strony produktu.",
     "contactTitle": "Kontakt, sponsoring i doradztwo",
-    "contactDesc": "Skontaktuj się z FrameStack (ExGrowth LLC) w sprawie poprawek, Launch Pack ($19–$49), Featured ($199/30d) lub doradztwa.",
+    "contactDesc": "Skontaktuj się z FrameStack (ExGrowth LLC) w sprawie poprawek, Launch Pack ($9–$49), Featured ($199/30d) lub doradztwa.",
     "contactEyebrow": "Bezpośredni kontakt · ExGrowth LLC",
     "contactLead": "Napisz bezpośrednio do zespołu FrameStack w sprawie poprawek, sponsoringu lub doradztwa.",
     "newsletterTitle": "FrameStack Dispatch — Newsletter",
@@ -419,7 +419,7 @@
     "privacyTitle": "Polityka prywatności",
     "privacyDesc": "Jak ExGrowth LLC (FrameStack) przetwarza zgłoszenia, newsletter, płatności Stripe i analitykę.",
     "termsTitle": "Regulamin",
-    "termsDesc": "Zasady korzystania z FrameStack (ExGrowth LLC): niezależność, pakiety jednorazowe ($19–$299) i zwroty.",
+    "termsDesc": "Zasady korzystania z FrameStack (ExGrowth LLC): niezależność, pakiety jednorazowe ($9–$499) i zwroty.",
     "notFoundTitle": "Nie znaleziono strony w katalogu",
     "notFoundDesc": "To narzędzie, kategoria lub porównanie nie znajduje się w FrameStack.",
     "backToTools": "Wróć do narzędzi",
